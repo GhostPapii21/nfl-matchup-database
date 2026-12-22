@@ -1,0 +1,732 @@
+# ARI at NO: Week 16, Sunday early window
+
+**Sunday 2026-12-27, 13:00 ET.** Site: Home; roof: dome; surface: sportturf. Rest: ARI 7 days, NO 7 days. Listed QBs: Kedon Slovis (ARI), Spencer Rattler (NO).
+
+Market (schedule consensus, not a timestamped quote): NO -6.5, total 44.5.
+
+Generated 2026-12-22T11:34:38+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+
+## Weather
+
+INDOOR
+
+## Book prices and no-vig
+
+Retrieved 2026-12-22T07:07:22Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+
+| Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
+|---|---|---|---|---|---|---|---|---|
+| spread | fanduel | NO -5.5 | -120 | -106 | 51.5% | 48.5% | 6.0% | 2026-12-22T07:07:22+00:00 |
+| spread | pinnacle | NO -6 | -111 | -104 | 50.8% | 49.2% | 3.6% | 2026-12-22T07:07:22+00:00 |
+| spread | open | NO -5.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
+| spread | betrivers | NO -5.5 | -117 | -107 | 51.0% | 48.9% | 5.6% | 2026-12-22T07:07:22+00:00 |
+| spread | draftkings | NO -6.5 | -107 | -112 | 49.5% | 50.5% | 4.5% | 2026-12-22T07:07:22+00:00 |
+| spread | bet365 | NO -6.5 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-22T07:07:22+00:00 |
+| spread | consensus | NO -6 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-22T07:07:22+00:00 |
+| spread | betmgm | NO -6 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-22T07:07:22+00:00 |
+| spread | williamhill_us | NO -6 | -107 | -113 | 49.4% | 50.6% | 4.7% | 2026-12-22T07:07:22+00:00 |
+| total | fanduel | Over 44.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-22T07:07:22+00:00 |
+| total | pinnacle | Over 45 | -104 | -112 | 49.1% | 50.9% | 3.8% | 2026-12-22T07:07:22+00:00 |
+| total | consensus | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
+| total | open | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
+| total | draftkings | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
+| total | betrivers | Over 44.5 | -112 | -112 | 50.0% | 50.0% | 5.7% | 2026-12-22T07:07:22+00:00 |
+| total | betmgm | Over 44.5 | -110 | -108 | 50.2% | 49.8% | 4.3% | 2026-12-22T07:07:22+00:00 |
+| total | bet365 | Over 44.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
+| total | williamhill_us | Over 44.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-22T07:07:22+00:00 |
+| moneyline | fanduel | NO | -275 | +225 | 70.4% | 29.6% | 4.1% | 2026-12-22T07:07:22+00:00 |
+| moneyline | pinnacle | NO | -267 | +226 | 70.3% | 29.7% | 3.4% | 2026-12-22T07:07:22+00:00 |
+| moneyline | consensus | NO | -275 | +220 | 70.1% | 29.9% | 4.6% | 2026-12-22T07:07:22+00:00 |
+| moneyline | open | NO | -245 | +200 | 68.1% | 31.9% | 4.3% | 2026-12-22T07:07:22+00:00 |
+| moneyline | draftkings | NO | -264 | +217 | 69.7% | 30.3% | 4.1% | 2026-12-22T07:07:22+00:00 |
+| moneyline | betrivers | NO | -275 | +215 | 69.8% | 30.2% | 5.1% | 2026-12-22T07:07:22+00:00 |
+| moneyline | betmgm | NO | -275 | +220 | 70.1% | 29.9% | 4.6% | 2026-12-22T07:07:22+00:00 |
+| moneyline | bet365 | NO | -270 | +220 | 70.0% | 30.0% | 4.2% | 2026-12-22T07:07:22+00:00 |
+| moneyline | williamhill_us | NO | -275 | +215 | 69.8% | 30.2% | 5.1% | 2026-12-22T07:07:22+00:00 |
+
+Player props: OK.
+
+## Matchup edges
+
+### ARI offense vs NO defense
+
+| Flag | Area | Offense (per game or rate) | Defense (allowed, or its own sack/pressure rate) | League avg | Ranks |
+|---|---|---|---|---|---|
+| NO DEFENCE WEAK SPOT | running back receiving yards | 16.9 | 42.1 | 33.1 | ARI offence ranks 32 of 32, NO defence ranks 26 of 32 (1 = best at its own job) |
+| NO DEFENCE WEAK SPOT | running back rushing yards | 94.5 | 111.1 | 95.5 | ARI offence ranks 16 of 32, NO defence ranks 24 of 32 (1 = best at its own job) |
+| ARI OFFENCE WEAK SPOT | points | 16.9 | 25.4 | 23.2 | ARI offence ranks 30 of 32, NO defence ranks 22 of 32 (1 = best at its own job) |
+| NO DEFENCE WEAK SPOT | third-down conversions | 34.0% | 44.5% | 39.6% | ARI offence ranks 27 of 32, NO defence ranks 25 of 32 (1 = best at its own job) |
+| ARI OFFENCE WEAK SPOT | red-zone touchdowns | 40.9% | 53.1% | 57.9% | ARI offence ranks 30 of 32, NO defence ranks 12 of 32 (1 = best at its own job) |
+| NO DEFENCE ADVANTAGE | sacks (pass protection vs pass rush) | 8.8% | 8.2% | 7.0% | ARI offence ranks 25 of 32, NO defence ranks 9 of 32 (1 = best at its own job) |
+| ARI OFFENCE WEAK SPOT | pressure (sacks + hits) | 21.5% | 16.5% | 15.4% | ARI offence ranks 31 of 32, NO defence ranks 11 of 32 (1 = best at its own job) |
+
+### NO offense vs ARI defense
+
+| Flag | Area | Offense (per game or rate) | Defense (allowed, or its own sack/pressure rate) | League avg | Ranks |
+|---|---|---|---|---|---|
+| ARI DEFENCE ADVANTAGE | tight end yards | 38.1 | 46.4 | 53.8 | NO offence ranks 26 of 32, ARI defence ranks 8 of 32 (1 = best at its own job) |
+| ARI DEFENCE WEAK SPOT | running back rushing yards | 81.8 | 111.6 | 95.5 | NO offence ranks 25 of 32, ARI defence ranks 26 of 32 (1 = best at its own job) |
+| NO OFFENCE STRENGTH | explosive runs (15+) | 1.8 | 1.2 | 1.2 | NO offence ranks 4 of 32, ARI defence ranks 17 of 32 (1 = best at its own job) |
+| ARI DEFENCE WEAK SPOT | points | 19.9 | 30.6 | 23.2 | NO offence ranks 24 of 32, ARI defence ranks 29 of 32 (1 = best at its own job) |
+| NO OFFENCE ADVANTAGE | third-down conversions | 45.5% | 45.5% | 39.6% | NO offence ranks 4 of 32, ARI defence ranks 29 of 32 (1 = best at its own job) |
+| ARI DEFENCE WEAK SPOT | sacks (pass protection vs pass rush) | 8.7% | 4.7% | 7.0% | NO offence ranks 24 of 32, ARI defence ranks 31 of 32 (1 = best at its own job) |
+| ARI DEFENCE WEAK SPOT | pressure (sacks + hits) | 14.3% | 12.5% | 15.4% | NO offence ranks 14 of 32, ARI defence ranks 26 of 32 (1 = best at its own job) |
+
+## Team score projection (research only)
+
+| Sampler | Mean score | Total | Home margin | Home win | Home covers | Over | First half |
+|---|---|---|---|---|---|---|---|
+| matchup_pair | ARI 22.2 - NO 24.7 | 46.9 | +2.5 | 55.7% | 38.1% | 47.5% | ARI 11.7 - NO 11.5 |
+| independent | ARI 19.9 - NO 19.6 | 39.6 | -0.3 | 46.9% | 27.2% | 31.4% | ARI 9.5 - NO 7.8 |
+
+Bootstrap of each team's real quarter scores. 'matchup_pair' includes the opponent's defence; 'independent' is the legacy sampler. No injuries, no weather, no fitted calibration. On 2026 weeks 1-8 neither sampler beat the market; treat probabilities near the market number as no information.
+
+## Player baselines (research only)
+
+### ARI offense vs NO defense
+
+| Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| T.McBride | TE | receiving yards | 8 | 62.2 | 0.962 | 41.3 | 47.0 | 52.0 | 52.0 | 52.0 | 63.0 |
+| T.McBride | TE | receptions | 8 | 5.7 | 0.896 | 3.3 | 3.9 | 4.5 | 4.8 | 5.2 | 5.8 |
+| H.Wallace | WR | receiving yards | 5 | 63.9 | 0.976 | 12.7 | 16.6 | 20.5 | 24.4 | 28.3 | 55.6 |
+| H.Wallace | WR | receptions | 5 | 4.6 | 0.915 | 1.3 | 1.6 | 2.0 | 2.4 | 2.7 | 3.7 |
+| S.Fehoko | WR | receiving yards | 7 | 17.2 | 0.976 | 0.6 | 1.2 | 1.8 | 2.7 | 3.9 | 16.6 |
+| S.Fehoko | WR | receptions | 7 | 1.4 | 0.915 | 0.3 | 0.5 | 0.8 | 0.9 | 0.9 | 0.9 |
+| T.Allgeier | RB | rushing yards | 8 | 72.3 | 1.082 | 17.0 | 18.9 | 20.8 | 22.3 | 23.8 | 50.8 |
+| Z.Knight | RB | rushing yards | 6 | 32.9 | 1.082 | 11.4 | 14.1 | 16.8 | 19.5 | 19.7 | 29.2 |
+| K.Slovis | QB | passing yards | 3 | 176.0 | 0.996 | 99.5 | 101.4 | 103.2 | 105.1 | 107.0 | 116.5 |
+
+### NO offense vs ARI defense
+
+| Player | Pos | Stat | G | Wtd mean | Opp factor | Floor p5 | p10 | MAIN p15 | p20 | p25 | Median |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C.Olave | WR | receiving yards | 8 | 86.0 | 0.983 | 16.1 | 23.3 | 30.8 | 39.7 | 48.7 | 98.3 |
+| C.Olave | WR | receptions | 8 | 5.1 | 0.978 | 1.7 | 2.3 | 2.9 | 2.9 | 2.9 | 6.4 |
+| J.Tyson | WR | receiving yards | 7 | 35.1 | 0.983 | 11.8 | 17.7 | 23.6 | 26.3 | 27.5 | 37.4 |
+| J.Tyson | WR | receptions | 7 | 3.7 | 0.978 | 1.3 | 1.6 | 1.9 | 2.2 | 2.4 | 2.9 |
+| D.Vele | WR | receiving yards | 7 | 34.5 | 0.983 | 14.6 | 15.5 | 16.4 | 18.7 | 21.6 | 29.5 |
+| D.Vele | WR | receptions | 7 | 3.4 | 0.978 | 2.0 | 2.0 | 2.0 | 2.2 | 2.4 | 2.9 |
+| J.Johnson | TE | receiving yards | 7 | 29.0 | 0.931 | 0.8 | 1.7 | 2.5 | 3.5 | 4.7 | 26.1 |
+| J.Johnson | TE | receptions | 7 | 2.8 | 0.97 | 0.3 | 0.6 | 0.9 | 1.0 | 1.0 | 1.9 |
+| A.Kamara | RB | receiving yards | 8 | 11.9 | 1.023 | 1.7 | 2.5 | 3.2 | 3.9 | 4.6 | 9.2 |
+| A.Kamara | RB | receptions | 8 | 1.8 | 0.967 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| T.Etienne | RB | rushing yards | 6 | 59.2 | 1.084 | 17.3 | 19.5 | 21.7 | 23.9 | 30.4 | 50.4 |
+| A.Estime | RB | rushing yards | 6 | 49.0 | 1.084 | 7.0 | 7.6 | 8.1 | 8.7 | 12.2 | 42.3 |
+| S.Rattler | QB | passing yards | 4 | 191.9 | 0.977 | 16.7 | 33.4 | 50.1 | 66.8 | 83.5 | 173.4 |
+
+The player's own games in the window (recency-weighted mean; percentiles of his game log), scaled by half of the opponent's allowed-per-game deviation from league average for that position, capped at +/-15%. This is NOT the three-model consensus and has not been validated against prices. Injury replacements, role changes and game script are not applied: the analyst must adjust for them.
+
+## ARI (last 8 games: weeks 7, 8, 9, 10, 11, 12, 13, 15)
+
+### ARI defense: what it allows (rank 1 = best defense)
+
+| Metric | Value | Rank | League avg |
+|---|---|---|---|
+| Points allowed / game | 30.6 | 29/32 | 23.2 |
+| Pass yards allowed / game | 222.9 | 10/32 | 233.8 |
+| Yards per pass attempt allowed | 7.62 | 19/32 | 7.40 |
+| Rush yards allowed / game | 114.0 | 22/32 | 102.8 |
+| Yards per carry allowed | 3.77 | 9/32 | 4.11 |
+| RB rush yards allowed / game | 111.6 | 26/32 | 95.5 |
+| WR yards allowed / game | 141.9 | 15/32 | 146.8 |
+| WR receptions allowed / game | 10.5 | 13/32 | 11.0 |
+| TE yards allowed / game | 46.4 | 8/32 | 53.8 |
+| TE receptions allowed / game | 4.8 | 13/32 | 5.1 |
+| RB receiving yards allowed / game | 34.6 | 20/32 | 33.1 |
+| RB receptions allowed / game | 4.0 | 13/32 | 4.3 |
+| Explosive passes (20+) allowed / game | 2.75 | 7/32 | 3.00 |
+| Explosive runs (15+) allowed / game | 1.25 | 17/32 | 1.20 |
+| Sack rate | 4.7% | 31/32 | 7.0% |
+| Pressure rate (sacks + hits) | 12.5% | 26/32 | 15.4% |
+| Third-down conversions allowed | 45.5% | 29/32 | 39.6% |
+| Red-zone TD rate allowed | 60.6% | 19/32 | 57.9% |
+| Takeaways / game | 0.88 | 24/32 | 1.20 |
+
+Blitz rate 36.1% and play-action faced 27.4% on 230 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.4 per game, 33.3% completed.
+
+### ARI defense, game by game
+
+| Wk | Opp | Pts | Pass yds | Rush yds | RB rush | WR rec-yds | TE rec-yds | RB rec-yds | Expl pass | Expl run | Sacks |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | vs DEN | 30 | 222 | 91 | 83 | 10-151 | 1-2 | 4-69 | 4 | 2 | 1 |
+| 8 | @ DAL | 30 | 195 | 77 | 70 | 12-144 | 4-31 | 3-20 | 2 | 0 | 4 |
+| 9 | @ SEA | 17 | 175 | 108 | 101 | 12-105 | 2-7 | 5-63 | 0 | 1 | 0 |
+| 10 | vs LA | 34 | 249 | 204 | 204 | 7-174 | 6-47 | 5-28 | 5 | 2 | 2 |
+| 11 | @ KC | 34 | 324 | 120 | 120 | 14-191 | 9-95 | 4-38 | 4 | 2 | 1 |
+| 12 | vs WAS | 27 | 160 | 56 | 56 | 12-116 | 4-28 | 5-16 | 0 | 0 | 1 |
+| 13 | vs PHI | 38 | 155 | 128 | 131 | 10-114 | 3-17 | 2-24 | 2 | 2 | 1 |
+| 15 | vs NYJ | 35 | 303 | 128 | 128 | 7-140 | 9-144 | 4-19 | 5 | 1 | 2 |
+
+### Best individual lines allowed by ARI
+
+| Wk | Opp | Top receiver | Top rusher |
+|---|---|---|---|
+| 7 | DEN | R.Harvey (RB) 2/2 for 54, 1 TD | J.Coleman (RB) 9 for 54, 0 TD |
+| 8 | DAL | C.Lamb (WR) 7/11 for 58, 0 TD | J.Williams (RB) 24 for 56, 0 TD |
+| 9 | SEA | J.Price (RB) 4/4 for 54, 0 TD | Z.Charbonnet (RB) 16 for 77, 0 TD |
+| 10 | LA | K.Mumpfield (WR) 3/4 for 81, 0 TD | B.Corum (RB) 17 for 100, 1 TD |
+| 11 | KC | T.Kelce (TE) 6/7 for 74, 2 TD | E.Johnson (RB) 23 for 105, 1 TD |
+| 12 | WAS | S.Diggs (WR) 7/7 for 66, 0 TD | A.Ekeler (RB) 6 for 30, 0 TD |
+| 13 | PHI | D.Smith (WR) 4/8 for 60, 1 TD | S.Barkley (RB) 13 for 100, 2 TD |
+| 15 | NYJ | G.Wilson (WR) 4/8 for 77, 1 TD | B.Allen (RB) 24 for 86, 1 TD |
+
+### ARI run defense by direction
+
+| Direction | Carries | Yards | YPC | 15+ |
+|---|---|---|---|---|
+| middle | 124 | 529 | 4.27 | 5 |
+| left tackle | 35 | 117 | 3.34 | 0 |
+| right end | 20 | 85 | 4.25 | 2 |
+| right tackle | 19 | 39 | 2.05 | 0 |
+| left end | 18 | 29 | 1.61 | 0 |
+| right guard | 13 | 48 | 3.69 | 1 |
+| left guard | 11 | 65 | 5.91 | 1 |
+
+### ARI defenders in coverage (Pro Football Reference)
+
+| Defender | G | Targets | Comp | Yards | Yds/tgt | TD | INT | Missed tkl |
+|---|---|---|---|---|---|---|---|---|
+| Denzel Burke | 7 | 33 | 17 | 190 | 5.8 | 1 | 0 | 1 |
+| Kei'Trel Clark | 7 | 29 | 17 | 213 | 7.3 | 1 | 0 | 3 |
+| Mack Wilson | 7 | 28 | 18 | 193 | 6.9 | 1 | 3 | 3 |
+| Kalen King | 7 | 24 | 18 | 173 | 7.2 | 1 | 0 | 3 |
+| Budda Baker | 7 | 21 | 14 | 136 | 6.5 | 3 | 0 | 5 |
+| Jack Gibbens | 7 | 20 | 11 | 93 | 4.7 | 0 | 0 | 4 |
+| Max Melton | 4 | 14 | 8 | 106 | 7.6 | 1 | 0 | 3 |
+| Cody Simon | 6 | 9 | 8 | 51 | 5.7 | 0 | 1 | 2 |
+| Wydett Williams | 3 | 8 | 4 | 44 | 5.5 | 0 | 0 | 2 |
+| Baron Browning | 6 | 7 | 3 | 72 | 10.3 | 1 | 0 | 2 |
+
+### ARI pass rushers
+
+| Defender | G | Pressures | Sacks | Hurries | Blitzes |
+|---|---|---|---|---|---|
+| Josh Sweat | 6 | 8 | 2.0 | 2 | 7 |
+| L.J. Collier | 6 | 6 | 2.0 | 2 | 0 |
+| Mack Wilson | 7 | 5 | 0.0 | 2 | 21 |
+| Walter Nolen | 3 | 5 | 2.0 | 1 | 0 |
+| Zaven Collins | 7 | 4 | 2.0 | 1 | 4 |
+| Baron Browning | 6 | 2 | 0.0 | 2 | 9 |
+| Jordan Burch | 2 | 2 | 0.0 | 2 | 0 |
+| Dante Stills | 2 | 2 | 0.0 | 0 | 0 |
+
+### ARI offense: what it produces (rank 1 = best offense)
+
+| Metric | Value | Rank | League avg |
+|---|---|---|---|
+| Points / game | 16.9 | 30/32 | 23.2 |
+| Pass yards / game | 222.2 | 20/32 | 233.6 |
+| Yards per pass attempt | 6.81 | 22/32 | 7.37 |
+| Rush yards / game | 101.9 | 14/32 | 103.9 |
+| Yards per carry | 4.36 | 7/32 | 4.10 |
+| RB rush yards / game | 94.5 | 16/32 | 96.5 |
+| WR yards / game | 126.6 | 25/32 | 146.9 |
+| TE yards / game | 78.9 | 6/32 | 53.3 |
+| RB receiving yards / game | 16.9 | 32/32 | 33.5 |
+| Explosive passes (20+) / game | 3.12 | 15/32 | 3.01 |
+| Explosive runs (15+) / game | 0.88 | 22/32 | 1.21 |
+| Sack rate allowed | 8.8% | 25/32 | 6.9% |
+| Pressure rate allowed (sacks + hits) | 21.5% | 31/32 | 15.4% |
+| Third-down conversion rate | 34.0% | 27/32 | 39.9% |
+| Red-zone TD rate | 40.9% | 30/32 | 57.0% |
+
+Neutral-situation pass rate 42.7%; 60.5 plays per game; target share WR 52% / TE 36% / RB 11%.
+
+### ARI offense, game by game
+
+| Wk | Opp | Pts | Pass yds | Rush yds | RB rush | WR rec-yds | TE rec-yds | RB rec-yds | Expl pass | Expl run | Sacks taken |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | vs DEN | 16 | 272 | 82 | 67 | 8-105 | 13-128 | 6-39 | 4 | 2 | 3 |
+| 8 | @ DAL | 33 | 307 | 197 | 178 | 12-171 | 9-82 | 6-54 | 4 | 3 | 5 |
+| 9 | @ SEA | 3 | 166 | 50 | 46 | 9-93 | 10-73 | 2-0 | 2 | 1 | 3 |
+| 10 | vs LA | 6 | 108 | 33 | 33 | 4-65 | 6-44 | 0-0 | 2 | 0 | 5 |
+| 11 | @ KC | 7 | 155 | 71 | 58 | 6-76 | 11-69 | 1-10 | 1 | 0 | 3 |
+| 12 | vs WAS | 17 | 164 | 142 | 140 | 8-84 | 6-67 | 1-13 | 2 | 1 | 1 |
+| 13 | vs PHI | 39 | 315 | 170 | 164 | 13-234 | 4-74 | 1-7 | 5 | 0 | 4 |
+| 15 | vs NYJ | 14 | 291 | 70 | 70 | 12-185 | 7-94 | 2-12 | 5 | 0 | 2 |
+
+**QB J.Brissett** (2 games): 37/71, 391 yds, 1 TD, 1 INT, 7 sacks, 5.51 yds/att, depth of target 8.1, pressured on 29.5% of dropbacks. Yards by game: W7 272, W8 119.
+
+**QB K.Slovis** (3 games): 32/51, 524 yds, 4 TD, 3 INT, 7 sacks, 10.27 yds/att, depth of target 9.9, pressured on 34.5% of dropbacks. Yards by game: W12 98, W13 309, W15 117.
+
+### ARI receivers
+
+| Player | Pos | G | Tgt | Rec | Yds | TD | Tgt share | Air share | aDOT | RZ tgt | 20+ | Yards by game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T.McBride | TE | 8 | 72 | 53 | 530 | 4 | 28% | 26% | 7.9 | 11 | 6 | 111 72 54 37 54 67 64 71 |
+| H.Wallace | WR | 5 | 33 | 23 | 293 | 1 | 13% | 10% | 6.7 | 1 | 4 | 9 57 29 114 84 |
+| Mi.Wilson | WR | 3 | 30 | 18 | 226 | 1 | 12% | 16% | 11.4 | 10 | 4 | 55 111 60 |
+| S.Fehoko | WR | 7 | 22 | 10 | 117 | 1 | 9% | 13% | 13.0 | 1 | 2 | 17 0 21 2 49 6 22 |
+| R.Virgil | WR | 4 | 20 | 8 | 218 | 3 | 8% | 16% | 16.9 | 3 | 4 | 0 25 114 79 |
+| T.Allgeier | RB | 7 | 16 | 13 | 100 | 2 | 6% | -1% | -1.0 | 6 | 1 | 30 44 0 0 13 7 6 |
+| E.Higgins | TE | 6 | 14 | 9 | 65 | 0 | 6% | 2% | 3.0 | 3 | 1 | 17 10 11 4 0 23 |
+| Z.Knight | RB | 5 | 11 | 6 | 41 | 0 | 4% | 2% | 4.7 | 2 | 0 | 15 10 0 10 6 |
+| K.Bourne | WR | 2 | 8 | 4 | 38 | 0 | 3% | 3% | 7.0 | 0 | 1 | 9 29 |
+
+### ARI rushers
+
+| Player | Pos | G | Car | Yds | YPC | TD | Carry share | RZ car | 15+ | Yards by game |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T.Allgeier | RB | 8 | 112 | 521 | 4.65 | 2 | 60% | 11 | 3 | 19 147 46 14 23 83 141 48 |
+| Z.Knight | RB | 6 | 36 | 182 | 5.06 | 0 | 19% | 7 | 3 | 48 8 19 35 54 18 |
+| J.Love | RB | 1 | 9 | 23 | 2.56 | 0 | 5% | 3 | 0 | 23 |
+| E.Hull | RB | 3 | 7 | 21 | 3.00 | 0 | 4% | 1 | 0 | 3 14 4 |
+| J.Brissett | QB | 2 | 6 | 6 | 1.00 | 0 | 3% | 4 | 0 | 4 2 |
+
+### ARI run game by direction
+
+| Direction | Carries | Yards | YPC | 15+ |
+|---|---|---|---|---|
+| middle | 75 | 278 | 3.71 | 2 |
+| left tackle | 32 | 185 | 5.78 | 3 |
+| left end | 30 | 187 | 6.23 | 2 |
+| right tackle | 20 | 80 | 4.0 | 0 |
+| right end | 17 | 48 | 2.82 | 0 |
+| right guard | 6 | 10 | 1.67 | 0 |
+| left guard | 5 | 27 | 5.4 | 0 |
+
+### ARI by formation and pass zone
+
+| Side | Formation | Plays | Share | Pass rate | Yards / play | EPA / play |
+|---|---|---|---|---|---|---|
+| offense | Shotgun | 274 | 57% | 82% | 5.82 | -0.177 |
+| offense | Under center | 167 | 34% | 23% | 4.07 | 0.0 |
+| offense | No huddle | 43 | 9% | 81% | 4.77 | -0.029 |
+| defense vs | Shotgun | 240 | 48% | 72% | 6.56 | 0.22 |
+| defense vs | Under center | 226 | 45% | 29% | 4.26 | -0.032 |
+| defense vs | No huddle | 33 | 7% | 55% | 6.0 | 0.114 |
+
+| Side | Pass zone | Attempts | Share | Completion | Yards / attempt | 20+ |
+|---|---|---|---|---|---|---|
+| offense | Short left | 71 | 27% | 58% | 6.01 | 2 |
+| offense | Short middle | 46 | 18% | 67% | 7.57 | 4 |
+| offense | Short right | 96 | 37% | 70% | 5.12 | 2 |
+| offense | Deep left | 16 | 6% | 38% | 10.06 | 6 |
+| offense | Deep middle | 8 | 3% | 38% | 8.5 | 3 |
+| offense | Deep right | 24 | 9% | 42% | 11.75 | 8 |
+| defense allows | Short left | 78 | 33% | 69% | 7.88 | 6 |
+| defense allows | Short middle | 41 | 18% | 68% | 8.27 | 2 |
+| defense allows | Short right | 83 | 36% | 72% | 5.77 | 3 |
+| defense allows | Deep left | 14 | 6% | 21% | 6.0 | 3 |
+| defense allows | Deep middle | 6 | 3% | 67% | 13.33 | 3 |
+| defense allows | Deep right | 12 | 5% | 42% | 15.5 | 5 |
+
+### ARI lines (depth chart as of 2026-12-22T07:01:17Z)
+
+Offensive line: LT Josh Fryar, LG Isaac Seumalo, C Jon Gaines II, RG Isaiah Adams, RT Elijah Wilkinson.  
+Defensive front: LDE Josh Sweat, LDT Roy Lopez, RDT Walter Nolen III, RDE Dante Stills, WLB Jack Gibbens, SLB Zaven Collins.
+
+### ARI injuries
+
+Official report not posted yet for this week.
+
+ESPN live list (designations only): Teagan Quitoriano (TE) Out; Wydett Williams Jr. (S) Out; Karson Sharar (LB) Questionable; Isaac Seumalo (G) Questionable; Jeremiyah Love (RB) Injured Reserve; Kedon Slovis (QB) Questionable; Hjalte Froholdt (C) Out; Jayden Williams (OT) Out; L.J. Collier (DE) Out.
+ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
+
+A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
+
+### ARI roster moves (last 4 weeks)
+
+Arrived: Natrone Brooks (DB) from IND.  
+Left for another team: James Proche (WR) to TEN; Devin Duvernay (WR) to BAL; Austin Deculus (OL) to HOU; Art Green (DB) to SF.
+
+## NO (last 8 games: weeks 7, 9, 10, 11, 12, 13, 14, 15)
+
+### NO defense: what it allows (rank 1 = best defense)
+
+| Metric | Value | Rank | League avg |
+|---|---|---|---|
+| Points allowed / game | 25.4 | 22/32 | 23.2 |
+| Pass yards allowed / game | 231.8 | 17/32 | 233.8 |
+| Yards per pass attempt allowed | 8.24 | 30/32 | 7.40 |
+| Rush yards allowed / game | 118.1 | 24/32 | 102.8 |
+| Yards per carry allowed | 4.13 | 17/32 | 4.11 |
+| RB rush yards allowed / game | 111.1 | 24/32 | 95.5 |
+| WR yards allowed / game | 139.9 | 13/32 | 146.8 |
+| WR receptions allowed / game | 9.1 | 5/32 | 11.0 |
+| TE yards allowed / game | 49.8 | 16/32 | 53.8 |
+| TE receptions allowed / game | 4.0 | 4/32 | 5.1 |
+| RB receiving yards allowed / game | 42.1 | 26/32 | 33.1 |
+| RB receptions allowed / game | 4.4 | 19/32 | 4.3 |
+| Explosive passes (20+) allowed / game | 3.12 | 20/32 | 3.00 |
+| Explosive runs (15+) allowed / game | 1.50 | 22/32 | 1.20 |
+| Sack rate | 8.2% | 9/32 | 7.0% |
+| Pressure rate (sacks + hits) | 16.5% | 11/32 | 15.4% |
+| Third-down conversions allowed | 44.5% | 25/32 | 39.6% |
+| Red-zone TD rate allowed | 53.1% | 12/32 | 57.9% |
+| Takeaways / game | 0.88 | 24/32 | 1.20 |
+
+Blitz rate 36.4% and play-action faced 22.8% on 228 charted dropbacks (FTN). Deep passes (20+ air yards) faced 3.4 per game, 44.4% completed.
+
+### NO defense, game by game
+
+| Wk | Opp | Pts | Pass yds | Rush yds | RB rush | WR rec-yds | TE rec-yds | RB rec-yds | Expl pass | Expl run | Sacks |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | vs PIT | 16 | 212 | 142 | 142 | 7-107 | 3-24 | 9-81 | 4 | 3 | 3 |
+| 9 | vs CLE | 22 | 297 | 72 | 64 | 13-226 | 2-42 | 4-29 | 4 | 0 | 5 |
+| 10 | vs CAR | 20 | 200 | 96 | 93 | 4-39 | 6-72 | 7-89 | 4 | 1 | 3 |
+| 11 | @ CHI | 21 | 181 | 135 | 102 | 9-125 | 4-48 | 2-8 | 1 | 2 | 2 |
+| 12 | @ CIN | 19 | 141 | 94 | 91 | 5-80 | 5-58 | 1-3 | 2 | 1 | 2 |
+| 13 | vs GB | 33 | 344 | 90 | 88 | 13-290 | 2-17 | 4-37 | 6 | 0 | 2 |
+| 14 | @ CAR | 52 | 312 | 209 | 209 | 13-161 | 6-96 | 4-55 | 4 | 4 | 2 |
+| 15 | @ TB | 20 | 167 | 107 | 100 | 9-91 | 4-41 | 4-35 | 0 | 1 | 3 |
+
+### Best individual lines allowed by NO
+
+| Wk | Opp | Top receiver | Top rusher |
+|---|---|---|---|
+| 7 | PIT | D.Metcalf (WR) 2/6 for 56, 0 TD | J.Warren (RB) 18 for 101, 0 TD |
+| 9 | CLE | D.Boston (WR) 6/7 for 98, 0 TD | Q.Judkins (RB) 15 for 43, 0 TD |
+| 10 | CAR | C.Hubbard (RB) 5/5 for 80, 0 TD | C.Hubbard (RB) 27 for 92, 2 TD |
+| 11 | CHI | Z.Thomas (WR) 2/3 for 56, 0 TD | D.Swift (RB) 13 for 51, 0 TD |
+| 12 | CIN | A.Iosivas (WR) 2/3 for 51, 0 TD | S.Perine (RB) 14 for 64, 0 TD |
+| 13 | GB | M.Golden (WR) 6/9 for 136, 1 TD | J.Jacobs (RB) 18 for 69, 0 TD |
+| 14 | CAR | J.Coker (WR) 8/9 for 90, 0 TD | C.Hubbard (RB) 31 for 174, 3 TD |
+| 15 | TB | J.Williams (RB) 4/5 for 35, 0 TD | S.Tucker (RB) 21 for 93, 2 TD |
+
+### NO run defense by direction
+
+| Direction | Carries | Yards | YPC | 15+ |
+|---|---|---|---|---|
+| middle | 49 | 231 | 4.71 | 5 |
+| left guard | 44 | 150 | 3.41 | 0 |
+| right guard | 41 | 160 | 3.9 | 1 |
+| left tackle | 32 | 93 | 2.91 | 0 |
+| right tackle | 24 | 105 | 4.38 | 2 |
+| left end | 22 | 119 | 5.41 | 3 |
+| right end | 17 | 87 | 5.12 | 1 |
+
+### NO defenders in coverage (Pro Football Reference)
+
+| Defender | G | Targets | Comp | Yards | Yds/tgt | TD | INT | Missed tkl |
+|---|---|---|---|---|---|---|---|---|
+| Kool-Aid McKinstry | 7 | 36 | 20 | 235 | 6.5 | 1 | 0 | 0 |
+| Jonas Sanker | 7 | 29 | 19 | 226 | 7.8 | 2 | 0 | 3 |
+| Kaden Elliss | 7 | 29 | 25 | 274 | 9.4 | 1 | 0 | 4 |
+| Jordan Howden | 7 | 18 | 11 | 141 | 7.8 | 1 | 0 | 0 |
+| Julian Blackmon | 7 | 16 | 11 | 190 | 11.9 | 3 | 1 | 7 |
+| Martin Emerson | 4 | 15 | 8 | 181 | 12.1 | 1 | 0 | 5 |
+| Pete Werner | 6 | 13 | 8 | 69 | 5.3 | 0 | 0 | 3 |
+| Quincy Riley | 5 | 12 | 6 | 101 | 8.4 | 1 | 0 | 1 |
+| Decamerion Richardson | 2 | 8 | 4 | 75 | 9.4 | 0 | 0 | 0 |
+| Justin Reid | 3 | 7 | 4 | 97 | 13.9 | 1 | 0 | 3 |
+
+### NO pass rushers
+
+| Defender | G | Pressures | Sacks | Hurries | Blitzes |
+|---|---|---|---|---|---|
+| Carl Granderson | 7 | 17 | 6.5 | 8 | 7 |
+| Chase Young | 7 | 15 | 3.5 | 5 | 7 |
+| Kaden Elliss | 7 | 10 | 3.0 | 3 | 29 |
+| Colby Wooden | 5 | 5 | 2.0 | 1 | 1 |
+| Vernon Broughton | 2 | 4 | 1.0 | 2 | 0 |
+| Khristian Boyd | 3 | 2 | 1.0 | 0 | 0 |
+| Danny Stutsman | 5 | 1 | 0.0 | 0 | 9 |
+| Cameron Jordan | 2 | 1 | 0.0 | 1 | 0 |
+
+### NO offense: what it produces (rank 1 = best offense)
+
+| Metric | Value | Rank | League avg |
+|---|---|---|---|
+| Points / game | 19.9 | 24/32 | 23.2 |
+| Pass yards / game | 234.0 | 17/32 | 233.6 |
+| Yards per pass attempt | 6.61 | 27/32 | 7.37 |
+| Rush yards / game | 83.5 | 27/32 | 103.9 |
+| Yards per carry | 3.71 | 28/32 | 4.10 |
+| RB rush yards / game | 81.8 | 25/32 | 96.5 |
+| WR yards / game | 162.8 | 7/32 | 146.9 |
+| TE yards / game | 38.1 | 26/32 | 53.3 |
+| RB receiving yards / game | 33.4 | 13/32 | 33.5 |
+| Explosive passes (20+) / game | 2.75 | 22/32 | 3.01 |
+| Explosive runs (15+) / game | 1.75 | 4/32 | 1.21 |
+| Sack rate allowed | 8.7% | 24/32 | 6.9% |
+| Pressure rate allowed (sacks + hits) | 14.3% | 14/32 | 15.4% |
+| Third-down conversion rate | 45.5% | 4/32 | 39.9% |
+| Red-zone TD rate | 53.6% | 21/32 | 57.0% |
+
+Neutral-situation pass rate 54.0%; 64.4 plays per game; target share WR 59% / TE 20% / RB 20%.
+
+### NO offense, game by game
+
+| Wk | Opp | Pts | Pass yds | Rush yds | RB rush | WR rec-yds | TE rec-yds | RB rec-yds | Expl pass | Expl run | Sacks taken |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | vs PIT | 10 | 278 | 12 | 11 | 16-179 | 4-20 | 10-79 | 2 | 0 | 2 |
+| 9 | vs CLE | 23 | 265 | 111 | 109 | 14-197 | 3-46 | 4-22 | 3 | 2 | 5 |
+| 10 | vs CAR | 17 | 187 | 18 | 24 | 16-124 | 2-28 | 7-35 | 2 | 1 | 3 |
+| 11 | @ CHI | 13 | 222 | 86 | 82 | 17-184 | 3-25 | 5-13 | 1 | 2 | 6 |
+| 12 | @ CIN | 9 | 238 | 70 | 68 | 13-194 | 1-9 | 6-35 | 4 | 1 | 2 |
+| 13 | vs GB | 20 | 114 | 224 | 221 | 6-77 | 4-23 | 2-14 | 1 | 6 | 4 |
+| 14 | @ CAR | 35 | 327 | 39 | 30 | 13-203 | 7-82 | 4-42 | 6 | 0 | 3 |
+| 15 | @ TB | 32 | 241 | 108 | 109 | 8-144 | 9-72 | 6-27 | 3 | 2 | 4 |
+
+**QB T.Shough** (5 games): 121/187, 1190 yds, 5 TD, 4 INT, 18 sacks, 6.36 yds/att, depth of target 8.1, pressured on 16.6% of dropbacks. Yards by game: W7 278, W9 265, W10 187, W11 222, W12 238.
+
+**QB S.Rattler** (4 games): 60/95, 682 yds, 5 TD, 4 INT, 11 sacks, 7.18 yds/att, depth of target 7.6, pressured on 13.2% of dropbacks. Yards by game: W12 0, W13 114, W14 327, W15 241.
+
+### NO receivers
+
+| Player | Pos | G | Tgt | Rec | Yds | TD | Tgt share | Air share | aDOT | RZ tgt | 20+ | Yards by game |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C.Olave | WR | 8 | 76 | 43 | 674 | 2 | 28% | 54% | 15.4 | 3 | 12 | 56 98 30 102 129 9 146 104 |
+| J.Tyson | WR | 7 | 39 | 28 | 256 | 1 | 14% | 14% | 7.9 | 4 | 4 | 30 80 6 38 38 26 38 |
+| D.Vele | WR | 7 | 35 | 25 | 249 | 3 | 13% | 14% | 8.7 | 9 | 1 | 54 17 14 76 27 30 31 |
+| J.Johnson | TE | 7 | 29 | 18 | 197 | 1 | 11% | 9% | 6.5 | 5 | 3 | 7 34 28 0 3 70 55 |
+| A.Kamara | RB | 8 | 23 | 18 | 114 | 2 | 9% | 1% | 1.1 | 7 | 0 | 57 17 10 1 13 8 5 3 |
+| N.Fant | TE | 7 | 20 | 11 | 78 | 1 | 7% | 5% | 5.0 | 5 | 0 | 11 12 0 19 9 20 7 |
+| T.Etienne | RB | 6 | 19 | 15 | 93 | 0 | 7% | -2% | -2.1 | 2 | 0 | 20 0 22 6 37 8 |
+| K.Miller | RB | 1 | 5 | 3 | 22 | 0 | 2% | -1% | -2.2 | 0 | 0 | 22 |
+| O.Delp | TE | 5 | 5 | 4 | 30 | 0 | 2% | 1% | 2.6 | 2 | 0 | 2 6 0 12 10 |
+
+### NO rushers
+
+| Player | Pos | G | Car | Yds | YPC | TD | Carry share | RZ car | 15+ | Yards by game |
+|---|---|---|---|---|---|---|---|---|---|---|
+| T.Etienne | RB | 6 | 77 | 323 | 4.19 | 2 | 43% | 17 | 5 | 14 76 47 118 22 46 |
+| A.Estime | RB | 6 | 56 | 270 | 4.82 | 3 | 31% | 8 | 4 | 72 6 21 106 8 57 |
+| A.Kamara | RB | 6 | 20 | 45 | 2.25 | 1 | 11% | 4 | 1 | 5 32 4 1 -3 6 |
+| K.Miller | RB | 1 | 8 | 6 | 0.75 | 0 | 4% | 2 | 0 | 6 |
+| T.Shough | QB | 5 | 8 | -3 | -0.38 | 0 | 4% | 4 | 0 | 1 2 -6 0 0 |
+
+### NO run game by direction
+
+| Direction | Carries | Yards | YPC | 15+ |
+|---|---|---|---|---|
+| middle | 49 | 212 | 4.33 | 4 |
+| left guard | 35 | 91 | 2.6 | 1 |
+| right guard | 31 | 113 | 3.65 | 0 |
+| left end | 22 | 118 | 5.36 | 3 |
+| left tackle | 21 | 50 | 2.38 | 1 |
+| right tackle | 10 | 72 | 7.2 | 1 |
+| right end | 8 | 13 | 1.62 | 0 |
+
+### NO by formation and pass zone
+
+| Side | Formation | Plays | Share | Pass rate | Yards / play | EPA / play |
+|---|---|---|---|---|---|---|
+| offense | Shotgun | 290 | 56% | 81% | 5.18 | -0.031 |
+| offense | Under center | 148 | 29% | 31% | 4.44 | -0.054 |
+| offense | No huddle | 77 | 15% | 69% | 5.27 | -0.045 |
+| defense vs | Shotgun | 279 | 56% | 74% | 5.81 | 0.005 |
+| defense vs | Under center | 182 | 37% | 23% | 4.88 | 0.005 |
+| defense vs | No huddle | 35 | 7% | 54% | 7.37 | 0.285 |
+
+| Side | Pass zone | Attempts | Share | Completion | Yards / attempt | 20+ |
+|---|---|---|---|---|---|---|
+| offense | Short left | 86 | 30% | 72% | 5.69 | 3 |
+| offense | Short middle | 41 | 14% | 83% | 7.2 | 2 |
+| offense | Short right | 107 | 38% | 63% | 5.09 | 5 |
+| offense | Deep left | 19 | 7% | 32% | 6.68 | 2 |
+| offense | Deep middle | 10 | 4% | 50% | 20.3 | 3 |
+| offense | Deep right | 20 | 7% | 35% | 10.65 | 7 |
+| defense allows | Short left | 72 | 32% | 60% | 6.35 | 5 |
+| defense allows | Short middle | 44 | 20% | 75% | 6.55 | 2 |
+| defense allows | Short right | 62 | 28% | 68% | 6.94 | 5 |
+| defense allows | Deep left | 22 | 10% | 59% | 16.95 | 7 |
+| defense allows | Deep middle | 5 | 2% | 60% | 12.2 | 2 |
+| defense allows | Deep right | 20 | 9% | 30% | 12.25 | 4 |
+
+### NO lines (depth chart as of 2026-12-22T07:01:17Z)
+
+Offensive line: LT Kelvin Banks Jr., LG David Edwards, C Erik McCoy, RG Cesar Ruiz, RT Taliese Fuaga.  
+Defensive front: LDE Colby Wooden, NT Nathan Shepherd, RDE Vernon Broughton, WLB Carl Granderson, SLB Chase Young.
+
+### NO injuries
+
+Official report not posted yet for this week.
+
+ESPN live list (designations only): Kaden Elliss (LB) Questionable; Pete Werner (LB) Out; Barion Brown (WR) Out; Martin Emerson Jr. (CB) Out; Tyler Shough (QB) Out.
+ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
+
+A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
+
+### NO roster moves (last 4 weeks)
+
+Arrived: Jaydon Blue (RB) from PHI.  
+Left for another team: Colby Sorsdal (OL) to DET; Easton Kilty (OL) to IND.
+
+## Keyed connectors in this run
+
+| Secret | Provider | Status | Used for |
+|---|---|---|---|
+| ODDS_API_KEY | The Odds API | KEY_PRESENT | Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet |
+| NFL_BDL_API_KEY | BallDontLie NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | second-source check of the slate (schedule and teams) |
+| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | access check only; not used in the packet |
+
+Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here.
+
+<!-- coverage map -->
+## Coverage map
+
+Data through week 15, pulled 2026-12-22T11:35+00:00. Player spots are estimates. Matchup % is not a projection.
+
+### New Orleans Saints defense vs Arizona Cardinals offense
+
+Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
+
+Allowed per game: WR 144.1 yards (12), 10.0 catches (7); TE 60.9 yards (24), 5.3 catches (17); RB 37.1 yards (26), 4.2 catches (15). Slot 9.8 yards per target (25), outside 9.1 (20). Pass 242.1 (19), rush 133.9 (30).
+
+| Zone | Yards a game | Catches | Rank | vs league | Targets |
+|---|---|---|---|---|---|
+| deep left | 24.9 | 0.6 | 32 | 1.65 | 13 |
+| intermediate left | 26.9 | 1.4 | 29 | 1.25 | 30 |
+| behind the line right | 16.3 | 2.1 | 29 | 1.17 | 34 |
+| deep right | 15.0 | 0.3 | 22 | 1.12 | 9 |
+| behind the line left | 14.1 | 1.8 | 24 | 1.08 | 34 |
+| deep middle | 5.5 | 0.1 | 19 | 0.96 | 4 |
+| short left | 40.7 | 4.4 | 11 | 0.96 | 92 |
+| behind the line middle | 0.8 | 0.4 | 11 | 0.95 | 7 |
+| intermediate middle | 11.9 | 0.5 | 11 | 0.93 | 13 |
+| short middle | 31.7 | 3.5 | 9 | 0.91 | 62 |
+| short right | 40.6 | 3.7 | 4 | 0.90 | 77 |
+| intermediate right | 13.7 | 0.7 | 11 | 0.85 | 28 |
+
+| Defender | Spot | Yards allowed a game | Catches a game | Targets | Games | Main leak |
+|---|---|---|---|---|---|---|
+| Colby Wooden | LDE | 0.4 | 0.2 | 4 | 11 |  |
+| Nathan Shepherd | NT | 0.0 | 0.0 | 0 | 4 |  |
+| Vernon Broughton | RDE | 0.0 | 0.0 | 0 | 4 |  |
+| Carl Granderson | WLB | -0.2 | 0.1 | 3 | 12 |  |
+| Kaden Elliss | LILB | 37.7 | 3.3 | 41 | 10 | *** |
+| Danny Stutsman | RILB | 9.5 | 1.1 | 17 | 11 |  |
+| Chase Young | SLB | 1.8 | 0.2 | 2 | 12 |  |
+| Kool-Aid McKinstry | LCB | 35.5 | 2.7 | 63 | 13 |  |
+| Jordan Howden | SS | 20.1 | 1.6 | 18 | 7 |  |
+| Julian Blackmon | FS | 29.6 | 1.6 | 32 | 13 |  |
+| Quincy Riley | RCB | 33.5 | 2.3 | 43 | 11 |  |
+| Jonas Sanker | NB | 31.2 | 2.9 | 57 | 13 |  |
+
+| Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
+|---|---|---|---|---|---|---|---|
+| Reggie Virgil (WR) | X | +3% | deep left | 10% | 38.6 | 2.8 | 70% |
+| Simi Fehoko (WR) | Z | -3% | deep right | 11% | 20.0 | 4.0 | 80% |
+| Harrison Wallace III (WR) | SLOT | +1% | deep left | 6% | 58.6 | 6.6 | 77% |
+| Trey McBride (TE) | TE1 | +3% | behind the line right | 6% | 58.6 | 8.6 | 90% |
+| Elijah Higgins (TE) | TE2 | +5% | behind the line right | 19% | 5.4 | 1.0 | 40% |
+| Tyler Allgeier (RB) | RB1 | +10% | behind the line right | 36% | 5.2 | 1.0 | 72% |
+| Bam Knight (RB) | RB2 | +9% | behind the line right | 19% | 5.2 | 1.2 | 27% |
+
+The numbers pick: breakout Reggie Virgil; edge Trey McBride.
+Personnel: 11 57%, 13 32%, 12 9%.
+
+#### What the NO defense's last 3 finished maps showed (weeks 13, 14, 15)
+
+Leaked well past normal more than once: short left (2 of 3).
+
+- Week 14 vs CAR: NO leaked short left: 121 yards on 10 targets, where 38 was normal for them. (play-by-play)
+- Week 14 vs CAR: NO leaked short right: 103 yards on 8 targets, where 39 was normal for them. (play-by-play)
+- Week 14 vs CAR: NO leaked intermediate left: 63 yards on 4 targets, where 22 was normal for them. (play-by-play)
+- Week 14 vs CAR: CAR went at Kaden Elliss: 5 of 5 for 55 yards, 1 TD. (PFR charting)
+- Week 14 vs CAR: +0.90 points a dropback for CAR when NO blitzed (8 plays), +0.27 when they did not (24). (FTN charting)
+- Week 14 vs CAR: +0.11 points a dropback for CAR with CAR motion before the snap (15 plays), +0.72 without it (17). (FTN charting)
+- Week 14 vs CAR: Bryce Young completed 11 points more than the throws called for, holding the ball 2.54 seconds. (Next Gen Stats)
+- Week 14 vs CAR: Chuba Hubbard ran for 174 yards, 54 more than the blocking and defenders allowed for. 36% of the runs faced eight or more in the box. (Next Gen Stats)
+
+Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
+
+### Arizona Cardinals defense vs New Orleans Saints offense
+
+Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
+
+Allowed per game: WR 140.9 yards (8), 10.0 catches (7); TE 56.2 yards (19), 5.5 catches (22); RB 30.6 yards (13), 3.6 catches (4). Slot 9.3 yards per target (23), outside 9.9 (29). Pass 227.6 (9), rush 125.1 (25).
+
+| Zone | Yards a game | Catches | Rank | vs league | Targets |
+|---|---|---|---|---|---|
+| deep right | 20.1 | 0.4 | 30 | 1.32 | 13 |
+| behind the line left | 14.4 | 1.7 | 28 | 1.10 | 28 |
+| intermediate middle | 16.6 | 0.7 | 22 | 1.09 | 17 |
+| short left | 48.1 | 4.5 | 25 | 1.07 | 95 |
+| short middle | 40.1 | 3.5 | 22 | 1.05 | 66 |
+| behind the line right | 12.9 | 2.3 | 22 | 1.04 | 32 |
+| short right | 42.3 | 4.4 | 6 | 0.92 | 90 |
+| intermediate left | 15.4 | 0.6 | 8 | 0.91 | 16 |
+| behind the line middle | -0.2 | 0.3 | 1 | 0.86 | 6 |
+| deep left | 6.6 | 0.2 | 10 | 0.85 | 12 |
+| intermediate right | 11.1 | 0.4 | 3 | 0.78 | 16 |
+| deep middle | 0.0 | 0.0 | 1 | 0.66 | 3 |
+
+| Defender | Spot | Yards allowed a game | Catches a game | Targets | Games | Main leak |
+|---|---|---|---|---|---|---|
+| Josh Sweat | LDE | 1.1 | 0.2 | 3 | 12 |  |
+| Roy Lopez | LDT | 0.0 | 0.0 | 0 | 3 |  |
+| Walter Nolen III | RDT | 0.0 | 0.0 | 0 | 7 |  |
+| Dante Stills | RDE | 4.8 | 0.3 | 2 | 6 |  |
+| Jack Gibbens | WLB | 18.8 | 1.8 | 41 | 13 |  |
+| Mack Wilson Sr. | MLB | 31.2 | 2.5 | 49 | 13 | *** |
+| Zaven Collins | SLB | 4.0 | 0.5 | 11 | 13 |  |
+| Kalen King | LCB | 28.8 | 2.6 | 27 | 8 |  |
+| Budda Baker | SS | 30.2 | 2.1 | 46 | 13 |  |
+| Wydett Williams Jr. | FS | 28.2 | 1.6 | 15 | 5 |  |
+| Denzel Burke | RCB | 27.7 | 2.5 | 56 | 13 |  |
+| Kei'Trel Clark | NB | 19.8 | 1.6 | 36 | 12 |  |
+
+| Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
+|---|---|---|---|---|---|---|---|
+| Devaughn Vele (WR) | X | -3% | short left | 41% | 32.8 | 4.8 | 89% |
+| Chris Olave (WR) | Z | -3% | deep right | 8% | 98.0 | 10.0 | 89% |
+| Jordyn Tyson (WR) | SLOT | -2% | deep right | 5% | 29.2 | 4.2 | 71% |
+| Juwan Johnson (TE) | TE1 | +1% | short left | 30% | 31.2 | 4.8 | 62% |
+| Noah Fant (TE) | TE2 | +0% | short left | 19% | 11.0 | 3.0 | 43% |
+| Travis Etienne Jr. (RB) | RB1 | -0% | behind the line left | 24% | 14.6 | 2.8 | 51% |
+
+The numbers pick: breakout nobody clears the bar; edge Juwan Johnson.
+Personnel: 11 72%, 12 19%, 13 6%.
+
+#### What the ARI defense's last 3 finished maps showed (weeks 12, 13, 15)
+
+Leaked well past normal more than once: short left (2 of 3).
+
+- Week 15 vs NYJ: ARI leaked short left: 83 yards on 8 targets, where 45 was normal for them. (play-by-play)
+- Week 15 vs NYJ: ARI leaked short middle: 95 yards on 6 targets, where 36 was normal for them. (play-by-play)
+- Week 15 vs NYJ: Geno Smith completed 12 points more than the throws called for, holding the ball 3.08 seconds. (Next Gen Stats)
+- Week 13 vs PHI: ARI leaked short left: 74 yards on 12 targets, where 43 was normal for them. (play-by-play)
+- Week 13 vs PHI: Saquon Barkley ran for 100 yards, 47 more than the blocking and defenders allowed for. 15% of the runs faced eight or more in the box. (Next Gen Stats)
+- Week 13 vs PHI: PHI gained 7.3 yards a carry against six or fewer in the box (11 runs) and 4.0 against more (12). (FTN charting)
+- Week 12 vs WAS: Chig Okonkwo got open but was not paid: 4.5 yards of separation on 7 targets, only 28 yards against a 45 average. (Next Gen Stats)
+- Week 12 vs WAS: 30 air yards of catchable balls to Chig Okonkwo hit the ground. (FTN charting)
+
+Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
+<!-- /coverage map -->
+
+## Phase ledger
+
+| Phase | Name | Status | What this packet has / what is missing |
+|---|---|---|---|
+| 1 | Slate, schedule, venue | AUTO | Schedule, kickoff, site, roof, surface, rest days, listed QBs. |
+| 2 | Player identity and position | AUTO | Positions from weekly rosters (GSIS IDs). Name-only joins are used for snap counts and PFR defenders. |
+| 3 | Verified player game history | AUTO | Per-game logs for QBs, receivers and rushers over the window, from play-by-play. |
+| 4 | Role, snaps, routes, opportunity | PARTIAL | Target share, air-yards share, carry share, red-zone looks, snap share. Routes run and route participation are NOT available. |
+| 5 | Team offense/defense baselines | AUTO | Allowed and produced tables with league ranks and game-by-game trends. |
+| 6 | Opponent context and game script | PARTIAL | Market spread/total, neutral pass rate, pace. The script call itself is the analyst's. |
+| 7 | Coverage structure and shell | PARTIAL | Blitz and play-action rates from FTN charting. Man/zone and shell are NOT in any free source here. |
+| 8 | Defender assignment and explosive allowance | PARTIAL | Per-defender targets/yards allowed (PFR) and explosive plays allowed. Who covers whom is NOT known. |
+| 9 | QB pressure, blitz, scramble | PARTIAL | Sack rate, sacks + QB hits rate (a floor on pressure), blitz rate, scrambles. |
+| 10 | Offensive line, pass rush, coaching | PARTIAL | Depth-chart line, pressure allowed, run yards by direction, pass-rush leaders. No line grades. |
+| 11 | Injury and depth chart | PARTIAL | Official weekly report and depth chart; ESPN live list when reachable. Recent roster arrivals/departures. |
+| 12 | Weather, roof, travel | AUTO | Roof, surface, rest days, site; National Weather Service kickoff forecast: INDOOR. |
+| 13 | Timestamped book prices | PARTIAL | Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, no player props in this run. No FTN model, no true opening line. |
+| 14 | Projection and simulation | PARTIAL_RESEARCH_ONLY | Period-engine team scores; player baselines. Not the three-model consensus; not validated. |
+| 15 | Final inactive pregame freeze | PENDING | Inactives post about 90 minutes before kickoff. Re-run or check them by hand before any final call. |
+
+## Sources
+
+| Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
+|---|---|---|---|
+| games | OK | 2026-12-22T11:33:45+00:00 | 87a5102b215b |
+| pbp | OK | 2026-12-22T11:33:46+00:00 | 9e94ac4371be |
+| rosters | OK | 2026-12-22T11:33:47+00:00 | 6c9fcdeff949 |
+| injuries | OK | 2026-12-22T11:33:47+00:00 | 0bd033933ffd |
+| depth_charts | OK | 2026-12-22T11:33:47+00:00 | 6f4629ed77b0 |
+| snap_counts | OK | 2026-12-22T11:33:48+00:00 | dceb0cb67dea |
+| ftn | OK | 2026-12-22T11:33:49+00:00 | 0320f6383273 |
+| pfr_def | OK | 2026-12-22T11:33:49+00:00 | d2e46b74e7a0 |
+| pfr_rec | OK | 2026-12-22T11:33:50+00:00 | 398e8572a3bd |
+| pfr_rush | OK | 2026-12-22T11:33:50+00:00 | 6aab5cc3dbe0 |
+| ngs_receiving | OK | 2026-12-22T11:33:50+00:00 | 8c2317a8d8b7 |
+| ngs_rushing | OK | 2026-12-22T11:33:51+00:00 | 084f2cd23641 |
+| ngs_passing | OK | 2026-12-22T11:33:51+00:00 | 4c70969a2c90 |
+| espn_injuries | OK | 2026-12-22T11:33:53+00:00 |  |
+| nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
+| book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
+
+Play-by-play, rosters, injuries, depth charts, snap counts and PFR advanced defense: nflverse (github.com/nflverse/nflverse-data). FTN charting via nflverse: FTN Data, CC-BY-SA 4.0. Third-party data keep their own terms; see SOURCES.md.
