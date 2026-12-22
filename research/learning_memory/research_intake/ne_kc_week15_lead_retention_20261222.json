@@ -1,0 +1,39 @@
+{
+  "game_id": "2026_15_NE_KC",
+  "status": "research_intake_pending_validation",
+  "lessons": [
+    {
+      "id": "G6-NEKC-021",
+      "topic": "lead_retention",
+      "observation": "KC led 20-13 in second half and lost 20-23; NE scored final 10 points.",
+      "hypothesis": "Rushing success alone does not establish lead retention; test late drive sustainability, third downs, passing alternatives and defensive stops."
+    },
+    {
+      "id": "G6-NEKC-022",
+      "topic": "spread_calibration",
+      "pregame_conversation_projection": {
+        "KC": 24,
+        "NE": 13
+      },
+      "final": {
+        "KC": 20,
+        "NE": 23
+      },
+      "margin_error": 14,
+      "market_snapshot": {
+        "KC_spread": -10.5,
+        "alternate": -2.5
+      },
+      "result": "both failed; KC moneyline failed",
+      "requirement": "Separate halftime lead, final win, spread cover and lead retention probabilities; backtest before changing weights."
+    },
+    {
+      "id": "G6-NEKC-023",
+      "topic": "slip_audit",
+      "observation": "User ticket 2 KC -2.5 failed; shared dependency with KC offensive performance.",
+      "requirement": "Preserve original ticket, distinguish projection miss from correlated exposure; no retrospective replacement counted as success."
+    }
+  ],
+  "evidence_status": "Conversation and final scoreboard; official drive-level gamebook and exact coverage attribution pending. No causal claims certified.",
+  "production_ingestion_verified": false
+}
