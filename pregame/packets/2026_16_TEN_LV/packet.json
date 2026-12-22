@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-22T11:35:17+00:00",
+ "generated_utc": "2026-12-22T12:10:47+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -55,17 +55,17 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-22T07:07:22Z",
+  "retrieved_utc": "2026-12-22T12:04:45Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-22T07:07:22Z",
-   "betmgm": "2026-12-22T07:07:22Z",
-   "betrivers": "2026-12-22T07:07:22Z",
-   "consensus": "2026-12-22T07:07:22Z",
-   "draftkings": "2026-12-22T07:07:22Z",
-   "fanduel": "2026-12-22T07:07:22Z",
-   "open": "2026-12-22T07:07:22Z",
-   "pinnacle": "2026-12-22T07:07:22Z",
-   "williamhill_us": "2026-12-22T07:07:22Z"
+   "bet365": "2026-12-22T12:04:45Z",
+   "betmgm": "2026-12-22T12:04:45Z",
+   "betrivers": "2026-12-22T12:04:45Z",
+   "consensus": "2026-12-22T12:04:45Z",
+   "draftkings": "2026-12-22T12:04:45Z",
+   "fanduel": "2026-12-22T12:04:45Z",
+   "open": "2026-12-22T12:04:45Z",
+   "pinnacle": "2026-12-22T12:04:45Z",
+   "williamhill_us": "2026-12-22T12:04:45Z"
   },
   "markets": {
    "spread": {
@@ -85,7 +85,7 @@
        "TEN": 0.4711
       },
       "hold": 0.0614,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -99,21 +99,35 @@
        "TEN": 0.4762
       },
       "hold": 0.0294,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": -2.5,
       "prices": {
-       "LV": -118.0,
-       "TEN": -103.0
+       "LV": -120.0,
+       "TEN": -102.0
       },
       "no_vig": {
-       "LV": 0.5162,
-       "TEN": 0.4838
+       "LV": 0.5193,
+       "TEN": 0.4807
       },
-      "hold": 0.0487,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "hold": 0.0504,
+      "last_update": "2026-12-22T12:04:45+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": -2.5,
+      "prices": {
+       "LV": -121.0,
+       "TEN": 101.0
+      },
+      "no_vig": {
+       "LV": 0.5239,
+       "TEN": 0.4761
+      },
+      "hold": 0.045,
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -127,7 +141,7 @@
        "TEN": 0.4801
       },
       "hold": 0.0569,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -141,7 +155,21 @@
        "TEN": 0.4826
       },
       "hold": 0.0462,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": -2.5,
+      "prices": {
+       "LV": -120.0,
+       "TEN": 100.0
+      },
+      "no_vig": {
+       "LV": 0.5217,
+       "TEN": 0.4783
+      },
+      "hold": 0.0455,
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "open": {
@@ -155,21 +183,7 @@
        "TEN": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T07:07:22+00:00",
-      "source": "direct"
-     },
-     "draftkings": {
-      "line": -3.0,
-      "prices": {
-       "LV": -101.0,
-       "TEN": -119.0
-      },
-      "no_vig": {
-       "LV": 0.4805,
-       "TEN": 0.5195
-      },
-      "hold": 0.0459,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -183,21 +197,7 @@
        "TEN": 0.5174
       },
       "hold": 0.0462,
-      "last_update": "2026-12-22T07:07:22+00:00",
-      "source": "direct"
-     },
-     "williamhill_us": {
-      "line": -3.0,
-      "prices": {
-       "LV": 100.0,
-       "TEN": -120.0
-      },
-      "no_vig": {
-       "LV": 0.4783,
-       "TEN": 0.5217
-      },
-      "hold": 0.0455,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      }
     },
@@ -211,25 +211,25 @@
     },
     "books_agree_on_line": false,
     "consensus": {
-     "line": -3.0,
-     "n_books_at_line": 3,
+     "line": -2.5,
+     "n_books_at_line": 5,
      "no_vig": {
-      "LV": 0.4805,
-      "TEN": 0.5195
+      "LV": 0.5224,
+      "TEN": 0.4776
      }
     },
     "best_retail_price": {
      "LV": {
-      "book": "williamhill_us",
-      "price": 100.0,
+      "book": "betmgm",
+      "price": -102.0,
       "line": -3.0,
-      "break_even": 0.5
+      "break_even": 0.505
      },
      "TEN": {
-      "book": "fanduel",
-      "price": 100.0,
+      "book": "draftkings",
+      "price": 101.0,
       "line": -2.5,
-      "break_even": 0.5
+      "break_even": 0.4975
      }
     }
    },
@@ -250,7 +250,7 @@
        "TEN": 0.4143
       },
       "hold": 0.0404,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -264,21 +264,21 @@
        "TEN": 0.4228
       },
       "hold": 0.0283,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": null,
       "prices": {
-       "LV": -156.0,
+       "LV": -154.0,
        "TEN": 128.0
       },
       "no_vig": {
-       "LV": 0.5815,
-       "TEN": 0.4185
+       "LV": 0.5802,
+       "TEN": 0.4198
       },
-      "hold": 0.048,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "hold": 0.0449,
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "open": {
@@ -292,21 +292,21 @@
        "TEN": 0.4739
       },
       "hold": 0.0446,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": null,
       "prices": {
-       "LV": -156.0,
-       "TEN": 132.0
+       "LV": -154.0,
+       "TEN": 130.0
       },
       "no_vig": {
-       "LV": 0.5857,
-       "TEN": 0.4143
+       "LV": 0.5824,
+       "TEN": 0.4176
       },
-      "hold": 0.0404,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "hold": 0.0411,
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -320,7 +320,7 @@
        "TEN": 0.4179
       },
       "hold": 0.0495,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -334,7 +334,7 @@
        "TEN": 0.4255
       },
       "hold": 0.0444,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -348,7 +348,7 @@
        "TEN": 0.4221
       },
       "hold": 0.0437,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -362,7 +362,7 @@
        "TEN": 0.4234
       },
       "hold": 0.0405,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      }
     },
@@ -379,8 +379,8 @@
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "LV": 0.5804,
-      "TEN": 0.4196
+      "LV": 0.5799,
+      "TEN": 0.4201
      }
     },
     "best_retail_price": {
@@ -415,7 +415,7 @@
        "Under": 0.5146
       },
       "hold": 0.06,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -429,7 +429,7 @@
        "Under": 0.5
       },
       "hold": 0.0338,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "consensus": {
@@ -443,7 +443,7 @@
        "Under": 0.5022
       },
       "hold": 0.043,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -457,7 +457,7 @@
        "Under": 0.4848
       },
       "hold": 0.0466,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "betrivers": {
@@ -471,7 +471,7 @@
        "Under": 0.5117
       },
       "hold": 0.0537,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "betmgm": {
@@ -485,7 +485,7 @@
        "Under": 0.5022
       },
       "hold": 0.043,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -499,7 +499,7 @@
        "Under": 0.5022
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "williamhill_us": {
@@ -513,7 +513,7 @@
        "Under": 0.5075
       },
       "hold": 0.0496,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      },
      "open": {
@@ -527,7 +527,7 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T07:07:22+00:00",
+      "last_update": "2026-12-22T12:04:45+00:00",
       "source": "direct"
      }
     },
@@ -568,9 +568,9 @@
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
   "freeze": {
-   "pulled_utc": "2026-12-22T07:07:22Z",
+   "pulled_utc": "2026-12-22T12:04:45Z",
    "files": [
-    "pregame/price_freezes/2026-12-27_TEN@LV/freeze_20261222T113519Z.json"
+    "pregame/price_freezes/2026-12-27_TEN@LV/freeze_20261222T121047Z.json"
    ]
   }
  },
@@ -7070,98 +7070,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:45+00:00",
-   "sha256": "87a5102b215b5d54cc2f53617f884d747a1d45c7ae8405c70e8aa8e3d25ed8ad",
+   "retrieved_utc": "2026-12-22T12:10:16+00:00",
+   "sha256": "2c41350329106cc16f558c0b792d58707c4c44fb474032bc505d866d326a5171",
    "bytes": 524570
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:46+00:00",
+   "retrieved_utc": "2026-12-22T12:10:16+00:00",
    "sha256": "9e94ac4371beb8123b66271e620bdf53f880f576626ed1536362b54a943a1979",
    "bytes": 17783646
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:47+00:00",
+   "retrieved_utc": "2026-12-22T12:10:16+00:00",
    "sha256": "6c9fcdeff94931fbf02bdbad2142e43203d2cb3a76dc3c384303a5c078ff6bda",
    "bytes": 856035
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:47+00:00",
+   "retrieved_utc": "2026-12-22T12:10:16+00:00",
    "sha256": "0bd033933ffd4edf2127c8d65cd1c81a0a039b9e83e7588ef114b5133965c8cd",
    "bytes": 85098
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:47+00:00",
+   "retrieved_utc": "2026-12-22T12:10:17+00:00",
    "sha256": "6f4629ed77b0efc36755c74649621fce8d44bce6d0bc0cfcf909a4ae5219b033",
    "bytes": 4094704
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:48+00:00",
-   "sha256": "dceb0cb67dea79bb405b8f2e0eed24a68fd35c708d4194d333c9e49eceb0b38e",
-   "bytes": 198822
+   "retrieved_utc": "2026-12-22T12:10:17+00:00",
+   "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
+   "bytes": 199541
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:49+00:00",
+   "retrieved_utc": "2026-12-22T12:10:17+00:00",
    "sha256": "0320f638327364cbaf326d265fbe010cb9f57edc5c0ad3205f785b6d0c182307",
    "bytes": 429175
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:49+00:00",
+   "retrieved_utc": "2026-12-22T12:10:17+00:00",
    "sha256": "d2e46b74e7a05030ac37596125f2d8a58cfb169dacd990d29043a8e4549f20c8",
    "bytes": 125539
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:50+00:00",
+   "retrieved_utc": "2026-12-22T12:10:17+00:00",
    "sha256": "398e8572a3bd2821f54d79bef7a4fb894a8d86d8159122ffb9892ab780b26a28",
    "bytes": 42728
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:50+00:00",
+   "retrieved_utc": "2026-12-22T12:10:18+00:00",
    "sha256": "6aab5cc3dbe082b1382c9ea16fd4885c1051de35609996544f8a36d9524986c9",
    "bytes": 34836
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:50+00:00",
+   "retrieved_utc": "2026-12-22T12:10:18+00:00",
    "sha256": "8c2317a8d8b740eaf4f98583d81038c36f3f346b2e86c342ea158d1595b784b5",
    "bytes": 1201272
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:51+00:00",
+   "retrieved_utc": "2026-12-22T12:10:18+00:00",
    "sha256": "084f2cd236410a1ce5e77e669cde27f9982fe5359594968929ae686b9d8afaee",
    "bytes": 414268
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T11:33:51+00:00",
+   "retrieved_utc": "2026-12-22T12:10:18+00:00",
    "sha256": "4c70969a2c90adbdb119699014b0a46a9af42b8ffa20b3f7a07e2a13b8cd5b1b",
    "bytes": 781375
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-22T11:33:53+00:00"
+   "retrieved_utc": "2026-12-22T12:10:19+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -7266,7 +7266,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-22T11:33:53+00:00",
+  "checked_utc": "2026-12-22T12:10:19+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",
@@ -7276,12 +7276,13 @@
    "NFL_BDL_API_KEY": {
     "provider": "BallDontLie NFL",
     "used_for": "second-source check of the slate (schedule and teams)",
-    "status": "KEY_PRESENT_REQUEST_FAILED: HTTPError"
+    "status": "KEY_NOT_CONFIGURED_IN_THIS_RUN"
    },
    "NFL_API_SPORTS_KEY": {
     "provider": "API-Sports NFL",
     "used_for": "access check only; not used in the packet",
-    "status": "KEY_PRESENT_REQUEST_FAILED: HTTPError"
+    "status": "KEY_PRESENT_PROVIDER_ERROR",
+    "provider_message": "{'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'}"
    }
   },
   "note": "Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here."
@@ -7289,42 +7290,9 @@
  "coverage_map": {
   "status": "OK",
   "through_week": 15,
-  "pulled_utc": "2026-12-22T12:17+00:00",
+  "pulled_utc": "2026-12-22T12:10+00:00",
   "weight": 0,
   "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
-  "layers": [
-   [
-    "Zones a defense gives up",
-    "Measured",
-    "2026 season through week 15",
-    "nflverse play-by-play."
-   ],
-   [
-    "Lineups",
-    "Listed",
-    "Depth charts posted 2026-12-22",
-    "Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones."
-   ],
-   [
-    "Starting quarterback, last seven games",
-    "Measured",
-    "Through week 15",
-    "Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats."
-   ],
-   [
-    "Receiver routes",
-    "Measured",
-    "2025 season",
-    "The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths."
-   ],
-   [
-    "Who covers whom",
-    "Estimated",
-    "Through week 15",
-    "Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men."
-   ]
-  ],
-  "notes": [],
   "defenses": {
    "LV": {
     "vs": "TEN",
@@ -7558,449 +7526,6 @@
        "seen_in": "FTN charting"
       }
      ]
-    },
-    "quarterback": {
-     "name": "Cam Ward",
-     "games": 7,
-     "old": 0,
-     "ids": [
-      "2026_15_IND_TEN",
-      "2026_14_TEN_DET",
-      "2026_13_WAS_TEN",
-      "2026_12_TEN_JAX",
-      "2026_11_TEN_DAL",
-      "2026_10_JAX_TEN",
-      "2026_08_TEN_CIN"
-     ],
-     "z": {
-      "behind_left": [
-       21,
-       18,
-       99,
-       1,
-       0,
-       -0.16
-      ],
-      "behind_middle": [
-       5,
-       4,
-       1,
-       0,
-       0,
-       -0.78
-      ],
-      "behind_right": [
-       22,
-       18,
-       99,
-       0,
-       0,
-       -0.32
-      ],
-      "short_left": [
-       68,
-       51,
-       448,
-       3,
-       1,
-       0.2
-      ],
-      "short_middle": [
-       35,
-       24,
-       260,
-       3,
-       0,
-       0.4
-      ],
-      "short_right": [
-       63,
-       46,
-       496,
-       5,
-       0,
-       0.29
-      ],
-      "intermediate_left": [
-       6,
-       4,
-       154,
-       0,
-       0,
-       1.5
-      ],
-      "intermediate_middle": [
-       6,
-       3,
-       59,
-       0,
-       0,
-       0.62
-      ],
-      "intermediate_right": [
-       10,
-       5,
-       117,
-       1,
-       0,
-       0.5
-      ],
-      "deep_left": [
-       1,
-       1,
-       49,
-       0,
-       0,
-       2.39
-      ],
-      "deep_middle": [
-       4,
-       0,
-       0,
-       0,
-       0,
-       -0.87
-      ],
-      "deep_right": [
-       5,
-       1,
-       44,
-       0,
-       0,
-       -0.13
-      ]
-     },
-     "att": 246,
-     "zoned": 246,
-     "cmp": 175,
-     "yds": 1826,
-     "int": 1,
-     "td": 13,
-     "sacks": 19,
-     "epa": 0.05,
-     "blitz": [
-      68,
-      0.05
-     ],
-     "calm": [
-      156,
-      0.05
-     ],
-     "pa": [
-      54,
-      0.32
-     ],
-     "nopa": [
-      170,
-      -0.04
-     ],
-     "ttt": 2.76,
-     "cpoe": 2.4,
-     "ngs_g": 7
-    },
-    "receivers": {
-     "Carnell Tate": {
-      "spot": "X",
-      "routes": null,
-      "likely_defenders_estimated": {
-       "Eric Stokes": 26,
-       "Taron Johnson": 22,
-       "Jermod McCoy": 17
-      }
-     },
-     "Elic Ayomanor": {
-      "spot": "Z",
-      "routes": {
-       "n": 89,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "go",
-         16,
-         3,
-         64
-        ],
-        [
-         "hitch",
-         15,
-         11,
-         76
-        ],
-        [
-         "dig",
-         11,
-         6,
-         86
-        ],
-        [
-         "deep out",
-         11,
-         6,
-         67
-        ],
-        [
-         "slant",
-         11,
-         4,
-         34
-        ],
-        [
-         "corner",
-         7,
-         2,
-         63
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Eric Stokes": 28,
-       "Taron Johnson": 23,
-       "Jermod McCoy": 13
-      }
-     },
-     "Xavier Restrepo": {
-      "spot": "SLOT",
-      "routes": {
-       "n": 6,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "post",
-         2,
-         1,
-         14
-        ],
-        [
-         "hitch",
-         1,
-         1,
-         15
-        ],
-        [
-         "dig",
-         1,
-         1,
-         12
-        ],
-        [
-         "corner",
-         1,
-         0,
-         0
-        ],
-        [
-         "drag",
-         1,
-         0,
-         0
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Eric Stokes": 25,
-       "Taron Johnson": 20,
-       "Jermod McCoy": 13
-      }
-     },
-     "Gunnar Helm": {
-      "spot": "TE1",
-      "routes": {
-       "n": 55,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "hitch",
-         14,
-         13,
-         86
-        ],
-        [
-         "quick out",
-         13,
-         11,
-         77
-        ],
-        [
-         "screen",
-         6,
-         6,
-         20
-        ],
-        [
-         "go",
-         5,
-         2,
-         56
-        ],
-        [
-         "drag",
-         5,
-         5,
-         33
-        ],
-        [
-         "deep out",
-         4,
-         3,
-         44
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Treydan Stukes": 19,
-       "Nakobe Dean": 18,
-       "Quay Walker": 15
-      }
-     },
-     "Daniel Bellinger": {
-      "spot": "TE2",
-      "routes": {
-       "n": 26,
-       "season": 2025,
-       "with": "NYG",
-       "r": [
-        [
-         "quick out",
-         7,
-         5,
-         43
-        ],
-        [
-         "corner",
-         4,
-         2,
-         39
-        ],
-        [
-         "go",
-         3,
-         2,
-         73
-        ],
-        [
-         "post",
-         2,
-         2,
-         28
-        ],
-        [
-         "drag",
-         2,
-         2,
-         27
-        ],
-        [
-         "hitch",
-         2,
-         2,
-         18
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Nakobe Dean": 20,
-       "Treydan Stukes": 18,
-       "Quay Walker": 15
-      }
-     },
-     "David Martin-Robinson": {
-      "spot": "TE3",
-      "routes": {
-       "n": 6,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "quick out",
-         3,
-         2,
-         20
-        ],
-        [
-         "dig",
-         1,
-         1,
-         9
-        ],
-        [
-         "post",
-         1,
-         1,
-         1
-        ],
-        [
-         "slant",
-         1,
-         0,
-         0
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {}
-     },
-     "Tony Pollard": {
-      "spot": "RB1",
-      "routes": {
-       "n": 41,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "quick out",
-         18,
-         14,
-         77
-        ],
-        [
-         "swing",
-         7,
-         5,
-         46
-        ],
-        [
-         "screen",
-         6,
-         5,
-         11
-        ],
-        [
-         "hitch",
-         5,
-         5,
-         45
-        ],
-        [
-         "angle",
-         2,
-         2,
-         15
-        ],
-        [
-         "drag",
-         2,
-         2,
-         12
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Nakobe Dean": 31,
-       "Quay Walker": 27,
-       "Treydan Stukes": 8
-      }
-     },
-     "Nicholas Singleton": {
-      "spot": "RB2",
-      "routes": null,
-      "likely_defenders_estimated": {
-       "Nakobe Dean": 31,
-       "Quay Walker": 25,
-       "Treydan Stukes": 8
-      }
-     }
     }
    },
    "TEN": {
@@ -8083,7 +7608,7 @@
      "Joshua Williams",
      "Cor'Dale Flott"
     ],
-    "breakout": "Ashton Jeanty",
+    "breakout": "Jack Bech",
     "edge": "Tre Tucker",
     "recent": {
      "weeks": [
@@ -8172,493 +7697,6 @@
        "seen_in": "FTN charting"
       }
      ]
-    },
-    "quarterback": {
-     "name": "Fernando Mendoza",
-     "games": 5,
-     "old": 0,
-     "ids": [
-      "2026_15_DEN_LV",
-      "2026_14_LAC_LV",
-      "2026_12_LV_CLE",
-      "2026_11_LV_DEN",
-      "2026_10_SEA_LV"
-     ],
-     "z": {
-      "behind_left": [
-       8,
-       8,
-       51,
-       0,
-       0,
-       -0.03
-      ],
-      "behind_middle": [
-       6,
-       2,
-       51,
-       1,
-       0,
-       0.68
-      ],
-      "behind_right": [
-       13,
-       10,
-       61,
-       0,
-       0,
-       -0.14
-      ],
-      "short_left": [
-       23,
-       12,
-       87,
-       3,
-       1,
-       -0.26
-      ],
-      "short_middle": [
-       29,
-       16,
-       156,
-       0,
-       0,
-       0.1
-      ],
-      "short_right": [
-       31,
-       20,
-       231,
-       1,
-       1,
-       0.18
-      ],
-      "intermediate_left": [
-       7,
-       2,
-       41,
-       0,
-       0,
-       -0.1
-      ],
-      "intermediate_middle": [
-       7,
-       3,
-       101,
-       0,
-       0,
-       0.16
-      ],
-      "intermediate_right": [
-       9,
-       6,
-       201,
-       2,
-       0,
-       1.82
-      ],
-      "deep_left": [
-       1,
-       1,
-       39,
-       0,
-       0,
-       2.26
-      ],
-      "deep_middle": [
-       1,
-       0,
-       0,
-       0,
-       0,
-       -0.46
-      ],
-      "deep_right": [
-       3,
-       0,
-       0,
-       0,
-       0,
-       -0.59
-      ]
-     },
-     "att": 138,
-     "zoned": 138,
-     "cmp": 80,
-     "yds": 1019,
-     "int": 2,
-     "td": 6,
-     "sacks": 27,
-     "epa": -0.06,
-     "blitz": [
-      43,
-      -0.29
-     ],
-     "calm": [
-      93,
-      0.01
-     ],
-     "pa": [
-      33,
-      0.14
-     ],
-     "nopa": [
-      103,
-      -0.16
-     ],
-     "ttt": 3.03,
-     "cpoe": -7.0,
-     "ngs_g": 5
-    },
-    "receivers": {
-     "Tre Tucker": {
-      "spot": "X",
-      "routes": {
-       "n": 91,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "hitch",
-         21,
-         14,
-         147
-        ],
-        [
-         "deep out",
-         13,
-         6,
-         96
-        ],
-        [
-         "quick out",
-         12,
-         8,
-         96
-        ],
-        [
-         "screen",
-         10,
-         9,
-         34
-        ],
-        [
-         "drag",
-         8,
-         7,
-         62
-        ],
-        [
-         "go",
-         6,
-         3,
-         78
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Joshua Williams": 25,
-       "Cor'Dale Flott": 23,
-       "Marcus Harris": 17
-      }
-     },
-     "Jalen Nailor": {
-      "spot": "Z",
-      "routes": {
-       "n": 51,
-       "season": 2025,
-       "with": "MIN",
-       "r": [
-        [
-         "deep out",
-         10,
-         5,
-         71
-        ],
-        [
-         "hitch",
-         7,
-         6,
-         95
-        ],
-        [
-         "quick out",
-         7,
-         4,
-         17
-        ],
-        [
-         "post",
-         6,
-         3,
-         53
-        ],
-        [
-         "corner",
-         6,
-         3,
-         47
-        ],
-        [
-         "go",
-         5,
-         3,
-         65
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Joshua Williams": 27,
-       "Cor'Dale Flott": 22,
-       "Marcus Harris": 18
-      }
-     },
-     "Dareke Young": {
-      "spot": "SLOT",
-      "routes": {
-       "n": 3,
-       "season": 2025,
-       "with": "SEA",
-       "r": [
-        [
-         "corner",
-         1,
-         1,
-         36
-        ],
-        [
-         "dig",
-         1,
-         1,
-         12
-        ],
-        [
-         "hitch",
-         1,
-         0,
-         0
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Joshua Williams": 25,
-       "Cor'Dale Flott": 23,
-       "Marcus Harris": 16
-      }
-     },
-     "Brock Bowers": {
-      "spot": "TE1",
-      "routes": {
-       "n": 86,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "quick out",
-         21,
-         19,
-         120
-        ],
-        [
-         "hitch",
-         17,
-         14,
-         112
-        ],
-        [
-         "dig",
-         9,
-         6,
-         94
-        ],
-        [
-         "slant",
-         7,
-         5,
-         67
-        ],
-        [
-         "go",
-         7,
-         5,
-         64
-        ],
-        [
-         "corner",
-         6,
-         4,
-         86
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Kevin Winston Jr.": 18,
-       "Tony Adams": 17,
-       "Anthony Hill Jr.": 17
-      }
-     },
-     "Michael Mayer": {
-      "spot": "TE2",
-      "routes": {
-       "n": 50,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "quick out",
-         15,
-         11,
-         79
-        ],
-        [
-         "hitch",
-         13,
-         9,
-         89
-        ],
-        [
-         "go",
-         5,
-         3,
-         54
-        ],
-        [
-         "screen",
-         5,
-         4,
-         20
-        ],
-        [
-         "drag",
-         4,
-         3,
-         18
-        ],
-        [
-         "dig",
-         2,
-         2,
-         25
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Anthony Hill Jr.": 18,
-       "Kevin Winston Jr.": 16,
-       "Tony Adams": 16
-      }
-     },
-     "Ian Thomas": {
-      "spot": "TE3",
-      "routes": {
-       "n": 13,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "hitch",
-         7,
-         7,
-         55
-        ],
-        [
-         "quick out",
-         2,
-         2,
-         17
-        ],
-        [
-         "corner",
-         1,
-         1,
-         20
-        ],
-        [
-         "dig",
-         1,
-         1,
-         12
-        ],
-        [
-         "screen",
-         1,
-         1,
-         5
-        ],
-        [
-         "swing",
-         1,
-         1,
-         5
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Anthony Hill Jr.": 18,
-       "Kevin Winston Jr.": 16,
-       "Tony Adams": 16
-      }
-     },
-     "Ashton Jeanty": {
-      "spot": "RB1",
-      "routes": {
-       "n": 73,
-       "season": 2025,
-       "with": null,
-       "r": [
-        [
-         "swing",
-         22,
-         19,
-         48
-        ],
-        [
-         "screen",
-         17,
-         15,
-         86
-        ],
-        [
-         "quick out",
-         13,
-         9,
-         67
-        ],
-        [
-         "hitch",
-         11,
-         7,
-         37
-        ],
-        [
-         "angle",
-         5,
-         2,
-         8
-        ],
-        [
-         "wheel",
-         4,
-         2,
-         40
-        ]
-       ]
-      },
-      "likely_defenders_estimated": {
-       "Anthony Hill Jr.": 29,
-       "Cedric Gray": 20,
-       "Cody Barton": 18
-      }
-     },
-     "Mike Washington Jr.": {
-      "spot": "RB2",
-      "routes": null,
-      "likely_defenders_estimated": {
-       "Anthony Hill Jr.": 30,
-       "Cedric Gray": 20,
-       "Cody Barton": 18
-      }
-     }
     }
    }
   }

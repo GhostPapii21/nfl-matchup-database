@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 16,
+   "count": 18,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -41,7 +41,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -56,6 +56,50 @@
  ],
  "entrypoint": "analytics.week_intel.build",
  "external_lessons": [
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-chi-wk15",
+   "lesson_id": "CM-CHI-wk15",
+   "lesson_key": "intake:cov-map-chi-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the CHI defense, weeks 13, 14, 15: leaked more than once short left (2 of 3).",
+   "numeric_weight": 0,
+   "rid": "cefe1695229ea1e21c7118333fba9829e8902af56d2ca545295db625e0cc748b",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs BUF: James Cook ran for 115 yards, 25 more than the blocking and defenders allowed for. 35% of the runs faced eight or more in the box. wk14 vs MIA: MIA went at Dillon Thieneman: 7 of 8 for 120 yards. wk14 vs MIA: MIA went at Malik Muhammad: 4 of 12 for 61 yards, 1 TD. wk14 vs MIA: +0.29 points a dropback for MIA when CHI blitzed (13 plays), -0.10 when they did not (32).",
+   "teams": [
+    "CHI"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-gb-wk15",
+   "lesson_id": "CM-GB-wk15",
+   "lesson_key": "intake:cov-map-gb-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the GB defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "12a3ad008707caf624e7b0a2a7c111ebd4b0a19c2dae912ef737b39da0b73b6a",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk14 vs BUF: BUF went at Ty'Ron Hopper: 7 of 7 for 64 yards, 2 TD. wk14 vs BUF: +0.65 points a dropback for BUF with BUF motion before the snap (32 plays), -0.27 without it (8). wk14 vs BUF: Josh Allen completed 14 points more than the throws called for, holding the ball 2.57 seconds. wk14 vs BUF: James Cook ran for 96 yards, 42 more than the blocking and defenders allowed for. 29% of the runs faced eight or more in the box.",
+   "teams": [
+    "GB"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
   {
    "activation_status": "quarantined",
    "available_at": "2026-12-16T11:03:00Z",
@@ -1692,7 +1736,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "ae7699d0bcc5e11ff0aff205d5b6445da5b4b16d3efc10754664e76a8df5658c",
+ "receipt_id": "95ee7de5d5117b464e4d9e600cdaae6dddeb33386262d5614c3f25417f682380",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "holiday_christmas",
@@ -1701,5 +1745,5 @@
   "GB",
   "CHI"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 11,
+   "count": 13,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -41,7 +41,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -76,6 +76,50 @@
    "teams": [
     "IND",
     "PHI"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-cin-wk15",
+   "lesson_id": "CM-CIN-wk15",
+   "lesson_key": "intake:cov-map-cin-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the CIN defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "574ae6e7b319ed14c95880954b450a1807916033996fa8d64930e8dcf4e7cc0e",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs CAR: Bryce Young completed 8 points more than the throws called for, holding the ball 2.7 seconds. wk15 vs CAR: Chuba Hubbard ran for 100 yards, 34 more than the blocking and defenders allowed for. 37% of the runs faced eight or more in the box. wk14 vs KC: 28 air yards of catchable balls to Rashee Rice hit the ground, with 1 drop. wk14 vs KC: KC went at Daxton Hill: 5 of 6 for 80 yards, 1 TD.",
+   "teams": [
+    "CIN"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-ind-wk15",
+   "lesson_id": "CM-IND-wk15",
+   "lesson_key": "intake:cov-map-ind-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the IND defense, weeks 12, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "0b9d9b544b14bdab04abf675a5c41fda0e53cf2222a3e14f8d9f84343ddf2953",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk14 vs PHI: Joe Milton III completed 14 points fewer than the throws called for, holding the ball 2.85 seconds. wk12 vs NYG: NYG went at Bryce Boettcher: 5 of 5 for 110 yards, 1 TD. wk12 vs NYG: NYG went at Sauce Gardner: 3 of 5 for 105 yards. wk12 vs NYG: +0.46 points a dropback for NYG on NYG play action (8 plays), -0.07 on other dropbacks (19).",
+   "teams": [
+    "IND"
    ],
    "validation_status": "unvalidated_recall_only"
   },
@@ -1547,7 +1591,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "aa27a2bb4f76711a155184d15351bf1586420232f9e7d6f2f8ffb1ae960dd5ea",
+ "receipt_id": "10e3306e772a8ed01c80909646b4401a70b5135e0c9fd9633d8aa1a3f9377c92",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "saturday",
@@ -1556,5 +1600,5 @@
   "CIN",
   "IND"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }

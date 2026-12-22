@@ -4,45 +4,45 @@
 
 Market (schedule consensus, not a timestamped quote): MIA +4.5, total 41.5.
 
-Generated 2026-12-22T11:34:58+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-22T12:10:41+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-22T11:34:54+00:00 UTC. At kickoff: 74 F, wind 12 mph N, 17% chance of precipitation, Slight Chance Rain Showers. During the game: low 74 F, wind up to 13 mph, precipitation chance up to 17%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-22T12:10:39+00:00 UTC. At kickoff: 74 F, wind 12 mph N, 17% chance of precipitation, Slight Chance Rain Showers. During the game: low 74 F, wind up to 13 mph, precipitation chance up to 17%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-22T07:07:22Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-22T12:04:45Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | MIA +3.5 | -104 | -122 | 48.1% | 51.9% | 5.9% | 2026-12-22T07:07:22+00:00 |
-| spread | pinnacle | MIA +4 | -105 | -107 | 49.8% | 50.2% | 2.9% | 2026-12-22T07:07:22+00:00 |
-| spread | consensus | MIA +4.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-22T07:07:22+00:00 |
-| spread | draftkings | MIA +4.5 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| spread | bet365 | MIA +4.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-22T07:07:22+00:00 |
-| spread | williamhill_us | MIA +4.5 | -114 | -107 | 50.7% | 49.2% | 5.0% | 2026-12-22T07:07:22+00:00 |
-| spread | betrivers | MIA +3.5 | -104 | -120 | 48.3% | 51.7% | 5.5% | 2026-12-22T07:07:22+00:00 |
-| spread | betmgm | MIA +4 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-22T07:07:22+00:00 |
-| spread | open | MIA +7 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| total | fanduel | Over 40.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-22T07:07:22+00:00 |
-| total | pinnacle | Over 41 | -112 | -104 | 50.9% | 49.1% | 3.8% | 2026-12-22T07:07:22+00:00 |
-| total | consensus | Over 41.5 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| total | draftkings | Over 41.5 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| total | betrivers | Over 41.5 | -105 | -117 | 48.7% | 51.3% | 5.1% | 2026-12-22T07:07:22+00:00 |
-| total | betmgm | Over 41.5 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-22T07:07:22+00:00 |
-| total | bet365 | Over 41.5 | -106 | -114 | 49.1% | 50.9% | 4.7% | 2026-12-22T07:07:22+00:00 |
-| total | williamhill_us | Over 41.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| total | open | Over 45.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| moneyline | fanduel | MIA | +184 | -220 | 33.9% | 66.1% | 4.0% | 2026-12-22T07:07:22+00:00 |
-| moneyline | pinnacle | MIA | +188 | -218 | 33.6% | 66.4% | 3.3% | 2026-12-22T07:07:22+00:00 |
-| moneyline | consensus | MIA | +186 | -225 | 33.6% | 66.4% | 4.2% | 2026-12-22T07:07:22+00:00 |
-| moneyline | open | MIA | +295 | -375 | 24.3% | 75.7% | 4.3% | 2026-12-22T07:07:22+00:00 |
-| moneyline | draftkings | MIA | +186 | -223 | 33.6% | 66.4% | 4.0% | 2026-12-22T07:07:22+00:00 |
-| moneyline | betrivers | MIA | +175 | -225 | 34.4% | 65.6% | 5.6% | 2026-12-22T07:07:22+00:00 |
-| moneyline | betmgm | MIA | +188 | -225 | 33.4% | 66.6% | 4.0% | 2026-12-22T07:07:22+00:00 |
-| moneyline | bet365 | MIA | +190 | -235 | 33.0% | 67.0% | 4.6% | 2026-12-22T07:07:22+00:00 |
-| moneyline | williamhill_us | MIA | +181 | -225 | 34.0% | 66.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
+| spread | fanduel | MIA +3.5 | -104 | -122 | 48.1% | 51.9% | 5.9% | 2026-12-22T12:04:45+00:00 |
+| spread | pinnacle | MIA +4 | -105 | -107 | 49.8% | 50.2% | 2.9% | 2026-12-22T12:04:45+00:00 |
+| spread | consensus | MIA +4.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-22T12:04:45+00:00 |
+| spread | draftkings | MIA +4.5 | -114 | -105 | 51.0% | 49.0% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| spread | bet365 | MIA +4.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-22T12:04:45+00:00 |
+| spread | williamhill_us | MIA +4.5 | -114 | -107 | 50.7% | 49.2% | 5.0% | 2026-12-22T12:04:45+00:00 |
+| spread | betrivers | MIA +3.5 | -104 | -120 | 48.3% | 51.7% | 5.5% | 2026-12-22T12:04:45+00:00 |
+| spread | betmgm | MIA +4 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-22T12:04:45+00:00 |
+| spread | open | MIA +7 | -108 | -112 | 49.6% | 50.4% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| total | fanduel | Over 40.5 | -122 | -104 | 51.9% | 48.1% | 5.9% | 2026-12-22T12:04:45+00:00 |
+| total | pinnacle | Over 41 | -112 | -104 | 50.9% | 49.1% | 3.8% | 2026-12-22T12:04:45+00:00 |
+| total | consensus | Over 41.5 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| total | draftkings | Over 41.5 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| total | betrivers | Over 41.5 | -105 | -117 | 48.7% | 51.3% | 5.1% | 2026-12-22T12:04:45+00:00 |
+| total | betmgm | Over 41.5 | -105 | -112 | 49.2% | 50.8% | 4.0% | 2026-12-22T12:04:45+00:00 |
+| total | bet365 | Over 41.5 | -106 | -114 | 49.1% | 50.9% | 4.7% | 2026-12-22T12:04:45+00:00 |
+| total | williamhill_us | Over 41.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| total | open | Over 45.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| moneyline | fanduel | MIA | +184 | -220 | 33.9% | 66.1% | 4.0% | 2026-12-22T12:04:45+00:00 |
+| moneyline | pinnacle | MIA | +188 | -218 | 33.6% | 66.4% | 3.3% | 2026-12-22T12:04:45+00:00 |
+| moneyline | consensus | MIA | +186 | -225 | 33.6% | 66.4% | 4.2% | 2026-12-22T12:04:45+00:00 |
+| moneyline | open | MIA | +295 | -375 | 24.3% | 75.7% | 4.3% | 2026-12-22T12:04:45+00:00 |
+| moneyline | draftkings | MIA | +186 | -223 | 33.6% | 66.4% | 4.0% | 2026-12-22T12:04:45+00:00 |
+| moneyline | betrivers | MIA | +175 | -225 | 34.4% | 65.6% | 5.6% | 2026-12-22T12:04:45+00:00 |
+| moneyline | betmgm | MIA | +188 | -225 | 33.4% | 66.6% | 4.0% | 2026-12-22T12:04:45+00:00 |
+| moneyline | bet365 | MIA | +190 | -235 | 33.0% | 67.0% | 4.6% | 2026-12-22T12:04:45+00:00 |
+| moneyline | williamhill_us | MIA | +181 | -225 | 34.0% | 66.0% | 4.8% | 2026-12-22T12:04:45+00:00 |
 
 Player props: OK.
 
@@ -612,17 +612,15 @@ Left for another team: Chris Smith (DL) to TEN; Shaka Heyward (LB) to NE; Jamree
 | Secret | Provider | Status | Used for |
 |---|---|---|---|
 | ODDS_API_KEY | The Odds API | KEY_PRESENT | Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet |
-| NFL_BDL_API_KEY | BallDontLie NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | second-source check of the slate (schedule and teams) |
-| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | access check only; not used in the packet |
+| NFL_BDL_API_KEY | BallDontLie NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | second-source check of the slate (schedule and teams) |
+| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_PROVIDER_ERROR: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'} | access check only; not used in the packet |
 
 Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here.
 
 <!-- coverage map -->
 ## Coverage map
 
-Data through week 15, pulled 2026-12-22T12:17+00:00. Player spots are estimates. Matchup % is not a projection.
-
-The map has Malik Willis at quarterback for MIA, but the schedule file lists Kyle McCord. ESPN on 2026-12-20: Willis (groin) is officially listed as active for Sunday's game against the Packers.
+Data through week 15, pulled 2026-12-22T12:10+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ### Miami Dolphins defense vs Los Angeles Chargers offense
 
@@ -663,8 +661,8 @@ Allowed per game: WR 142.9 yards (10), 10.6 catches (13); TE 49.1 yards (13), 4.
 | Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
 |---|---|---|---|---|---|---|---|
 | Quentin Johnston (WR) | X | -2% | intermediate right | 7% | 49.6 | 5.2 | 72% |
-| Derius Davis (WR) | Z | -4% | intermediate right | 3% | 11.6 | 1.2 | 57% |
-| Ladd McConkey (WR) | SLOT | -2% | intermediate right | 10% | 56.0 | 6.8 | 82% |
+| Ladd McConkey (WR) | Z | -2% | intermediate right | 10% | 56.0 | 6.8 | 82% |
+| Tre' Harris (WR) | SLOT | +0% | intermediate right | 12% | 37.2 | 5.0 | 62% |
 | David Njoku (TE) | TE1 | -4% | intermediate right | 7% | 26.2 | 4.0 | 52% |
 | Charlie Kolar (TE) | TE2 | -6% | intermediate right | 3% | 14.8 | 2.2 | 54% |
 | Oronde Gadsden (TE) | TE3 | -5% | intermediate right | 3% | 6.0 | 1.4 | 25% |
@@ -673,39 +671,6 @@ Allowed per game: WR 142.9 yards (10), 10.6 catches (13); TE 49.1 yards (13), 4.
 
 The numbers pick: breakout nobody clears the bar; edge nobody clears the bar.
 Personnel: 11 42%, 21 26%, 12 17%, 22 8%.
-
-#### Justin Herbert, last 7 games (measured)
-
-Games: 2026_15_SF_LAC, 2026_14_LAC_LV, 2026_13_LAC_TB, 2026_11_NYJ_LAC, 2026_10_LAC_BAL, 2026_09_HOU_LAC, 2026_08_LAC_LA. 128 of 191 for 1462 yards, 8 TD, 6 INT, 27 sacks, -0.05 EPA a dropback. Time to throw 2.83 seconds, completions -0.5 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.06 EPA on 58; not blitzed -0.09 EPA on 160; play action -0.27 EPA on 38; no play action -0.01 EPA on 180.
-
-| Where he throws | Share | Completions | Yards | TD | INT | EPA | MIA yards allowed a game | MIA rank |
-|---|---|---|---|---|---|---|---|---|
-| short right | 32% | 44 of 62 | 427 | 3 | 3 | -0.02 | 42.1 | 5 |
-| short left | 17% | 25 of 32 | 241 | 2 | 0 | +0.39 | 42.0 | 15 |
-| short middle | 10% | 15 of 19 | 179 | 1 | 0 | +0.55 | 25.6 | 2 |
-| behind the line left | 9% | 14 of 17 | 71 | 0 | 0 | -0.10 | 13.5 | 21 |
-| behind the line right | 8% | 11 of 15 | 45 | 0 | 0 | -0.28 | 11.7 | 17 |
-| intermediate left | 6% | 5 of 12 | 144 | 2 | 1 | +0.26 | 17.5 | 14 |
-| intermediate right | 6% | 3 of 11 | 65 | 0 | 0 | +0.00 | 33.3 | 32 |
-| intermediate middle | 4% | 5 of 7 | 111 | 0 | 0 | -0.11 | 17.3 | 26 |
-| deep left | 3% | 1 of 5 | 50 | 0 | 0 | +0.56 | 2.2 | 3 |
-| deep right | 3% | 3 of 5 | 121 | 0 | 0 | +0.42 | 7.5 | 8 |
-| behind the line middle | 2% | 2 of 3 | 8 | 0 | 0 | -0.32 | 2.5 | 27 |
-| deep middle | 2% | 0 of 3 | 0 | 0 | 2 | -0.95 | 13.5 | 29 |
-
-#### Routes (measured, targeted routes only) and likely coverage (estimated)
-
-| Player | Routes thrown to him | Likely defenders |
-|---|---|---|
-| Quentin Johnston (X) | 2025, 84 targets: go 15% (6 for 214 yards), hitch 15% (9 for 91 yards), post 12% (5 for 79 yards), quick out 12% (7 for 59 yards) | Jason Marshall Jr. (LCB) 27%, JuJu Brents (RCB) 26%, Jaylin Simpson (NB) 11% |
-| Derius Davis (Z) | 2025, 3 targets: hitch 33% (1 for 7 yards), drag 33% (1 for 3 yards), go 33% (0 for 0 yards) | Jason Marshall Jr. (LCB) 29%, JuJu Brents (RCB) 25%, Jaylin Simpson (NB) 11% |
-| Ladd McConkey (SLOT) | 2025, 106 targets: hitch 21% (20 for 204 yards), dig 12% (9 for 146 yards), slant 12% (8 for 106 yards), drag 12% (7 for 77 yards) | Jason Marshall Jr. (LCB) 28%, JuJu Brents (RCB) 25%, Jaylin Simpson (NB) 11% |
-| David Njoku (TE1) | 2025 with CLE, 47 targets: hitch 26% (11 for 91 yards), quick out 17% (6 for 28 yards), drag 13% (4 for 37 yards), slant 13% (3 for 25 yards) | Jacob Rodriguez (MLB) 19%, Michael Taaffe (FS) 17%, Zayne Anderson (SS) 16% |
-| Charlie Kolar (TE2) | 2025 with BAL, 14 targets: hitch 29% (2 for 22 yards), post 14% (2 for 37 yards), quick out 14% (1 for 23 yards), go 14% (1 for 19 yards) | Zayne Anderson (SS) 17%, Jacob Rodriguez (MLB) 17%, Michael Taaffe (FS) 16% |
-| Oronde Gadsden (TE3) | 2025, 69 targets: hitch 25% (14 for 132 yards), quick out 16% (10 for 68 yards), post 12% (5 for 90 yards), deep out 10% (2 for 22 yards) | Jacob Rodriguez (MLB) 17%, Zayne Anderson (SS) 17%, Michael Taaffe (FS) 16% |
-| Omarion Hampton (RB1) | 2025, 35 targets: screen 29% (10 for 48 yards), quick out 26% (7 for 37 yards), swing 23% (7 for 44 yards), hitch 17% (6 for 58 yards) | Jacob Rodriguez (MLB) 31%, Jordyn Brooks (WLB) 26%, Willie Gay Jr. (SLB) 12% |
-| Keaton Mitchell (RB2) | 2025 with BAL, 12 targets: screen 42% (3 for 29 yards), quick out 25% (3 for 21 yards), swing 17% (1 for 6 yards), hitch 8% (1 for 7 yards) | Jacob Rodriguez (MLB) 30%, Jordyn Brooks (WLB) 25%, Willie Gay Jr. (SLB) 12% |
 
 #### What the MIA defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -765,43 +730,11 @@ Allowed per game: WR 146.9 yards (14), 10.6 catches (13); TE 64.0 yards (27), 5.
 | Chris Bell (WR) | SLOT | +2% | short middle | 16% | 24.0 | 4.8 | 84% |
 | Greg Dulcich (TE) | TE1 | +8% | short middle | 14% | 27.2 | 5.0 | 62% |
 | Will Kacmarek (TE) | TE2 | +8% | intermediate right | 6% | 6.6 | 1.0 | 58% |
-| Jaylen Wright (RB) | RB1 | +3% | behind the line left | 30% | 8.0 | 1.4 | 43% |
-| Kaytron Allen (RB) | RB2 | +3% | behind the line left | 28% | 10.6 | 1.0 | 42% |
+| Ollie Gordon II (RB) | RB1 | +4% | behind the line left | 30% | 19.6 | 3.6 | 59% |
+| Jaylen Wright (RB) | RB2 | +3% | behind the line left | 30% | 8.0 | 1.4 | 43% |
 
-The numbers pick: breakout Chris Bell; edge Greg Dulcich.
+The numbers pick: breakout Ollie Gordon II; edge Greg Dulcich.
 Personnel: 11 58%, 21 28%, 12 8%.
-
-#### Malik Willis, last 7 games (measured)
-
-Games: 2026_15_MIA_GB, 2026_09_DET_MIA, 2026_08_NE_MIA, 2026_07_MIA_NYJ, 2026_05_CIN_MIA, 2026_04_MIA_MIN, 2026_03_KC_MIA. 101 of 171 for 1089 yards, 6 TD, 5 INT, 19 sacks, -0.11 EPA a dropback. Time to throw 3.1 seconds, completions -1.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.04 EPA on 61; not blitzed -0.19 EPA on 110; play action -0.00 EPA on 41; no play action -0.14 EPA on 130.
-
-| Where he throws | Share | Completions | Yards | TD | INT | EPA | LAC yards allowed a game | LAC rank |
-|---|---|---|---|---|---|---|---|---|
-| short right | 30% | 33 of 51 | 278 | 2 | 1 | +0.04 | 44.3 | 11 |
-| short left | 18% | 17 of 30 | 209 | 2 | 1 | +0.23 | 40.3 | 10 |
-| short middle | 11% | 15 of 19 | 184 | 0 | 0 | +0.27 | 46.1 | 27 |
-| behind the line left | 9% | 12 of 15 | 45 | 0 | 0 | -0.22 | 15.7 | 31 |
-| intermediate right | 8% | 6 of 13 | 119 | 0 | 0 | +0.19 | 29.4 | 28 |
-| deep left | 6% | 2 of 11 | 73 | 2 | 1 | -0.07 | 15.7 | 29 |
-| behind the line right | 6% | 7 of 10 | 43 | 0 | 1 | -0.32 | 8.5 | 6 |
-| deep middle | 4% | 1 of 6 | 42 | 0 | 1 | -0.45 | 0.0 | 1 |
-| behind the line middle | 3% | 4 of 5 | -2 | 0 | 0 | -0.68 | 1.9 | 22 |
-| intermediate left | 3% | 2 of 5 | 49 | 0 | 0 | +0.22 | 7.5 | 1 |
-| deep right | 3% | 1 of 5 | 26 | 0 | 0 | -0.12 | 14.4 | 21 |
-| intermediate middle | 1% | 1 of 1 | 23 | 0 | 0 | +2.66 | 20.5 | 31 |
-
-#### Routes (measured, targeted routes only) and likely coverage (estimated)
-
-| Player | Routes thrown to him | Likely defenders |
-|---|---|---|
-| Kevin Coleman Jr. (X) | none charted | Tarheeb Still (NB) 27%, Cam Hart (LCB) 24%, Donte Jackson (RCB) 16% |
-| Caleb Douglas (Z) | none charted | Tarheeb Still (NB) 27%, Cam Hart (LCB) 23%, Donte Jackson (RCB) 15% |
-| Chris Bell (SLOT) | none charted | Tarheeb Still (NB) 26%, Cam Hart (LCB) 21%, Donte Jackson (RCB) 14% |
-| Greg Dulcich (TE1) | 2025, 33 targets: quick out 39% (11 for 117 yards), hitch 15% (3 for 27 yards), screen 9% (3 for 31 yards), slant 9% (2 for 27 yards) | Del'Shawn Phillips (RILB) 21%, Derwin James Jr. (SS) 17%, Elijah Molden (FS) 14% |
-| Will Kacmarek (TE2) | none charted | Del'Shawn Phillips (RILB) 20%, Derwin James Jr. (SS) 18%, Elijah Molden (FS) 14% |
-| Jaylen Wright (RB1) | 2025, 9 targets: screen 56% (3 for 22 yards), swing 33% (1 for 9 yards), angle 11% (1 for 13 yards) | Del'Shawn Phillips (RILB) 29%, Troy Dye (LILB) 17%, Tuli Tuipulotu (WLB) 13% |
-| Kaytron Allen (RB2) | none charted | Del'Shawn Phillips (RILB) 31%, Troy Dye (LILB) 16%, Tuli Tuipulotu (WLB) 13% |
 
 #### What the LAC defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -817,16 +750,6 @@ Leaked well past normal more than once: short right (2 of 3).
 - Week 14 vs LV: -0.45 points a dropback for LV when LAC blitzed (16 plays), +0.15 when they did not (39). (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
-
-### What each layer is
-
-| Layer | Label | Current to | Notes |
-|---|---|---|---|
-| Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
-| Lineups | Listed | Depth charts posted 2026-12-22 | Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones. |
-| Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
-| Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
-| Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |
 <!-- /coverage map -->
 
 ## Phase ledger
@@ -853,20 +776,20 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-22T11:33:45+00:00 | 87a5102b215b |
-| pbp | OK | 2026-12-22T11:33:46+00:00 | 9e94ac4371be |
-| rosters | OK | 2026-12-22T11:33:47+00:00 | 6c9fcdeff949 |
-| injuries | OK | 2026-12-22T11:33:47+00:00 | 0bd033933ffd |
-| depth_charts | OK | 2026-12-22T11:33:47+00:00 | 6f4629ed77b0 |
-| snap_counts | OK | 2026-12-22T11:33:48+00:00 | dceb0cb67dea |
-| ftn | OK | 2026-12-22T11:33:49+00:00 | 0320f6383273 |
-| pfr_def | OK | 2026-12-22T11:33:49+00:00 | d2e46b74e7a0 |
-| pfr_rec | OK | 2026-12-22T11:33:50+00:00 | 398e8572a3bd |
-| pfr_rush | OK | 2026-12-22T11:33:50+00:00 | 6aab5cc3dbe0 |
-| ngs_receiving | OK | 2026-12-22T11:33:50+00:00 | 8c2317a8d8b7 |
-| ngs_rushing | OK | 2026-12-22T11:33:51+00:00 | 084f2cd23641 |
-| ngs_passing | OK | 2026-12-22T11:33:51+00:00 | 4c70969a2c90 |
-| espn_injuries | OK | 2026-12-22T11:33:53+00:00 |  |
+| games | OK | 2026-12-22T12:10:16+00:00 | 2c4135032910 |
+| pbp | OK | 2026-12-22T12:10:16+00:00 | 9e94ac4371be |
+| rosters | OK | 2026-12-22T12:10:16+00:00 | 6c9fcdeff949 |
+| injuries | OK | 2026-12-22T12:10:16+00:00 | 0bd033933ffd |
+| depth_charts | OK | 2026-12-22T12:10:17+00:00 | 6f4629ed77b0 |
+| snap_counts | OK | 2026-12-22T12:10:17+00:00 | 5f8ae7e45f10 |
+| ftn | OK | 2026-12-22T12:10:17+00:00 | 0320f6383273 |
+| pfr_def | OK | 2026-12-22T12:10:17+00:00 | d2e46b74e7a0 |
+| pfr_rec | OK | 2026-12-22T12:10:17+00:00 | 398e8572a3bd |
+| pfr_rush | OK | 2026-12-22T12:10:18+00:00 | 6aab5cc3dbe0 |
+| ngs_receiving | OK | 2026-12-22T12:10:18+00:00 | 8c2317a8d8b7 |
+| ngs_rushing | OK | 2026-12-22T12:10:18+00:00 | 084f2cd23641 |
+| ngs_passing | OK | 2026-12-22T12:10:18+00:00 | 4c70969a2c90 |
+| espn_injuries | OK | 2026-12-22T12:10:19+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

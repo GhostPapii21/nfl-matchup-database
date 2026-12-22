@@ -16,7 +16,7 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | CHI | 28.8-22.8 | 27.3-23.3 | 8-6-0 | 8-6-0 | 5.4-3.6 | 8.4-8.4 | 3-8-3 | 11-3-0 | 13.8-12.0 | -1.5 |
 | GB | 24.2-24.6 | 26.4-20.9 | 7-6-1 | 5-9-0 | 2.6-6.0 | 9.4-6.0 | 7-4-3 | 8-3-3 | 12.0-12.0 | -4.71 |
 
-## 2026_16_BUF_DEN  (kickoff 2026-12-25T21:30Z, home line 3.0, total 52.5, recall RESEARCH_ONLY)
+## 2026_16_BUF_DEN  (kickoff 2026-12-25T21:30Z, home line 3.0, total 51.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -65,19 +65,19 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | MIA | 12.2-29.4 | 16.3-27.0 | 5-8-1 | 7-7-0 | 1.2-5.0 | 5.2-13.0 | 3-11-0 | 2-12-0 | 6.4-18.0 | 1.71 |
 | LAC | 21.6-26.2 | 18.5-26.4 | 2-11-1 | 7-7-0 | 6.8-4.6 | 2.8-11.0 | 1-12-1 | 2-11-1 | 9.6-15.6 | 3.71 |
 
-## 2026_16_ARI_NO  (kickoff 2026-12-27T18:00Z, home line -6.0, total 44.5, recall RESEARCH_ONLY)
+## 2026_16_ARI_NO  (kickoff 2026-12-27T18:00Z, home line -6.5, total 44.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
 | NO | 21.8-29.0 | 20.6-25.3 | 5-9-0 | 8-6-0 | 3.4-6.0 | 5.4-8.6 | 2-8-4 | 1-10-3 | 8.8-14.6 | 5.43 |
 | ARI | 16.6-33.6 | 17.4-30.6 | 5-9-0 | 10-4-0 | 4.0-6.2 | 3.4-13.0 | 2-10-2 | 1-10-3 | 7.4-19.2 | 4.21 |
 
-## 2026_16_NE_NYJ  (kickoff 2026-12-27T18:00Z, home line None, total None, recall RESEARCH_ONLY)
+## 2026_16_NE_NYJ  (kickoff 2026-12-27T18:00Z, home line -1.5, total 40.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
 | NYJ | 23.8-21.0 | 22.5-24.4 | 8-5-1 | 7-7-0 | 3.2-3.4 | 10.0-3.2 | 7-6-1 | 6-7-1 | 13.2-6.6 | -2.71 |
-| NE | 21.4-24.8 | 25.5-23.5 | 6-6-1 | 8-5-0 | 2.0-7.0 | 10.2-5.4 | 8-4-1 | 7-6-0 | 12.2-12.4 | -1.31 |
+| NE | 20.6-19.8 | 24.9-22.9 | 7-6-1 | 9-5-0 | 3.4-5.6 | 8.6-4.8 | 8-5-1 | 7-7-0 | 12.0-10.4 | -0.86 |
 
 ## 2026_16_CAR_PIT  (kickoff 2026-12-27T18:00Z, home line 3.0, total 42.5, recall RESEARCH_ONLY)
 
@@ -86,18 +86,18 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | PIT | 15.6-14.8 | 19.9-16.9 | 8-6-0 | 5-9-0 | 3.4-3.2 | 6.6-5.8 | 7-5-2 | 7-6-1 | 10.0-9.0 | 3.36 |
 | CAR | 37.4-27.6 | 28.5-26.5 | 7-7-0 | 9-5-0 | 7.6-7.2 | 12.0-10.2 | 6-5-3 | 6-7-1 | 19.6-17.4 | 5.0 |
 
-## 2026_16_TEN_LV  (kickoff 2026-12-27T21:05Z, home line -3.0, total 51.5, recall RESEARCH_ONLY)
+## 2026_16_TEN_LV  (kickoff 2026-12-27T21:05Z, home line -2.5, total 51.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
 | LV | 20.2-28.8 | 22.4-32.8 | 8-6-0 | 10-4-0 | 2.6-5.4 | 7.2-9.0 | 7-7-0 | 6-7-1 | 9.8-14.4 | 3.21 |
 | TEN | 24.2-30.6 | 23.3-30.9 | 7-7-0 | 9-5-0 | 6.8-5.4 | 5.6-11.0 | 0-12-2 | 2-12-0 | 12.4-16.4 | 5.79 |
 
-## 2026_16_SF_KC  (kickoff 2026-12-27T21:25Z, home line None, total None, recall RESEARCH_ONLY)
+## 2026_16_SF_KC  (kickoff 2026-12-27T21:25Z, home line 3.0, total 47.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
-| KC | 23.2-14.6 | 23.0-16.6 | 7-5-1 | 6-7-0 | 4.8-0.6 | 7.0-6.8 | 7-5-1 | 8-5-0 | 11.8-7.4 | 1.15 |
+| KC | 20.2-16.6 | 22.0-16.2 | 7-6-1 | 7-7-0 | 4.8-2.0 | 7.0-7.4 | 8-5-1 | 9-5-0 | 11.8-9.4 | 0.71 |
 | SF | 29.2-16.6 | 30.5-21.5 | 11-3-0 | 8-6-0 | 7.4-5.4 | 10.4-5.8 | 10-3-1 | 12-1-1 | 17.8-11.2 | -2.86 |
 
 ## 2026_16_JAX_DAL  (kickoff 2026-12-28T01:20Z, home line 3.5, total 53.5, recall RESEARCH_ONLY)

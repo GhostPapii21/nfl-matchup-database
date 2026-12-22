@@ -15,27 +15,27 @@
     "tertiary_option": {
      "rule": "best of WR3/TE1/TE2 vs own norm per game (the third read, whoever it was)",
      "weeks": [
-      10,
       11,
       12,
       13,
-      14
+      14,
+      15
      ],
      "best_vs_norm": [
-      25.6,
       -9.5,
       -11.7,
       15.0,
-      6.2
+      6.2,
+      42.2
      ],
      "games_over_norm": 3,
      "leak": false
     },
     "rb_room_last5": {
      "games": 5,
-     "rush_yards_pg": 92.2,
-     "rec_yards_pg": 16.8,
-     "combined_pg": 109.0,
+     "rush_yards_pg": 98.6,
+     "rec_yards_pg": 20.8,
+     "combined_pg": 119.4,
      "note": "RB1+RB2 by pregame role only; other backs are not counted"
     },
     "use": "recall only; no projection weight"
@@ -463,17 +463,17 @@
    "defense_late_and_end_zone": {
     "defense": "KC",
     "weeks": [
-     10,
      11,
      12,
      13,
-     14
+     14,
+     15
     ],
-    "tds_allowed": 6,
-    "rush_tds": 4,
-    "rec_tds": 2,
+    "tds_allowed": 7,
+    "rush_tds": 3,
+    "rec_tds": 4,
     "multi_td_players": [],
-    "q4_yards_allowed_per_game": 83.4
+    "q4_yards_allowed_per_game": 68.6
    },
    "qb_continuity": {
     "recent_starters": [
@@ -533,17 +533,17 @@
     {
      "role": "WR1",
      "name": "Xavier Worthy",
-     "prior_target_share": 0.151,
-     "prior_rec_avg": 28.5,
-     "prior_rush_avg": 0.0,
+     "prior_target_share": 0.147,
+     "prior_rec_avg": 27.2,
+     "prior_rush_avg": 0.1,
      "new": false,
      "roster_week": 15
     },
     {
      "role": "WR2",
      "name": "Rashee Rice",
-     "prior_target_share": 0.144,
-     "prior_rec_avg": 52.3,
+     "prior_target_share": 0.145,
+     "prior_rec_avg": 48.2,
      "prior_rush_avg": 0.0,
      "new": false,
      "roster_week": 15
@@ -552,7 +552,7 @@
      "role": "WR3",
      "name": "Josh Downs",
      "prior_target_share": 0.07,
-     "prior_rec_avg": 45.6,
+     "prior_rec_avg": 39.0,
      "prior_rush_avg": 0.0,
      "new": false,
      "roster_week": 15
@@ -560,16 +560,16 @@
     {
      "role": "WR4",
      "name": "Cyrus Allen",
-     "prior_target_share": 0.062,
-     "prior_rec_avg": 20.2,
-     "prior_rush_avg": 0.0,
+     "prior_target_share": 0.063,
+     "prior_rec_avg": 19.2,
+     "prior_rush_avg": 0.5,
      "new": false,
      "roster_week": 15
     },
     {
      "role": "WR5",
      "name": "Andrew Armstrong",
-     "prior_target_share": 0.017,
+     "prior_target_share": 0.016,
      "prior_rec_avg": 14.4,
      "prior_rush_avg": 0.0,
      "new": false,
@@ -578,8 +578,8 @@
     {
      "role": "TE1",
      "name": "Travis Kelce",
-     "prior_target_share": 0.195,
-     "prior_rec_avg": 59.3,
+     "prior_target_share": 0.202,
+     "prior_rec_avg": 59.5,
      "prior_rush_avg": 0.1,
      "new": false,
      "roster_week": 15
@@ -587,8 +587,8 @@
     {
      "role": "TE2",
      "name": "Noah Gray",
-     "prior_target_share": 0.079,
-     "prior_rec_avg": 22.2,
+     "prior_target_share": 0.082,
+     "prior_rec_avg": 21.4,
      "prior_rush_avg": 0.0,
      "new": false,
      "roster_week": 15
@@ -596,27 +596,27 @@
     {
      "role": "TE3",
      "name": "Jake Briningstool",
-     "prior_target_share": 0.017,
+     "prior_target_share": 0.016,
      "prior_rec_avg": 7.6,
      "prior_rush_avg": 0.0,
      "new": false,
      "roster_week": 15
     },
     {
-     "role": "TE4",
-     "name": "John FitzPatrick",
-     "prior_target_share": 0.0,
-     "prior_rec_avg": NaN,
-     "prior_rush_avg": NaN,
-     "new": true,
+     "role": "RB1",
+     "name": "Kenneth Walker III",
+     "prior_target_share": 0.104,
+     "prior_rec_avg": 21.2,
+     "prior_rush_avg": 100.4,
+     "new": false,
      "roster_week": 15
     },
     {
-     "role": "RB1",
-     "name": "Kenneth Walker III",
-     "prior_target_share": 0.103,
-     "prior_rec_avg": 22.8,
-     "prior_rush_avg": 99.1,
+     "role": "RB2",
+     "name": "Emmett Johnson",
+     "prior_target_share": 0.079,
+     "prior_rec_avg": 28.6,
+     "prior_rush_avg": 29.3,
      "new": false,
      "roster_week": 15
     }
@@ -625,75 +625,75 @@
     "q4_targets": [
      {
       "player": "T.Kelce",
-      "n": 6,
-      "share": 0.162,
-      "caught": 2,
-      "yards": 20
+      "n": 8,
+      "share": 0.235,
+      "caught": 3,
+      "yards": 38
      },
      {
       "player": "J.Downs",
-      "n": 6,
-      "share": 0.162,
-      "caught": 4,
-      "yards": 26
-     },
-     {
-      "player": "C.Allen",
       "n": 5,
-      "share": 0.135,
+      "share": 0.147,
       "caught": 3,
-      "yards": 33
+      "yards": 24
      },
      {
       "player": "X.Worthy",
       "n": 5,
-      "share": 0.135,
+      "share": 0.147,
       "caught": 1,
       "yards": 18
      },
      {
-      "player": "E.Johnson",
+      "player": "R.Rice",
       "n": 4,
-      "share": 0.108,
+      "share": 0.118,
+      "caught": 2,
+      "yards": 22
+     },
+     {
+      "player": "N.Gray",
+      "n": 4,
+      "share": 0.118,
       "caught": 4,
-      "yards": 31
+      "yards": 54
      }
     ],
     "q4_carries": [
      {
-      "player": "E.Johnson",
-      "n": 15,
-      "share": 0.395,
+      "player": "K.Walker",
+      "n": 13,
+      "share": 0.382,
       "caught": 0,
-      "yards": 81
+      "yards": 32
      },
      {
-      "player": "K.Walker",
-      "n": 10,
-      "share": 0.263,
+      "player": "E.Johnson",
+      "n": 9,
+      "share": 0.265,
       "caught": 0,
-      "yards": 27
+      "yards": 50
      },
      {
       "player": "P.Mahomes",
-      "n": 6,
-      "share": 0.158,
+      "n": 7,
+      "share": 0.206,
       "caught": 0,
-      "yards": 34
+      "yards": 48
      },
      {
       "player": "J.Ott",
       "n": 4,
-      "share": 0.105,
+      "share": 0.118,
       "caught": 0,
       "yards": 9
      },
      {
       "player": "N.Carter",
-      "n": 3,
-      "share": 0.079,
+      "n": 1,
+      "share": 0.029,
       "caught": 0,
-      "yards": 9
+      "yards": 3
      }
     ],
     "q4_by_score_state": {
@@ -734,13 +734,13 @@
        "player": "T.Kelce",
        "kind": "target",
        "n": 5,
-       "share": 0.28
+       "share": 0.26
       },
       {
        "player": "J.Downs",
        "kind": "target",
        "n": 4,
-       "share": 0.22
+       "share": 0.21
       },
       {
        "player": "P.Mahomes",
@@ -779,26 +779,26 @@
       {
        "player": "K.Walker",
        "kind": "carry",
-       "n": 16,
-       "share": 0.89
+       "n": 19,
+       "share": 0.79
       },
       {
        "player": "R.Rice",
        "kind": "target",
-       "n": 5,
-       "share": 0.33
+       "n": 6,
+       "share": 0.29
       },
       {
        "player": "N.Gray",
        "kind": "target",
-       "n": 2,
-       "share": 0.13
+       "n": 4,
+       "share": 0.19
       },
       {
-       "player": "P.Mahomes",
-       "kind": "carry",
-       "n": 2,
-       "share": 0.11
+       "player": "T.Kelce",
+       "kind": "target",
+       "n": 3,
+       "share": 0.14
       }
      ],
      "lead_9plus": [
@@ -831,13 +831,13 @@
     "red_zone_targets": [
      {
       "player": "K.Walker",
-      "rz": 9,
+      "rz": 10,
       "inside5": 2,
       "tds": 3
      },
      {
       "player": "R.Rice",
-      "rz": 9,
+      "rz": 10,
       "inside5": 1,
       "tds": 2
      },
@@ -849,7 +849,7 @@
      },
      {
       "player": "T.Kelce",
-      "rz": 8,
+      "rz": 9,
       "inside5": 1,
       "tds": 3
      },
@@ -863,9 +863,9 @@
     "red_zone_carries": [
      {
       "player": "K.Walker",
-      "rz": 36,
-      "inside5": 17,
-      "tds": 5
+      "rz": 42,
+      "inside5": 19,
+      "tds": 7
      },
      {
       "player": "E.Johnson",
@@ -895,17 +895,17 @@
     "touchdowns": [
      {
       "player": "K.Walker",
-      "tds": 12,
-      "games_with_td": 6,
-      "td_rate_per_game": 0.46,
-      "multi_td_games": 5,
-      "from_inside5": 6
+      "tds": 14,
+      "games_with_td": 7,
+      "td_rate_per_game": 0.5,
+      "multi_td_games": 6,
+      "from_inside5": 7
      },
      {
       "player": "T.Kelce",
       "tds": 6,
       "games_with_td": 5,
-      "td_rate_per_game": 0.38,
+      "td_rate_per_game": 0.36,
       "multi_td_games": 1,
       "from_inside5": 1
      },
@@ -913,7 +913,7 @@
       "player": "E.Johnson",
       "tds": 6,
       "games_with_td": 5,
-      "td_rate_per_game": 0.38,
+      "td_rate_per_game": 0.36,
       "multi_td_games": 1,
       "from_inside5": 2
      },
@@ -921,7 +921,7 @@
       "player": "T.Thornton",
       "tds": 2,
       "games_with_td": 1,
-      "td_rate_per_game": 0.08,
+      "td_rate_per_game": 0.07,
       "multi_td_games": 1,
       "from_inside5": 1
      },
@@ -929,7 +929,7 @@
       "player": "C.Allen",
       "tds": 2,
       "games_with_td": 2,
-      "td_rate_per_game": 0.15,
+      "td_rate_per_game": 0.14,
       "multi_td_games": 0,
       "from_inside5": 0
      },
@@ -937,7 +937,7 @@
       "player": "R.Rice",
       "tds": 2,
       "games_with_td": 2,
-      "td_rate_per_game": 0.15,
+      "td_rate_per_game": 0.14,
       "multi_td_games": 0,
       "from_inside5": 0
      }
@@ -970,6 +970,36 @@
   }
  ],
  "research_intake": [
+  {
+   "id": "cov-map-kc-wk15",
+   "lesson_id": "CM-KC-wk15",
+   "teams": [
+    "KC"
+   ],
+   "status": "research_only",
+   "claim": "Coverage map of the KC defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "verified_finding": "wk14 vs CIN: Ja'Marr Chase got open but was not paid: 4.4 yards of separation on 8 targets, only 80 yards against a 106 average. wk13 vs LA: +0.14 points a dropback for LA on LA play action (9 plays), -0.32 on other dropbacks (18). wk13 vs LA: Blake Corum ran for 107 yards, 33 more than the blocking and defenders allowed for. 26% of the runs faced eight or more in the box.",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "available_at": "2026-12-22T11:31:33Z",
+   "observed_at": "2026-12-22T11:31:33Z",
+   "evidence_class": "descriptive_postgame_map",
+   "source_file": "research/learning_memory/research_intake/coverage_map_recent_games.json"
+  },
+  {
+   "id": "cov-map-sf-wk15",
+   "lesson_id": "CM-SF-wk15",
+   "teams": [
+    "SF"
+   ],
+   "status": "research_only",
+   "claim": "Coverage map of the SF defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "verified_finding": "wk15 vs LAC: 27 air yards of catchable balls to Quentin Johnston hit the ground, with 3 drops. wk15 vs LAC: LAC went at Renardo Green: 5 of 6 for 62 yards. wk15 vs LAC: -0.54 points a dropback for LAC with LAC motion before the snap (20 plays), +0.13 without it (31). wk14 vs LA: LA went at Renardo Green: 4 of 6 for 66 yards.",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "available_at": "2026-12-21T20:11:17Z",
+   "observed_at": "2026-12-21T20:11:17Z",
+   "evidence_class": "descriptive_postgame_map",
+   "source_file": "research/learning_memory/research_intake/coverage_map_recent_games.json"
+  },
   {
    "teams": [
     "SF",
@@ -1935,16 +1965,16 @@
  ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-22T03:33:08Z",
-  "memory_snapshot_id": "93b16595ae137a09",
+  "recalled_at": "2026-12-22T12:15:35Z",
+  "memory_snapshot_id": "d66f2f3dbc5be7c5",
   "kickoff_utc": "2026-12-27T21:25:00+00:00",
-  "intake_cutoff_utc": "2026-12-22T03:33:08.208221+00:00",
+  "intake_cutoff_utc": "2026-12-22T12:15:34.987717+00:00",
   "cards_as_of_week": 15,
   "reliance_as_of_week": 15,
   "evidence_cutoff": "games before week 16",
   "lessons_recalled": 0,
   "lessons_rejected": 0,
-  "intake_notes": 22,
+  "intake_notes": 24,
   "numeric_adjustments_applied": 0
  }
 }

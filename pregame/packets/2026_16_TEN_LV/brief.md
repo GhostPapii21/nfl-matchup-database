@@ -4,7 +4,7 @@
 
 Market (schedule consensus, not a timestamped quote): LV -2.5, total 51.5.
 
-Generated 2026-12-22T11:35:17+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-22T12:10:47+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
@@ -12,37 +12,37 @@ INDOOR
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-22T07:07:22Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-22T12:04:45Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | LV -2.5 | -128 | +100 | 52.9% | 47.1% | 6.1% | 2026-12-22T07:07:22+00:00 |
-| spread | pinnacle | LV -2.5 | -117 | +104 | 52.4% | 47.6% | 2.9% | 2026-12-22T07:07:22+00:00 |
-| spread | consensus | LV -2.5 | -118 | -103 | 51.6% | 48.4% | 4.9% | 2026-12-22T07:07:22+00:00 |
-| spread | betrivers | LV -2.5 | -122 | -103 | 52.0% | 48.0% | 5.7% | 2026-12-22T07:07:22+00:00 |
-| spread | bet365 | LV -2.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-22T07:07:22+00:00 |
-| spread | open | LV -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| spread | draftkings | LV -3 | -101 | -119 | 48.0% | 51.9% | 4.6% | 2026-12-22T07:07:22+00:00 |
-| spread | betmgm | LV -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-22T07:07:22+00:00 |
-| spread | williamhill_us | LV -3 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| total | fanduel | Over 51.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-22T07:07:22+00:00 |
-| total | pinnacle | Over 51.5 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-22T07:07:22+00:00 |
-| total | consensus | Over 51.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T07:07:22+00:00 |
-| total | draftkings | Over 51.5 | -117 | -103 | 51.5% | 48.5% | 4.7% | 2026-12-22T07:07:22+00:00 |
-| total | betrivers | Over 51.5 | -106 | -117 | 48.8% | 51.2% | 5.4% | 2026-12-22T07:07:22+00:00 |
-| total | betmgm | Over 51.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T07:07:22+00:00 |
-| total | bet365 | Over 51.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| total | williamhill_us | Over 51.5 | -107 | -114 | 49.2% | 50.7% | 5.0% | 2026-12-22T07:07:22+00:00 |
-| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| moneyline | fanduel | LV | -156 | +132 | 58.6% | 41.4% | 4.0% | 2026-12-22T07:07:22+00:00 |
-| moneyline | pinnacle | LV | -146 | +130 | 57.7% | 42.3% | 2.8% | 2026-12-22T07:07:22+00:00 |
-| moneyline | consensus | LV | -156 | +128 | 58.1% | 41.9% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| moneyline | open | LV | -122 | +102 | 52.6% | 47.4% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| moneyline | draftkings | LV | -156 | +132 | 58.6% | 41.4% | 4.0% | 2026-12-22T07:07:22+00:00 |
-| moneyline | betrivers | LV | -157 | +128 | 58.2% | 41.8% | 5.0% | 2026-12-22T07:07:22+00:00 |
-| moneyline | betmgm | LV | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-22T07:07:22+00:00 |
-| moneyline | bet365 | LV | -152 | +127 | 57.8% | 42.2% | 4.4% | 2026-12-22T07:07:22+00:00 |
-| moneyline | williamhill_us | LV | -150 | +127 | 57.7% | 42.3% | 4.0% | 2026-12-22T07:07:22+00:00 |
+| spread | fanduel | LV -2.5 | -128 | +100 | 52.9% | 47.1% | 6.1% | 2026-12-22T12:04:45+00:00 |
+| spread | pinnacle | LV -2.5 | -117 | +104 | 52.4% | 47.6% | 2.9% | 2026-12-22T12:04:45+00:00 |
+| spread | consensus | LV -2.5 | -120 | -102 | 51.9% | 48.1% | 5.0% | 2026-12-22T12:04:45+00:00 |
+| spread | draftkings | LV -2.5 | -121 | +101 | 52.4% | 47.6% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| spread | betrivers | LV -2.5 | -122 | -103 | 52.0% | 48.0% | 5.7% | 2026-12-22T12:04:45+00:00 |
+| spread | bet365 | LV -2.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-22T12:04:45+00:00 |
+| spread | williamhill_us | LV -2.5 | -120 | +100 | 52.2% | 47.8% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| spread | open | LV -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| spread | betmgm | LV -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-22T12:04:45+00:00 |
+| total | fanduel | Over 51.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-22T12:04:45+00:00 |
+| total | pinnacle | Over 51.5 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-22T12:04:45+00:00 |
+| total | consensus | Over 51.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T12:04:45+00:00 |
+| total | draftkings | Over 51.5 | -117 | -103 | 51.5% | 48.5% | 4.7% | 2026-12-22T12:04:45+00:00 |
+| total | betrivers | Over 51.5 | -106 | -117 | 48.8% | 51.2% | 5.4% | 2026-12-22T12:04:45+00:00 |
+| total | betmgm | Over 51.5 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T12:04:45+00:00 |
+| total | bet365 | Over 51.5 | -109 | -111 | 49.8% | 50.2% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| total | williamhill_us | Over 51.5 | -107 | -114 | 49.2% | 50.7% | 5.0% | 2026-12-22T12:04:45+00:00 |
+| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| moneyline | fanduel | LV | -156 | +132 | 58.6% | 41.4% | 4.0% | 2026-12-22T12:04:45+00:00 |
+| moneyline | pinnacle | LV | -146 | +130 | 57.7% | 42.3% | 2.8% | 2026-12-22T12:04:45+00:00 |
+| moneyline | consensus | LV | -154 | +128 | 58.0% | 42.0% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| moneyline | open | LV | -122 | +102 | 52.6% | 47.4% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| moneyline | draftkings | LV | -154 | +130 | 58.2% | 41.8% | 4.1% | 2026-12-22T12:04:45+00:00 |
+| moneyline | betrivers | LV | -157 | +128 | 58.2% | 41.8% | 5.0% | 2026-12-22T12:04:45+00:00 |
+| moneyline | betmgm | LV | -150 | +125 | 57.5% | 42.5% | 4.4% | 2026-12-22T12:04:45+00:00 |
+| moneyline | bet365 | LV | -152 | +127 | 57.8% | 42.2% | 4.4% | 2026-12-22T12:04:45+00:00 |
+| moneyline | williamhill_us | LV | -150 | +127 | 57.7% | 42.3% | 4.0% | 2026-12-22T12:04:45+00:00 |
 
 Player props: OK.
 
@@ -566,15 +566,15 @@ Left for another team: Cody White (WR) to MIN; David Blay Jr. (DL) to TB.
 | Secret | Provider | Status | Used for |
 |---|---|---|---|
 | ODDS_API_KEY | The Odds API | KEY_PRESENT | Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet |
-| NFL_BDL_API_KEY | BallDontLie NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | second-source check of the slate (schedule and teams) |
-| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | access check only; not used in the packet |
+| NFL_BDL_API_KEY | BallDontLie NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | second-source check of the slate (schedule and teams) |
+| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_PROVIDER_ERROR: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'} | access check only; not used in the packet |
 
 Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here.
 
 <!-- coverage map -->
 ## Coverage map
 
-Data through week 15, pulled 2026-12-22T12:17+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T12:10+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ### Las Vegas Raiders defense vs Tennessee Titans offense
 
@@ -623,38 +623,6 @@ Allowed per game: WR 167.4 yards (28), 10.6 catches (13); TE 56.5 yards (20), 6.
 
 The numbers pick: breakout Xavier Restrepo; edge Carnell Tate.
 Personnel: 11 73%, 12 20%, 13 5%.
-
-#### Cam Ward, last 7 games (measured)
-
-Games: 2026_15_IND_TEN, 2026_14_TEN_DET, 2026_13_WAS_TEN, 2026_12_TEN_JAX, 2026_11_TEN_DAL, 2026_10_JAX_TEN, 2026_08_TEN_CIN. 175 of 246 for 1826 yards, 13 TD, 1 INT, 19 sacks, +0.05 EPA a dropback. Time to throw 2.76 seconds, completions +2.4 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.05 EPA on 68; not blitzed +0.05 EPA on 156; play action +0.32 EPA on 54; no play action -0.04 EPA on 170.
-
-| Where he throws | Share | Completions | Yards | TD | INT | EPA | LV yards allowed a game | LV rank |
-|---|---|---|---|---|---|---|---|---|
-| short left | 28% | 51 of 68 | 448 | 3 | 1 | +0.20 | 46.1 | 21 |
-| short right | 26% | 46 of 63 | 496 | 5 | 0 | +0.29 | 49.4 | 23 |
-| short middle | 14% | 24 of 35 | 260 | 3 | 0 | +0.40 | 21.6 | 1 |
-| behind the line right | 9% | 18 of 22 | 99 | 0 | 0 | -0.32 | 15.9 | 28 |
-| behind the line left | 9% | 18 of 21 | 99 | 1 | 0 | -0.16 | 11.6 | 16 |
-| intermediate right | 4% | 5 of 10 | 117 | 1 | 0 | +0.50 | 19.4 | 17 |
-| intermediate left | 2% | 4 of 6 | 154 | 0 | 0 | +1.50 | 26.1 | 28 |
-| intermediate middle | 2% | 3 of 6 | 59 | 0 | 0 | +0.62 | 17.1 | 25 |
-| behind the line middle | 2% | 4 of 5 | 1 | 0 | 0 | -0.78 | 0.6 | 9 |
-| deep right | 2% | 1 of 5 | 44 | 0 | 0 | -0.13 | 13.5 | 18 |
-| deep middle | 2% | 0 of 4 | 0 | 0 | 0 | -0.87 | 13.1 | 28 |
-| deep left | 0% | 1 of 1 | 49 | 0 | 0 | +2.39 | 19.6 | 31 |
-
-#### Routes (measured, targeted routes only) and likely coverage (estimated)
-
-| Player | Routes thrown to him | Likely defenders |
-|---|---|---|
-| Carnell Tate (X) | none charted | Eric Stokes (LCB) 26%, Taron Johnson (NB) 22%, Jermod McCoy (RCB) 17% |
-| Elic Ayomanor (Z) | 2025, 89 targets: go 18% (3 for 64 yards), hitch 17% (11 for 76 yards), dig 12% (6 for 86 yards), deep out 12% (6 for 67 yards) | Eric Stokes (LCB) 28%, Taron Johnson (NB) 23%, Jermod McCoy (RCB) 13% |
-| Xavier Restrepo (SLOT) | 2025, 6 targets: post 33% (1 for 14 yards), hitch 17% (1 for 15 yards), dig 17% (1 for 12 yards), corner 17% (0 for 0 yards) | Eric Stokes (LCB) 25%, Taron Johnson (NB) 20%, Jermod McCoy (RCB) 13% |
-| Gunnar Helm (TE1) | 2025, 55 targets: hitch 25% (13 for 86 yards), quick out 24% (11 for 77 yards), screen 11% (6 for 20 yards), go 9% (2 for 56 yards) | Treydan Stukes (FS) 19%, Nakobe Dean (LILB) 18%, Quay Walker (RILB) 15% |
-| Daniel Bellinger (TE2) | 2025 with NYG, 26 targets: quick out 27% (5 for 43 yards), corner 15% (2 for 39 yards), go 12% (2 for 73 yards), post 8% (2 for 28 yards) | Nakobe Dean (LILB) 20%, Treydan Stukes (FS) 18%, Quay Walker (RILB) 15% |
-| Tony Pollard (RB1) | 2025, 41 targets: quick out 44% (14 for 77 yards), swing 17% (5 for 46 yards), screen 15% (5 for 11 yards), hitch 12% (5 for 45 yards) | Nakobe Dean (LILB) 31%, Quay Walker (RILB) 27%, Treydan Stukes (FS) 8% |
-| Nicholas Singleton (RB2) | none charted | Nakobe Dean (LILB) 31%, Quay Walker (RILB) 25%, Treydan Stukes (FS) 8% |
 
 #### What the LV defense's last 3 finished maps showed (weeks 12, 14, 15)
 
@@ -711,46 +679,14 @@ Allowed per game: WR 194.4 yards (32), 14.6 catches (32); TE 44.1 yards (6), 4.9
 |---|---|---|---|---|---|---|---|
 | Tre Tucker (WR) | X | +19% | short left | 23% | 36.0 | 4.6 | 65% |
 | Jalen Nailor (WR) | Z | +19% | short left | 22% | 4.4 | 2.6 | 60% |
+| Jack Bech (WR) | SLOT | +19% | short left | 25% | 32.8 | 4.2 | 41% |
 | Brock Bowers (TE) | TE1 | -1% | short left | 18% | 77.2 | 7.4 | 68% |
 | Michael Mayer (TE) | TE2 | -2% | short left | 18% | 27.6 | 4.6 | 78% |
 | Ian Thomas (TE) | TE3 | -2% | short left | 21% | 9.0 | 1.0 | 36% |
 | Ashton Jeanty (RB) | RB1 | +7% | short left | 17% | 63.4 | 5.8 | 67% |
 
-The numbers pick: breakout Ashton Jeanty; edge Tre Tucker.
+The numbers pick: breakout Jack Bech; edge Tre Tucker.
 Personnel: 12 41%, 11 24%, 21 15%, 22 12%, 13 6%.
-
-#### Fernando Mendoza, last 5 games (measured)
-
-Games: 2026_15_DEN_LV, 2026_14_LAC_LV, 2026_12_LV_CLE, 2026_11_LV_DEN, 2026_10_SEA_LV. 80 of 138 for 1019 yards, 6 TD, 2 INT, 27 sacks, -0.06 EPA a dropback. Time to throw 3.03 seconds, completions -7.0 points against expected (Next Gen Stats, 5 games).
-Splits (FTN): blitzed -0.29 EPA on 43; not blitzed +0.01 EPA on 93; play action +0.14 EPA on 33; no play action -0.16 EPA on 103.
-
-| Where he throws | Share | Completions | Yards | TD | INT | EPA | TEN yards allowed a game | TEN rank |
-|---|---|---|---|---|---|---|---|---|
-| short right | 22% | 20 of 31 | 231 | 1 | 1 | +0.18 | 48.9 | 22 |
-| short middle | 21% | 16 of 29 | 156 | 0 | 0 | +0.10 | 38.4 | 18 |
-| short left | 17% | 12 of 23 | 87 | 3 | 1 | -0.26 | 59.1 | 32 |
-| behind the line right | 9% | 10 of 13 | 61 | 0 | 0 | -0.14 | 12.5 | 20 |
-| intermediate right | 7% | 6 of 9 | 201 | 2 | 0 | +1.82 | 33.2 | 31 |
-| behind the line left | 6% | 8 of 8 | 51 | 0 | 0 | -0.03 | 13.5 | 21 |
-| intermediate left | 5% | 2 of 7 | 41 | 0 | 0 | -0.10 | 21.5 | 24 |
-| intermediate middle | 5% | 3 of 7 | 101 | 0 | 0 | +0.16 | 12.9 | 13 |
-| behind the line middle | 4% | 2 of 6 | 51 | 1 | 0 | +0.68 | 1.9 | 22 |
-| deep right | 2% | 0 of 3 | 0 | 0 | 0 | -0.59 | 9.6 | 12 |
-| deep left | 1% | 1 of 1 | 39 | 0 | 0 | +2.26 | 14.0 | 25 |
-| deep middle | 1% | 0 of 1 | 0 | 0 | 0 | -0.46 | 5.7 | 20 |
-
-#### Routes (measured, targeted routes only) and likely coverage (estimated)
-
-| Player | Routes thrown to him | Likely defenders |
-|---|---|---|
-| Tre Tucker (X) | 2025, 91 targets: hitch 23% (14 for 147 yards), deep out 14% (6 for 96 yards), quick out 13% (8 for 96 yards), screen 11% (9 for 34 yards) | Joshua Williams (LCB) 25%, Cor'Dale Flott (RCB) 23%, Marcus Harris (NB) 17% |
-| Jalen Nailor (Z) | 2025 with MIN, 51 targets: deep out 20% (5 for 71 yards), hitch 14% (6 for 95 yards), quick out 14% (4 for 17 yards), post 12% (3 for 53 yards) | Joshua Williams (LCB) 27%, Cor'Dale Flott (RCB) 22%, Marcus Harris (NB) 18% |
-| Dareke Young (SLOT) | 2025 with SEA, 3 targets: corner 33% (1 for 36 yards), dig 33% (1 for 12 yards), hitch 33% (0 for 0 yards) | Joshua Williams (LCB) 25%, Cor'Dale Flott (RCB) 23%, Marcus Harris (NB) 16% |
-| Brock Bowers (TE1) | 2025, 86 targets: quick out 24% (19 for 120 yards), hitch 20% (14 for 112 yards), dig 10% (6 for 94 yards), slant 8% (5 for 67 yards) | Kevin Winston Jr. (FS) 18%, Tony Adams (SS) 17%, Anthony Hill Jr. (MLB) 17% |
-| Michael Mayer (TE2) | 2025, 50 targets: quick out 30% (11 for 79 yards), hitch 26% (9 for 89 yards), go 10% (3 for 54 yards), screen 10% (4 for 20 yards) | Anthony Hill Jr. (MLB) 18%, Kevin Winston Jr. (FS) 16%, Tony Adams (SS) 16% |
-| Ian Thomas (TE3) | 2025, 13 targets: hitch 54% (7 for 55 yards), quick out 15% (2 for 17 yards), corner 8% (1 for 20 yards), dig 8% (1 for 12 yards) | Anthony Hill Jr. (MLB) 18%, Kevin Winston Jr. (FS) 16%, Tony Adams (SS) 16% |
-| Ashton Jeanty (RB1) | 2025, 73 targets: swing 30% (19 for 48 yards), screen 23% (15 for 86 yards), quick out 18% (9 for 67 yards), hitch 15% (7 for 37 yards) | Anthony Hill Jr. (MLB) 29%, Cedric Gray (WLB) 20%, Cody Barton (SLB) 18% |
-| Mike Washington Jr. (RB2) | none charted | Anthony Hill Jr. (MLB) 30%, Cedric Gray (WLB) 20%, Cody Barton (SLB) 18% |
 
 #### What the TEN defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -766,16 +702,6 @@ Leaked well past normal more than once: no zone.
 - Week 13 vs WAS: -0.22 points a dropback for WAS with WAS motion before the snap (23 plays), +0.42 without it (14). (FTN charting)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
-
-### What each layer is
-
-| Layer | Label | Current to | Notes |
-|---|---|---|---|
-| Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
-| Lineups | Listed | Depth charts posted 2026-12-22 | Injuries from ESPN's live list on 2026-12-22 and the official report. Where each man lines up on a snap is not public, so spots are standard ones. |
-| Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
-| Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
-| Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |
 <!-- /coverage map -->
 
 ## Phase ledger
@@ -802,20 +728,20 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-22T11:33:45+00:00 | 87a5102b215b |
-| pbp | OK | 2026-12-22T11:33:46+00:00 | 9e94ac4371be |
-| rosters | OK | 2026-12-22T11:33:47+00:00 | 6c9fcdeff949 |
-| injuries | OK | 2026-12-22T11:33:47+00:00 | 0bd033933ffd |
-| depth_charts | OK | 2026-12-22T11:33:47+00:00 | 6f4629ed77b0 |
-| snap_counts | OK | 2026-12-22T11:33:48+00:00 | dceb0cb67dea |
-| ftn | OK | 2026-12-22T11:33:49+00:00 | 0320f6383273 |
-| pfr_def | OK | 2026-12-22T11:33:49+00:00 | d2e46b74e7a0 |
-| pfr_rec | OK | 2026-12-22T11:33:50+00:00 | 398e8572a3bd |
-| pfr_rush | OK | 2026-12-22T11:33:50+00:00 | 6aab5cc3dbe0 |
-| ngs_receiving | OK | 2026-12-22T11:33:50+00:00 | 8c2317a8d8b7 |
-| ngs_rushing | OK | 2026-12-22T11:33:51+00:00 | 084f2cd23641 |
-| ngs_passing | OK | 2026-12-22T11:33:51+00:00 | 4c70969a2c90 |
-| espn_injuries | OK | 2026-12-22T11:33:53+00:00 |  |
+| games | OK | 2026-12-22T12:10:16+00:00 | 2c4135032910 |
+| pbp | OK | 2026-12-22T12:10:16+00:00 | 9e94ac4371be |
+| rosters | OK | 2026-12-22T12:10:16+00:00 | 6c9fcdeff949 |
+| injuries | OK | 2026-12-22T12:10:16+00:00 | 0bd033933ffd |
+| depth_charts | OK | 2026-12-22T12:10:17+00:00 | 6f4629ed77b0 |
+| snap_counts | OK | 2026-12-22T12:10:17+00:00 | 5f8ae7e45f10 |
+| ftn | OK | 2026-12-22T12:10:17+00:00 | 0320f6383273 |
+| pfr_def | OK | 2026-12-22T12:10:17+00:00 | d2e46b74e7a0 |
+| pfr_rec | OK | 2026-12-22T12:10:17+00:00 | 398e8572a3bd |
+| pfr_rush | OK | 2026-12-22T12:10:18+00:00 | 6aab5cc3dbe0 |
+| ngs_receiving | OK | 2026-12-22T12:10:18+00:00 | 8c2317a8d8b7 |
+| ngs_rushing | OK | 2026-12-22T12:10:18+00:00 | 084f2cd23641 |
+| ngs_passing | OK | 2026-12-22T12:10:18+00:00 | 4c70969a2c90 |
+| espn_injuries | OK | 2026-12-22T12:10:19+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 
