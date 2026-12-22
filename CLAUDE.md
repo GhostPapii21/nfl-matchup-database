@@ -1,5 +1,7 @@
 # NFL Betting Model — Upgrade Brief
 
+For any full NFL game breakdown, read `pregame/ANALYST_PROMPT.md` from current `main` of `GhostPapii21/nfl-matchup-database`. Follow its Output section, the master execution safeguards, and the exact game's coverage map and rushing intelligence board. Resolve main once per run and cite that revision. If the repository or either board is inaccessible, identify the missing source and mark the report incomplete.
+
 ## Your role
 You are upgrading the existing NFL betting model in this folder into a
 market-aware, self-evaluating system. Before writing any new code, audit
