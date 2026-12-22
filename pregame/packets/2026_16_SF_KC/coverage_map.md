@@ -1,6 +1,6 @@
 # 2026_16_SF_KC: coverage map
 
-Data through week 15, pulled 2026-12-22T11:35+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T12:10+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Kansas City Chiefs defense vs San Francisco 49ers offense
 
@@ -102,13 +102,13 @@ Allowed per game: WR 148.9 yards (17), 12.1 catches (22); TE 58.7 yards (22), 6.
 
 | Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
 |---|---|---|---|---|---|---|---|
-| Josh Downs (WR) | X | +2% | short left | 26% | 36.2 | 5.2 | 60% |
+| Josh Downs (WR) | X | +2% | short left | 26% | 36.2 | 5.2 | 49% |
 | Xavier Worthy (WR) | Z | +0% | short left | 14% | 20.6 | 3.0 | 52% |
-| Rashee Rice (WR) | SLOT | -0% | short left | 17% | 31.2 | 5.2 | 65% |
-| Travis Kelce (TE) | TE1 | +3% | short left | 13% | 64.2 | 7.8 | 87% |
-| Noah Gray (TE) | TE2 | +4% | short left | 22% | 21.8 | 3.2 | 48% |
-| Kenneth Walker III (RB) | RB1 | +1% | short left | 23% | 23.4 | 3.8 | 81% |
-| Emmett Johnson (RB) | RB2 | -1% | short left | 15% | 18.8 | 2.4 | 19% |
+| Rashee Rice (WR) | SLOT | -0% | short left | 17% | 31.2 | 5.2 | 77% |
+| Travis Kelce (TE) | TE1 | +3% | short left | 13% | 64.2 | 7.8 | 84% |
+| Noah Gray (TE) | TE2 | +4% | short left | 22% | 21.8 | 3.2 | 54% |
+| Kenneth Walker III (RB) | RB1 | +1% | short left | 23% | 23.4 | 3.8 | 80% |
+| Emmett Johnson (RB) | RB2 | -1% | short left | 15% | 18.8 | 2.4 | 20% |
 
 The numbers pick: breakout Noah Gray; edge Travis Kelce.
 Personnel: 11 54%, 12 35%, 13 10%.

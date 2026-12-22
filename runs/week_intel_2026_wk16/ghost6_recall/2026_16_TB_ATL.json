@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 12,
+   "count": 14,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -41,7 +41,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -95,6 +95,50 @@
    "source_ref": "PR #290 research/week14-intraday-learning-20261213:research/learning_memory/week14_intraday_candidates_20261213.json",
    "source_type": null,
    "supporting_evidence": "TB Hurst 6/75/2 on 7 targets, Egbuka 2/18 on 3 at 4:31 Q4",
+   "teams": [
+    "TB"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-atl-wk15",
+   "lesson_id": "CM-ATL-wk15",
+   "lesson_key": "intake:cov-map-atl-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the ATL defense, weeks 13, 14, 15: leaked more than once short right (2 of 3).",
+   "numeric_weight": 0,
+   "rid": "36ccc5491716aed2898f95e7e74ac332bb425df49d4ea6352d3126838a41c934",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs WAS: Jacory Croskey-Merritt ran for 34 yards, 20 fewer than the blocking and defenders allowed for. 17% of the runs faced eight or more in the box. wk14 vs CLE: Harold Fannin Jr. got open but was not paid: 5.3 yards of separation on 7 targets, only 45 yards against a 67 average. wk14 vs CLE: CLE went at AJ Terrell: 7 of 7 for 56 yards. wk14 vs CLE: CLE went at Xavier Watts: 6 of 6 for 50 yards.",
+   "teams": [
+    "ATL"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-tb-wk15",
+   "lesson_id": "CM-TB-wk15",
+   "lesson_key": "intake:cov-map-tb-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the TB defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "ae16c6c44103d5280f0a0c5cbd541d53fb4dd90b960a244831c22f34fbfc51cd",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk14 vs BAL: 28 air yards of catchable balls to Zay Flowers hit the ground, with 2 drops. wk14 vs BAL: 39 air yards of catchable balls to Devontez Walker hit the ground. wk14 vs BAL: BAL went at Jacob Parrish: 3 of 5 for 112 yards, 1 TD. wk14 vs BAL: BAL went at Tykee Smith: 2 of 6 for 72 yards.",
    "teams": [
     "TB"
    ],
@@ -1590,7 +1634,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "14a71569b9cf34a4054e57529a9254354e336aafb93c95fa1f005ab8499de485",
+ "receipt_id": "120a6f10a74ca542da16a211048d98bc35f3c0a2c90c70d47cc3dd8cbd963b68",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1599,5 +1643,5 @@
   "TB",
   "ATL"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }

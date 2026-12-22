@@ -1,6 +1,6 @@
 # 2026_16_NE_NYJ: coverage map
 
-Data through week 15, pulled 2026-12-22T11:35+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T12:10+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## New York Jets defense vs New England Patriots offense
 
@@ -40,12 +40,12 @@ Allowed per game: WR 124.7 yards (5), 9.9 catches (5); TE 62.9 yards (25), 5.5 c
 
 | Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
 |---|---|---|---|---|---|---|---|
-| Romeo Doubs (WR) | X | -8% | deep right | 10% | 33.6 | 3.2 | 74% |
-| Mack Hollins (WR) | Z | -7% | deep right | 5% | 33.8 | 6.0 | 90% |
-| DeMario Douglas (WR) | SLOT | -8% | deep right | 7% | 34.8 | 3.8 | 42% |
-| Hunter Henry (TE) | TE1 | +5% | intermediate middle | 3% | 35.2 | 4.4 | 76% |
-| Eli Raridon (TE) | TE2 | +2% | behind the line left | 5% | 42.2 | 2.8 | 53% |
-| Rhamondre Stevenson (RB) | RB1 | -1% | behind the line left | 30% | 18.0 | 4.6 | 77% |
+| Romeo Doubs (WR) | X | -8% | deep right | 10% | 33.6 | 3.2 | 68% |
+| Mack Hollins (WR) | Z | -7% | deep right | 5% | 33.8 | 6.0 | 91% |
+| DeMario Douglas (WR) | SLOT | -8% | deep right | 7% | 34.8 | 3.8 | 46% |
+| Hunter Henry (TE) | TE1 | +5% | intermediate middle | 3% | 35.2 | 4.4 | 72% |
+| Eli Raridon (TE) | TE2 | +2% | behind the line left | 5% | 42.2 | 2.8 | 57% |
+| Rhamondre Stevenson (RB) | RB1 | -1% | behind the line left | 30% | 18.0 | 4.6 | 83% |
 
 The numbers pick: breakout Eli Raridon; edge Hunter Henry.
 Personnel: 11 59%, 12 23%, 21 11%, 22 5%.

@@ -1,6 +1,6 @@
 # 2026_16_CLE_BAL: coverage map
 
-Data through week 15, pulled 2026-12-22T11:35+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T12:10+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Baltimore Ravens defense vs Cleveland Browns offense
 

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,14 +9,14 @@
    "status": "ok"
   },
   {
-   "count": 10,
+   "count": 12,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
    "status": "ok"
   },
   {
-   "count": 4,
+   "count": 5,
    "mandatory": false,
    "source": "postgame_experiences",
    "status": "ok"
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -41,7 +41,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -56,6 +56,50 @@
  ],
  "entrypoint": "analytics.week_intel.build",
  "external_lessons": [
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-ne-wk15",
+   "lesson_id": "CM-NE-wk15",
+   "lesson_key": "intake:cov-map-ne-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the NE defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "a0147272d68f0b425f787a7781f977e9be876a706328e896d996109de5ebb3c7",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs KC: Patrick Mahomes completed 14 points fewer than the throws called for, holding the ball 2.97 seconds. wk14 vs MIN: -0.28 points a dropback for MIN when NE blitzed (18 plays), +0.11 when they did not (22). wk14 vs MIN: +0.38 points a dropback for MIN on MIN play action (17 plays), -0.39 on other dropbacks (23). wk13 vs BUF: DJ Moore got open but was not paid: 4.3 yards of separation on 5 targets, only 35 yards against a 57 average.",
+   "teams": [
+    "NE"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-nyj-wk15",
+   "lesson_id": "CM-NYJ-wk15",
+   "lesson_key": "intake:cov-map-nyj-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the NYJ defense, weeks 12, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "3f708d43af36775aeaee508a7f3e8f38d8dd187e3aae3c8bfe5a83b9ad495f0c",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs ARI: Tyler Allgeier ran for 48 yards, 24 fewer than the blocking and defenders allowed for. 7% of the runs faced eight or more in the box. wk14 vs DEN: DEN went at Brandon Stephens: 7 of 9 for 139 yards. wk14 vs DEN: DEN went at Demario Davis: 6 of 6 for 53 yards. wk14 vs DEN: +0.29 points a dropback for DEN with DEN motion before the snap (18 plays), -0.13 without it (24).",
+   "teams": [
+    "NYJ"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
   {
    "activation_status": "quarantined",
    "available_at": "2026-12-16T11:03:00Z",
@@ -1460,6 +1504,30 @@
   },
   {
    "activation_status": "episodic_recall_only",
+   "available_at": "2026-12-22T05:29:34Z",
+   "evidence_gaps": [
+    "gamebook_ingested",
+    "projections_graded",
+    "breakdown_written",
+    "official_video_discovered",
+    "visual_video_processing_completed",
+    "film_comprehension_verified",
+    "external_analyst_film_verified",
+    "numeric_adaptations_promoted",
+    "projection_ready",
+    "production_ready"
+   ],
+   "evidence_hash": "c16a9e5460eea71951fbe627c3d133e42c74cbeff3bd79f027d732ee4f0bf87f",
+   "final_source": "espn_scoreboard",
+   "game_id": "2026_15_NE_KC",
+   "learning_status": "PARTIAL",
+   "numerical_weight": 0,
+   "record_id": "70e7178f70c0deb26f3426ba151ae93a7ff49982840f20929bc28225bc7f0981",
+   "recorded_at": "2026-12-22T05:29:35Z",
+   "team": "NE"
+  },
+  {
+   "activation_status": "episodic_recall_only",
    "available_at": "2026-12-14T21:22:29Z",
    "evidence_gaps": [
     "visual_video_processing_completed",
@@ -1502,7 +1570,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "d7eb2981b431c482b05e39dbb789095b6d855ebac6296371cd6bc31be6b8d2bc",
+ "receipt_id": "97ef2e5a75a8c4646ec2c39d8c82e3534d1114c68099cb0757fc4b872d08e404",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1511,5 +1579,5 @@
   "NE",
   "NYJ"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }

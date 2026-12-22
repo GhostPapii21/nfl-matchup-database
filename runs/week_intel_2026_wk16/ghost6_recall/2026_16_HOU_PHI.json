@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 17,
+   "count": 19,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -41,7 +41,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -75,6 +75,50 @@
    "supporting_evidence": "IND_PHI Milton/Smith user-reported underproduction; final stats and drive evidence pending",
    "teams": [
     "IND",
+    "PHI"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-hou-wk15",
+   "lesson_id": "CM-HOU-wk15",
+   "lesson_key": "intake:cov-map-hou-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the HOU defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "42af5e067b5384812fda1dc6faac1f2a6a3f1c5f535a07cff4ce3bcf51fa9a5e",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs JAX: Parker Washington got open but was not paid: 4.3 yards of separation on 8 targets, only 33 yards against a 77 average. wk15 vs JAX: Quinn Ewers completed 16 points fewer than the throws called for, holding the ball 2.33 seconds. wk14 vs WAS: Stefon Diggs got open but was not paid: 3.9 yards of separation on 5 targets, only 48 yards against a 52 average. wk14 vs WAS: +0.17 points a dropback for WAS when HOU blitzed (9 plays), -0.31 when they did not (16).",
+   "teams": [
+    "HOU"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-phi-wk15",
+   "lesson_id": "CM-PHI-wk15",
+   "lesson_key": "intake:cov-map-phi-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the PHI defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "fb56e987ec8ca5e04e37b95e4ab2c467817480fbd54848aa3992dbddc52f648d",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs SEA: Sam Darnold completed 8 points more than the throws called for, holding the ball 2.98 seconds. wk14 vs IND: Anthony Gould got open but was not paid: 5.1 yards of separation on 5 targets, only 24 yards against a 31 average. wk14 vs IND: IND went at Quinyon Mitchell: 2 of 5 for 54 yards, 1 TD. wk14 vs IND: +0.84 points a dropback for IND when PHI blitzed (12 plays), -0.08 when they did not (24).",
+   "teams": [
     "PHI"
    ],
    "validation_status": "unvalidated_recall_only"
@@ -1715,7 +1759,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "4281da87a0b010d90fb486c7081bddbfeec2f754bc46901efa94183449435b85",
+ "receipt_id": "eae5b34c23c1520f03b00042a8f7902f3c34eebfd6ccd0659fd076357a05f9b2",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "holiday_christmas",
@@ -1724,5 +1768,5 @@
   "HOU",
   "PHI"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }

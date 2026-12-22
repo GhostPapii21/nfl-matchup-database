@@ -4,40 +4,40 @@
 
 Market (schedule consensus, not a timestamped quote): KC +3, total 47.5.
 
-Generated 2026-12-22T11:35:24+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-22T12:10:49+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
-National Weather Service, retrieved 2026-12-22T11:35:20+00:00 UTC. At kickoff: 45 F, wind 5 mph WSW, 0% chance of precipitation, Sunny. During the game: low 40 F, wind up to 5 mph, precipitation chance up to 1%. Roof: outdoors. Flags: none.
+National Weather Service, retrieved 2026-12-22T12:10:48+00:00 UTC. At kickoff: 45 F, wind 5 mph WSW, 0% chance of precipitation, Sunny. During the game: low 40 F, wind up to 5 mph, precipitation chance up to 1%. Roof: outdoors. Flags: none.
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-22T07:07:22Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
+Retrieved 2026-12-22T12:04:45Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betrivers, consensus, draftkings, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | KC +3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-22T07:07:22+00:00 |
-| spread | consensus | KC +3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T07:07:22+00:00 |
-| spread | draftkings | KC +3 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| spread | betrivers | KC +3 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-22T07:07:22+00:00 |
-| spread | betmgm | KC +3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T07:07:22+00:00 |
-| spread | williamhill_us | KC +3 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| spread | bet365 | KC +3.5 | -131 | +111 | 54.5% | 45.5% | 4.1% | 2026-12-22T07:07:22+00:00 |
-| spread | open | KC -3 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| total | fanduel | Over 47.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-22T07:07:22+00:00 |
-| total | open | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| total | draftkings | Over 47.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-22T07:07:22+00:00 |
-| total | bet365 | Over 47.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| total | williamhill_us | Over 47.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-22T07:07:22+00:00 |
-| total | consensus | Over 48 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T07:07:22+00:00 |
-| total | betmgm | Over 48 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T07:07:22+00:00 |
-| moneyline | fanduel | KC | +144 | -172 | 39.3% | 60.7% | 4.2% | 2026-12-22T07:07:22+00:00 |
-| moneyline | consensus | KC | +144 | -172 | 39.3% | 60.7% | 4.2% | 2026-12-22T07:07:22+00:00 |
-| moneyline | draftkings | KC | +149 | -177 | 38.6% | 61.4% | 4.1% | 2026-12-22T07:07:22+00:00 |
-| moneyline | betrivers | KC | +133 | -162 | 41.0% | 59.0% | 4.8% | 2026-12-22T07:07:22+00:00 |
-| moneyline | betmgm | KC | +140 | -165 | 40.1% | 59.9% | 3.9% | 2026-12-22T07:07:22+00:00 |
-| moneyline | bet365 | KC | +146 | -172 | 39.1% | 60.9% | 3.9% | 2026-12-22T07:07:22+00:00 |
-| moneyline | williamhill_us | KC | +145 | -173 | 39.2% | 60.8% | 4.2% | 2026-12-22T07:07:22+00:00 |
+| spread | fanduel | KC +3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-22T12:04:45+00:00 |
+| spread | consensus | KC +3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T12:04:45+00:00 |
+| spread | draftkings | KC +3 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| spread | betrivers | KC +3 | -113 | -108 | 50.5% | 49.5% | 5.0% | 2026-12-22T12:04:45+00:00 |
+| spread | betmgm | KC +3 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T12:04:45+00:00 |
+| spread | williamhill_us | KC +3 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| spread | bet365 | KC +3.5 | -131 | +111 | 54.5% | 45.5% | 4.1% | 2026-12-22T12:04:45+00:00 |
+| spread | open | KC -3 | +100 | -120 | 47.8% | 52.2% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| total | fanduel | Over 47.5 | -113 | -113 | 50.0% | 50.0% | 6.1% | 2026-12-22T12:04:45+00:00 |
+| total | open | Over 46.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| total | draftkings | Over 47.5 | -112 | -107 | 50.5% | 49.5% | 4.5% | 2026-12-22T12:04:45+00:00 |
+| total | bet365 | Over 47.5 | -111 | -109 | 50.2% | 49.8% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| total | williamhill_us | Over 47.5 | -114 | -106 | 50.9% | 49.1% | 4.7% | 2026-12-22T12:04:45+00:00 |
+| total | consensus | Over 48 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T12:04:45+00:00 |
+| total | betmgm | Over 48 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-22T12:04:45+00:00 |
+| moneyline | fanduel | KC | +144 | -172 | 39.3% | 60.7% | 4.2% | 2026-12-22T12:04:45+00:00 |
+| moneyline | consensus | KC | +144 | -172 | 39.3% | 60.7% | 4.2% | 2026-12-22T12:04:45+00:00 |
+| moneyline | draftkings | KC | +149 | -178 | 38.6% | 61.5% | 4.2% | 2026-12-22T12:04:45+00:00 |
+| moneyline | betrivers | KC | +133 | -162 | 41.0% | 59.0% | 4.8% | 2026-12-22T12:04:45+00:00 |
+| moneyline | betmgm | KC | +140 | -165 | 40.1% | 59.9% | 3.9% | 2026-12-22T12:04:45+00:00 |
+| moneyline | bet365 | KC | +146 | -172 | 39.1% | 60.9% | 3.9% | 2026-12-22T12:04:45+00:00 |
+| moneyline | williamhill_us | KC | +145 | -173 | 39.2% | 60.8% | 4.2% | 2026-12-22T12:04:45+00:00 |
 
 Player props: OK.
 
@@ -605,15 +605,15 @@ Left for another team: Jacob De Jesus (WR) to SEA.
 | Secret | Provider | Status | Used for |
 |---|---|---|---|
 | ODDS_API_KEY | The Odds API | KEY_PRESENT | Pinnacle / DraftKings / FanDuel prices, props and line movement in every packet |
-| NFL_BDL_API_KEY | BallDontLie NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | second-source check of the slate (schedule and teams) |
-| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_REQUEST_FAILED: HTTPError | access check only; not used in the packet |
+| NFL_BDL_API_KEY | BallDontLie NFL | KEY_NOT_CONFIGURED_IN_THIS_RUN | second-source check of the slate (schedule and teams) |
+| NFL_API_SPORTS_KEY | API-Sports NFL | KEY_PRESENT_PROVIDER_ERROR: {'plan': 'Free plans do not have access to this season, try from 2022 to 2024.'} | access check only; not used in the packet |
 
 Scheduled runs only see GitHub repository secrets. A key connected inside a chat tool is not visible here.
 
 <!-- coverage map -->
 ## Coverage map
 
-Data through week 15, pulled 2026-12-22T11:35+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-22T12:10+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ### Kansas City Chiefs defense vs San Francisco 49ers offense
 
@@ -715,13 +715,13 @@ Allowed per game: WR 148.9 yards (17), 12.1 catches (22); TE 58.7 yards (22), 6.
 
 | Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
 |---|---|---|---|---|---|---|---|
-| Josh Downs (WR) | X | +2% | short left | 26% | 36.2 | 5.2 | 60% |
+| Josh Downs (WR) | X | +2% | short left | 26% | 36.2 | 5.2 | 49% |
 | Xavier Worthy (WR) | Z | +0% | short left | 14% | 20.6 | 3.0 | 52% |
-| Rashee Rice (WR) | SLOT | -0% | short left | 17% | 31.2 | 5.2 | 65% |
-| Travis Kelce (TE) | TE1 | +3% | short left | 13% | 64.2 | 7.8 | 87% |
-| Noah Gray (TE) | TE2 | +4% | short left | 22% | 21.8 | 3.2 | 48% |
-| Kenneth Walker III (RB) | RB1 | +1% | short left | 23% | 23.4 | 3.8 | 81% |
-| Emmett Johnson (RB) | RB2 | -1% | short left | 15% | 18.8 | 2.4 | 19% |
+| Rashee Rice (WR) | SLOT | -0% | short left | 17% | 31.2 | 5.2 | 77% |
+| Travis Kelce (TE) | TE1 | +3% | short left | 13% | 64.2 | 7.8 | 84% |
+| Noah Gray (TE) | TE2 | +4% | short left | 22% | 21.8 | 3.2 | 54% |
+| Kenneth Walker III (RB) | RB1 | +1% | short left | 23% | 23.4 | 3.8 | 80% |
+| Emmett Johnson (RB) | RB2 | -1% | short left | 15% | 18.8 | 2.4 | 20% |
 
 The numbers pick: breakout Noah Gray; edge Travis Kelce.
 Personnel: 11 54%, 12 35%, 13 10%.
@@ -766,20 +766,20 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-22T11:33:45+00:00 | 87a5102b215b |
-| pbp | OK | 2026-12-22T11:33:46+00:00 | 9e94ac4371be |
-| rosters | OK | 2026-12-22T11:33:47+00:00 | 6c9fcdeff949 |
-| injuries | OK | 2026-12-22T11:33:47+00:00 | 0bd033933ffd |
-| depth_charts | OK | 2026-12-22T11:33:47+00:00 | 6f4629ed77b0 |
-| snap_counts | OK | 2026-12-22T11:33:48+00:00 | dceb0cb67dea |
-| ftn | OK | 2026-12-22T11:33:49+00:00 | 0320f6383273 |
-| pfr_def | OK | 2026-12-22T11:33:49+00:00 | d2e46b74e7a0 |
-| pfr_rec | OK | 2026-12-22T11:33:50+00:00 | 398e8572a3bd |
-| pfr_rush | OK | 2026-12-22T11:33:50+00:00 | 6aab5cc3dbe0 |
-| ngs_receiving | OK | 2026-12-22T11:33:50+00:00 | 8c2317a8d8b7 |
-| ngs_rushing | OK | 2026-12-22T11:33:51+00:00 | 084f2cd23641 |
-| ngs_passing | OK | 2026-12-22T11:33:51+00:00 | 4c70969a2c90 |
-| espn_injuries | OK | 2026-12-22T11:33:53+00:00 |  |
+| games | OK | 2026-12-22T12:10:16+00:00 | 2c4135032910 |
+| pbp | OK | 2026-12-22T12:10:16+00:00 | 9e94ac4371be |
+| rosters | OK | 2026-12-22T12:10:16+00:00 | 6c9fcdeff949 |
+| injuries | OK | 2026-12-22T12:10:16+00:00 | 0bd033933ffd |
+| depth_charts | OK | 2026-12-22T12:10:17+00:00 | 6f4629ed77b0 |
+| snap_counts | OK | 2026-12-22T12:10:17+00:00 | 5f8ae7e45f10 |
+| ftn | OK | 2026-12-22T12:10:17+00:00 | 0320f6383273 |
+| pfr_def | OK | 2026-12-22T12:10:17+00:00 | d2e46b74e7a0 |
+| pfr_rec | OK | 2026-12-22T12:10:17+00:00 | 398e8572a3bd |
+| pfr_rush | OK | 2026-12-22T12:10:18+00:00 | 6aab5cc3dbe0 |
+| ngs_receiving | OK | 2026-12-22T12:10:18+00:00 | 8c2317a8d8b7 |
+| ngs_rushing | OK | 2026-12-22T12:10:18+00:00 | 084f2cd23641 |
+| ngs_passing | OK | 2026-12-22T12:10:18+00:00 | 4c70969a2c90 |
+| espn_injuries | OK | 2026-12-22T12:10:19+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T03:32:29+00:00",
+ "generated_utc": "2026-12-22T12:15:10+00:00",
  "as_of_utc": "2026-12-25T21:30:00+00:00",
  "game": {
   "game_id": "2026_16_BUF_DEN",
@@ -19,11 +19,11 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T0254Z.csv",
-  "pulled_utc": "2026-12-22T02:54:04+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1125Z.csv",
+  "pulled_utc": "2026-12-22T11:25:28+00:00",
   "home_spread": 3.0,
   "away_spread": -3.0,
-  "total": 52.5,
+  "total": 51.5,
   "caveat": "nflverse reported closing line; sportsbook and quote time not verified. Not a sharp (Pinnacle/Circa) close. Codex owns live book prices; use theirs for any price."
  },
  "teams": {
@@ -70,8 +70,8 @@
       },
       "total_vs_close_pg": 9.7,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 9.25,
-       "def_pts_vs_opp_scored_pg": -3.29,
+       "off_pts_vs_opp_allowed_pg": 8.17,
+       "def_pts_vs_opp_scored_pg": 3.61,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -119,8 +119,8 @@
       },
       "total_vs_close_pg": 5.1,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 4.22,
-       "def_pts_vs_opp_scored_pg": -3.95,
+       "off_pts_vs_opp_allowed_pg": 3.74,
+       "def_pts_vs_opp_scored_pg": 1.03,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -172,8 +172,8 @@
       },
       "total_vs_close_pg": 2.79,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 2.3,
-       "def_pts_vs_opp_scored_pg": -1.54,
+       "off_pts_vs_opp_allowed_pg": 1.96,
+       "def_pts_vs_opp_scored_pg": 2.01,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -219,8 +219,8 @@
       },
       "total_vs_close_pg": 5.83,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 3.04,
-       "def_pts_vs_opp_scored_pg": -1.98,
+       "off_pts_vs_opp_allowed_pg": 5.46,
+       "def_pts_vs_opp_scored_pg": -2.14,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -266,8 +266,8 @@
       },
       "total_vs_close_pg": 0.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 1.75,
-       "def_pts_vs_opp_scored_pg": -1.22,
+       "off_pts_vs_opp_allowed_pg": -0.67,
+       "def_pts_vs_opp_scored_pg": 5.13,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -309,8 +309,8 @@
       },
       "total_vs_close_pg": 8.75,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 4.12,
-       "def_pts_vs_opp_scored_pg": -4.43,
+       "off_pts_vs_opp_allowed_pg": 7.76,
+       "def_pts_vs_opp_scored_pg": -4.67,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -354,8 +354,8 @@
       },
       "total_vs_close_pg": 2.67,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 4.29,
-       "def_pts_vs_opp_scored_pg": -3.63,
+       "off_pts_vs_opp_allowed_pg": 1.06,
+       "def_pts_vs_opp_scored_pg": 4.83,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -404,8 +404,8 @@
       },
       "total_vs_close_pg": 5.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 4.44,
-       "def_pts_vs_opp_scored_pg": -2.02,
+       "off_pts_vs_opp_allowed_pg": 4.0,
+       "def_pts_vs_opp_scored_pg": 2.51,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -581,9 +581,16 @@
       ],
       "total": [
        {
-        "total": 45.5,
+        "total": 44.5,
         "over": 7,
         "under": 3,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 47.5,
+        "over": 4,
+        "under": 6,
         "push": 0,
         "n": 10
        },
@@ -595,14 +602,14 @@
         "n": 10
        },
        {
-        "total": 49.5,
-        "over": 4,
-        "under": 6,
+        "total": 51.5,
+        "over": 3,
+        "under": 7,
         "push": 0,
         "n": 10
        },
        {
-        "total": 52.5,
+        "total": 54.5,
         "over": 2,
         "under": 8,
         "push": 0,
@@ -616,14 +623,7 @@
         "n": 10
        },
        {
-        "total": 56.5,
-        "over": 2,
-        "under": 8,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "total": 59.5,
+        "total": 58.5,
         "over": 2,
         "under": 8,
         "push": 0,
@@ -757,9 +757,16 @@
       ],
       "total": [
        {
-        "total": 45.5,
+        "total": 44.5,
         "over": 8,
         "under": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 47.5,
+        "over": 5,
+        "under": 9,
         "push": 0,
         "n": 14
        },
@@ -771,14 +778,14 @@
         "n": 14
        },
        {
-        "total": 49.5,
-        "over": 5,
-        "under": 9,
+        "total": 51.5,
+        "over": 4,
+        "under": 10,
         "push": 0,
         "n": 14
        },
        {
-        "total": 52.5,
+        "total": 54.5,
         "over": 3,
         "under": 11,
         "push": 0,
@@ -792,14 +799,7 @@
         "n": 14
        },
        {
-        "total": 56.5,
-        "over": 2,
-        "under": 12,
-        "push": 0,
-        "n": 14
-       },
-       {
-        "total": 59.5,
+        "total": 58.5,
         "over": 2,
         "under": 12,
         "push": 0,
@@ -895,8 +895,8 @@
       "closing_total": 44.5,
       "ats": 1,
       "ou": 1,
-      "adj_off": -8.56,
-      "adj_def": -3.92,
+      "adj_off": -8.01,
+      "adj_def": 11.39,
       "known_at_utc": "2026-11-08T22:30:00+00:00"
      },
      {
@@ -913,8 +913,8 @@
       "closing_total": 41.5,
       "ats": 1,
       "ou": 1,
-      "adj_off": -4.09,
-      "adj_def": 0.33,
+      "adj_off": 10.46,
+      "adj_def": -0.62,
       "known_at_utc": "2026-11-23T01:55:00+00:00"
      },
      {
@@ -931,8 +931,8 @@
       "closing_total": 36.5,
       "ats": -1,
       "ou": -1,
-      "adj_off": 5.49,
-      "adj_def": -18.51,
+      "adj_off": -15.82,
+      "adj_def": 5.18,
       "known_at_utc": "2026-11-28T00:30:00+00:00"
      },
      {
@@ -985,8 +985,8 @@
       "closing_total": 44.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": 1.47,
-      "adj_def": -5.41,
+      "adj_off": 2.84,
+      "adj_def": 6.34,
       "known_at_utc": "2026-12-21T01:55:00+00:00"
      }
     ]
@@ -1109,7 +1109,7 @@
        ],
        "total": [
         {
-         "total": 26.5,
+         "total": 26.0,
          "over": 3,
          "under": 2,
          "push": 0,
@@ -1239,7 +1239,7 @@
        ],
        "total": [
         {
-         "total": 26.5,
+         "total": 26.0,
          "over": 4,
          "under": 6,
          "push": 0,
@@ -1373,7 +1373,7 @@
        ],
        "total": [
         {
-         "total": 26.5,
+         "total": 26.0,
          "over": 4,
          "under": 10,
          "push": 0,
@@ -1630,7 +1630,7 @@
       1.5
      ],
      "total": [
-      26.5
+      26.0
      ]
     }
    },
@@ -1649,15 +1649,15 @@
       "trailing_1to8": {
        "early_down_plays": 170,
        "early_down_pass_rate": 0.624,
-       "league_early_down_pass_rate": 0.535,
-       "pass_rate_vs_league": 0.089,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": 0.09,
        "fourth_short_decisions": 13,
        "fourth_go_rate": 0.231
       },
       "tied": {
        "early_down_plays": 135,
        "early_down_pass_rate": 0.519,
-       "league_early_down_pass_rate": 0.493,
+       "league_early_down_pass_rate": 0.492,
        "pass_rate_vs_league": 0.026,
        "fourth_short_decisions": 11,
        "fourth_go_rate": 0.182
@@ -1666,7 +1666,7 @@
        "early_down_plays": 116,
        "early_down_pass_rate": 0.448,
        "league_early_down_pass_rate": 0.475,
-       "pass_rate_vs_league": -0.027,
+       "pass_rate_vs_league": -0.026,
        "fourth_short_decisions": 6,
        "fourth_go_rate": 0.333
       },
@@ -1699,16 +1699,16 @@
       "trailing_1to8": {
        "early_down_plays": 56,
        "early_down_pass_rate": 0.732,
-       "league_early_down_pass_rate": 0.535,
-       "pass_rate_vs_league": 0.197,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": 0.198,
        "fourth_short_decisions": 4,
        "fourth_go_rate": 0.25
       },
       "tied": {
        "early_down_plays": 51,
        "early_down_pass_rate": 0.49,
-       "league_early_down_pass_rate": 0.493,
-       "pass_rate_vs_league": -0.003,
+       "league_early_down_pass_rate": 0.492,
+       "pass_rate_vs_league": -0.002,
        "fourth_short_decisions": 4,
        "fourth_go_rate": 0.5
       },
@@ -2866,7 +2866,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261221T2016Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3052,7 +3052,7 @@
       {
        "zone": "L_BLOS",
        "league_share": 0.079,
-       "league_epa_per_att": -0.168,
+       "league_epa_per_att": -0.169,
        "att": 38,
        "share": 0.08,
        "epa_per_att": -0.098,
@@ -3062,7 +3062,7 @@
       {
        "zone": "L_DEEP",
        "league_share": 0.045,
-       "league_epa_per_att": 0.364,
+       "league_epa_per_att": 0.362,
        "att": 25,
        "share": 0.052,
        "epa_per_att": 0.276,
@@ -3071,8 +3071,8 @@
       },
       {
        "zone": "L_INT",
-       "league_share": 0.075,
-       "league_epa_per_att": 0.289,
+       "league_share": 0.074,
+       "league_epa_per_att": 0.298,
        "att": 36,
        "share": 0.075,
        "epa_per_att": 0.31,
@@ -3092,7 +3092,7 @@
       {
        "zone": "M_BLOS",
        "league_share": 0.018,
-       "league_epa_per_att": -0.462,
+       "league_epa_per_att": -0.459,
        "att": 11,
        "share": 0.023,
        "epa_per_att": -0.137,
@@ -3112,7 +3112,7 @@
       {
        "zone": "M_INT",
        "league_share": 0.063,
-       "league_epa_per_att": 0.557,
+       "league_epa_per_att": 0.555,
        "att": 30,
        "share": 0.063,
        "epa_per_att": 0.377,
@@ -3132,7 +3132,7 @@
       {
        "zone": "R_BLOS",
        "league_share": 0.086,
-       "league_epa_per_att": -0.169,
+       "league_epa_per_att": -0.171,
        "att": 49,
        "share": 0.103,
        "epa_per_att": -0.368,
@@ -3152,7 +3152,7 @@
       {
        "zone": "R_INT",
        "league_share": 0.077,
-       "league_epa_per_att": 0.28,
+       "league_epa_per_att": 0.279,
        "att": 52,
        "share": 0.109,
        "epa_per_att": 0.364,
@@ -3162,7 +3162,7 @@
       {
        "zone": "R_SHORT",
        "league_share": 0.2,
-       "league_epa_per_att": 0.102,
+       "league_epa_per_att": 0.101,
        "att": 97,
        "share": 0.203,
        "epa_per_att": 0.22,
@@ -3226,9 +3226,10 @@
      "opponent_share_allowed": 0.224,
      "opponent_tercile": "mid",
      "offense_share_all_games": 0.182,
-     "offense_share_vs_same_tercile": 0.122,
-     "games_vs_same_tercile": 3,
+     "offense_share_vs_same_tercile": 0.131,
+     "games_vs_same_tercile": 4,
      "comparable_defenses": [
+      "ARI",
       "DAL",
       "DET",
       "IND",
@@ -3236,7 +3237,6 @@
       "LAC",
       "MIA",
       "MIN",
-      "NE",
       "NO"
      ]
     }
@@ -3285,8 +3285,8 @@
       },
       "total_vs_close_pg": 0.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 2.29,
-       "def_pts_vs_opp_scored_pg": -0.07,
+       "off_pts_vs_opp_allowed_pg": 1.74,
+       "def_pts_vs_opp_scored_pg": 2.36,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3334,8 +3334,8 @@
       },
       "total_vs_close_pg": -0.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 6.6,
-       "def_pts_vs_opp_scored_pg": 0.01,
+       "off_pts_vs_opp_allowed_pg": 6.77,
+       "def_pts_vs_opp_scored_pg": 1.82,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3387,8 +3387,8 @@
       },
       "total_vs_close_pg": 2.14,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 6.0,
-       "def_pts_vs_opp_scored_pg": 0.86,
+       "off_pts_vs_opp_allowed_pg": 4.37,
+       "def_pts_vs_opp_scored_pg": 2.96,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3435,8 +3435,8 @@
       },
       "total_vs_close_pg": -3.5,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 1.03,
-       "def_pts_vs_opp_scored_pg": 1.6,
+       "off_pts_vs_opp_allowed_pg": -0.81,
+       "def_pts_vs_opp_scored_pg": 1.84,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3481,8 +3481,8 @@
       },
       "total_vs_close_pg": 7.79,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 10.98,
-       "def_pts_vs_opp_scored_pg": 0.12,
+       "off_pts_vs_opp_allowed_pg": 9.56,
+       "def_pts_vs_opp_scored_pg": 4.09,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3524,8 +3524,8 @@
       },
       "total_vs_close_pg": -9.25,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 2.23,
-       "def_pts_vs_opp_scored_pg": -1.25,
+       "off_pts_vs_opp_allowed_pg": 3.38,
+       "def_pts_vs_opp_scored_pg": 2.07,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3569,8 +3569,8 @@
       },
       "total_vs_close_pg": 5.33,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 9.52,
-       "def_pts_vs_opp_scored_pg": 0.84,
+       "off_pts_vs_opp_allowed_pg": 9.03,
+       "def_pts_vs_opp_scored_pg": 1.64,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3621,8 +3621,8 @@
       },
       "total_vs_close_pg": 1.12,
       "opp_adjusted": {
-       "off_pts_vs_opp_allowed_pg": 5.3,
-       "def_pts_vs_opp_scored_pg": 0.01,
+       "off_pts_vs_opp_allowed_pg": 3.54,
+       "def_pts_vs_opp_scored_pg": 2.27,
        "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
       },
       "line_kind": "historical_closing_line",
@@ -3796,9 +3796,16 @@
       ],
       "total": [
        {
-        "total": 45.5,
+        "total": 44.5,
         "over": 6,
         "under": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 47.5,
+        "over": 5,
+        "under": 5,
         "push": 0,
         "n": 10
        },
@@ -3810,14 +3817,14 @@
         "n": 10
        },
        {
-        "total": 49.5,
-        "over": 5,
-        "under": 5,
+        "total": 51.5,
+        "over": 4,
+        "under": 6,
         "push": 0,
         "n": 10
        },
        {
-        "total": 52.5,
+        "total": 54.5,
         "over": 4,
         "under": 6,
         "push": 0,
@@ -3831,14 +3838,7 @@
         "n": 10
        },
        {
-        "total": 56.5,
-        "over": 4,
-        "under": 6,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "total": 59.5,
+        "total": 58.5,
         "over": 4,
         "under": 6,
         "push": 0,
@@ -3972,9 +3972,16 @@
       ],
       "total": [
        {
-        "total": 45.5,
+        "total": 44.5,
         "over": 9,
         "under": 5,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 47.5,
+        "over": 8,
+        "under": 6,
         "push": 0,
         "n": 14
        },
@@ -3986,14 +3993,14 @@
         "n": 14
        },
        {
-        "total": 49.5,
-        "over": 8,
-        "under": 6,
+        "total": 51.5,
+        "over": 7,
+        "under": 7,
         "push": 0,
         "n": 14
        },
        {
-        "total": 52.5,
+        "total": 54.5,
         "over": 7,
         "under": 7,
         "push": 0,
@@ -4007,14 +4014,7 @@
         "n": 14
        },
        {
-        "total": 56.5,
-        "over": 6,
-        "under": 8,
-        "push": 0,
-        "n": 14
-       },
-       {
-        "total": 59.5,
+        "total": 58.5,
         "over": 6,
         "under": 8,
         "push": 0,
@@ -4074,8 +4074,8 @@
       "closing_total": 54.5,
       "ats": 1,
       "ou": -1,
-      "adj_off": 16.09,
-      "adj_def": 12.39,
+      "adj_off": 20.49,
+      "adj_def": 18.29,
       "known_at_utc": "2026-11-01T22:30:00+00:00"
      },
      {
@@ -4128,8 +4128,8 @@
       "closing_total": 45.5,
       "ats": 1,
       "ou": -1,
-      "adj_off": -1.92,
-      "adj_def": -6.25,
+      "adj_off": -8.17,
+      "adj_def": 0.91,
       "known_at_utc": "2026-11-22T22:30:00+00:00"
      },
      {
@@ -4146,8 +4146,8 @@
       "closing_total": 46.5,
       "ats": 0,
       "ou": -1,
-      "adj_off": -11.35,
-      "adj_def": -16.43,
+      "adj_off": -4.89,
+      "adj_def": -16.2,
       "known_at_utc": "2026-11-27T05:50:00+00:00"
      },
      {
@@ -4164,8 +4164,8 @@
       "closing_total": 44.5,
       "ats": -1,
       "ou": 1,
-      "adj_off": 1.06,
-      "adj_def": 2.77,
+      "adj_off": -0.44,
+      "adj_def": 9.77,
       "known_at_utc": "2026-12-07T01:55:00+00:00"
      },
      {
@@ -4182,8 +4182,8 @@
       "closing_total": 51.5,
       "ats": 1,
       "ou": 1,
-      "adj_off": 17.59,
-      "adj_def": 14.25,
+      "adj_off": 16.12,
+      "adj_def": 12.05,
       "known_at_utc": "2026-12-14T05:50:00+00:00"
      },
      {
@@ -4324,10 +4324,10 @@
        ],
        "total": [
         {
-         "total": 26.5,
+         "total": 26.0,
          "over": 2,
-         "under": 3,
-         "push": 0,
+         "under": 2,
+         "push": 1,
          "n": 5
         }
        ]
@@ -4454,10 +4454,10 @@
        ],
        "total": [
         {
-         "total": 26.5,
+         "total": 26.0,
          "over": 2,
-         "under": 8,
-         "push": 0,
+         "under": 6,
+         "push": 2,
          "n": 10
         }
        ]
@@ -4588,10 +4588,10 @@
        ],
        "total": [
         {
-         "total": 26.5,
+         "total": 26.0,
          "over": 5,
-         "under": 9,
-         "push": 0,
+         "under": 7,
+         "push": 2,
          "n": 14
         }
        ]
@@ -4845,7 +4845,7 @@
       -1.5
      ],
      "total": [
-      26.5
+      26.0
      ]
     }
    },
@@ -4864,16 +4864,16 @@
       "trailing_1to8": {
        "early_down_plays": 191,
        "early_down_pass_rate": 0.545,
-       "league_early_down_pass_rate": 0.535,
-       "pass_rate_vs_league": 0.01,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": 0.011,
        "fourth_short_decisions": 7,
        "fourth_go_rate": 0.714
       },
       "tied": {
        "early_down_plays": 126,
        "early_down_pass_rate": 0.373,
-       "league_early_down_pass_rate": 0.493,
-       "pass_rate_vs_league": -0.12,
+       "league_early_down_pass_rate": 0.492,
+       "pass_rate_vs_league": -0.119,
        "fourth_short_decisions": 10,
        "fourth_go_rate": 0.6
       },
@@ -4914,15 +4914,15 @@
       "trailing_1to8": {
        "early_down_plays": 83,
        "early_down_pass_rate": 0.542,
-       "league_early_down_pass_rate": 0.535,
-       "pass_rate_vs_league": 0.007,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": 0.008,
        "fourth_short_decisions": 3,
        "fourth_go_rate": 1.0
       },
       "tied": {
        "early_down_plays": 30,
        "early_down_pass_rate": 0.267,
-       "league_early_down_pass_rate": 0.493,
+       "league_early_down_pass_rate": 0.492,
        "pass_rate_vs_league": -0.226,
        "fourth_short_decisions": 3,
        "fourth_go_rate": 0.667
@@ -6054,7 +6054,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261221T2016Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T0710Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6240,7 +6240,7 @@
       {
        "zone": "L_BLOS",
        "league_share": 0.079,
-       "league_epa_per_att": -0.168,
+       "league_epa_per_att": -0.169,
        "att": 33,
        "share": 0.066,
        "epa_per_att": -0.104,
@@ -6250,7 +6250,7 @@
       {
        "zone": "L_DEEP",
        "league_share": 0.045,
-       "league_epa_per_att": 0.364,
+       "league_epa_per_att": 0.362,
        "att": 21,
        "share": 0.042,
        "epa_per_att": 0.044,
@@ -6259,8 +6259,8 @@
       },
       {
        "zone": "L_INT",
-       "league_share": 0.075,
-       "league_epa_per_att": 0.289,
+       "league_share": 0.074,
+       "league_epa_per_att": 0.298,
        "att": 51,
        "share": 0.102,
        "epa_per_att": 0.221,
@@ -6280,7 +6280,7 @@
       {
        "zone": "M_BLOS",
        "league_share": 0.018,
-       "league_epa_per_att": -0.462,
+       "league_epa_per_att": -0.459,
        "att": 7,
        "share": 0.014,
        "epa_per_att": 0.105,
@@ -6300,7 +6300,7 @@
       {
        "zone": "M_INT",
        "league_share": 0.063,
-       "league_epa_per_att": 0.557,
+       "league_epa_per_att": 0.555,
        "att": 41,
        "share": 0.082,
        "epa_per_att": 0.289,
@@ -6320,7 +6320,7 @@
       {
        "zone": "R_BLOS",
        "league_share": 0.086,
-       "league_epa_per_att": -0.169,
+       "league_epa_per_att": -0.171,
        "att": 43,
        "share": 0.086,
        "epa_per_att": -0.224,
@@ -6340,7 +6340,7 @@
       {
        "zone": "R_INT",
        "league_share": 0.077,
-       "league_epa_per_att": 0.28,
+       "league_epa_per_att": 0.279,
        "att": 50,
        "share": 0.1,
        "epa_per_att": 0.486,
@@ -6350,7 +6350,7 @@
       {
        "zone": "R_SHORT",
        "league_share": 0.2,
-       "league_epa_per_att": 0.102,
+       "league_epa_per_att": 0.101,
        "att": 93,
        "share": 0.187,
        "epa_per_att": 0.18,
@@ -6362,7 +6362,7 @@
       {
        "zone": "R_INT",
        "att": 50,
-       "epa_over_league": 0.206
+       "epa_over_league": 0.207
       }
      ],
      "zone_definition": "lane (L/M/R from pass_location) x depth (BLOS <0, SHORT 0-9, INT 10-19, DEEP 20+ air yards)",
@@ -6414,13 +6414,13 @@
      "opponent_share_allowed": 0.268,
      "opponent_tercile": "high",
      "offense_share_all_games": 0.254,
-     "offense_share_vs_same_tercile": 0.254,
-     "games_vs_same_tercile": 3,
+     "offense_share_vs_same_tercile": 0.248,
+     "games_vs_same_tercile": 5,
      "comparable_defenses": [
-      "ARI",
       "CIN",
       "KC",
       "LV",
+      "NE",
       "NYG",
       "NYJ",
       "SEA",
@@ -6442,10 +6442,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T0254Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261222T1125Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T02:54:04+00:00",
-    "sha256": "d17b646baf09b60b113f1afd228a14c900396cf1ef97533fdd9b0de01861a844",
+    "pulled_utc": "2026-12-22T11:25:28+00:00",
+    "sha256": "491eb41e6deb688390b3fff7cb3af7226d79e4f7c4465eced1f4694b82554b22",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6522,8 +6522,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "39dbfab2acf23a2a54a0211f34ac2fa033a47c56e023a9d66255cf3adaef3daa",
-  "as_of": "2026-12-22T03:32:22Z",
+  "receipt_id": "eefc7deb2981ddc7e490080e32f15294bdf457796a29f8927462b0c15e4584fd",
+  "as_of": "2026-12-22T12:15:04Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"
@@ -6531,6 +6531,18 @@
   "blockers": [],
   "native_lessons": 80,
   "external_lessons": [
+   {
+    "lesson_key": "intake:cov-map-buf-wk15",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Coverage map of the BUF defense, weeks 13, 14, 15: leaked more than once intermediate right (2 of 3)."
+   },
+   {
+    "lesson_key": "intake:cov-map-den-wk15",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Coverage map of the DEN defense, weeks 13, 14, 15: no zone leaked more than once."
+   },
    {
     "lesson_key": "intake:w14-postgame-buf-gb",
     "mandatory": false,

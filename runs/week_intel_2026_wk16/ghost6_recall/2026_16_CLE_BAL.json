@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 11,
+   "count": 13,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -41,7 +41,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -75,6 +75,50 @@
    "supporting_evidence": "BAL TEs 91 yards, Andrews 19, Hibner 47, Cuevas 25 at 4:31 Q4",
    "teams": [
     "BAL"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-bal-wk15",
+   "lesson_id": "CM-BAL-wk15",
+   "lesson_key": "intake:cov-map-bal-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the BAL defense, weeks 12, 14, 15: leaked more than once short middle (2 of 3), short right (2 of 3).",
+   "numeric_weight": 0,
+   "rid": "3f44e8e0d91cc6f4463f7a93861bb38ea1eec91f20a5541597d823fdeebd5000",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs PIT: Jaylen Warren ran for 19 yards, 20 fewer than the blocking and defenders allowed for. 15% of the runs faced eight or more in the box. wk14 vs TB: Emeka Egbuka got open but was not paid: 3.7 yards of separation on 6 targets, only 39 yards against a 45 average. wk14 vs TB: 47 air yards of catchable balls to Tez Johnson hit the ground, with 1 drop. wk14 vs TB: TB went at T.J. Tampa: 8 of 9 for 54 yards, 2 TD.",
+   "teams": [
+    "BAL"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-cle-wk15",
+   "lesson_id": "CM-CLE-wk15",
+   "lesson_key": "intake:cov-map-cle-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the CLE defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "e55cc066f5676362969f8483a3bf7337dd5743da078f7c8d46f70cb3beb7a078",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs NYG: Cam Skattebo ran for 117 yards, 48 more than the blocking and defenders allowed for. 39% of the runs faced eight or more in the box. wk14 vs ATL: ATL went at Myles Harden: 5 of 7 for 69 yards. wk13 vs CIN: 98 air yards of catchable balls to Ja'Marr Chase hit the ground, with 1 drop. wk13 vs CIN: CIN went at Tyson Campbell: 5 of 10 for 75 yards.",
+   "teams": [
+    "CLE"
    ],
    "validation_status": "unvalidated_recall_only"
   },
@@ -1545,7 +1589,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "538e6995791173ac55df806c3dd6c21ebd8bbf13d0bf23f0c2869ec69c5dd10b",
+ "receipt_id": "f3f44d3c9e64e982ea0bad08b1e8d4f3c3ed9add91b67d646512aec2f8b62c78",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1554,5 +1598,5 @@
   "CLE",
   "BAL"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }

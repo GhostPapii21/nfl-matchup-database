@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 11,
+   "count": 13,
    "mandatory": false,
    "mandatory_included": [
     "team:NO:defense:receiving_redistribution"
@@ -33,8 +33,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -43,7 +43,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -75,6 +75,50 @@
    "source_ref": "PR #290 research/week14-intraday-learning-20261213:research/learning_memory/week14_intraday_candidates_20261213.json",
    "source_type": null,
    "supporting_evidence": "NO Etienne 22 and Estime 8 rushing at 4:15 Q4; Hubbard 193 combined; earlier rematch research anticipated NO RB suppression",
+   "teams": [
+    "NO"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-ari-wk15",
+   "lesson_id": "CM-ARI-wk15",
+   "lesson_key": "intake:cov-map-ari-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the ARI defense, weeks 12, 13, 15: leaked more than once short left (2 of 3).",
+   "numeric_weight": 0,
+   "rid": "15953bc3b01a4f6168390f5b194e66eb3d23130fbdd46938fcb882d3eb5bcad9",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs NYJ: Geno Smith completed 12 points more than the throws called for, holding the ball 3.08 seconds. wk13 vs PHI: Saquon Barkley ran for 100 yards, 47 more than the blocking and defenders allowed for. 15% of the runs faced eight or more in the box. wk13 vs PHI: PHI gained 7.3 yards a carry against six or fewer in the box (11 runs) and 4.0 against more (12). wk12 vs WAS: Chig Okonkwo got open but was not paid: 4.5 yards of separation on 7 targets, only 28 yards against a 45 average.",
+   "teams": [
+    "ARI"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-no-wk15",
+   "lesson_id": "CM-NO-wk15",
+   "lesson_key": "intake:cov-map-no-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the NO defense, weeks 13, 14, 15: leaked more than once short left (2 of 3).",
+   "numeric_weight": 0,
+   "rid": "4429fc1c9011dea4cfcd81f12c017dba83b4a9e10f5236dce925124749c4e227",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk14 vs CAR: CAR went at Kaden Elliss: 5 of 5 for 55 yards, 1 TD. wk14 vs CAR: +0.90 points a dropback for CAR when NO blitzed (8 plays), +0.27 when they did not (24). wk14 vs CAR: +0.11 points a dropback for CAR with CAR motion before the snap (15 plays), +0.72 without it (17). wk14 vs CAR: Bryce Young completed 11 points more than the throws called for, holding the ball 2.54 seconds.",
    "teams": [
     "NO"
    ],
@@ -1636,7 +1680,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "c5120fd911965fe69eaca3f8e53065d18c29fc7f0e059531aa1248094bb7e791",
+ "receipt_id": "c120483e44ba46d1ca03511df91ddd9bd4ce4d2d70fdc29b0e8a9d97f608bc25",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1645,5 +1689,5 @@
   "ARI",
   "NO"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }

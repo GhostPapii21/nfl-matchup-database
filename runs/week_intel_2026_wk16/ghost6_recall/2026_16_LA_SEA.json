@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22T03:32:22Z",
+ "as_of": "2026-12-22T12:15:04Z",
  "blockers": [],
  "checks": [
   {
@@ -9,7 +9,7 @@
    "status": "ok"
   },
   {
-   "count": 20,
+   "count": 22,
    "mandatory": false,
    "mandatory_included": [],
    "source": "external_lessons",
@@ -30,8 +30,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "e6d3288a33b09d50edfbeddfd37c9e3e3d199633",
-    "committed_at": "2026-12-20T20:22:59Z",
+    "commit": "419605be126169e63e2b9d51e6d85dd0ccefa1fd",
+    "committed_at": "2026-12-21T02:48:14Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -40,7 +40,7 @@
    "status": "stale"
   },
   {
-   "games_last_week": 15,
+   "games_last_week": 16,
    "graded_games_last_week": 0,
    "last_completed_week": 15,
    "latest_graded_week": 13,
@@ -55,6 +55,50 @@
  ],
  "entrypoint": "analytics.week_intel.build",
  "external_lessons": [
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-la-wk15",
+   "lesson_id": "CM-LA-wk15",
+   "lesson_key": "intake:cov-map-la-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the LA defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "0e91458d1933cde71ec9e5c40919201214b68aed93d89c2fa8a3a222e47b50cd",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk15 vs DAL: Ryan Flournoy got open but was not paid: 4.0 yards of separation on 6 targets, only 32 yards against a 36 average. wk14 vs SF: SF went at Kamren Curl: 7 of 7 for 132 yards, 1 TD. wk14 vs SF: -0.01 points a dropback for SF when LA blitzed (12 plays), +0.38 when they did not (21). wk14 vs SF: Brock Purdy completed 9 points more than the throws called for, holding the ball 2.98 seconds.",
+   "teams": [
+    "LA"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
+  {
+   "activation_status": "quarantined",
+   "available_at": "2026-12-22T12:03:23Z",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "confidence": null,
+   "corrected_distinction": null,
+   "evidence_class": "descriptive_postgame_map",
+   "intake_id": "cov-map-sea-wk15",
+   "lesson_id": "CM-SEA-wk15",
+   "lesson_key": "intake:cov-map-sea-wk15",
+   "mandatory": false,
+   "mechanism": "Coverage map of the SEA defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "numeric_weight": 0,
+   "rid": "a6db570ace99c134a07698947cdbc3335207ad4337b3e2d75057a1bd5a133fce",
+   "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
+   "source_type": "reconciled_research_intake_v1",
+   "supporting_evidence": "wk14 vs NYG: NYG went at Josh Jobe: 6 of 10 for 72 yards. wk14 vs NYG: NYG went at Ernest Jones: 5 of 7 for 62 yards, 1 TD. wk14 vs NYG: -0.79 points a dropback for NYG when SEA blitzed (8 plays), -0.03 when they did not (30). wk14 vs NYG: -0.61 points a dropback for NYG with NYG motion before the snap (14 plays), +0.06 without it (24).",
+   "teams": [
+    "SEA"
+   ],
+   "validation_status": "unvalidated_recall_only"
+  },
   {
    "activation_status": "quarantined",
    "available_at": "2026-12-16T02:29:40Z",
@@ -1786,7 +1830,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "c9e7ea225a8261f89e8a2b259553e52986cc6a4e823c85b93c81983eb615e831",
+ "receipt_id": "a6dde570a1c5656c098c3efced569873be20afdc42bc95a1782fb341e1657a9a",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "holiday_christmas",
@@ -1795,5 +1839,5 @@
   "LA",
   "SEA"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }
