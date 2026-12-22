@@ -5579,14 +5579,88 @@
   },
   "2026_15_NE_KC": {
    "espn_id": "401873139",
-   "espn_status": "STATUS_HALFTIME",
+   "espn_status": "STATUS_FINAL",
    "film": {
     "status": "NOT_STARTED"
    },
-   "history": [],
+   "final_detected_at": "2026-12-22T05:29:34Z",
+   "final_source": "espn_scoreboard",
+   "gamebook": {
+    "at": "2026-12-22T05:29:54Z",
+    "attempts": 1,
+    "status": "INGESTED"
+   },
+   "history": [
+    {
+     "at": "2026-12-22T05:29:34Z",
+     "from": "GAME_SCHEDULED",
+     "note": "ESPN Final",
+     "to": "GAME_FINAL_DETECTED"
+    },
+    {
+     "at": "2026-12-22T05:29:34Z",
+     "from": "GAME_FINAL_DETECTED",
+     "note": "",
+     "to": "OFFICIAL_RESULTS_INGESTED"
+    },
+    {
+     "at": "2026-12-22T05:29:35Z",
+     "from": "OFFICIAL_RESULTS_INGESTED",
+     "note": "",
+     "to": "PROJECTIONS_GRADED"
+    }
+   ],
    "kickoff": "2026-12-22T01:15Z",
-   "state": "GAME_SCHEDULED",
-   "steps": {}
+   "last_error": "BREAKDOWN_WRITTEN: IndexError: single positional indexer is out-of-bounds",
+   "next_retry_at": "2026-12-22T05:39:49Z",
+   "state": "PROJECTIONS_GRADED",
+   "steps": {
+    "BREAKDOWN_WRITTEN": {
+     "attempts": 1,
+     "last_at": "2026-12-22T05:29:49Z",
+     "ok": false,
+     "tail": [
+      "Traceback (most recent call last):",
+      "  File \"<frozen runpy>\", line 198, in _run_module_as_main",
+      "  File \"<frozen runpy>\", line 88, in _run_code",
+      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 311, in <module>",
+      "    raise SystemExit(main())",
+      "                     ^^^^^^",
+      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 295, in main",
+      "    b = breakdown(gid, pbp, lines, ftn)",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/home/runner/work/nfl-matchup-database/nfl-matchup-database/postgame_review/game_breakdown.py\", line 226, in breakdown",
+      "    last = g.dropna(subset=[\"total_home_score\"]).iloc[-1]",
+      "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 1342, in __getitem__",
+      "    return self._getitem_axis(maybe_callable, axis=axis)",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2432, in _getitem_axis",
+      "    self._validate_integer(key, axis)",
+      "  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/core/indexing.py\", line 2365, in _validate_integer",
+      "    raise IndexError(\"single positional indexer is out-of-bounds\")",
+      "IndexError: single positional indexer is out-of-bounds"
+     ]
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "attempts": 1,
+     "last_at": "2026-12-22T05:29:34Z",
+     "ok": true,
+     "tail": [
+      "pbp_log refresh ran earlier in this job"
+     ]
+    },
+    "PROJECTIONS_GRADED": {
+     "attempts": 1,
+     "last_at": "2026-12-22T05:29:35Z",
+     "ok": true,
+     "tail": [
+      "pre-game reads: {}",
+      "no learning-loop reads for these games; writing reviews without graded props (missing ['proj', 'provisional'])",
+      "2026_15_NE_KC: no eligible live reads"
+     ]
+    }
+   }
   },
   "2026_15_NO_TB": {
    "espn_id": "401873134",
@@ -7120,6 +7194,18 @@
     "2026_15_NYJ_ARI",
     "2026_15_SEA_PHI",
     "2026_15_SF_LAC"
+   ],
+   "week": 15
+  },
+  {
+   "at": "2026-12-22T05:29:34Z",
+   "espn": true,
+   "new_final": [
+    "2026_15_NE_KC"
+   ],
+   "owner": "github:50981162815:2576",
+   "todo": [
+    "2026_15_NE_KC"
    ],
    "week": 15
   }
