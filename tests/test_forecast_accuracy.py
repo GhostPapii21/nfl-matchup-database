@@ -63,8 +63,12 @@ def test_a_soft_defense_pulls_the_projection_toward_the_yards_it_has_allowed():
 
 def test_the_real_ledger_understands_every_studied_claim_and_does_not_promote_a_miss():
     claims = distinct_claims(current_lessons(load("research/learning_memory/ledger.json")))
-    assert len(claims) == 52
-    assert sum(1 for row in claims if row["understood"]) == 52
+    # Dec 23 2026: recall now reads one ledger (main + the data/learning-state lessons): 91 distinct claims.
+    assert len(claims) == 91
+    assert sum(1 for row in claims if row["understood"]) == 91
     repeatable = sorted(row["signal_id"] for row in claims if row["repeats"])
-    assert repeatable == ["inside_receiving_back_strength_persists", "short_gain_tackler_limits_explosives"]
+    # The 35 sign-flipped *_comes_back lessons are disabled and never count as repeating.
+    assert not any(sig.endswith("_comes_back") for sig in repeatable)
+    assert repeatable == ["inside_receiving_back_strength_persists", "inside_runner_strength_persists",
+                          "outside_receiving_back_strength_persists", "short_gain_tackler_limits_explosives"]
     assert all(row["use"] == "remember_the_level_do_not_add_an_edge" for row in claims if not row["repeats"])
