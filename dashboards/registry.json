@@ -68,8 +68,22 @@
  "certification": {
   "interaction": "TESTED: tests/test_dashboard_portability.py drives every control in Chromium at phone and desktop width",
   "source_provenance": "RECONSTRUCTION: written from the owner's screenshots in PR #373. No original V5 or V4 source file was found in any branch of this repository.",
-  "visual": "NOT_CERTIFIED: the references are partly covered phone screenshots; only the owner can approve the match",
-  "chatgpt_inline_rendering": "NOT_DEMONSTRATED"
+  "visual": "OWNER_APPROVED: Rico approved both rendered designs on 2026-12-23; approval is visual only, not data or projection certification.",
+  "chatgpt_inline_rendering": "NOT_DEMONSTRATED",
+  "owner_visual_approval": {
+   "date": "2026-12-23",
+   "owner": "Rico",
+   "boards": [
+    "GHOST6_TACTICAL_V5",
+    "GHOST6_RUSHING_V4"
+   ],
+   "renderer_sha256": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+   "comparison_git_blobs": {
+    "tactical_v5": "3cdf412be2a87bfe91c3614f4814ee117bc134b7",
+    "rushing_v4": "59fdf8adf57b230b249464babb8ee9db4381247a"
+   },
+   "scope": "Reviewed rendered designs as shown; no renderer changes authorized by this record."
+  }
  },
  "integrity": {
   "dashboards/rushing_v4/README.md": "d5c4235e67a4eba8a37afbeb7a8e7b3f59a5a29121791c030e3a117ab373fe99",
