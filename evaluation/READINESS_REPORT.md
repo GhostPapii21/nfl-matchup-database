@@ -1,10 +1,10 @@
 # Readiness report (report only)
 
-Evaluated 2026-12-22T19:06:16+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
+Evaluated 2026-12-23T18:45:18+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
 
 ## Evidence boundary (derived live)
 
-- Stamp: `2026-12-22T19:06:16+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
+- Stamp: `2026-12-23T18:45:18+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
 - Pristine holdout cited: **40** scored games, weeks **['10', '11', '12', '13', '14', '15']** (revalidated from current LOCK/SCORE artifacts).
 - Snapshot LOCKs on tree: **40** game ids, weeks **['10', '11', '12', '13', '14', '15']**.
 - Week 12 packets: **16**; with LOCK: **15**; scored: **15**; pre-kickoff without LOCK: **0**; post-kickoff without LOCK (not retroactive): **1**.
@@ -35,8 +35,8 @@ Evaluated 2026-12-22T19:06:16+00:00 UTC by `python -m evaluation.readiness`. pro
 
 ## Market readiness (Rico's rule: 30+ real-price graded spots on unseen games, >= +3 pts over break-even, CI > 0, >= 4 weeks)
 
-Unseen = week >= 10. Exact selected-lock exclusions: {'no_real_price': 20, 'no_elected_scored_priced_lock': 2292, 'push_or_unknown': 3825, 'packet_not_bound_to_elected_lock': 941, 'unverified_pregame_timing': 1283}.
-Loose price grading rows (research only, no gate credit): 4516. Exact evidence error: None.
+Unseen = week >= 10. Exact selected-lock exclusions: {'no_real_price': 20, 'no_elected_scored_priced_lock': 2316, 'push_or_unknown': 3813, 'packet_not_bound_to_elected_lock': 941, 'unverified_pregame_timing': 1271}.
+Loose price grading rows (research only, no gate credit): 4528. Exact evidence error: None.
 
 | Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 95% CI (pts) | Weeks | Live |
 | --- | --- | --- | --- | --- | --- | --- | --- |
