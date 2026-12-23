@@ -1,0 +1,16 @@
+{
+ "schema": "ghost6-board-spec/1", "board": "GHOST6_RUSHING_V4",
+ "hierarchy": ["header (brand, week)", "title", "team selector", "running back selector", "stat row (4)", "view tabs", "seven-lane field", "seven-lane dual heatmap", "comparable running backs", "opportunity & breakout", "workload thresholds (collapsed)", "Full Intelligence & Evidence (collapsed)"],
+ "initial_state": {"team": "away", "tab": "Combined", "player": "first running back"},
+ "interactions": [
+  {"control": "team selector", "selector": "[data-team]", "event": "click", "effect": "switches offense and resets the running back"},
+  {"control": "running back", "selector": "#rb-select", "event": "change", "effect": "redraws stats, lanes, heatmap and workload"},
+  {"control": "view tabs", "selector": "[data-tab]", "values": ["Team usage", "DEF weakness", "Combined"], "event": "click", "effect": "recolors the lanes"},
+  {"control": "evidence sections", "selector": "details > summary", "event": "click", "effect": "opens or closes the section"},
+  {"control": "full player name", "selector": ".person b[title]", "event": "hover", "effect": "native tooltip"}
+ ],
+ "lanes": ["left end", "left tackle", "left guard", "middle", "right guard", "right tackle", "right end"],
+ "layout": {"max_width_px": 480, "lane_grid": "7 equal columns", "heatmap": "label column plus 7 lanes; 5 rows", "breakpoint_px": 360},
+ "not_implemented": ["comparable running backs: shown as unavailable until reviewed evidence exists", "calibrated breakout probabilities: none are validated"],
+ "missing_data_rule": "a value with no evidence is shown as a dash or 'Unavailable', never as zero; team lanes never stand in for a runner's own lanes"
+}
