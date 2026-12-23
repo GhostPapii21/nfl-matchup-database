@@ -30,6 +30,7 @@ from engines import market_contract as MC
 
 from . import data as D
 from . import engine as E
+from . import ensemble as ENS
 from . import defensive as DEF
 from . import matchup_intelligence as MI
 from . import advanced_sources as AS
@@ -636,12 +637,13 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from .weather_context import build_weather_context
     weather_context = build_weather_context(board)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
-                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1", "last_five_v1",
+                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v6", "last_five_v1", "ensemble_v1",
                                 "game_trigger_v1", weather_context["forecast_sha256"])
     names = {gs: (nm, c.team, pos) for c in ctxs.values() for gs, nm, pos in zip(c.players.gsis, c.players.name, c.players.pos)}
     records = []
     residual_records = []
     unconditional_records = []
+    unconditional_draws = {}
     for method in methods:
         R = run["results"][method]
         if "cells" not in R:
@@ -710,6 +712,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             pid = u.get("player_id")
             mk = u["market"]
             draws = u.pop("draws", None)
+            if draws is not None and pid is not None:
+                unconditional_draws.setdefault(method, {})[(pid, mk)] = draws
             if archive_unconditional and pid in skill_ids and mk in ("rush_yds", "rec_yds"):
                 unconditional_components.setdefault(pid, {})[mk] = draws
             lp = []
@@ -741,9 +745,12 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             archive_cells.append((method, "unconditional", R["seed"], {
                 gs: (parts["rush_yds"], parts["rec_yds"]) for gs, parts in unconditional_components.items()
             }))
+    ensemble_records = ENS.records(unconditional_draws, ctxs, lines, cfg["cutoff"],
+                                   dict(game_id=game_id, input_hash=input_hash, source_cutoff=cfg["cutoff"],
+                                        execution_status="OK"))
     # Actual sportsbook prices are measured per book/market/line; research
     # values must not be described as validated edges before a true holdout.
-    price_comparison=BP.evaluate(board,game_id,unconditional_records,
+    price_comparison=BP.evaluate(board,game_id,unconditional_records+ensemble_records,
                                  calibrated=calib_gate["eligible"])
     matchup_report = MI.build(board, cutoff=cfg["cutoff"])
     meta = dict(engine=E.ENGINE_VERSION, matchup_intelligence=matchup_report,
@@ -839,7 +846,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         )
     meta["projection_ready"] = False
     return dict(meta=meta, records=records, residual_records=residual_records,
-                unconditional_records=unconditional_records)
+                unconditional_records=unconditional_records, ensemble_records=ensemble_records)
 
 
 def write_refusal(game_id: str, error: Exception, out_dir: str, as_of: str | None) -> str:

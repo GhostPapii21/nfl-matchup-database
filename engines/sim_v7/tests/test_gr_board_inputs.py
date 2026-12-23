@@ -104,9 +104,11 @@ def test_rusher_share_follows_board_opportunity(cfg):
 def test_real_layers_each_change_gr(cfg):
     full, ctxs, _ = draws(cfg)
     ids = [f"{g}|recyds" for c in ctxs.values() for g in c.players.gsis[1:]]
-    for layer in ("market", "coverage", "opportunity"):
+    for layer in ("market", "opportunity"):
         X = draws(strip(cfg, **{layer: True}))[0]
         assert np.mean([abs(X[k].mean() - full[k].mean()) for k in ids]) > 0.01, layer
+    X = draws(strip(cfg, coverage=True))[0]   # coverage is display only: removing it changes nothing
+    assert all(np.array_equal(X[k], full[k]) for k in ids)
 
 
 def test_opportunity_counts_even_when_the_board_has_no_quarterback_profile(cfg):

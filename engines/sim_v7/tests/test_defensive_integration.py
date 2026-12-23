@@ -37,11 +37,15 @@ def test_defensive_profiles_change_draws(board_cfg):
         return float(r["results"]["mc"]["cells"]["competitive"]["X"][f"{qb}|att"].mean())
 
     neutral = {t: dict(p, completion=1.0, yards_per_completion=1.0, attempts=1.0) for t, p in profiles.items()}
-    high = copy.deepcopy(profiles)
+    high = copy.deepcopy(neutral)
     for p in high.values():
         p["attempts"] = 0.85
-        p["completion"] = 0.90
-    assert abs(mean_att(high) - mean_att(neutral)) > 0.5
+    # "attempts" is a sack-rate ratio. With the pressure layer on, sacks are drawn once, so it must not cut twice.
+    assert abs(mean_att(high) - mean_att(neutral)) < 0.3
+    sacked = copy.deepcopy(neutral)
+    for p in sacked.values():
+        p["scramble"]["pressure"]["p_sack_given_pressure"] = 0.6
+    assert mean_att(sacked) < mean_att(neutral) - 2
 
 
 def test_matchup_variants_pressure_man_zone(board_cfg):
