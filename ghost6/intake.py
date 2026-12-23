@@ -279,7 +279,7 @@ def external_lessons_for(store, teams, as_of) -> list[dict]:
         rec = store.latest("external_lesson", key, as_of=as_of)
         if rec is None:
             continue
-        if rec["body"].get("source_type") == "reconciled_research_intake_v1":
+        if rec["body"].get("source_type") in {"reconciled_research_intake_v1", "dual_board_postgame_v1"}:
             known = store.query("external_lesson", key=key, as_of=as_of, known_by=as_of)
             if not known:
                 continue
