@@ -17,9 +17,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from engines.input_manifest import registered
+
 ROOT = Path(__file__).resolve().parents[1]
 NV = ROOT / "data/historical/nflverse"
-PBP_2026 = NV / "pbp_2026_w1_12_pulled_20261201T1507Z.parquet"
+PBP_2026 = ROOT / registered("pbp_2026")
 COLS = ["game_id", "week", "qtr", "posteam", "rusher_player_id", "receiver_player_id", "td_player_id",
         "touchdown", "rush_attempt", "pass_attempt", "season_type"]
 M_PRIOR = 60.0     # opportunities of prior weight

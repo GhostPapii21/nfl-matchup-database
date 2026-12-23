@@ -5,6 +5,7 @@ import json
 import numpy as np
 import pytest
 
+from engines.input_manifest import WEEK12_REPLAY
 from engines.sim_v7 import data as D
 from engines.sim_v7 import engine as E
 from engines.sim_v7 import cli
@@ -16,7 +17,7 @@ GAME = "2026_12_NO_CIN"
 
 @pytest.fixture(scope="module")
 def doc():
-    return cli.simulate_game(GAME, n=3000, seed=11, batch=15_000, log=lambda *_: None)
+    return cli.simulate_game(GAME, n=3000, seed=11, batch=15_000, log=lambda *_: None, replay=WEEK12_REPLAY)
 
 
 def test_scenarios_disjoint():
@@ -76,7 +77,7 @@ def test_methods_are_distinct(doc):
 def test_deterministic_seed(historical_dashboard_board):
     board = historical_dashboard_board(GAME)
     as_of = board["board_built_utc"]
-    kw = dict(n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None)
+    kw = dict(n=1000, seed=5, batch=8000, methods=("mc", "gr"), log=lambda *_: None, replay=WEEK12_REPLAY)
     a = cli.simulate_game(GAME, as_of=as_of, **kw)
     b = cli.simulate_game(GAME, as_of=as_of, **kw)
     h = lambda d: hashlib.sha256(json.dumps(d["records"], default=float).encode()).hexdigest()
@@ -84,15 +85,15 @@ def test_deterministic_seed(historical_dashboard_board):
 
     # Cutoff is part of point-in-time evidence identity, not a random seed.
     later = (datetime.fromisoformat(as_of) + timedelta(seconds=1)).isoformat()
-    original, _ = cli.game_config(GAME, as_of=as_of)
-    shifted, _ = cli.game_config(GAME, as_of=later)
+    original, _ = cli.game_config(GAME, as_of=as_of, replay=WEEK12_REPLAY)
+    shifted, _ = cli.game_config(GAME, as_of=later, replay=WEEK12_REPLAY)
     assert original["starter_qb_ids"] == shifted["starter_qb_ids"]
     assert original["qb_resolution_fingerprint"] != shifted["qb_resolution_fingerprint"]
     assert D.context_hash(original) != D.context_hash(shifted)
 
 
 def test_player_production_tied_to_team_scoring():
-    cfg, _ = cli.game_config(GAME)
+    cfg, _ = cli.game_config(GAME, replay=WEEK12_REPLAY)
     run = E.run_cells(cfg, methods=("mc", "gr"), scenarios=("competitive",), n=4000, batch=20_000, log=lambda *_: None)
     qb = run["ctxs"]["CIN"].players.gsis.iloc[0]
     for m in ("mc", "gr"):

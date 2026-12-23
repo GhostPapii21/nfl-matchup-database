@@ -319,7 +319,13 @@ def run_stack(*, repo: Path, game_id: str, packet: dict | None, out_dir: Path, a
     sim_v7_calib = "EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED"
     try:
         from engines.sim_v7.cli import simulate_game as sim_v7_simulate, write as sim_v7_write, acceptance_receipt as sim_v7_receipt
-        doc = sim_v7_simulate(game_id, n=_n, seed=20261129, batch=_batch, log=lambda *_: None)
+        from engines import input_manifest as IM
+        if _os.environ.get("SUNDAY_SIM_V7_REPLAY") == "week12":   # labelled replay of the finished Week 12 slate
+            inputs = {"replay": IM.WEEK12_REPLAY}
+        else:
+            board = json.loads((repo / "dashboard" / "data" / f"{game_id}.json").read_text())
+            inputs = {"manifest": IM.build_for_game(board, as_of=_iso(as_of), repo=repo)}
+        doc = sim_v7_simulate(game_id, n=_n, seed=20261129, batch=_batch, log=lambda *_: None, as_of=_iso(as_of), **inputs)
         art = sim_v7_write(doc, str(out_dir))
         receipt = sim_v7_receipt(doc, n_required=_n)
         receipt_sha = _dump(out_dir / "sim_v7_receipt.json", receipt)

@@ -9,17 +9,17 @@ import hashlib
 import json
 import os
 import re
+import sys
 from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
 
+from engines import input_manifest as IM
+
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PBP_FILES = {
-    2024: "data/historical/nflverse/play_by_play_2024.parquet",
-    2025: "fixtures/week8/phase_walk/src/pbp25.parquet",
-    2026: "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",  # W1-13 input, Rico OK Dec 11 2026 4:41 PM ET (refs NFL-98)
-}
+# The 2026 pin lives in engines/current_inputs.json; a run's input manifest may activate another file (use_pbp_2026).
+PBP_FILES = {2024: IM.registered("pbp_2024"), 2025: IM.registered("pbp_2025"), 2026: IM.registered("pbp_2026")}
 PLAYERS_FILE = "fixtures/players.parquet"
 GAMES_FILE = "data/historical/nflverse/games.csv"
 NV = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
@@ -37,12 +37,25 @@ COLS = [
 _CACHE: dict = {}
 
 
-def sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+sha256_file = IM.sha256_file
+# These modules keep their own cached reads of PBP_FILES.
+_PBP_READERS = ("scramble", "ftn_blitz_target_profiles", "qb_disruption_targets")
+
+
+def use_pbp_2026(rel: str) -> None:
+    """Make one archived 2026 file the active one everywhere in sim_v7 and drop every read of the previous file."""
+    if PBP_FILES[2026] == rel:
+        return
+    PBP_FILES[2026] = rel
+    players = _CACHE.get("players")
+    _CACHE.clear()
+    if players is not None:
+        _CACHE["players"] = players
+    for name in _PBP_READERS:
+        module = sys.modules.get(f"{__package__}.{name}")
+        for obj in vars(module).values() if module else ():
+            if hasattr(obj, "cache_clear") and getattr(obj, "__module__", None) == module.__name__:
+                obj.cache_clear()
 
 
 def load_pbp() -> pd.DataFrame:

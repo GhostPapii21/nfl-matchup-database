@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from engines.input_manifest import WEEK12_REPLAY, ReplayInputs
 from engines.sim_v7 import cli
 from engines.sim_v7.roster_input import load_snapshot
 
@@ -40,13 +41,14 @@ def test_frozen_board_contract_proves_old_roster_mismatch_and_new_doubs(monkeypa
         return real_open(path, mode, **kwargs)
     monkeypatch.setattr(cli, "open", open_board, raising=False)
     monkeypatch.setattr(cli.DEF, "profiles", lambda *a, **k: {})
-    monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-21")
-    legacy, board = cli.game_config(MATCH, as_of=AS_OF)
-    assert legacy["roster_input"]["path"] == cli.ROSTER_2026
+    old = ReplayInputs("old-roster comparison", "2026-12-21", WEEK12_REPLAY.roster_path)
+    legacy, board = cli.game_config(MATCH, as_of=AS_OF, replay=old)
+    assert legacy["roster_input"]["path"] == WEEK12_REPLAY.roster_path
+    assert legacy["roster_input"]["mode"] == "ARCHIVED_REPLAY_ROSTER"
     assert legacy["roster_input"]["sha256"] != board["sources"]["rosters"]["sha256"]
     assert legacy["roster_input"]["board_sha256_matches"] is False
     assert DOUBS in legacy["exclude"]
-    newer, _ = cli.game_config(MATCH, as_of=AS_OF, roster_snapshot=SNAPSHOT)
+    newer, _ = cli.game_config(MATCH, as_of=AS_OF, roster_snapshot=SNAPSHOT, replay=old)
     assert newer["roster_input"]["sha256"] == board["sources"]["rosters"]["sha256"]
     assert newer["roster_input"]["week_by_team"] == {"NE": 15, "KC": 15}
     assert newer["qb_resolution"]["NE"]["roster_source"] == newer["roster_input"]

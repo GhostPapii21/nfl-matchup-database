@@ -8,22 +8,23 @@ import os
 import numpy as np
 import pandas as pd
 
+from engines.input_manifest import registered
 from .zones import zone_index, rush_lane_index
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PBP_FILES = {
     2024: "data/historical/nflverse/play_by_play_2024.parquet",
-    2025: "data/historical/nflverse/pbp_2025.parquet",
-    2026: "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
+    2025: registered("pbp_2025_full"),
+    2026: registered("pbp_2026"),
 }
 FTN_FILES = {2025: "data/historical/nflverse/charting/ftn_charting_2025.parquet",
-             2026: "data/historical/nflverse/ftn_charting_2026_pulled_20261210T0428Z.parquet"}
+             2026: registered("ftn_2026")}
 NGS_REC = "data/historical/nflverse/charting/ngs_receiving_pulled_20261210T0509Z.parquet"
 NGS_PASS = "data/historical/nflverse/charting/ngs_passing_pulled_20261210T0509Z.parquet"
 SNAPS = {2024: "data/historical/nflverse/snap_counts_2024.parquet",
          2025: "data/historical/nflverse/snaps_2025.parquet",
-         2026: "data/historical/nflverse/snaps_2026_pulled_20261208T1550Z.parquet"}
-ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_pulled_20261210T0428Z.parquet"
+         2026: registered("snaps_2026")}
+ROSTER_2026 = registered("roster_2026")
 PLAYERS = "fixtures/players.parquet"
 
 COLS = ["game_id", "play_id", "season", "week", "game_date", "season_type", "posteam", "defteam", "home_team",

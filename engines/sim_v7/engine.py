@@ -63,7 +63,12 @@ TARGET_FILL_RESERVE = os.environ.get("SIMV7_TARGET_FILL", "0") == "1"
 # both offenses together. V5.1 found real home/away points correlation +0.08/+0.13 vs sim about -0.02.
 ENV_RHO = float(os.environ.get("SIMV7_ENV_RHO", "0") or 0)
 TARGET_RESERVE = 0.06
-ENGINE_VERSION = ("sim_v7.3.2-joint-td-capacity" if TD_CAPACITY else "sim_v7.3.2-td-capacity-off") + (
+# Game Randomness hears the market, coverage and board opportunity (gr_board_inputs.py). SIMV7_GR_BOARD_INPUTS=0
+# restores the 7.3.2 replay, which ignored all three.
+GR_BOARD_INPUTS = os.environ.get("SIMV7_GR_BOARD_INPUTS", "1") == "1"
+_VERSION = "sim_v7.3.3" if GR_BOARD_INPUTS else "sim_v7.3.2"
+ENGINE_VERSION = (f"{_VERSION}-joint-td-capacity" if TD_CAPACITY else f"{_VERSION}-td-capacity-off") + (
+    "+gr-board-inputs" if GR_BOARD_INPUTS else "") + (
     "+target-fill" if TARGET_FILL_RESERVE else "") + (f"+env-rho{ENV_RHO:g}" if ENV_RHO > 0 else "")
 
 
@@ -584,11 +589,14 @@ def _weighted_choice(rng, pool_idx, weights, k):
 
 def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None,
              lesson_points: dict | None = None, workload: dict | None = None,
-             removed_by_team: dict | None = None) -> dict:
+             removed_by_team: dict | None = None, drive_tilts: dict | None = None) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t)) for t in teams]
+    for t, pool in zip(teams, pools):
+        if drive_tilts and t in drive_tilts:
+            pool.weights = pool.weights * drive_tilts[t]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
     removed_by_team = removed_by_team or {}
     active_workload = [bool((workload and any(pid in workload for pid in ctxs[t].players.gsis))
@@ -718,6 +726,52 @@ def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
                     "validated": False}
 
 
+GR_PILOT_TRIALS = 4000
+GR_PILOT_ROUNDS = 3
+
+
+def gr_board_tilts(game: dict, ctxs: dict, defenses: dict, seed: int) -> tuple[dict, dict]:
+    """{team: weight multiplier per real drive}, {team: receipt}.
+
+    Drives are drawn by score and half, so the average drive does not translate directly into game points. Fixed-seed
+    pilot games measure what GR scores, and each round corrects the drive goal by the miss.
+    """
+    if not GR_BOARD_INPUTS:
+        return {}, {}
+    from . import gr_board_inputs as GBI
+    implied = game.get("implied") or {}
+    for t, value in implied.items():
+        GBI.checked(value, "implied points", 0.5, 80)
+    profiles = game.get("defensive_profiles") or {}   # roles hold whoever plays quarterback
+    points_only = bool(game.get("workload") or game.get("personnel_scenario"))
+    base = {}
+    for t, ctx in ctxs.items():
+        pool = DrivePool(ctx, opp_ctx=ctxs[[x for x in ctxs if x != t][0]], defensive=defenses.get(t))
+        base[t] = _drive_weights(pool.weights, pool.off, pool.def_factor_pts)
+
+    def pilot(tilts):
+        X = gr_batch(ctxs, GR_PILOT_TRIALS, np.random.default_rng(seed_for(seed, game["game_id"], "gr_pilot")),
+                     defenses=defenses, drive_tilts=tilts)
+        return {t: max(float(X[f"{t}|pts"].mean()), 0.1) for t in ctxs}
+
+    def build(ratio):
+        built = {t: GBI.build(ctx, base[t], implied.get(t), ratio[t], profiles.get(t), points_only=points_only)
+                 for t, ctx in ctxs.items()}
+        return {t: b[0] for t, b in built.items()}, {t: b[1] for t, b in built.items()}
+
+    ratio = {t: 1.0 for t in ctxs}
+    if not implied:
+        return build(ratio)
+    before = now = pilot(None)
+    for _ in range(GR_PILOT_ROUNDS):
+        ratio = {t: float(np.clip(ratio[t] * implied[t] / now[t], *GBI.POINTS_RATIO_LIMITS)) for t in ctxs}
+        tilts, receipts = build(ratio)
+        now = pilot(tilts)
+    for t, r in receipts.items():
+        r["market"] |= {"gr_points_before": round(before[t], 2), "gr_points_after": round(now[t], 2)}
+    return tilts, receipts
+
+
 def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000, seed: int = 20261129,
               batch: int = 100_000, max_raw_mult: int = 40, calib: dict | None = None, log=print,
               include_residual: bool = True, calibration_eligible: bool = False) -> dict:
@@ -786,6 +840,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     collect = list(scenarios)
     if include_residual and RESIDUAL_SCENARIO not in collect:
         collect = list(collect) + [RESIDUAL_SCENARIO]
+    gr_tilts, gr_receipts = gr_board_tilts(game, ctxs, defenses, seed) if "gr" in methods else ({}, {})
     results = {}
     for method in methods:
         base = "mc" if method == "bias" else method
@@ -806,7 +861,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             else:
                 b = gr_batch(ctxs, batch, rng, defenses=defenses,
                              lesson_points={t: plans[t].get("lesson_points_factor", 1.0) for t in plans},
-                             workload=game.get("workload"), removed_by_team=removed_by_team)
+                             workload=game.get("workload"), removed_by_team=removed_by_team, drive_tilts=gr_tilts)
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]
@@ -858,7 +913,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                primary_scenarios=list(scenarios),
                                residual_scenario=RESIDUAL_SCENARIO if include_residual else None)
         log(f"  {game['game_id']} {method}: raw={raw} accepted={have} freq={scenario_frequency} in {results[method]['seconds']}s")
-    return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog, shared_intelligence=shared_summary)
+    return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog, shared_intelligence=shared_summary,
+                gr_drive_tilts=gr_tilts, gr_board_inputs=gr_receipts)
 
 
 def summarize(x: np.ndarray) -> dict:

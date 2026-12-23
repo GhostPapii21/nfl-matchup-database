@@ -199,7 +199,7 @@ def completed_before(catalog, gameday, gametime) -> tuple[list, bool]:
 
 
 def replay_week(season: int, week: int, outdir: str, n: int = 2000, seed: int = 20261221, log=print) -> list:
-    D.PBP_FILES[2026] = PBP_2026_REPLAY
+    D.use_pbp_2026(PBP_2026_REPLAY)
     P = D.load_pbp()
     sched = _schedule()
     catalog = list(zip(sched.game_id.astype(str), sched.gameday.astype(str), sched.gametime))

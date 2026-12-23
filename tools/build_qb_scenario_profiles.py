@@ -14,6 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from engines import input_manifest as IM
 from engines.sim_v7 import cli, data as D
 from engines.sim_v7 import ftn_blitz_target_profiles as FTN
 from engines.sim_v7 import qb_disruption_targets as QD
@@ -55,9 +56,10 @@ def build(scenario_file: str, output: str, root: str | None = None) -> dict:
     scenario = json.loads(source.read_text())
     if scenario.get("schema") != "simv7-qb-scenario-run/1":
         raise ValueError("unsupported QB scenario manifest")
-    cli.SOURCE_CUTOFF = str(scenario["source_cutoff"])
+    replay = IM.ReplayInputs(f"QB scenario {scenario.get('scenario_id')}", str(scenario["source_cutoff"]),
+                             IM.find_roster((scenario.get("roster_snapshot") or {}).get("sha256")))
     cfg, board = cli.game_config(scenario["game_id"], as_of=scenario["as_of"],
-                                 qb_scenario_file=str(source))
+                                 qb_scenario_file=str(source), replay=replay)
     board["game"]["listed_qbs"] = cfg["starter_qbs"]
     game = board["game"]
     week = int(game["week"])
