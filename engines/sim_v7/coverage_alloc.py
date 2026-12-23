@@ -14,6 +14,11 @@ Inferred (explicitly labelled):
   - Soft affinity of a receiver toward slower/higher-cushion matchups using NGS separation
     vs defender yards-allowed — never a claimed man-to-man assignment.
 
+DISPLAY ONLY. `target_share_multiplier` is always 1.0, so nothing here moves a projection. The tilt we would have used
+is kept as `display_multiplier`. It was removed from the draws because NGS air-yard share is stored as a percent (27.4)
+and was read as a fraction, which pinned 70% of measured receivers at the 1.20 cap, and because no version of the tilt,
+fixed or not, improved target-share error (Opportunity V6 report, section 5.3).
+
 No play-level defense_coverage_type / defense_man_zone_type participation exists for 2026
 on free nflverse; missing charting is reported as MISSING, not filled.
 """
@@ -212,8 +217,8 @@ def _ngs_depth_factor(ngs: dict) -> tuple[float, dict]:
                                 "percent_share_of_intended_air_yards", "targets", "games")
     }}
     if air is not None:
-        # air share is already a measured target-depth signal; shrink toward 1
-        fac *= _clip(0.7 + 0.6 * float(air), 0.85, 1.20)
+        # stored in percent: 27.4 means 27.4% of the team's air yards
+        fac *= _clip(0.7 + 0.6 * float(air) / 100.0, 0.85, 1.20)
     if sep is not None:
         # league separation ~2.7; more separation -> slightly more targets
         fac *= _clip(1.0 + 0.04 * (float(sep) - 2.7), 0.90, 1.10)
@@ -261,7 +266,6 @@ def allocate_for_side(board: dict, offense: str, receiver_ids: list[str],
     measured_shares = _measured_target_shares(side, receiver_ids)
     defenders = _defender_context(side)
     receivers = {}
-    weights = []
     last_week = input_week(board) if receiver_ids else None
     for gs in receiver_ids:
         pos = positions.get(gs, "WR")
@@ -275,7 +279,8 @@ def allocate_for_side(board: dict, offense: str, receiver_ids: list[str],
         receivers[gs] = {
             "player_id": gs,
             "position": pos,
-            "target_share_multiplier": mult,
+            "target_share_multiplier": 1.0,
+            "display_multiplier": mult,
             "measured_target_share": base_share,
             "measured": {
                 "opportunity": base or {"status": "MISSING"},
@@ -293,22 +298,12 @@ def allocate_for_side(board: dict, offense: str, receiver_ids: list[str],
                 ("board.defenders.coverage", defenders.get("status") == "MEASURED"),
             ) if ok],
         }
-        weights.append(mult * (base_share if base_share is not None else 1.0 / max(len(receiver_ids), 1)))
-    # renormalize multipliers so mean weight unchanged (avoid inventing total targets)
-    w = np.array(weights, dtype=float)
-    if w.sum() > 0 and len(w):
-        scale = (w.mean() and (np.mean([receivers[g]["target_share_multiplier"] for g in receiver_ids]) / (
-            np.average([receivers[g]["target_share_multiplier"] for g in receiver_ids],
-                       weights=[max(receivers[g]["measured_target_share"] or 1e-6, 1e-6) for g in receiver_ids])
-            if any(receivers[g]["measured_target_share"] for g in receiver_ids) else
-            np.mean([receivers[g]["target_share_multiplier"] for g in receiver_ids])
-        ))) or 1.0
-        # keep simple: leave multipliers as-is; engine renormalizes multinomial shares
     status = "EXPERIMENTAL_UNVALIDATED"
     if not any(receivers[g]["sources_used"] for g in receivers):
         status = "MISSING"
     return {
         "status": status,
+        "effect": "DISPLAY_ONLY_NO_PROJECTION_EFFECT",
         "offense": D.NV.get(offense, offense),
         "defense": defense,
         "game_id": (board.get("game") or {}).get("game_id"),
