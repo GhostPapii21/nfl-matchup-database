@@ -67,3 +67,10 @@ def test_production_start_command_reaches_the_engines(real):
 def test_one_game_is_found_by_id(real):
     g = I.games(real["files"])["2026_16_HOU_PHI"]
     assert "dashboard/data/2026_16_HOU_PHI.json" in g["pregame"] and not set(g["pregame"]) & set(g["postgame"])
+
+
+def test_an_old_count_is_reported_but_is_not_a_violation(monkeypatch, capsys):
+    from tools import ghost6_structure as X
+    monkeypatch.setattr(X, "check", lambda: ([], 0))
+    monkeypatch.setattr(X, "stale_tables", lambda: ["docs/ghost6/x/README.md"])
+    assert X.main() == 0 and "STRUCTURE_NOTE docs/ghost6/x/README.md" in capsys.readouterr().out

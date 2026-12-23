@@ -1,11 +1,11 @@
 {
  "schema": "ghost6-inventory/1",
- "commit": "f80c2df4687e2e2eee18071b39bd31c46e09ac09",
- "files": 19154,
+ "commit": "71eafad3c2d76994ae11a45520268acc12840347",
+ "files": 19206,
  "unmapped": [],
  "by_status": {
-  "ACTIVE": 12027,
-  "RESEARCH_ONLY": 7017,
+  "ACTIVE": 12035,
+  "RESEARCH_ONLY": 7061,
   "LEGACY": 49,
   "UNKNOWN": 34,
   "ARCHIVED": 1,
@@ -14,18 +14,18 @@
  },
  "by_category": {
   "01_command_center": 47,
-  "02_data_intelligence": 10660,
+  "02_data_intelligence": 10664,
   "03_football_intelligence": 188,
   "04_opportunity_intelligence": 612,
   "05_dashboards": 185,
-  "06_simulation_engines": 455,
-  "07_learning_memory": 696,
+  "06_simulation_engines": 480,
+  "07_learning_memory": 718,
   "08_game_research": 5546,
-  "09_quality_assurance": 192,
+  "09_quality_assurance": 193,
   "10_production_operations": 518,
   "11_archive": 55
  },
- "code_files_reachable_from_production": 375,
+ "code_files_reachable_from_production": 377,
  "code_with_no_static_consumer": [
   "dashboard/breakdown.py",
   "dashboard/breakdown_render.py",
@@ -448,6 +448,10 @@
   "ODDS_HISTORY_BRANCH": [
    "postgame_review/data.py"
   ],
+  "OMP_NUM_THREADS": [
+   "calibration/v732_build/repcheck.py",
+   "calibration/v732_build/replay.py"
+  ],
   "ONLY": [
    "research/game_logs_2026_w11/tools/build_logs.py"
   ],
@@ -563,6 +567,7 @@
    "engines/sim_v7/engine.py"
   ],
   "SIMV7_GR_BOARD_INPUTS": [
+   "calibration/v732_build/repcheck.py",
    "engines/sim_v7/engine.py"
   ],
   "SIMV7_OPPORTUNITY_V6": [
@@ -610,6 +615,9 @@
   ],
   "V72_PRICE_FETCH_TIMEOUT": [
    "tools/run_sunday_v72_scheduled.sh"
+  ],
+  "V732_DEV25": [
+   "calibration/v732_walkforward.py"
   ],
   "WEEK": [
    "tools/run_autonomous_research.sh"
@@ -697,8 +705,8 @@
   }
  ],
  "sha256": {
-  "files.csv.gz": "9a7b2c7e862c93d6cd6180a4ce2f8cc04bdb526d20e91289a5713372b19ac67e",
-  "dependency_graph.json.gz": "71b5a75d7b65133ffbe3a0ffd7836e2cb313f2137d0a8a822b67f4caf8aee199",
+  "files.csv.gz": "5d8b4378fbac2af816277ec868e814c1f45b76a79944cb7154a1ca33965f0ae9",
+  "dependency_graph.json.gz": "a6f73301c77f005543b093b88bece08d43754f5ba869f2c80535a926c120c531",
   "identical_files.json.gz": "70bc6c3f824dfed34a0cc30d88912d34ec760a5f58db7bbc70cff6e6278a3384"
  }
 }

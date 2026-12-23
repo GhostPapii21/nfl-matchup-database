@@ -21,12 +21,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .core import UNKNOWN, known, parse_utc
-from .sources import ROOT, UA, abbrev, norm, short_key
+from .sources import ROOT, SUFFIXES, UA, abbrev, norm, short_key
 
 SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={event}"
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={season}&seasontype=2&week={week}"
 ALIAS = {"WSH": "WAS", "LAR": "LA"}
 SOURCES_DIR = ROOT / "grading" / "results" / "sources"
+
+
+def base_name(full_name: str) -> str:
+    return norm("".join(t for t in str(full_name).split() if t.lower() not in SUFFIXES))
 
 
 def team(abbr: str) -> str:
@@ -162,8 +166,15 @@ class ESPNActuals:
         return {"gsis_id": pid, "team": p["team"], "full_name": p["name"], "reason": ""}
 
     def resolve_full(self, full_name: str, team_: str | None = None) -> dict:
-        return self._match(lambda p: norm(p["name"]) == norm(full_name) and (not team_ or p["team"] == team_),
-                           f"'{full_name}' {team_ or ''}".strip())
+        what = f"'{full_name}' {team_ or ''}".strip()
+        exact = self._match(lambda p: norm(p["name"]) == norm(full_name) and (not team_ or p["team"] == team_), what)
+        if known(exact["gsis_id"]) or not team_ or any(
+                norm(p["name"]) == norm(full_name) and p["team"] == team_ for p in self.players.values()):
+            return exact
+        # ESPN prints 'James Cook III' and 'Aaron Jones Sr.' where nflverse and the books drop the suffix.
+        # Needs the team, and still has to be exactly one player.
+        return self._match(lambda p: p["team"] == team_ and base_name(p["name"]) == base_name(full_name),
+                           what + " ignoring name suffix")
 
     def resolve_short(self, short_name: str, team_: str) -> dict:
         return self._match(lambda p: p["team"] == team_ and abbrev(p["name"]) == short_key(short_name),
