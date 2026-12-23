@@ -1,11 +1,11 @@
 {
  "schema": "ghost6-inventory/1",
- "commit": "a4e3a9f563e8f21281ea689ab11869bb7a936cc0",
- "files": 19052,
+ "commit": "6543e1d1d6d907eafdb2f50b39f5b16917bf6ff0",
+ "files": 19086,
  "unmapped": [],
  "by_status": {
-  "ACTIVE": 11989,
-  "RESEARCH_ONLY": 6954,
+  "ACTIVE": 12006,
+  "RESEARCH_ONLY": 6971,
   "LEGACY": 49,
   "UNKNOWN": 33,
   "ARCHIVED": 1,
@@ -13,19 +13,19 @@
   "BLOCKED": 1
  },
  "by_category": {
-  "01_command_center": 45,
+  "01_command_center": 46,
   "02_data_intelligence": 10660,
-  "03_football_intelligence": 184,
+  "03_football_intelligence": 187,
   "04_opportunity_intelligence": 612,
-  "05_dashboards": 184,
-  "06_simulation_engines": 437,
+  "05_dashboards": 185,
+  "06_simulation_engines": 444,
   "07_learning_memory": 694,
-  "08_game_research": 5487,
-  "09_quality_assurance": 185,
-  "10_production_operations": 509,
+  "08_game_research": 5504,
+  "09_quality_assurance": 188,
+  "10_production_operations": 511,
   "11_archive": 55
  },
- "code_files_reachable_from_production": 360,
+ "code_files_reachable_from_production": 368,
  "code_with_no_static_consumer": [
   "dashboard/breakdown.py",
   "dashboard/breakdown_render.py",
@@ -110,6 +110,7 @@
   "engines/film_providers.py",
   "engines/film_watch.py",
   "engines/gamebook_intelligence.py",
+  "engines/input_manifest.py",
   "engines/matchup_recall.py",
   "engines/player_allowed.py",
   "engines/positional_memory.py",
@@ -120,6 +121,7 @@
   "engines/sim_v7/data.py",
   "engines/sim_v7/engine.py",
   "engines/sim_v7/market_clv_archive.py",
+  "engines/sim_v7/personnel_receipts.py",
   "engines/spatial/case_study.py",
   "engines/spatial/qdre.py",
   "engines/spatial/slate.py",
@@ -174,7 +176,9 @@
   "sunday/kickoff.py",
   "tests/test_dashboard_portability.py",
   "tools/autonomous_engine_adapters.py",
+  "tools/build_input_manifest.py",
   "tools/dual_board_gate.py",
+  "tools/dual_board_interactive.py",
   "tools/dual_board_pbp.py",
   "tools/execution_receipts.py",
   "tools/ghost6_game_bundle.py",
@@ -554,6 +558,9 @@
   "SIMV7_ENV_RHO": [
    "engines/sim_v7/engine.py"
   ],
+  "SIMV7_GR_BOARD_INPUTS": [
+   "engines/sim_v7/engine.py"
+  ],
   "SIMV7_RB_V3": [
    "engines/sim_v7/engine.py"
   ],
@@ -574,6 +581,9 @@
    "sunday/stack.py"
   ],
   "SUNDAY_SIM_V7_N": [
+   "sunday/stack.py"
+  ],
+  "SUNDAY_SIM_V7_REPLAY": [
    "sunday/stack.py"
   ],
   "TMPDIR": [
@@ -677,8 +687,8 @@
   }
  ],
  "sha256": {
-  "files.csv.gz": "8ba95478ac04552f57ebb136881a9896873ab7256c3a8f9e27992134fe0f3eb1",
-  "dependency_graph.json.gz": "b9c8fb6be6f04aa5c45816b28ec704d245f1cd7ead9a864e378c5ce7264b2213",
-  "identical_files.json.gz": "5a17aedbd8e3d0bc6c44d3facefa5d1ae768015f3fb26e247361b505df54c40d"
+  "files.csv.gz": "3decaf49e41746a01252b08a29ea77b896e7e9f6fa752b86ef7c61e7d83752c7",
+  "dependency_graph.json.gz": "cec7e924011ab6cade9cda135d85b6ab600fc513412366313abead4ae5349bdf",
+  "identical_files.json.gz": "f7608b67ad106652bdf2b74efb462d5041ba1fd7a96c2cea7fe5ecbe376a37d4"
  }
 }
