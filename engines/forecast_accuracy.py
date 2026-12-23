@@ -15,6 +15,7 @@ from pathlib import Path
 
 from engines.clearance_study import load_box_scores
 from engines.learning_memory import current_lessons
+from engines.lesson_ledger_union import is_disabled as lesson_is_disabled
 
 MIN_PRIOR = 3
 SHRINK_GAMES = 4
@@ -34,6 +35,7 @@ def distinct_claims(lessons):
         seen.add(key)
         repeats = (
             row["status"] == "active"
+            and not lesson_is_disabled(row)
             and row["support_n"] > row["oppose_n"]
             and row.get("holdout_improved") is True
         )

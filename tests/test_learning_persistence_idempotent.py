@@ -91,7 +91,9 @@ def test_repeat_identical_cycle_ten_times_adds_nothing(tmp_path, offline_cycle):
     assert first["persistence"]["added"]["grades"] > 100
     # A lesson is written after grading in the first run, so memory changed
     # under the settled forecasts. That is what used to duplicate them.
-    assert first["transferred"] or first["called_the_other_way"]
+    # Sign-flip approval is off (Dec 23 2026 overhaul), so memory changes only through new lessons.
+    assert first["called_the_other_way"] == []
+    assert first["transferred"] or first["persistence"]["added"]["lessons"] > 0
     baseline = identities(ledger)
     assert len(baseline["grades"]) == len(set(baseline["forecasts"]))
     for _ in range(10):
