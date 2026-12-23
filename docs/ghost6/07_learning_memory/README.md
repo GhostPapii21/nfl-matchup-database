@@ -10,3 +10,8 @@ Canonical source references (not copies; runtime paths remain unchanged):
 - [research/learning_memory/ledger.json](../../../research/learning_memory/ledger.json)
 
 New documentation and indexes for this category belong here. Executable code stays in its owning package until dependency and regression checks approve relocation.
+
+## Learning repair
+
+- [Staged repair and acceptance plan](../../GHOST6_LEARNING_REPAIR.md)
+- Durable state: branch `data/learning-state`, `research/learning_state/game_states.json` and `continuity.json`.
