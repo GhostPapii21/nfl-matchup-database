@@ -1,0 +1,54 @@
+{
+ "blockers": [],
+ "board_sha256": "bf23247f5aea550223981f96496a182ae7fdde2792a795cdd37378cd65fab55c",
+ "bundle_sha256": "f56b62019e306df982ac47679cc0aea81196947b8f6cb124a9bbac03a7458a63",
+ "cutoff_utc": "2026-12-23T21:28:20+00:00",
+ "expires_utc": "2026-12-24T21:28:20+00:00",
+ "game_id": "2026_16_GB_CHI",
+ "inactives_file": null,
+ "kickoff_utc": "2026-12-25T18:00:00+00:00",
+ "not_final_because": [
+  "OFFICIAL_INACTIVES_NOT_AVAILABLE_YET"
+ ],
+ "projection_ready": false,
+ "schema": "ghost6-free-evidence-certificate/1",
+ "scope": "Data completeness only. This does not certify a prediction, a price or a bet.",
+ "stage": "PROVISIONAL",
+ "strict_gate_unchanged": true,
+ "unavailable": [
+  "conditioned_opportunity",
+  "defender_assignment",
+  "play_level_pressure",
+  "routes_run"
+ ],
+ "verifier": {
+  "checks": {
+   "before_kickoff": true,
+   "calibration": true,
+   "content_hash": true,
+   "depth_receipt": true,
+   "gaps_marked_unavailable": true,
+   "identity": true,
+   "injury_receipts": true,
+   "league_pass": true,
+   "league_rush": true,
+   "maps_recomputed": true,
+   "no_fabricated_fields": true,
+   "official_totals": true,
+   "prior_weeks_only": true,
+   "quarterback_receipts": true,
+   "ranges": true,
+   "research_only": true,
+   "roster_is_pregame": true,
+   "samples": true,
+   "source_hashes_and_clocks": true
+  },
+  "failures": [],
+  "inactives_failures": null,
+  "ok": true
+ },
+ "warnings": [
+  "PRACTICE_REPORT_ONLY:CHI",
+  "PRACTICE_REPORT_ONLY:GB"
+ ]
+}
