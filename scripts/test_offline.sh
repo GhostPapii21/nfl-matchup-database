@@ -45,6 +45,6 @@ run .                                   engines/coverage_map/tests
 # The native SIM V7 tests contain data-backed draw-sensitivity checks for
 # defensive profiles and the RB_V3 allocation flag. Keep them in CI.
 run .                                   engines/sim_v7/tests
-run . tools/tests/test_dual_board_data.py tools/tests/test_dual_board_gate.py tools/tests/test_dual_board_pbp.py tools/tests/test_ghost6_dual_board_render.py tools/tests/test_spatial_v4_gate.py ghost6/tests/test_dual_board_learning.py
+run . tools/tests/test_dual_board_data.py tools/tests/test_dual_board_gate.py tools/tests/test_dual_board_pbp.py tools/tests/test_ghost6_dual_board_render.py tools/tests/test_spatial_v4_gate.py tools/tests/test_dual_board_interactive.py ghost6/tests/test_dual_board_learning.py
 [ "$status" = 0 ] && echo "test_offline: all suites passed" || echo "test_offline: FAILURES above"
 exit "$status"
