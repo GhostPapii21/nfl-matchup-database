@@ -1,6 +1,6 @@
 {
  "schema": "pregame-packet/1",
- "generated_utc": "2026-12-22T20:13:18+00:00",
+ "generated_utc": "2026-12-23T20:29:33+00:00",
  "projection_ready": false,
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
  "game": {
@@ -34,8 +34,8 @@
   "home_spread": -2.5,
   "total": 40.5,
   "moneyline": {
-   "NE": 112.0,
-   "NYJ": -132.0
+   "NE": 110.0,
+   "NYJ": -130.0
   }
  },
  "data_freshness": {
@@ -55,17 +55,19 @@
  "books": {
   "status": "OK_DIRECT",
   "source": "direct pulls (pregame/direct_lines) + Grok files when present; no Odds API",
-  "retrieved_utc": "2026-12-22T20:06:12Z",
+  "retrieved_utc": "2026-12-23T20:23:06Z",
   "book_retrieved_utc": {
-   "bet365": "2026-12-22T20:06:12Z",
-   "betmgm": "2026-12-22T20:06:12Z",
-   "betrivers": "2026-12-22T20:06:12Z",
-   "consensus": "2026-12-22T20:06:12Z",
-   "draftkings": "2026-12-22T20:06:12Z",
-   "fanduel": "2026-12-22T20:06:12Z",
-   "open": "2026-12-22T20:06:12Z",
-   "pinnacle": "2026-12-22T20:06:12Z",
-   "williamhill_us": "2026-12-22T20:06:12Z"
+   "bet365": "2026-12-23T20:23:06Z",
+   "betmgm": "2026-12-23T20:23:06Z",
+   "betrivers": "2026-12-23T20:23:06Z",
+   "bovada": "2026-12-23T20:23:06Z",
+   "consensus": "2026-12-23T20:23:06Z",
+   "draftkings": "2026-12-23T20:23:06Z",
+   "fanatics": "2026-12-23T20:23:06Z",
+   "fanduel": "2026-12-23T20:23:06Z",
+   "open": "2026-12-23T20:23:06Z",
+   "pinnacle": "2026-12-23T20:23:06Z",
+   "williamhill_us": "2026-12-23T20:23:06Z"
   },
   "markets": {
    "spread": {
@@ -77,88 +79,46 @@
      "fanduel": {
       "line": -2.5,
       "prices": {
-       "NYJ": -113.0,
-       "NE": -113.0
+       "NYJ": -111.0,
+       "NE": -115.0
       },
       "no_vig": {
-       "NYJ": 0.5,
-       "NE": 0.5
+       "NYJ": 0.4958,
+       "NE": 0.5042
       },
       "hold": 0.061,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "pinnacle": {
       "line": -2.5,
       "prices": {
-       "NYJ": -104.0,
-       "NE": -108.0
+       "NYJ": -110.0,
+       "NE": -102.0
       },
       "no_vig": {
-       "NYJ": 0.4954,
-       "NE": 0.5046
+       "NYJ": 0.5092,
+       "NE": 0.4908
       },
-      "hold": 0.029,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0288,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": -2.5,
       "prices": {
-       "NYJ": -107.0,
+       "NYJ": -108.0,
        "NE": -112.0
       },
       "no_vig": {
-       "NYJ": 0.4945,
-       "NE": 0.5055
+       "NYJ": 0.4957,
+       "NE": 0.5043
       },
-      "hold": 0.0452,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0475,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "draftkings": {
-      "line": -2.5,
-      "prices": {
-       "NYJ": -107.0,
-       "NE": -112.0
-      },
-      "no_vig": {
-       "NYJ": 0.4945,
-       "NE": 0.5055
-      },
-      "hold": 0.0452,
-      "last_update": "2026-12-22T20:06:12+00:00",
-      "source": "direct"
-     },
-     "betrivers": {
-      "line": -2.5,
-      "prices": {
-       "NYJ": -107.0,
-       "NE": -115.0
-      },
-      "no_vig": {
-       "NYJ": 0.4915,
-       "NE": 0.5085
-      },
-      "hold": 0.0518,
-      "last_update": "2026-12-22T20:06:12+00:00",
-      "source": "direct"
-     },
-     "bet365": {
-      "line": -2.5,
-      "prices": {
-       "NYJ": -106.0,
-       "NE": -114.0
-      },
-      "no_vig": {
-       "NYJ": 0.4913,
-       "NE": 0.5087
-      },
-      "hold": 0.0473,
-      "last_update": "2026-12-22T20:06:12+00:00",
-      "source": "direct"
-     },
-     "williamhill_us": {
       "line": -2.5,
       "prices": {
        "NYJ": -106.0,
@@ -169,7 +129,63 @@
        "NE": 0.5076
       },
       "hold": 0.0451,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": -2.5,
+      "prices": {
+       "NYJ": -110.0,
+       "NE": -113.0
+      },
+      "no_vig": {
+       "NYJ": 0.4968,
+       "NE": 0.5032
+      },
+      "hold": 0.0543,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": -2.5,
+      "prices": {
+       "NYJ": -108.0,
+       "NE": -110.0
+      },
+      "no_vig": {
+       "NYJ": 0.4978,
+       "NE": 0.5022
+      },
+      "hold": 0.043,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bet365": {
+      "line": -2.5,
+      "prices": {
+       "NYJ": -107.0,
+       "NE": -113.0
+      },
+      "no_vig": {
+       "NYJ": 0.4935,
+       "NE": 0.5065
+      },
+      "hold": 0.0474,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": -2.5,
+      "prices": {
+       "NYJ": -110.0,
+       "NE": -109.0
+      },
+      "no_vig": {
+       "NYJ": 0.5011,
+       "NE": 0.4989
+      },
+      "hold": 0.0453,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "open": {
@@ -183,21 +199,7 @@
        "NE": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T20:06:12+00:00",
-      "source": "direct"
-     },
-     "betmgm": {
-      "line": -2.0,
-      "prices": {
-       "NYJ": -110.0,
-       "NE": -108.0
-      },
-      "no_vig": {
-       "NYJ": 0.5022,
-       "NE": 0.4978
-      },
-      "hold": 0.043,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      }
     },
@@ -205,31 +207,31 @@
      "book": "pinnacle",
      "line": -2.5,
      "no_vig": {
-      "NYJ": 0.4954,
-      "NE": 0.5046
+      "NYJ": 0.5092,
+      "NE": 0.4908
      }
     },
-    "books_agree_on_line": false,
+    "books_agree_on_line": true,
     "consensus": {
      "line": -2.5,
-     "n_books_at_line": 5,
+     "n_books_at_line": 6,
      "no_vig": {
-      "NYJ": 0.4939,
-      "NE": 0.5061
+      "NYJ": 0.4962,
+      "NE": 0.5038
      }
     },
     "best_retail_price": {
      "NYJ": {
-      "book": "bet365",
+      "book": "draftkings",
       "price": -106.0,
       "line": -2.5,
       "break_even": 0.5146
      },
      "NE": {
-      "book": "betmgm",
-      "price": -108.0,
-      "line": -2.0,
-      "break_even": 0.5192
+      "book": "williamhill_us",
+      "price": -109.0,
+      "line": -2.5,
+      "break_even": 0.5215
      }
     }
    },
@@ -242,113 +244,113 @@
      "fanduel": {
       "line": null,
       "prices": {
-       "NYJ": -136.0,
-       "NE": 116.0
+       "NYJ": -134.0,
+       "NE": 114.0
       },
       "no_vig": {
-       "NYJ": 0.5545,
-       "NE": 0.4455
+       "NYJ": 0.5507,
+       "NE": 0.4493
       },
-      "hold": 0.0392,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0399,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "pinnacle": {
       "line": null,
       "prices": {
-       "NYJ": -133.0,
-       "NE": 118.0
+       "NYJ": -140.0,
+       "NE": 124.0
       },
       "no_vig": {
-       "NYJ": 0.5544,
-       "NE": 0.4456
+       "NYJ": 0.5665,
+       "NE": 0.4335
       },
-      "hold": 0.0295,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0298,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": null,
       "prices": {
        "NYJ": -135.0,
-       "NE": 113.0
+       "NE": 114.0
       },
       "no_vig": {
-       "NYJ": 0.5503,
-       "NE": 0.4497
+       "NYJ": 0.5514,
+       "NE": 0.4486
       },
-      "hold": 0.044,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0418,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "draftkings": {
       "line": null,
       "prices": {
-       "NYJ": -132.0,
-       "NE": 112.0
+       "NYJ": -134.0,
+       "NE": 113.0
       },
       "no_vig": {
-       "NYJ": 0.5467,
-       "NE": 0.4533
+       "NYJ": 0.5495,
+       "NE": 0.4505
       },
-      "hold": 0.0407,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0421,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": null,
       "prices": {
-       "NYJ": -141.0,
+       "NYJ": -139.0,
        "NE": 114.0
       },
       "no_vig": {
-       "NYJ": 0.556,
-       "NE": 0.444
+       "NYJ": 0.5545,
+       "NE": 0.4455
       },
-      "hold": 0.0524,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0489,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "betmgm": {
       "line": null,
       "prices": {
        "NYJ": -135.0,
-       "NE": 110.0
+       "NE": 115.0
       },
       "no_vig": {
-       "NYJ": 0.5468,
-       "NE": 0.4532
+       "NYJ": 0.5526,
+       "NE": 0.4474
       },
-      "hold": 0.0507,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0396,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "bet365": {
       "line": null,
       "prices": {
-       "NYJ": -133.0,
-       "NE": 113.0
+       "NYJ": -135.0,
+       "NE": 115.0
       },
       "no_vig": {
-       "NYJ": 0.5487,
-       "NE": 0.4513
+       "NYJ": 0.5526,
+       "NE": 0.4474
       },
-      "hold": 0.0403,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0396,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "williamhill_us": {
       "line": null,
       "prices": {
-       "NYJ": -132.0,
-       "NE": 111.0
+       "NYJ": -136.0,
+       "NE": 115.0
       },
       "no_vig": {
-       "NYJ": 0.5456,
-       "NE": 0.4544
+       "NYJ": 0.5534,
+       "NE": 0.4466
       },
-      "hold": 0.0429,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0414,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      }
     },
@@ -356,8 +358,8 @@
      "book": "pinnacle",
      "line": null,
      "no_vig": {
-      "NYJ": 0.5544,
-      "NE": 0.4456
+      "NYJ": 0.5665,
+      "NE": 0.4335
      }
     },
     "books_agree_on_line": true,
@@ -365,22 +367,22 @@
      "line": null,
      "n_books_at_line": 6,
      "no_vig": {
-      "NYJ": 0.5497,
-      "NE": 0.4503
+      "NYJ": 0.5522,
+      "NE": 0.4478
      }
     },
     "best_retail_price": {
      "NYJ": {
-      "book": "draftkings",
-      "price": -132.0,
+      "book": "fanduel",
+      "price": -134.0,
       "line": null,
-      "break_even": 0.569
+      "break_even": 0.5726
      },
      "NE": {
-      "book": "fanduel",
-      "price": 116.0,
+      "book": "betmgm",
+      "price": 115.0,
       "line": null,
-      "break_even": 0.463
+      "break_even": 0.4651
      }
     }
    },
@@ -401,7 +403,7 @@
        "Under": 0.4896
       },
       "hold": 0.0605,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "pinnacle": {
@@ -415,21 +417,21 @@
        "Under": 0.5
       },
       "hold": 0.0338,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "consensus": {
       "line": 40.5,
       "prices": {
-       "Over": -115.0,
+       "Over": -116.0,
        "Under": -105.0
       },
       "no_vig": {
-       "Over": 0.5108,
-       "Under": 0.4892
+       "Over": 0.5118,
+       "Under": 0.4882
       },
-      "hold": 0.0471,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0492,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "open": {
@@ -443,7 +445,7 @@
        "Under": 0.5
       },
       "hold": 0.0476,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "draftkings": {
@@ -457,35 +459,21 @@
        "Under": 0.488
       },
       "hold": 0.0447,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "betrivers": {
       "line": 40.5,
       "prices": {
-       "Over": -113.0,
-       "Under": -108.0
+       "Over": -117.0,
+       "Under": -106.0
       },
       "no_vig": {
-       "Over": 0.5054,
-       "Under": 0.4946
+       "Over": 0.5117,
+       "Under": 0.4883
       },
-      "hold": 0.0497,
-      "last_update": "2026-12-22T20:06:12+00:00",
-      "source": "direct"
-     },
-     "betmgm": {
-      "line": 40.5,
-      "prices": {
-       "Over": -112.0,
-       "Under": -105.0
-      },
-      "no_vig": {
-       "Over": 0.5077,
-       "Under": 0.4923
-      },
-      "hold": 0.0405,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0537,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "bet365": {
@@ -499,21 +487,35 @@
        "Under": 0.4892
       },
       "hold": 0.0471,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      },
      "williamhill_us": {
       "line": 40.5,
       "prices": {
-       "Over": -114.0,
-       "Under": -106.0
+       "Over": -115.0,
+       "Under": -105.0
       },
       "no_vig": {
-       "Over": 0.5087,
-       "Under": 0.4913
+       "Over": 0.5108,
+       "Under": 0.4892
       },
-      "hold": 0.0473,
-      "last_update": "2026-12-22T20:06:12+00:00",
+      "hold": 0.0471,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 41.0,
+      "prices": {
+       "Over": -105.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.4923,
+       "Under": 0.5077
+      },
+      "hold": 0.0405,
+      "last_update": "2026-12-23T20:23:06+00:00",
       "source": "direct"
      }
     },
@@ -525,27 +527,3345 @@
       "Under": 0.5
      }
     },
-    "books_agree_on_line": true,
+    "books_agree_on_line": false,
     "consensus": {
      "line": 40.5,
-     "n_books_at_line": 6,
+     "n_books_at_line": 5,
      "no_vig": {
-      "Over": 0.5092,
-      "Under": 0.4908
+      "Over": 0.5111,
+      "Under": 0.4889
      }
     },
     "best_retail_price": {
      "Over": {
       "book": "betmgm",
-      "price": -112.0,
-      "line": 40.5,
-      "break_even": 0.5283
+      "price": -105.0,
+      "line": 41.0,
+      "break_even": 0.5122
      },
      "Under": {
       "book": "draftkings",
       "price": -104.0,
       "line": 40.5,
       "break_even": 0.5098
+     }
+    }
+   },
+   "rush_rec_yards|Breece Hall": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 60.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 60.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5,
+      "Under": 0.5
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 60.5,
+      "break_even": 0.5327
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 60.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "receptions|Braelon Allen": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 1.5,
+      "prices": {
+       "Over": 124.0,
+       "Under": -166.0
+      },
+      "no_vig": {
+       "Over": 0.417,
+       "Under": 0.583
+      },
+      "hold": 0.0705,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 1.5,
+      "prices": {
+       "Over": 119.0,
+       "Under": -153.0
+      },
+      "no_vig": {
+       "Over": 0.4302,
+       "Under": 0.5698
+      },
+      "hold": 0.0614,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 1.5,
+      "prices": {
+       "Over": 126.0,
+       "Under": -164.0
+      },
+      "no_vig": {
+       "Over": 0.416,
+       "Under": 0.584
+      },
+      "hold": 0.0637,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "fanatics": {
+      "line": 1.5,
+      "prices": {
+       "Over": 115.0,
+       "Under": -155.0
+      },
+      "no_vig": {
+       "Over": 0.4335,
+       "Under": 0.5665
+      },
+      "hold": 0.073,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 1.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -150.0
+      },
+      "no_vig": {
+       "Over": 0.4425,
+       "Under": 0.5575
+      },
+      "hold": 0.0762,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 1.5,
+      "prices": {
+       "Over": 120.0,
+       "Under": -160.0
+      },
+      "no_vig": {
+       "Over": 0.4248,
+       "Under": 0.5752
+      },
+      "hold": 0.0699,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 1.5,
+     "n_books_at_line": 6,
+     "no_vig": {
+      "Over": 0.4273,
+      "Under": 0.5727
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "williamhill_us",
+      "price": 126.0,
+      "line": 1.5,
+      "break_even": 0.4425
+     },
+     "Under": {
+      "book": "betmgm",
+      "price": -150.0,
+      "line": 1.5,
+      "break_even": 0.6
+     }
+    }
+   },
+   "receiving_yards|Garrett Wilson": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 54.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 54.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.501,
+       "Under": 0.499
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 55.5,
+      "prices": {
+       "Over": -111.0,
+       "Under": -113.0
+      },
+      "no_vig": {
+       "Over": 0.4979,
+       "Under": 0.5021
+      },
+      "hold": 0.0566,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 55.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 53.5,
+      "prices": {
+       "Over": -136.0,
+       "Under": 102.0
+      },
+      "no_vig": {
+       "Over": 0.5379,
+       "Under": 0.4621
+      },
+      "hold": 0.0713,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 54.5,
+     "n_books_at_line": 2,
+     "no_vig": {
+      "Over": 0.5005,
+      "Under": 0.4995
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -111.0,
+      "line": 55.5,
+      "break_even": 0.5261
+     },
+     "Under": {
+      "book": "betrivers",
+      "price": 102.0,
+      "line": 53.5,
+      "break_even": 0.495
+     }
+    }
+   },
+   "receiving_yards|Mason Taylor": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 21.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 23.5,
+      "prices": {
+       "Over": -109.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.4937,
+       "Under": 0.5063
+      },
+      "hold": 0.0564,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 23.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 23.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4899,
+       "Under": 0.5101
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 22.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.499,
+       "Under": 0.501
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 22.5,
+      "prices": {
+       "Over": -106.0,
+       "Under": -124.0
+      },
+      "no_vig": {
+       "Over": 0.4817,
+       "Under": 0.5183
+      },
+      "hold": 0.0681,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 23.5,
+     "n_books_at_line": 3,
+     "no_vig": {
+      "Over": 0.4945,
+      "Under": 0.5055
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betrivers",
+      "price": -106.0,
+      "line": 22.5,
+      "break_even": 0.5146
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 21.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "receptions|Garrett Wilson": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 4.5,
+      "prices": {
+       "Over": -138.0,
+       "Under": 104.0
+      },
+      "no_vig": {
+       "Over": 0.5419,
+       "Under": 0.4581
+      },
+      "hold": 0.07,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 4.5,
+      "prices": {
+       "Over": -139.0,
+       "Under": 109.0
+      },
+      "no_vig": {
+       "Over": 0.5486,
+       "Under": 0.4514
+      },
+      "hold": 0.0601,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 4.5,
+      "prices": {
+       "Over": -129.0,
+       "Under": -102.0
+      },
+      "no_vig": {
+       "Over": 0.5273,
+       "Under": 0.4727
+      },
+      "hold": 0.0683,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 4.5,
+      "prices": {
+       "Over": -145.0,
+       "Under": 110.0
+      },
+      "no_vig": {
+       "Over": 0.5541,
+       "Under": 0.4459
+      },
+      "hold": 0.068,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 4.5,
+     "n_books_at_line": 4,
+     "no_vig": {
+      "Over": 0.543,
+      "Under": 0.457
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "williamhill_us",
+      "price": -129.0,
+      "line": 4.5,
+      "break_even": 0.5633
+     },
+     "Under": {
+      "book": "bovada",
+      "price": 110.0,
+      "line": 4.5,
+      "break_even": 0.4762
+     }
+    }
+   },
+   "receptions|Mason Taylor": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": -132.0,
+       "Under": 100.0
+      },
+      "no_vig": {
+       "Over": 0.5323,
+       "Under": 0.4677
+      },
+      "hold": 0.069,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": -149.0,
+       "Under": 116.0
+      },
+      "no_vig": {
+       "Over": 0.5638,
+       "Under": 0.4362
+      },
+      "hold": 0.0614,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": -130.0,
+       "Under": 100.0
+      },
+      "no_vig": {
+       "Over": 0.5306,
+       "Under": 0.4694
+      },
+      "hold": 0.0652,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": -125.0,
+       "Under": -105.0
+      },
+      "no_vig": {
+       "Over": 0.5203,
+       "Under": 0.4797
+      },
+      "hold": 0.0678,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": -150.0,
+       "Under": 115.0
+      },
+      "no_vig": {
+       "Over": 0.5633,
+       "Under": 0.4367
+      },
+      "hold": 0.0651,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.5421,
+      "Under": 0.4579
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betmgm",
+      "price": -125.0,
+      "line": 2.5,
+      "break_even": 0.5556
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": 116.0,
+      "line": 2.5,
+      "break_even": 0.463
+     }
+    }
+   },
+   "receptions|Romeo Doubs": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 144.0,
+       "Under": -194.0
+      },
+      "no_vig": {
+       "Over": 0.3831,
+       "Under": 0.6169
+      },
+      "hold": 0.0697,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": 120.0,
+       "Under": -153.0
+      },
+      "no_vig": {
+       "Over": 0.4291,
+       "Under": 0.5709
+      },
+      "hold": 0.0593,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": 137.0,
+       "Under": -179.0
+      },
+      "no_vig": {
+       "Over": 0.3967,
+       "Under": 0.6033
+      },
+      "hold": 0.0635,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": 150.0,
+       "Under": -200.0
+      },
+      "no_vig": {
+       "Over": 0.375,
+       "Under": 0.625
+      },
+      "hold": 0.0667,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": 120.0,
+       "Under": -160.0
+      },
+      "no_vig": {
+       "Over": 0.4248,
+       "Under": 0.5752
+      },
+      "hold": 0.0699,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4017,
+      "Under": 0.5983
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betmgm",
+      "price": 150.0,
+      "line": 2.5,
+      "break_even": 0.4
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -153.0,
+      "line": 2.5,
+      "break_even": 0.6047
+     }
+    }
+   },
+   "receptions|Omar Cooper Jr.": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 104.0,
+       "Under": -138.0
+      },
+      "no_vig": {
+       "Over": 0.4581,
+       "Under": 0.5419
+      },
+      "hold": 0.07,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.4581,
+      "Under": 0.5419
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 104.0,
+      "line": 2.5,
+      "break_even": 0.4902
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -138.0,
+      "line": 2.5,
+      "break_even": 0.5798
+     }
+    }
+   },
+   "receptions|Hunter Henry": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 3.5,
+      "prices": {
+       "Over": 124.0,
+       "Under": -166.0
+      },
+      "no_vig": {
+       "Over": 0.417,
+       "Under": 0.583
+      },
+      "hold": 0.0705,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 3.5,
+      "prices": {
+       "Over": 127.0,
+       "Under": -162.0
+      },
+      "no_vig": {
+       "Over": 0.416,
+       "Under": 0.584
+      },
+      "hold": 0.0588,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 3.5,
+      "prices": {
+       "Over": 126.0,
+       "Under": -164.0
+      },
+      "no_vig": {
+       "Over": 0.416,
+       "Under": 0.584
+      },
+      "hold": 0.0637,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 3.5,
+      "prices": {
+       "Over": 125.0,
+       "Under": -165.0
+      },
+      "no_vig": {
+       "Over": 0.4165,
+       "Under": 0.5835
+      },
+      "hold": 0.0671,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 3.5,
+      "prices": {
+       "Over": 125.0,
+       "Under": -165.0
+      },
+      "no_vig": {
+       "Over": 0.4165,
+       "Under": 0.5835
+      },
+      "hold": 0.0671,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 3.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4164,
+      "Under": 0.5836
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": 127.0,
+      "line": 3.5,
+      "break_even": 0.4405
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -162.0,
+      "line": 3.5,
+      "break_even": 0.6183
+     }
+    }
+   },
+   "receptions|Adonai Mitchell": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 124.0,
+       "Under": -166.0
+      },
+      "no_vig": {
+       "Over": 0.417,
+       "Under": 0.583
+      },
+      "hold": 0.0705,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": 109.0,
+       "Under": -140.0
+      },
+      "no_vig": {
+       "Over": 0.4506,
+       "Under": 0.5494
+      },
+      "hold": 0.0618,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": 119.0,
+       "Under": -157.0
+      },
+      "no_vig": {
+       "Over": 0.4277,
+       "Under": 0.5723
+      },
+      "hold": 0.0675,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -150.0
+      },
+      "no_vig": {
+       "Over": 0.4425,
+       "Under": 0.5575
+      },
+      "hold": 0.0762,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -145.0
+      },
+      "no_vig": {
+       "Over": 0.4459,
+       "Under": 0.5541
+      },
+      "hold": 0.068,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4367,
+      "Under": 0.5633
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 124.0,
+      "line": 2.5,
+      "break_even": 0.4464
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -140.0,
+      "line": 2.5,
+      "break_even": 0.5833
+     }
+    }
+   },
+   "receiving_yards|Adonai Mitchell": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 31.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 31.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5042,
+       "Under": 0.4958
+      },
+      "hold": 0.0565,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 31.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.501,
+       "Under": 0.499
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 31.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -118.0
+      },
+      "no_vig": {
+       "Over": 0.4896,
+       "Under": 0.5104
+      },
+      "hold": 0.0605,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 31.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 29.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 31.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.499,
+      "Under": 0.501
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betrivers",
+      "price": -108.0,
+      "line": 31.5,
+      "break_even": 0.5192
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -110.0,
+      "line": 31.5,
+      "break_even": 0.5238
+     }
+    }
+   },
+   "receiving_yards|Hunter Henry": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 32.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 31.5,
+      "prices": {
+       "Over": -109.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.4937,
+       "Under": 0.5063
+      },
+      "hold": 0.0564,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 31.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.499,
+       "Under": 0.501
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 31.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4899,
+       "Under": 0.5101
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 34.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.499,
+       "Under": 0.501
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 30.5,
+      "prices": {
+       "Over": -111.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.491,
+       "Under": 0.509
+      },
+      "hold": 0.0715,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 31.5,
+     "n_books_at_line": 3,
+     "no_vig": {
+      "Over": 0.4942,
+      "Under": 0.5058
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -109.0,
+      "line": 31.5,
+      "break_even": 0.5215
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 32.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "receiving_yards|Demario Douglas": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 21.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 21.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5,
+      "Under": 0.5
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 21.5,
+      "break_even": 0.5327
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 21.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "receptions|Mack Hollins": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 3.5,
+      "prices": {
+       "Over": 102.0,
+       "Under": -136.0
+      },
+      "no_vig": {
+       "Over": 0.4621,
+       "Under": 0.5379
+      },
+      "hold": 0.0713,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 3.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -140.0
+      },
+      "no_vig": {
+       "Over": 0.4494,
+       "Under": 0.5506
+      },
+      "hold": 0.0595,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 3.5,
+      "prices": {
+       "Over": 108.0,
+       "Under": -141.0
+      },
+      "no_vig": {
+       "Over": 0.4511,
+       "Under": 0.5489
+      },
+      "hold": 0.0658,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 3.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -145.0
+      },
+      "no_vig": {
+       "Over": 0.4459,
+       "Under": 0.5541
+      },
+      "hold": 0.068,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": -225.0,
+       "Under": 165.0
+      },
+      "no_vig": {
+       "Over": 0.6472,
+       "Under": 0.3528
+      },
+      "hold": 0.0697,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 3.5,
+     "n_books_at_line": 4,
+     "no_vig": {
+      "Over": 0.4521,
+      "Under": 0.5479
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": 110.0,
+      "line": 3.5,
+      "break_even": 0.4762
+     },
+     "Under": {
+      "book": "betmgm",
+      "price": 165.0,
+      "line": 2.5,
+      "break_even": 0.3774
+     }
+    }
+   },
+   "receptions|Breece Hall": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 116.0,
+       "Under": -154.0
+      },
+      "no_vig": {
+       "Over": 0.433,
+       "Under": 0.567
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": 121.0,
+       "Under": -155.0
+      },
+      "no_vig": {
+       "Over": 0.4267,
+       "Under": 0.5733
+      },
+      "hold": 0.0603,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": 115.0,
+       "Under": -150.0
+      },
+      "no_vig": {
+       "Over": 0.4367,
+       "Under": 0.5633
+      },
+      "hold": 0.0651,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": 115.0,
+       "Under": -155.0
+      },
+      "no_vig": {
+       "Over": 0.4335,
+       "Under": 0.5665
+      },
+      "hold": 0.073,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": 120.0,
+       "Under": -160.0
+      },
+      "no_vig": {
+       "Over": 0.4248,
+       "Under": 0.5752
+      },
+      "hold": 0.0699,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4309,
+      "Under": 0.5691
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": 121.0,
+      "line": 2.5,
+      "break_even": 0.4525
+     },
+     "Under": {
+      "book": "williamhill_us",
+      "price": -150.0,
+      "line": 2.5,
+      "break_even": 0.6
+     }
+    }
+   },
+   "receptions|Demario Douglas": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 124.0,
+       "Under": -166.0
+      },
+      "no_vig": {
+       "Over": 0.417,
+       "Under": 0.583
+      },
+      "hold": 0.0705,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.417,
+      "Under": 0.583
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": 124.0,
+      "line": 2.5,
+      "break_even": 0.4464
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -166.0,
+      "line": 2.5,
+      "break_even": 0.6241
+     }
+    }
+   },
+   "rush_rec_yards|Braelon Allen": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 68.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -113.0
+      },
+      "no_vig": {
+       "Over": 0.502,
+       "Under": 0.498
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 68.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.502,
+      "Under": 0.498
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -115.0,
+      "line": 68.5,
+      "break_even": 0.5349
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -113.0,
+      "line": 68.5,
+      "break_even": 0.5305
+     }
+    }
+   },
+   "receiving_yards|Kenyon Sadiq": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 20.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 20.5,
+      "prices": {
+       "Over": -118.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5061,
+       "Under": 0.4939
+      },
+      "hold": 0.0696,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 20.5,
+      "prices": {
+       "Over": -122.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5099,
+       "Under": 0.4901
+      },
+      "hold": 0.0779,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 20.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 21.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0566,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 21.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 20.5,
+     "n_books_at_line": 4,
+     "no_vig": {
+      "Over": 0.504,
+      "Under": 0.496
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -112.0,
+      "line": 21.5,
+      "break_even": 0.5283
+     },
+     "Under": {
+      "book": "williamhill_us",
+      "price": -112.0,
+      "line": 20.5,
+      "break_even": 0.5283
+     }
+    }
+   },
+   "receptions|Kenyon Sadiq": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 106.0,
+       "Under": -140.0
+      },
+      "no_vig": {
+       "Over": 0.4542,
+       "Under": 0.5458
+      },
+      "hold": 0.0688,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": -103.0,
+       "Under": -124.0
+      },
+      "no_vig": {
+       "Over": 0.4782,
+       "Under": 0.5218
+      },
+      "hold": 0.061,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": 107.0,
+       "Under": -139.0
+      },
+      "no_vig": {
+       "Over": 0.4537,
+       "Under": 0.5463
+      },
+      "hold": 0.0647,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -150.0
+      },
+      "no_vig": {
+       "Over": 0.4425,
+       "Under": 0.5575
+      },
+      "hold": 0.0762,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": -105.0,
+       "Under": -125.0
+      },
+      "no_vig": {
+       "Over": 0.4797,
+       "Under": 0.5203
+      },
+      "hold": 0.0678,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4617,
+      "Under": 0.5383
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betmgm",
+      "price": 110.0,
+      "line": 2.5,
+      "break_even": 0.4762
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -124.0,
+      "line": 2.5,
+      "break_even": 0.5536
+     }
+    }
+   },
+   "receiving_yards|Mack Hollins": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 31.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 31.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -117.0
+      },
+      "no_vig": {
+       "Over": 0.4949,
+       "Under": 0.5051
+      },
+      "hold": 0.0675,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 30.5,
+      "prices": {
+       "Over": -113.0,
+       "Under": -111.0
+      },
+      "no_vig": {
+       "Over": 0.5021,
+       "Under": 0.4979
+      },
+      "hold": 0.0566,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 30.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 29.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.501,
+       "Under": 0.499
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 33.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 30.5,
+     "n_books_at_line": 2,
+     "no_vig": {
+      "Over": 0.501,
+      "Under": 0.499
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "williamhill_us",
+      "price": -112.0,
+      "line": 31.5,
+      "break_even": 0.5283
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -111.0,
+      "line": 30.5,
+      "break_even": 0.5261
+     }
+    }
+   },
+   "receiving_yards|Eli Raridon": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 23.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 23.5,
+      "prices": {
+       "Over": -108.0,
+       "Under": -116.0
+      },
+      "no_vig": {
+       "Over": 0.4916,
+       "Under": 0.5084
+      },
+      "hold": 0.0563,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 23.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.499,
+       "Under": 0.501
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 23.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -118.0
+      },
+      "no_vig": {
+       "Over": 0.4939,
+       "Under": 0.5061
+      },
+      "hold": 0.0696,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 23.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4899,
+       "Under": 0.5101
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 20.5,
+      "prices": {
+       "Over": -120.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5101,
+       "Under": 0.4899
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 23.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4949,
+      "Under": 0.5051
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -108.0,
+      "line": 23.5,
+      "break_even": 0.5192
+     },
+     "Under": {
+      "book": "betmgm",
+      "price": -110.0,
+      "line": 20.5,
+      "break_even": 0.5238
+     }
+    }
+   },
+   "receiving_yards|Omar Cooper Jr.": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 27.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 27.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5,
+      "Under": 0.5
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 27.5,
+      "break_even": 0.5327
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 27.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "receptions|Eli Raridon": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 106.0,
+       "Under": -140.0
+      },
+      "no_vig": {
+       "Over": 0.4542,
+       "Under": 0.5458
+      },
+      "hold": 0.0688,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": 105.0,
+       "Under": -134.0
+      },
+      "no_vig": {
+       "Over": 0.46,
+       "Under": 0.54
+      },
+      "hold": 0.0605,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -143.0
+      },
+      "no_vig": {
+       "Over": 0.4473,
+       "Under": 0.5527
+      },
+      "hold": 0.0647,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": 100.0,
+       "Under": -135.0
+      },
+      "no_vig": {
+       "Over": 0.4653,
+       "Under": 0.5347
+      },
+      "hold": 0.0745,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": 105.0,
+       "Under": -135.0
+      },
+      "no_vig": {
+       "Over": 0.4592,
+       "Under": 0.5408
+      },
+      "hold": 0.0623,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4572,
+      "Under": 0.5428
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "williamhill_us",
+      "price": 110.0,
+      "line": 2.5,
+      "break_even": 0.4762
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -134.0,
+      "line": 2.5,
+      "break_even": 0.5726
+     }
+    }
+   },
+   "receiving_yards|Romeo Doubs": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 24.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 24.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.4948,
+       "Under": 0.5052
+      },
+      "hold": 0.0587,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 24.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -118.0
+      },
+      "no_vig": {
+       "Over": 0.4939,
+       "Under": 0.5061
+      },
+      "hold": 0.0696,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 24.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4899,
+       "Under": 0.5101
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 22.5,
+      "prices": {
+       "Over": -117.0,
+       "Under": -113.0
+      },
+      "no_vig": {
+       "Over": 0.504,
+       "Under": 0.496
+      },
+      "hold": 0.0697,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 22.5,
+      "prices": {
+       "Over": -111.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.491,
+       "Under": 0.509
+      },
+      "hold": 0.0715,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 24.5,
+     "n_books_at_line": 4,
+     "no_vig": {
+      "Over": 0.4947,
+      "Under": 0.5053
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -110.0,
+      "line": 24.5,
+      "break_even": 0.5238
+     },
+     "Under": {
+      "book": "betrivers",
+      "price": -113.0,
+      "line": 22.5,
+      "break_even": 0.5305
+     }
+    }
+   },
+   "receiving_yards|Breece Hall": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 15.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 15.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 17.5,
+      "prices": {
+       "Over": -109.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.4937,
+       "Under": 0.5063
+      },
+      "hold": 0.0564,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 17.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4899,
+       "Under": 0.5101
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 16.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 16.5,
+      "prices": {
+       "Over": -109.0,
+       "Under": -121.0
+      },
+      "no_vig": {
+       "Over": 0.4878,
+       "Under": 0.5122
+      },
+      "hold": 0.069,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 16.5,
+     "n_books_at_line": 2,
+     "no_vig": {
+      "Over": 0.4939,
+      "Under": 0.5061
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -109.0,
+      "line": 17.5,
+      "break_even": 0.5215
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 15.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "receiving_yards|Braelon Allen": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 6.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 6.5,
+      "prices": {
+       "Over": -113.0,
+       "Under": -117.0
+      },
+      "no_vig": {
+       "Over": 0.496,
+       "Under": 0.504
+      },
+      "hold": 0.0697,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 6.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.501,
+       "Under": 0.499
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 7.5,
+      "prices": {
+       "Over": -105.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4843,
+       "Under": 0.5157
+      },
+      "hold": 0.0576,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 7.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -120.0
+      },
+      "no_vig": {
+       "Over": 0.4899,
+       "Under": 0.5101
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "fanatics": {
+      "line": 10.5,
+      "prices": {
+       "Over": 135.0,
+       "Under": -185.0
+      },
+      "no_vig": {
+       "Over": 0.396,
+       "Under": 0.604
+      },
+      "hold": 0.0747,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 8.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 6.5,
+     "n_books_at_line": 3,
+     "no_vig": {
+      "Over": 0.499,
+      "Under": 0.501
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanatics",
+      "price": 135.0,
+      "line": 10.5,
+      "break_even": 0.4255
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -114.0,
+      "line": 6.5,
+      "break_even": 0.5327
+     }
+    }
+   },
+   "rushing_yards|Breece Hall": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 40.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 43.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.4958,
+       "Under": 0.5042
+      },
+      "hold": 0.0565,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 43.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 41.5,
+      "prices": {
+       "Over": -117.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5051,
+       "Under": 0.4949
+      },
+      "hold": 0.0675,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 42.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -118.0
+      },
+      "no_vig": {
+       "Over": 0.4939,
+       "Under": 0.5061
+      },
+      "hold": 0.0696,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 39.5,
+      "prices": {
+       "Over": -120.0,
+       "Under": -111.0
+      },
+      "no_vig": {
+       "Over": 0.509,
+       "Under": 0.491
+      },
+      "hold": 0.0715,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 43.5,
+     "n_books_at_line": 2,
+     "no_vig": {
+      "Over": 0.4979,
+      "Under": 0.5021
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -110.0,
+      "line": 43.5,
+      "break_even": 0.5238
+     },
+     "Under": {
+      "book": "betmgm",
+      "price": -111.0,
+      "line": 39.5,
+      "break_even": 0.5261
+     }
+    }
+   },
+   "rushing_yards|Tommy DeVito": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 11.5,
+      "prices": {
+       "Over": -120.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5123,
+       "Under": 0.4877
+      },
+      "hold": 0.0647,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 11.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5123,
+      "Under": 0.4877
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -120.0,
+      "line": 11.5,
+      "break_even": 0.5455
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -108.0,
+      "line": 11.5,
+      "break_even": 0.5192
+     }
+    }
+   },
+   "rushing_yards|Geno Smith": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 4.5,
+      "prices": {
+       "Over": -120.0,
+       "Under": -108.0
+      },
+      "no_vig": {
+       "Over": 0.5123,
+       "Under": 0.4877
+      },
+      "hold": 0.0647,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 4.5,
+     "n_books_at_line": 1,
+     "no_vig": {
+      "Over": 0.5123,
+      "Under": 0.4877
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "fanduel",
+      "price": -120.0,
+      "line": 4.5,
+      "break_even": 0.5455
+     },
+     "Under": {
+      "book": "fanduel",
+      "price": -108.0,
+      "line": 4.5,
+      "break_even": 0.5192
+     }
+    }
+   },
+   "rushing_yards|Braelon Allen": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "fanduel": {
+      "line": 58.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 58.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.499,
+       "Under": 0.501
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "draftkings": {
+      "line": 59.5,
+      "prices": {
+       "Over": -112.0,
+       "Under": -112.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0566,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 59.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 57.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.501,
+       "Under": 0.499
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 55.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 58.5,
+     "n_books_at_line": 2,
+     "no_vig": {
+      "Over": 0.4995,
+      "Under": 0.5005
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -112.0,
+      "line": 59.5,
+      "break_even": 0.5283
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -112.0,
+      "line": 59.5,
+      "break_even": 0.5283
+     }
+    }
+   },
+   "receptions|Omar Cooper": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -140.0
+      },
+      "no_vig": {
+       "Over": 0.4494,
+       "Under": 0.5506
+      },
+      "hold": 0.0595,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": 105.0,
+       "Under": -137.0
+      },
+      "no_vig": {
+       "Over": 0.4577,
+       "Under": 0.5423
+      },
+      "hold": 0.0659,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 104.0,
+       "Under": -138.0
+      },
+      "no_vig": {
+       "Over": 0.4581,
+       "Under": 0.5419
+      },
+      "hold": 0.07,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": -105.0,
+       "Under": -125.0
+      },
+      "no_vig": {
+       "Over": 0.4797,
+       "Under": 0.5203
+      },
+      "hold": 0.0678,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": 110.0,
+       "Under": -145.0
+      },
+      "no_vig": {
+       "Over": 0.4459,
+       "Under": 0.5541
+      },
+      "hold": 0.068,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.4582,
+      "Under": 0.5418
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": 110.0,
+      "line": 2.5,
+      "break_even": 0.4762
+     },
+     "Under": {
+      "book": "betmgm",
+      "price": -125.0,
+      "line": 2.5,
+      "break_even": 0.5556
+     }
+    }
+   },
+   "receiving_yards|Omar Cooper": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "draftkings": {
+      "line": 25.5,
+      "prices": {
+       "Over": -116.0,
+       "Under": -109.0
+      },
+      "no_vig": {
+       "Over": 0.5073,
+       "Under": 0.4927
+      },
+      "hold": 0.0586,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 25.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 25.5,
+      "prices": {
+       "Over": -120.0,
+       "Under": -110.0
+      },
+      "no_vig": {
+       "Over": 0.5101,
+       "Under": 0.4899
+      },
+      "hold": 0.0693,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 26.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -113.0
+      },
+      "no_vig": {
+       "Over": 0.502,
+       "Under": 0.498
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "fanduel": {
+      "line": 27.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 27.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.4948,
+       "Under": 0.5052
+      },
+      "hold": 0.0587,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 25.5,
+     "n_books_at_line": 3,
+     "no_vig": {
+      "Over": 0.5058,
+      "Under": 0.4942
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betrivers",
+      "price": -110.0,
+      "line": 27.5,
+      "break_even": 0.5238
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -109.0,
+      "line": 25.5,
+      "break_even": 0.5215
+     }
+    }
+   },
+   "receptions|DeMario Douglas": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "draftkings": {
+      "line": 2.5,
+      "prices": {
+       "Over": 107.0,
+       "Under": -137.0
+      },
+      "no_vig": {
+       "Over": 0.4553,
+       "Under": 0.5447
+      },
+      "hold": 0.0612,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 2.5,
+      "prices": {
+       "Over": 119.0,
+       "Under": -157.0
+      },
+      "no_vig": {
+       "Over": 0.4277,
+       "Under": 0.5723
+      },
+      "hold": 0.0675,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "fanduel": {
+      "line": 2.5,
+      "prices": {
+       "Over": 124.0,
+       "Under": -166.0
+      },
+      "no_vig": {
+       "Over": 0.417,
+       "Under": 0.583
+      },
+      "hold": 0.0705,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 2.5,
+      "prices": {
+       "Over": 130.0,
+       "Under": -175.0
+      },
+      "no_vig": {
+       "Over": 0.4059,
+       "Under": 0.5941
+      },
+      "hold": 0.0711,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 2.5,
+      "prices": {
+       "Over": 105.0,
+       "Under": -135.0
+      },
+      "no_vig": {
+       "Over": 0.4592,
+       "Under": 0.5408
+      },
+      "hold": 0.0623,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": true,
+    "consensus": {
+     "line": 2.5,
+     "n_books_at_line": 5,
+     "no_vig": {
+      "Over": 0.433,
+      "Under": 0.567
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "betmgm",
+      "price": 130.0,
+      "line": 2.5,
+      "break_even": 0.4348
+     },
+     "Under": {
+      "book": "bovada",
+      "price": -135.0,
+      "line": 2.5,
+      "break_even": 0.5745
+     }
+    }
+   },
+   "receiving_yards|DeMario Douglas": {
+    "sides": [
+     "Over",
+     "Under"
+    ],
+    "books": {
+     "draftkings": {
+      "line": 23.5,
+      "prices": {
+       "Over": -110.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.4958,
+       "Under": 0.5042
+      },
+      "hold": 0.0565,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "bovada": {
+      "line": 23.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "williamhill_us": {
+      "line": 22.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "fanduel": {
+      "line": 21.5,
+      "prices": {
+       "Over": -114.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0654,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betmgm": {
+      "line": 21.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -115.0
+      },
+      "no_vig": {
+       "Over": 0.5,
+       "Under": 0.5
+      },
+      "hold": 0.0698,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     },
+     "betrivers": {
+      "line": 20.5,
+      "prices": {
+       "Over": -115.0,
+       "Under": -114.0
+      },
+      "no_vig": {
+       "Over": 0.501,
+       "Under": 0.499
+      },
+      "hold": 0.0676,
+      "last_update": "2026-12-23T20:23:06+00:00",
+      "source": "direct"
+     }
+    },
+    "reference": {
+     "book": null,
+     "note": "Pinnacle did not list this market"
+    },
+    "books_agree_on_line": false,
+    "consensus": {
+     "line": 21.5,
+     "n_books_at_line": 2,
+     "no_vig": {
+      "Over": 0.5,
+      "Under": 0.5
+     }
+    },
+    "best_retail_price": {
+     "Over": {
+      "book": "draftkings",
+      "price": -110.0,
+      "line": 23.5,
+      "break_even": 0.5238
+     },
+     "Under": {
+      "book": "draftkings",
+      "price": -114.0,
+      "line": 23.5,
+      "break_even": 0.5327
      }
     }
    }
@@ -555,15 +3875,2452 @@
     "label": "moneyline",
     "line": null,
     "book": "open",
-    "reason": "no-vig 0.300 vs median 0.548 of other books"
+    "reason": "no-vig 0.300 vs median 0.553 of other books"
    }
   ],
   "props_status": "OK",
   "odds_api_status": "UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized",
+  "prop_check": {
+   "note": "baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.",
+   "rows": [
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 20.5,
+     "prices": {
+      "Over": -120.0,
+      "Under": -110.0
+     },
+     "no_vig_over": 0.5101,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 56.6,
+     "baseline_median": 64.4,
+     "baseline_games": 7,
+     "baseline_minus_line": 36.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 23.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 56.6,
+     "baseline_median": 64.4,
+     "baseline_games": 7,
+     "baseline_minus_line": 33.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 23.5,
+     "prices": {
+      "Over": -108.0,
+      "Under": -116.0
+     },
+     "no_vig_over": 0.4916,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 56.6,
+     "baseline_median": 64.4,
+     "baseline_games": 7,
+     "baseline_minus_line": 33.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 23.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.499,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 56.6,
+     "baseline_median": 64.4,
+     "baseline_games": 7,
+     "baseline_minus_line": 33.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 23.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -118.0
+     },
+     "no_vig_over": 0.4939,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 56.6,
+     "baseline_median": 64.4,
+     "baseline_games": 7,
+     "baseline_minus_line": 33.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 23.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.4899,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 56.6,
+     "baseline_median": 64.4,
+     "baseline_games": 7,
+     "baseline_minus_line": 33.1
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 20.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.501,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 41.2,
+     "baseline_median": 34.1,
+     "baseline_games": 8,
+     "baseline_minus_line": 20.7
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "rushing_yards",
+     "book": "betmgm",
+     "line": 55.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 75.6,
+     "baseline_median": 71.5,
+     "baseline_games": 8,
+     "baseline_minus_line": 20.1
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 53.5,
+     "prices": {
+      "Over": -136.0,
+      "Under": 102.0
+     },
+     "no_vig_over": 0.5379,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 73.3,
+     "baseline_median": 82.6,
+     "baseline_games": 7,
+     "baseline_minus_line": 19.8
+    },
+    {
+     "player": "Demario Douglas",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 21.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 41.2,
+     "baseline_median": 34.1,
+     "baseline_games": 8,
+     "baseline_minus_line": 19.7
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 21.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 41.2,
+     "baseline_median": 34.1,
+     "baseline_games": 8,
+     "baseline_minus_line": 19.7
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 21.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 41.2,
+     "baseline_median": 34.1,
+     "baseline_games": 8,
+     "baseline_minus_line": 19.7
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 25.5,
+     "prices": {
+      "Over": -116.0,
+      "Under": -109.0
+     },
+     "no_vig_over": 0.5073,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.0,
+     "baseline_median": 41.3,
+     "baseline_games": 4,
+     "baseline_minus_line": 19.5
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 25.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.0,
+     "baseline_median": 41.3,
+     "baseline_games": 4,
+     "baseline_minus_line": 19.5
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 25.5,
+     "prices": {
+      "Over": -120.0,
+      "Under": -110.0
+     },
+     "no_vig_over": 0.5101,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.0,
+     "baseline_median": 41.3,
+     "baseline_games": 4,
+     "baseline_minus_line": 19.5
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 54.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 73.3,
+     "baseline_median": 82.6,
+     "baseline_games": 7,
+     "baseline_minus_line": 18.8
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 54.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.501,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 73.3,
+     "baseline_median": 82.6,
+     "baseline_games": 7,
+     "baseline_minus_line": 18.8
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 22.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 41.2,
+     "baseline_median": 34.1,
+     "baseline_games": 8,
+     "baseline_minus_line": 18.7
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 26.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -113.0
+     },
+     "no_vig_over": 0.502,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.0,
+     "baseline_median": 41.3,
+     "baseline_games": 4,
+     "baseline_minus_line": 18.5
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "rushing_yards",
+     "book": "betrivers",
+     "line": 57.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.501,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 75.6,
+     "baseline_median": 71.5,
+     "baseline_games": 8,
+     "baseline_minus_line": 18.1
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 55.5,
+     "prices": {
+      "Over": -111.0,
+      "Under": -113.0
+     },
+     "no_vig_over": 0.4979,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 73.3,
+     "baseline_median": 82.6,
+     "baseline_games": 7,
+     "baseline_minus_line": 17.8
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 55.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 73.3,
+     "baseline_median": 82.6,
+     "baseline_games": 7,
+     "baseline_minus_line": 17.8
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 23.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.4958,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 41.2,
+     "baseline_median": 34.1,
+     "baseline_games": 8,
+     "baseline_minus_line": 17.7
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 23.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 41.2,
+     "baseline_median": 34.1,
+     "baseline_games": 8,
+     "baseline_minus_line": 17.7
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 27.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.0,
+     "baseline_median": 41.3,
+     "baseline_games": 4,
+     "baseline_minus_line": 17.5
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 27.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.4948,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.0,
+     "baseline_median": 41.3,
+     "baseline_games": 4,
+     "baseline_minus_line": 17.5
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "rushing_yards",
+     "book": "fanduel",
+     "line": 58.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 75.6,
+     "baseline_median": 71.5,
+     "baseline_games": 8,
+     "baseline_minus_line": 17.1
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "rushing_yards",
+     "book": "williamhill_us",
+     "line": 58.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.499,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 75.6,
+     "baseline_median": 71.5,
+     "baseline_games": 8,
+     "baseline_minus_line": 17.1
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "rushing_yards",
+     "book": "draftkings",
+     "line": 59.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 75.6,
+     "baseline_median": 71.5,
+     "baseline_games": 8,
+     "baseline_minus_line": 16.1
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "rushing_yards",
+     "book": "bovada",
+     "line": 59.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 75.6,
+     "baseline_median": 71.5,
+     "baseline_games": 8,
+     "baseline_minus_line": 16.1
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 29.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.1,
+     "baseline_median": 42.4,
+     "baseline_games": 8,
+     "baseline_minus_line": 15.6
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 31.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.1,
+     "baseline_median": 42.4,
+     "baseline_games": 8,
+     "baseline_minus_line": 13.6
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 31.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -110.0
+     },
+     "no_vig_over": 0.5042,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.1,
+     "baseline_median": 42.4,
+     "baseline_games": 8,
+     "baseline_minus_line": 13.6
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 31.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.501,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.1,
+     "baseline_median": 42.4,
+     "baseline_games": 8,
+     "baseline_minus_line": 13.6
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 31.5,
+     "prices": {
+      "Over": -108.0,
+      "Under": -118.0
+     },
+     "no_vig_over": 0.4896,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.1,
+     "baseline_median": 42.4,
+     "baseline_games": 8,
+     "baseline_minus_line": 13.6
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 31.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 45.1,
+     "baseline_median": 42.4,
+     "baseline_games": 8,
+     "baseline_minus_line": 13.6
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 30.5,
+     "prices": {
+      "Over": -111.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.491,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 43.9,
+     "baseline_median": 42.0,
+     "baseline_games": 8,
+     "baseline_minus_line": 13.4
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 21.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 34.8,
+     "baseline_median": 33.8,
+     "baseline_games": 8,
+     "baseline_minus_line": 13.3
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 31.5,
+     "prices": {
+      "Over": -109.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.4937,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 43.9,
+     "baseline_median": 42.0,
+     "baseline_games": 8,
+     "baseline_minus_line": 12.4
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 31.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.499,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 43.9,
+     "baseline_median": 42.0,
+     "baseline_games": 8,
+     "baseline_minus_line": 12.4
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 31.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.4899,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 43.9,
+     "baseline_median": 42.0,
+     "baseline_games": 8,
+     "baseline_minus_line": 12.4
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 22.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.499,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 34.8,
+     "baseline_median": 33.8,
+     "baseline_games": 8,
+     "baseline_minus_line": 12.3
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 22.5,
+     "prices": {
+      "Over": -106.0,
+      "Under": -124.0
+     },
+     "no_vig_over": 0.4817,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 34.8,
+     "baseline_median": 33.8,
+     "baseline_games": 8,
+     "baseline_minus_line": 12.3
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 32.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 43.9,
+     "baseline_median": 42.0,
+     "baseline_games": 8,
+     "baseline_minus_line": 11.4
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 23.5,
+     "prices": {
+      "Over": -109.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.4937,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 34.8,
+     "baseline_median": 33.8,
+     "baseline_games": 8,
+     "baseline_minus_line": 11.3
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 23.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 34.8,
+     "baseline_median": 33.8,
+     "baseline_games": 8,
+     "baseline_minus_line": 11.3
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 23.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.4899,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 34.8,
+     "baseline_median": 33.8,
+     "baseline_games": 8,
+     "baseline_minus_line": 11.3
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 34.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.499,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 43.9,
+     "baseline_median": 42.0,
+     "baseline_games": 8,
+     "baseline_minus_line": 9.4
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "rushing_yards",
+     "book": "betmgm",
+     "line": 39.5,
+     "prices": {
+      "Over": -120.0,
+      "Under": -111.0
+     },
+     "no_vig_over": 0.509,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 48.9,
+     "baseline_median": 42.8,
+     "baseline_games": 6,
+     "baseline_minus_line": 9.4
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "rushing_yards",
+     "book": "fanduel",
+     "line": 40.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 48.9,
+     "baseline_median": 42.8,
+     "baseline_games": 6,
+     "baseline_minus_line": 8.4
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "rushing_yards",
+     "book": "williamhill_us",
+     "line": 41.5,
+     "prices": {
+      "Over": -117.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5051,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 48.9,
+     "baseline_median": 42.8,
+     "baseline_games": 6,
+     "baseline_minus_line": 7.4
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "rushing_yards",
+     "book": "betrivers",
+     "line": 42.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -118.0
+     },
+     "no_vig_over": 0.4939,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 48.9,
+     "baseline_median": 42.8,
+     "baseline_games": 6,
+     "baseline_minus_line": 6.4
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "rushing_yards",
+     "book": "draftkings",
+     "line": 43.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.4958,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 48.9,
+     "baseline_median": 42.8,
+     "baseline_games": 6,
+     "baseline_minus_line": 5.4
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "rushing_yards",
+     "book": "bovada",
+     "line": 43.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 48.9,
+     "baseline_median": 42.8,
+     "baseline_games": 6,
+     "baseline_minus_line": 5.4
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 33.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.6,
+     "baseline_median": 31.0,
+     "baseline_games": 6,
+     "baseline_minus_line": -3.9
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 20.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 23.6,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 3.1
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 20.5,
+     "prices": {
+      "Over": -118.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5061,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 23.6,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 3.1
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 20.5,
+     "prices": {
+      "Over": -122.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5099,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 23.6,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 3.1
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 20.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 23.6,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 3.1
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 21.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -112.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 23.6,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 2.1
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 21.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 23.6,
+     "baseline_median": 21.6,
+     "baseline_games": 8,
+     "baseline_minus_line": 2.1
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 31.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.6,
+     "baseline_median": 31.0,
+     "baseline_games": 6,
+     "baseline_minus_line": -1.9
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 31.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -117.0
+     },
+     "no_vig_over": 0.4949,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.6,
+     "baseline_median": 31.0,
+     "baseline_games": 6,
+     "baseline_minus_line": -1.9
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -140.0
+     },
+     "no_vig_over": 0.4494,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.8,
+     "baseline_median": 4.1,
+     "baseline_games": 4,
+     "baseline_minus_line": 1.3
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": 105.0,
+      "Under": -137.0
+     },
+     "no_vig_over": 0.4577,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.8,
+     "baseline_median": 4.1,
+     "baseline_games": 4,
+     "baseline_minus_line": 1.3
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 104.0,
+      "Under": -138.0
+     },
+     "no_vig_over": 0.4581,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.8,
+     "baseline_median": 4.1,
+     "baseline_games": 4,
+     "baseline_minus_line": 1.3
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": -105.0,
+      "Under": -125.0
+     },
+     "no_vig_over": 0.4797,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.8,
+     "baseline_median": 4.1,
+     "baseline_games": 4,
+     "baseline_minus_line": 1.3
+    },
+    {
+     "player": "Omar Cooper",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -145.0
+     },
+     "no_vig_over": 0.4459,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.8,
+     "baseline_median": 4.1,
+     "baseline_games": 4,
+     "baseline_minus_line": 1.3
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": -225.0,
+      "Under": 165.0
+     },
+     "no_vig_over": 0.6472,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.5,
+     "baseline_median": 3.6,
+     "baseline_games": 6,
+     "baseline_minus_line": 1.0
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 30.5,
+     "prices": {
+      "Over": -113.0,
+      "Under": -111.0
+     },
+     "no_vig_over": 0.5021,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.6,
+     "baseline_median": 31.0,
+     "baseline_games": 6,
+     "baseline_minus_line": -0.9
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 30.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.6,
+     "baseline_median": 31.0,
+     "baseline_games": 6,
+     "baseline_minus_line": -0.9
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 3.5,
+     "prices": {
+      "Over": 124.0,
+      "Under": -166.0
+     },
+     "no_vig_over": 0.417,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.1,
+     "baseline_median": 3.3,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.6
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 3.5,
+     "prices": {
+      "Over": 127.0,
+      "Under": -162.0
+     },
+     "no_vig_over": 0.416,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.1,
+     "baseline_median": 3.3,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.6
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 3.5,
+     "prices": {
+      "Over": 126.0,
+      "Under": -164.0
+     },
+     "no_vig_over": 0.416,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.1,
+     "baseline_median": 3.3,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.6
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 3.5,
+     "prices": {
+      "Over": 125.0,
+      "Under": -165.0
+     },
+     "no_vig_over": 0.4165,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.1,
+     "baseline_median": 3.3,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.6
+    },
+    {
+     "player": "Hunter Henry",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 3.5,
+     "prices": {
+      "Over": 125.0,
+      "Under": -165.0
+     },
+     "no_vig_over": 0.4165,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.1,
+     "baseline_median": 3.3,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.6
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": -132.0,
+      "Under": 100.0
+     },
+     "no_vig_over": 0.5323,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.0,
+     "baseline_median": 2.9,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.5
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": -149.0,
+      "Under": 116.0
+     },
+     "no_vig_over": 0.5638,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.0,
+     "baseline_median": 2.9,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.5
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": -130.0,
+      "Under": 100.0
+     },
+     "no_vig_over": 0.5306,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.0,
+     "baseline_median": 2.9,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.5
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": -125.0,
+      "Under": -105.0
+     },
+     "no_vig_over": 0.5203,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.0,
+     "baseline_median": 2.9,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.5
+    },
+    {
+     "player": "Mason Taylor",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": -150.0,
+      "Under": 115.0
+     },
+     "no_vig_over": 0.5633,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.0,
+     "baseline_median": 2.9,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.5
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 124.0,
+      "Under": -166.0
+     },
+     "no_vig_over": 0.417,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.2,
+     "baseline_median": 2.0,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.3
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": 109.0,
+      "Under": -140.0
+     },
+     "no_vig_over": 0.4506,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.2,
+     "baseline_median": 2.0,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.3
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": 119.0,
+      "Under": -157.0
+     },
+     "no_vig_over": 0.4277,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.2,
+     "baseline_median": 2.0,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.3
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -150.0
+     },
+     "no_vig_over": 0.4425,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.2,
+     "baseline_median": 2.0,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.3
+    },
+    {
+     "player": "Adonai Mitchell",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -145.0
+     },
+     "no_vig_over": 0.4459,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.2,
+     "baseline_median": 2.0,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.3
+    },
+    {
+     "player": "Demario Douglas",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 124.0,
+      "Under": -166.0
+     },
+     "no_vig_over": 0.417,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.7,
+     "baseline_median": 2.7,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.2
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 106.0,
+      "Under": -140.0
+     },
+     "no_vig_over": 0.4542,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.3,
+     "baseline_median": 1.9,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.2
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": -103.0,
+      "Under": -124.0
+     },
+     "no_vig_over": 0.4782,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.3,
+     "baseline_median": 1.9,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.2
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": 107.0,
+      "Under": -139.0
+     },
+     "no_vig_over": 0.4537,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.3,
+     "baseline_median": 1.9,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.2
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -150.0
+     },
+     "no_vig_over": 0.4425,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.3,
+     "baseline_median": 1.9,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.2
+    },
+    {
+     "player": "Kenyon Sadiq",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": -105.0,
+      "Under": -125.0
+     },
+     "no_vig_over": 0.4797,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.3,
+     "baseline_median": 1.9,
+     "baseline_games": 8,
+     "baseline_minus_line": -0.2
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": 107.0,
+      "Under": -137.0
+     },
+     "no_vig_over": 0.4553,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.7,
+     "baseline_median": 2.7,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.2
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": 119.0,
+      "Under": -157.0
+     },
+     "no_vig_over": 0.4277,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.7,
+     "baseline_median": 2.7,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.2
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 124.0,
+      "Under": -166.0
+     },
+     "no_vig_over": 0.417,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.7,
+     "baseline_median": 2.7,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.2
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": 130.0,
+      "Under": -175.0
+     },
+     "no_vig_over": 0.4059,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.7,
+     "baseline_median": 2.7,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.2
+    },
+    {
+     "player": "DeMario Douglas",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": 105.0,
+      "Under": -135.0
+     },
+     "no_vig_over": 0.4592,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.7,
+     "baseline_median": 2.7,
+     "baseline_games": 8,
+     "baseline_minus_line": 0.2
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 29.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.501,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 29.6,
+     "baseline_median": 31.0,
+     "baseline_games": 6,
+     "baseline_minus_line": 0.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 106.0,
+      "Under": -140.0
+     },
+     "no_vig_over": 0.4542,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.6,
+     "baseline_median": 3.3,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": 105.0,
+      "Under": -134.0
+     },
+     "no_vig_over": 0.46,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.6,
+     "baseline_median": 3.3,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -143.0
+     },
+     "no_vig_over": 0.4473,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.6,
+     "baseline_median": 3.3,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": 100.0,
+      "Under": -135.0
+     },
+     "no_vig_over": 0.4653,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.6,
+     "baseline_median": 3.3,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.1
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": 105.0,
+      "Under": -135.0
+     },
+     "no_vig_over": 0.4592,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 2.6,
+     "baseline_median": 3.3,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.1
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "rush_rec_yards",
+     "book": "fanduel",
+     "line": 60.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 1.5,
+     "prices": {
+      "Over": 124.0,
+      "Under": -166.0
+     },
+     "no_vig_over": 0.417,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 1.5,
+     "prices": {
+      "Over": 119.0,
+      "Under": -153.0
+     },
+     "no_vig_over": 0.4302,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 1.5,
+     "prices": {
+      "Over": 126.0,
+      "Under": -164.0
+     },
+     "no_vig_over": 0.416,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receptions",
+     "book": "fanatics",
+     "line": 1.5,
+     "prices": {
+      "Over": 115.0,
+      "Under": -155.0
+     },
+     "no_vig_over": 0.4335,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 1.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -150.0
+     },
+     "no_vig_over": 0.4425,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 1.5,
+     "prices": {
+      "Over": 120.0,
+      "Under": -160.0
+     },
+     "no_vig_over": 0.4248,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 4.5,
+     "prices": {
+      "Over": -138.0,
+      "Under": 104.0
+     },
+     "no_vig_over": 0.5419,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.5,
+     "baseline_median": 4.1,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 4.5,
+     "prices": {
+      "Over": -139.0,
+      "Under": 109.0
+     },
+     "no_vig_over": 0.5486,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.5,
+     "baseline_median": 4.1,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 4.5,
+     "prices": {
+      "Over": -129.0,
+      "Under": -102.0
+     },
+     "no_vig_over": 0.5273,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.5,
+     "baseline_median": 4.1,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Garrett Wilson",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 4.5,
+     "prices": {
+      "Over": -145.0,
+      "Under": 110.0
+     },
+     "no_vig_over": 0.5541,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 4.5,
+     "baseline_median": 4.1,
+     "baseline_games": 7,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 144.0,
+      "Under": -194.0
+     },
+     "no_vig_over": 0.3831,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": 120.0,
+      "Under": -153.0
+     },
+     "no_vig_over": 0.4291,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": 137.0,
+      "Under": -179.0
+     },
+     "no_vig_over": 0.3967,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": 150.0,
+      "Under": -200.0
+     },
+     "no_vig_over": 0.375,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": 120.0,
+      "Under": -160.0
+     },
+     "no_vig_over": 0.4248,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Omar Cooper Jr.",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 104.0,
+      "Under": -138.0
+     },
+     "no_vig_over": 0.4581,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 3.5,
+     "prices": {
+      "Over": 102.0,
+      "Under": -136.0
+     },
+     "no_vig_over": 0.4621,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.5,
+     "baseline_median": 3.6,
+     "baseline_games": 6,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 3.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -140.0
+     },
+     "no_vig_over": 0.4494,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.5,
+     "baseline_median": 3.6,
+     "baseline_games": 6,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 3.5,
+     "prices": {
+      "Over": 108.0,
+      "Under": -141.0
+     },
+     "no_vig_over": 0.4511,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.5,
+     "baseline_median": 3.6,
+     "baseline_games": 6,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Mack Hollins",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 3.5,
+     "prices": {
+      "Over": 110.0,
+      "Under": -145.0
+     },
+     "no_vig_over": 0.4459,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": 3.5,
+     "baseline_median": 3.6,
+     "baseline_games": 6,
+     "baseline_minus_line": 0.0
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receptions",
+     "book": "fanduel",
+     "line": 2.5,
+     "prices": {
+      "Over": 116.0,
+      "Under": -154.0
+     },
+     "no_vig_over": 0.433,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receptions",
+     "book": "draftkings",
+     "line": 2.5,
+     "prices": {
+      "Over": 121.0,
+      "Under": -155.0
+     },
+     "no_vig_over": 0.4267,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receptions",
+     "book": "williamhill_us",
+     "line": 2.5,
+     "prices": {
+      "Over": 115.0,
+      "Under": -150.0
+     },
+     "no_vig_over": 0.4367,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receptions",
+     "book": "betmgm",
+     "line": 2.5,
+     "prices": {
+      "Over": 115.0,
+      "Under": -155.0
+     },
+     "no_vig_over": 0.4335,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receptions",
+     "book": "bovada",
+     "line": 2.5,
+     "prices": {
+      "Over": 120.0,
+      "Under": -160.0
+     },
+     "no_vig_over": 0.4248,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "rush_rec_yards",
+     "book": "fanduel",
+     "line": 68.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -113.0
+     },
+     "no_vig_over": 0.502,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Omar Cooper Jr.",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 27.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 24.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 24.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.4948,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 24.5,
+     "prices": {
+      "Over": -112.0,
+      "Under": -118.0
+     },
+     "no_vig_over": 0.4939,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 24.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.4899,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 22.5,
+     "prices": {
+      "Over": -117.0,
+      "Under": -113.0
+     },
+     "no_vig_over": 0.504,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Romeo Doubs",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 22.5,
+     "prices": {
+      "Over": -111.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.491,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 15.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 15.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 17.5,
+     "prices": {
+      "Over": -109.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.4937,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 17.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.4899,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 16.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Breece Hall",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 16.5,
+     "prices": {
+      "Over": -109.0,
+      "Under": -121.0
+     },
+     "no_vig_over": 0.4878,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receiving_yards",
+     "book": "fanduel",
+     "line": 6.5,
+     "prices": {
+      "Over": -114.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receiving_yards",
+     "book": "williamhill_us",
+     "line": 6.5,
+     "prices": {
+      "Over": -113.0,
+      "Under": -117.0
+     },
+     "no_vig_over": 0.496,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receiving_yards",
+     "book": "betrivers",
+     "line": 6.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -114.0
+     },
+     "no_vig_over": 0.501,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receiving_yards",
+     "book": "draftkings",
+     "line": 7.5,
+     "prices": {
+      "Over": -105.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.4843,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receiving_yards",
+     "book": "bovada",
+     "line": 7.5,
+     "prices": {
+      "Over": -110.0,
+      "Under": -120.0
+     },
+     "no_vig_over": 0.4899,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receiving_yards",
+     "book": "fanatics",
+     "line": 10.5,
+     "prices": {
+      "Over": 135.0,
+      "Under": -185.0
+     },
+     "no_vig_over": 0.396,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Braelon Allen",
+     "stat": "receiving_yards",
+     "book": "betmgm",
+     "line": 8.5,
+     "prices": {
+      "Over": -115.0,
+      "Under": -115.0
+     },
+     "no_vig_over": 0.5,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Tommy DeVito",
+     "stat": "rushing_yards",
+     "book": "fanduel",
+     "line": 11.5,
+     "prices": {
+      "Over": -120.0,
+      "Under": -108.0
+     },
+     "no_vig_over": 0.5123,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    },
+    {
+     "player": "Geno Smith",
+     "stat": "rushing_yards",
+     "book": "fanduel",
+     "line": 4.5,
+     "prices": {
+      "Over": -120.0,
+      "Under": -108.0
+     },
+     "no_vig_over": 0.5123,
+     "sharp_no_vig_over": null,
+     "baseline_weighted_mean": null,
+     "baseline_median": null,
+     "baseline_games": null,
+     "baseline_minus_line": null
+    }
+   ]
+  },
   "freeze": {
-   "pulled_utc": "2026-12-22T20:06:12Z",
+   "pulled_utc": "2026-12-23T20:23:06Z",
    "files": [
-    "pregame/price_freezes/2026-12-27_NE@NYJ/freeze_20261222T201319Z.json"
+    "pregame/price_freezes/2026-12-27_NE@NYJ/freeze_20261223T202935Z.json"
    ]
   }
  },
@@ -571,20 +6328,20 @@
   "status": "OK",
   "source": "US National Weather Service hourly forecast",
   "url": "https://api.weather.gov/gridpoints/OKX/30,46/forecast/hourly",
-  "retrieved_utc": "2026-12-22T20:13:16+00:00",
+  "retrieved_utc": "2026-12-23T20:29:30+00:00",
   "kickoff_utc": "2026-12-27T18:00:00+00:00",
   "roof": "outdoors",
   "at_kickoff": {
    "temp_f": 48,
-   "wind_mph": 5.0,
-   "wind_dir": "NW",
-   "precip_chance_pct": 15,
-   "summary": "Slight Chance Light Rain"
+   "wind_mph": 3.0,
+   "wind_dir": "S",
+   "precip_chance_pct": 8,
+   "summary": "Mostly Cloudy"
   },
   "during_game": {
    "temp_f_min": 48,
-   "wind_mph_max": 5.0,
-   "precip_chance_pct_max": 15
+   "wind_mph_max": 3.0,
+   "precip_chance_pct_max": 8
   },
   "flags": []
  },
@@ -655,10 +6412,10 @@
      "pass_epa_per_dropback": 0.09462467231659819,
      "rush_epa_per_carry": -0.07483376080575455,
      "neutral_pass_rate": 0.5050505050505051,
-     "blitz_rate": 0.33073929961089493,
-     "play_action_rate": 0.2801556420233463,
-     "sack_rate_when_blitzing": 0.047058823529411764,
-     "dropbacks_charted": 257,
+     "blitz_rate": 0.32525951557093424,
+     "play_action_rate": 0.2837370242214533,
+     "sack_rate_when_blitzing": 0.0425531914893617,
+     "dropbacks_charted": 289,
      "wr_targets_pg": 17.125,
      "wr_receptions_pg": 11.375,
      "wr_rec_yards_pg": 168.125,
@@ -1434,10 +7191,10 @@
      "pass_epa_per_dropback": 0.041767046744849684,
      "rush_epa_per_carry": -0.05749387036966441,
      "neutral_pass_rate": 0.46551724137931033,
-     "blitz_rate": 0.3389121338912134,
-     "play_action_rate": 0.1589958158995816,
-     "sack_rate_when_blitzing": 0.06172839506172839,
-     "dropbacks_charted": 239,
+     "blitz_rate": 0.35125448028673834,
+     "play_action_rate": 0.16129032258064516,
+     "sack_rate_when_blitzing": 0.05102040816326531,
+     "dropbacks_charted": 279,
      "wr_targets_pg": 14.75,
      "wr_receptions_pg": 9.125,
      "wr_rec_yards_pg": 117.25,
@@ -2923,7 +8680,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-22T17:01:11Z",
+    "as_of": "2026-12-23T17:01:25Z",
     "starters": [
      {
       "slot": "WR",
@@ -3166,43 +8923,11 @@
     "official_report_status": "NOT_POSTED_YET_OR_EMPTY",
     "espn_live": [
      {
-      "player": "Harold Landry III",
-      "position": "LB",
-      "status": "Out",
-      "date": "2026-12-15T19:10Z",
-      "comment": "Patriots head coach Mike Vrabel said Tuesday that Landry won't be designated for return from the PUP list this week while he continues to recover from a knee injury, Doug Kyed of the Boston Herald rep",
-      "team": "NE"
-     },
-     {
-      "player": "A.J. Brown",
-      "position": "WR",
-      "status": "Injured Reserve",
-      "date": "2026-12-15T21:18Z",
-      "comment": "Brown could be recovered from his hamstring injury by the start of the playoffs if the Patriots clinch a spot, Ian Rapoport of NFL Network reports.",
-      "team": "NE"
-     },
-     {
       "player": "Caleb Lomu",
       "position": "OT",
       "status": "Injured Reserve",
       "date": "2026-12-22T00:15Z",
       "comment": "The Patriots placed Lomu (knee) on injured reserve Monday.",
-      "team": "NE"
-     },
-     {
-      "player": "TreVeyon Henderson",
-      "position": "RB",
-      "status": "Injured Reserve",
-      "date": "2026-12-22T17:43Z",
-      "comment": "Head coach Mike Vrabel wasn't willing to commit to Henderson (illness) returning from injured reserve ahead of Sunday's game against the Jets, Doug Kyed of the Boston Herald reports. \"As optimistic as",
-      "team": "NE"
-     },
-     {
-      "player": "Reggie Gilliam",
-      "position": "FB",
-      "status": "Questionable",
-      "date": "2026-12-22T19:13Z",
-      "comment": "Gilliam will undergo further tests for a wrist injury sustained in Monday night's win over the Chiefs, Andrew Callahan of the Boston Herald reports.",
       "team": "NE"
      },
      {
@@ -3214,27 +8939,19 @@
       "team": "NE"
      },
      {
-      "player": "Eric Gregory",
-      "position": "DT",
-      "status": "Active",
-      "date": "2026-12-14T16:43Z",
-      "comment": "",
+      "player": "Reggie Gilliam",
+      "position": "FB",
+      "status": "Doubtful",
+      "date": "2026-12-23T17:38Z",
+      "comment": "doubtful",
       "team": "NE"
      },
      {
-      "player": "Marcus Bryant",
-      "position": "OT",
-      "status": "Active",
-      "date": "2026-12-14T16:43Z",
-      "comment": "",
-      "team": "NE"
-     },
-     {
-      "player": "Cory Durden",
-      "position": "DT",
-      "status": "Active",
-      "date": "2026-12-18T21:41Z",
-      "comment": "",
+      "player": "TreVeyon Henderson",
+      "position": "RB",
+      "status": "Injured Reserve",
+      "date": "2026-12-23T19:44Z",
+      "comment": "Henderson (illness) wasn't present for Wednesday's walkthrough practice, Mark Daniels of MassLive.com reports.",
       "team": "NE"
      },
      {
@@ -3275,22 +8992,6 @@
       "status": "Active",
       "date": "2026-12-19T20:19Z",
       "comment": "",
-      "team": "NE"
-     },
-     {
-      "player": "DeMario Douglas",
-      "position": "WR",
-      "status": "Active",
-      "date": "2026-12-21T23:53Z",
-      "comment": "Douglas (ankle/hip) is listed as active for Monday night 's game against the Chiefs.",
-      "team": "NE"
-     },
-     {
-      "player": "Kyle Williams",
-      "position": "WR",
-      "status": "Active",
-      "date": "2026-12-22T00:06Z",
-      "comment": "Williams is active for Monday's game at Kansas City, Mark Daniels of MassLive.com reports.",
       "team": "NE"
      },
      {
@@ -3363,6 +9064,62 @@
       "status": "Active",
       "date": "2026-12-22T12:22Z",
       "comment": "",
+      "team": "NE"
+     },
+     {
+      "player": "Romeo Doubs",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-23T00:10Z",
+      "comment": "Doubs caught all three of his targets for 27 yards in Monday night's 23-20 win over the Chiefs.",
+      "team": "NE"
+     },
+     {
+      "player": "DeMario Douglas",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-23T00:14Z",
+      "comment": "Douglas caught both of his targets for 25 yards in Monday night's 23-20 win over the Chiefs.",
+      "team": "NE"
+     },
+     {
+      "player": "Andy Borregales",
+      "position": "PK",
+      "status": "Active",
+      "date": "2026-12-23T01:05Z",
+      "comment": "Borregales made all three field-goal attempts and both PATs in Monday night's 23-20 win over the Chiefs.",
+      "team": "NE"
+     },
+     {
+      "player": "Lan Larison",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-23T03:05Z",
+      "comment": "Larison recorded a two-yard carry and returned one kick for 35 yards during the Patriots' 23-20 win over the Chiefs on Monday.",
+      "team": "NE"
+     },
+     {
+      "player": "Kyle Williams",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-23T03:06Z",
+      "comment": "Williams caught one of three targets for 12 yards during Monday's 23-20 win at Kansas City. He also took one carry for 11 yards and returned two kickoffs for 54 yards.",
+      "team": "NE"
+     },
+     {
+      "player": "Efton Chism III",
+      "position": "WR",
+      "status": "Active",
+      "date": "2026-12-23T03:12Z",
+      "comment": "Chism was not targeted during Monday's 23-20 win at Kansas City.",
+      "team": "NE"
+     },
+     {
+      "player": "Cameron Latu",
+      "position": "TE",
+      "status": "Active",
+      "date": "2026-12-23T16:19Z",
+      "comment": "Latu didn't record any statistics in Monday's 23-20 win over the Chiefs while logging two snaps on offense and 21 on special teams.",
       "team": "NE"
      }
     ],
@@ -4005,100 +9762,101 @@
       10,
       11,
       12,
-      14
+      14,
+      15
      ],
      "coverage": [
       {
        "player": "Brandon Stephens",
-       "games": 7,
-       "targets": 38,
-       "completions": 26,
-       "yards": 351,
-       "yards_per_target": 9.236842105263158,
-       "td_allowed": 2,
-       "interceptions": 1,
-       "missed_tackles": 2
-      },
-      {
-       "player": "Azareye'h Thomas",
-       "games": 7,
-       "targets": 32,
-       "completions": 16,
-       "yards": 211,
-       "yards_per_target": 6.59375,
-       "td_allowed": 2,
-       "interceptions": 2,
-       "missed_tackles": 3
-      },
-      {
-       "player": "Jamien Sherwood",
-       "games": 7,
-       "targets": 28,
-       "completions": 19,
-       "yards": 176,
-       "yards_per_target": 6.285714285714286,
-       "td_allowed": 2,
-       "interceptions": 0,
-       "missed_tackles": 2
-      },
-      {
-       "player": "Dane Belton",
-       "games": 7,
-       "targets": 27,
-       "completions": 14,
-       "yards": 197,
-       "yards_per_target": 7.296296296296297,
-       "td_allowed": 0,
-       "interceptions": 0,
-       "missed_tackles": 3
-      },
-      {
-       "player": "Demario Davis",
-       "games": 7,
-       "targets": 18,
-       "completions": 16,
-       "yards": 138,
-       "yards_per_target": 7.666666666666667,
-       "td_allowed": 0,
-       "interceptions": 0,
-       "missed_tackles": 4
-      },
-      {
-       "player": "Minkah Fitzpatrick",
-       "games": 6,
-       "targets": 18,
-       "completions": 11,
-       "yards": 150,
-       "yards_per_target": 8.333333333333334,
+       "games": 8,
+       "targets": 47,
+       "completions": 28,
+       "yards": 355,
+       "yards_per_target": 7.553191489361702,
        "td_allowed": 3,
        "interceptions": 1,
        "missed_tackles": 2
       },
       {
+       "player": "Azareye'h Thomas",
+       "games": 8,
+       "targets": 37,
+       "completions": 19,
+       "yards": 320,
+       "yards_per_target": 8.64864864864865,
+       "td_allowed": 3,
+       "interceptions": 3,
+       "missed_tackles": 3
+      },
+      {
+       "player": "Jamien Sherwood",
+       "games": 8,
+       "targets": 33,
+       "completions": 24,
+       "yards": 213,
+       "yards_per_target": 6.454545454545454,
+       "td_allowed": 2,
+       "interceptions": 0,
+       "missed_tackles": 3
+      },
+      {
+       "player": "Dane Belton",
+       "games": 8,
+       "targets": 31,
+       "completions": 14,
+       "yards": 197,
+       "yards_per_target": 6.354838709677419,
+       "td_allowed": 0,
+       "interceptions": 0,
+       "missed_tackles": 3
+      },
+      {
+       "player": "Minkah Fitzpatrick",
+       "games": 7,
+       "targets": 26,
+       "completions": 15,
+       "yards": 212,
+       "yards_per_target": 8.153846153846153,
+       "td_allowed": 3,
+       "interceptions": 2,
+       "missed_tackles": 2
+      },
+      {
        "player": "D'Angelo Ponds",
-       "games": 6,
-       "targets": 17,
-       "completions": 10,
-       "yards": 87,
-       "yards_per_target": 5.117647058823529,
+       "games": 7,
+       "targets": 23,
+       "completions": 13,
+       "yards": 122,
+       "yards_per_target": 5.304347826086956,
        "td_allowed": 1,
        "interceptions": 0,
        "missed_tackles": 0
       },
       {
+       "player": "Demario Davis",
+       "games": 8,
+       "targets": 19,
+       "completions": 16,
+       "yards": 138,
+       "yards_per_target": 7.2631578947368425,
+       "td_allowed": 0,
+       "interceptions": 0,
+       "missed_tackles": 4
+      },
+      {
        "player": "Will McDonald",
-       "games": 7,
-       "targets": 8,
-       "completions": 8,
-       "yards": 46,
-       "yards_per_target": 5.75,
+       "games": 8,
+       "targets": 9,
+       "completions": 9,
+       "yards": 54,
+       "yards_per_target": 6.0,
        "td_allowed": 0,
        "interceptions": 0,
        "missed_tackles": 3
       },
       {
        "player": "Kingsley Enagbare",
-       "games": 6,
+       "games": 7,
        "targets": 5,
        "completions": 4,
        "yards": 36,
@@ -4109,7 +9867,7 @@
       },
       {
        "player": "David Bailey",
-       "games": 6,
+       "games": 7,
        "targets": 5,
        "completions": 3,
        "yards": 25,
@@ -4122,27 +9880,27 @@
      "pass_rush": [
       {
        "player": "Kingsley Enagbare",
-       "games": 6,
-       "pressures": 14,
+       "games": 7,
+       "pressures": 18,
        "sacks": 2.5,
        "hurries": 4,
        "blitzes": 8
       },
       {
        "player": "David Bailey",
-       "games": 6,
-       "pressures": 13,
-       "sacks": 7.5,
+       "games": 7,
+       "pressures": 14,
+       "sacks": 8.0,
        "hurries": 3,
-       "blitzes": 8
+       "blitzes": 9
       },
       {
        "player": "Will McDonald",
-       "games": 7,
+       "games": 8,
        "pressures": 8,
        "sacks": 2.0,
        "hurries": 2,
-       "blitzes": 7
+       "blitzes": 8
       },
       {
        "player": "Jack Heflin",
@@ -4162,27 +9920,27 @@
       },
       {
        "player": "Minkah Fitzpatrick",
-       "games": 6,
+       "games": 7,
        "pressures": 3,
        "sacks": 0.5,
        "hurries": 1,
        "blitzes": 11
       },
       {
-       "player": "Demario Davis",
+       "player": "D'Angelo Ponds",
        "games": 7,
+       "pressures": 3,
+       "sacks": 0.5,
+       "hurries": 2,
+       "blitzes": 8
+      },
+      {
+       "player": "Demario Davis",
+       "games": 8,
        "pressures": 3,
        "sacks": 1.0,
        "hurries": 2,
        "blitzes": 12
-      },
-      {
-       "player": "Nate Lynn",
-       "games": 2,
-       "pressures": 2,
-       "sacks": 1.0,
-       "hurries": 0,
-       "blitzes": 0
       }
      ]
     }
@@ -5692,7 +11450,7 @@
    },
    "depth_chart": {
     "status": "OK",
-    "as_of": "2026-12-22T17:01:11Z",
+    "as_of": "2026-12-23T17:01:25Z",
     "starters": [
      {
       "slot": "WR",
@@ -5954,27 +11712,11 @@
       "team": "NYJ"
      },
      {
-      "player": "Jamien Sherwood",
-      "position": "LB",
-      "status": "Active",
-      "date": "2026-12-13T17:01Z",
-      "comment": "Sherwood (toe) is active for Sunday's game against the Broncos.",
-      "team": "NYJ"
-     },
-     {
       "player": "Isaiah Williams",
       "position": "WR",
       "status": "Active",
       "date": "2026-12-16T02:44Z",
       "comment": "Williams wasn't targeted in Sunday's 24-22 loss to the Broncos.",
-      "team": "NYJ"
-     },
-     {
-      "player": "Isaiah Davis",
-      "position": "RB",
-      "status": "Active",
-      "date": "2026-12-16T02:47Z",
-      "comment": "Davis didn't play any offensive snaps in Sunday's 24-22 loss to the Broncos.",
       "team": "NYJ"
      },
      {
@@ -6127,6 +11869,22 @@
       "status": "Active",
       "date": "2026-12-22T03:05Z",
       "comment": "Sanders made both of his field-goal attempts and all three PATs in the Jets' 35-14 win over the Cardinals on Sunday.",
+      "team": "NYJ"
+     },
+     {
+      "player": "Isaiah Davis",
+      "position": "RB",
+      "status": "Active",
+      "date": "2026-12-23T01:37Z",
+      "comment": "Davis played 18 snaps on special teams and recorded three solo tackles during the Jets' 35-14 win over the Cardinals on Sunday.",
+      "team": "NYJ"
+     },
+     {
+      "player": "Jeremy Ruckert",
+      "position": "TE",
+      "status": "Active",
+      "date": "2026-12-23T01:45Z",
+      "comment": "Ruckert brought in both of his targets for 49 yards during the Jets' 35-14 win over the Cardinals on Sunday.",
       "team": "NYJ"
      }
     ],
@@ -6533,8 +12291,8 @@
    },
    "rain_adjusted": {
     "status": "OK",
-    "rain_chance": 0.15,
-    "wind_mph": 5.0,
+    "rain_chance": 0.08,
+    "wind_mph": 3.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
     "team_passing": {
@@ -6551,10 +12309,10 @@
       "yards": 196.5
      },
      "forecast": {
-      "attempts": 29.2,
-      "completion_pct": 0.641,
-      "completions": 18.7,
-      "yards": 225.0
+      "attempts": 29.3,
+      "completion_pct": 0.644,
+      "completions": 18.8,
+      "yards": 227.3
      }
     },
     "receivers": [
@@ -6579,10 +12337,10 @@
       },
       "forecast": {
        "targets": 6.0,
-       "catch_rate": 0.633,
+       "catch_rate": 0.636,
        "receptions": 3.8,
-       "yards_per_target": 5.6,
-       "yards": 33.4
+       "yards_per_target": 5.64,
+       "yards": 33.7
       }
      },
      {
@@ -6605,11 +12363,11 @@
        "yards": 33.0
       },
       "forecast": {
-       "targets": 4.3,
-       "catch_rate": 0.848,
+       "targets": 4.4,
+       "catch_rate": 0.852,
        "receptions": 3.7,
-       "yards_per_target": 8.76,
-       "yards": 38.1
+       "yards_per_target": 8.83,
+       "yards": 38.5
       }
      },
      {
@@ -6632,11 +12390,11 @@
        "yards": 25.7
       },
       "forecast": {
-       "targets": 4.3,
-       "catch_rate": 0.795,
+       "targets": 4.4,
+       "catch_rate": 0.798,
        "receptions": 3.5,
-       "yards_per_target": 6.92,
-       "yards": 30.1
+       "yards_per_target": 6.98,
+       "yards": 30.4
       }
      },
      {
@@ -6659,11 +12417,11 @@
        "yards": 39.8
       },
       "forecast": {
-       "targets": 4.3,
-       "catch_rate": 0.679,
+       "targets": 4.4,
+       "catch_rate": 0.682,
        "receptions": 3.0,
-       "yards_per_target": 10.53,
-       "yards": 45.8
+       "yards_per_target": 10.62,
+       "yards": 46.3
       }
      },
      {
@@ -6687,10 +12445,10 @@
       },
       "forecast": {
        "targets": 4.0,
-       "catch_rate": 0.566,
-       "receptions": 2.2,
-       "yards_per_target": 11.37,
-       "yards": 45.2
+       "catch_rate": 0.568,
+       "receptions": 2.3,
+       "yards_per_target": 11.46,
+       "yards": 45.7
       }
      },
      {
@@ -6714,10 +12472,10 @@
       },
       "forecast": {
        "targets": 2.6,
-       "catch_rate": 0.838,
+       "catch_rate": 0.842,
        "receptions": 2.2,
-       "yards_per_target": 7.71,
-       "yards": 19.9
+       "yards_per_target": 7.78,
+       "yards": 20.1
       }
      },
      {
@@ -6741,10 +12499,10 @@
       },
       "forecast": {
        "targets": 4.0,
-       "catch_rate": 0.66,
+       "catch_rate": 0.663,
        "receptions": 2.6,
-       "yards_per_target": 9.01,
-       "yards": 35.8
+       "yards_per_target": 9.08,
+       "yards": 36.2
       }
      },
      {
@@ -6768,10 +12526,10 @@
       },
       "forecast": {
        "targets": 1.4,
-       "catch_rate": 0.198,
+       "catch_rate": 0.199,
        "receptions": 0.3,
-       "yards_per_target": 5.41,
-       "yards": 7.7
+       "yards_per_target": 5.45,
+       "yards": 7.8
       }
      }
     ],
@@ -6788,8 +12546,8 @@
       "yards_per_attempt": 5.99
      },
      "forecast": {
-      "completion_pct": 0.61,
-      "yards_per_attempt": 6.68
+      "completion_pct": 0.612,
+      "yards_per_attempt": 6.74
      }
     }
    }
@@ -7244,8 +13002,8 @@
    },
    "rain_adjusted": {
     "status": "OK",
-    "rain_chance": 0.15,
-    "wind_mph": 5.0,
+    "rain_chance": 0.08,
+    "wind_mph": 3.0,
     "basis": "211 team-games in rain since 2018, each compared with the same team's dry games that season",
     "note": "One measured rain step; wind above 10 mph is the severity dial (the data cannot grade rain as light or heavy). 'dry' is no rain at the forecast wind; 'forecast' weights rain by the chance of rain at kickoff. Baselines are the last-eight-game averages, before any injury or role change.",
     "team_passing": {
@@ -7262,10 +13020,10 @@
       "yards": 205.1
      },
      "forecast": {
-      "attempts": 29.9,
-      "completion_pct": 0.641,
-      "completions": 19.2,
-      "yards": 234.8
+      "attempts": 30.0,
+      "completion_pct": 0.644,
+      "completions": 19.3,
+      "yards": 237.2
      }
     },
     "receivers": [
@@ -7290,10 +13048,10 @@
       },
       "forecast": {
        "targets": 7.8,
-       "catch_rate": 0.558,
+       "catch_rate": 0.561,
        "receptions": 4.4,
-       "yards_per_target": 8.42,
-       "yards": 65.7
+       "yards_per_target": 8.49,
+       "yards": 66.4
       }
      },
      {
@@ -7317,10 +13075,10 @@
       },
       "forecast": {
        "targets": 5.2,
-       "catch_rate": 0.424,
+       "catch_rate": 0.426,
        "receptions": 2.2,
-       "yards_per_target": 8.1,
-       "yards": 42.2
+       "yards_per_target": 8.16,
+       "yards": 42.7
       }
      },
      {
@@ -7344,10 +13102,10 @@
       },
       "forecast": {
        "targets": 3.7,
-       "catch_rate": 0.825,
+       "catch_rate": 0.829,
        "receptions": 3.1,
-       "yards_per_target": 9.43,
-       "yards": 35.1
+       "yards_per_target": 9.51,
+       "yards": 35.5
       }
      },
      {
@@ -7370,11 +13128,11 @@
        "yards": 18.2
       },
       "forecast": {
-       "targets": 3.6,
-       "catch_rate": 0.633,
+       "targets": 3.7,
+       "catch_rate": 0.634,
        "receptions": 2.3,
-       "yards_per_target": 5.84,
-       "yards": 21.3
+       "yards_per_target": 5.89,
+       "yards": 21.5
       }
      },
      {
@@ -7398,10 +13156,10 @@
       },
       "forecast": {
        "targets": 5.5,
-       "catch_rate": 0.765,
+       "catch_rate": 0.769,
        "receptions": 4.2,
-       "yards_per_target": 9.2,
-       "yards": 50.3
+       "yards_per_target": 9.28,
+       "yards": 50.9
       }
      },
      {
@@ -7425,10 +13183,10 @@
       },
       "forecast": {
        "targets": 2.6,
-       "catch_rate": 0.805,
+       "catch_rate": 0.807,
        "receptions": 2.1,
-       "yards_per_target": 5.28,
-       "yards": 13.8
+       "yards_per_target": 5.33,
+       "yards": 13.9
       }
      },
      {
@@ -7452,10 +13210,10 @@
       },
       "forecast": {
        "targets": 2.5,
-       "catch_rate": 0.891,
+       "catch_rate": 0.895,
        "receptions": 2.2,
-       "yards_per_target": 9.38,
-       "yards": 23.3
+       "yards_per_target": 9.46,
+       "yards": 23.6
       }
      },
      {
@@ -7479,10 +13237,10 @@
       },
       "forecast": {
        "targets": 3.3,
-       "catch_rate": 0.594,
+       "catch_rate": 0.597,
        "receptions": 2.0,
-       "yards_per_target": 4.62,
-       "yards": 15.3
+       "yards_per_target": 4.66,
+       "yards": 15.5
       }
      }
     ],
@@ -7499,8 +13257,8 @@
       "yards_per_attempt": 6.99
      },
      "forecast": {
-      "completion_pct": 0.647,
-      "yards_per_attempt": 7.81
+      "completion_pct": 0.65,
+      "yards_per_attempt": 7.87
      }
     }
    }
@@ -7594,98 +13352,98 @@
   "games": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:37+00:00",
-   "sha256": "8246ca6b22985c2883605f2d77c50f5cab570868bc6d2b62117539972a70c525",
-   "bytes": 524792
+   "retrieved_utc": "2026-12-23T20:28:43+00:00",
+   "sha256": "dec65838c392443b310d3a9ac0bcaa36f256d93dba3bef81635ba063e53a2203",
+   "bytes": 524771
   },
   "pbp": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:37+00:00",
-   "sha256": "9e94ac4371beb8123b66271e620bdf53f880f576626ed1536362b54a943a1979",
-   "bytes": 17783646
+   "retrieved_utc": "2026-12-23T20:28:43+00:00",
+   "sha256": "8dd37f851f689206dc0d4c615ad84fbba634a1311982381fa1aafe20b897d8f1",
+   "bytes": 17783696
   },
   "rosters": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:37+00:00",
-   "sha256": "5dbd56fd7cf73b4bee3224ba04729f634dfe4acd7e8f0aef690cf50601a91b08",
-   "bytes": 854829
+   "retrieved_utc": "2026-12-23T20:28:44+00:00",
+   "sha256": "69ab3e1d9e4dbde261d16916fde5b96124a2a0fe7bafeac213b6c79bfa5fde8a",
+   "bytes": 854440
   },
   "injuries": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:38+00:00",
-   "sha256": "8311727064185fe4fbf17cc2c88b691b3f61afba4a17275d991bdf78ed0b3dca",
-   "bytes": 85098
+   "retrieved_utc": "2026-12-23T20:28:44+00:00",
+   "sha256": "0efbf2e2f770f0e70dfcd1a48c84a3a1a779fcc102bb28b1fd2d4f805d00d0d5",
+   "bytes": 86247
   },
   "depth_charts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:38+00:00",
-   "sha256": "7e6a32281ff9b2af963a735106f3baf1c0bce584d37666d631a94ef15f690397",
-   "bytes": 4136657
+   "retrieved_utc": "2026-12-23T20:28:44+00:00",
+   "sha256": "b7cf82da6aff6cd567d7aff10ea2e8725d54c199dfdac6d8b3f2b7cf2a7d90dc",
+   "bytes": 4202568
   },
   "snap_counts": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:38+00:00",
+   "retrieved_utc": "2026-12-23T20:28:44+00:00",
    "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
    "bytes": 199541
   },
   "ftn": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/ftn_charting/ftn_charting_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:38+00:00",
-   "sha256": "b3fa91a879cd81726203e76bef4089e30bbc8739f105748b93d848a75ca9d9f5",
-   "bytes": 452452
+   "retrieved_utc": "2026-12-23T20:28:44+00:00",
+   "sha256": "1bace9592db7722d0c3b5dcef01d7f8e87b54ad3598adb3679c6dff3cf62f8cb",
+   "bytes": 454476
   },
   "pfr_def": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_def_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:39+00:00",
-   "sha256": "cd1b51d408d936cf40f6d7bb340cee6adcbbd40d4e4818d073bbc60688b94c1e",
-   "bytes": 126258
+   "retrieved_utc": "2026-12-23T20:28:44+00:00",
+   "sha256": "40ebadd55f70454c263a03ccdaa558437891eaaa153b7cde3e6a489befaa44c2",
+   "bytes": 131724
   },
   "pfr_rec": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rec_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:39+00:00",
-   "sha256": "d5be54135e36191a39b02846bdd9bdfb392dac14965b9d176898911f0cd9d1a8",
-   "bytes": 42974
+   "retrieved_utc": "2026-12-23T20:28:45+00:00",
+   "sha256": "4b67111845d01ed7aa2a388c8c5b45eca110e999ffb3899071a9972b8744e7a0",
+   "bytes": 44274
   },
   "pfr_rush": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_rush_2026.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:39+00:00",
-   "sha256": "74c3940857d673f91232d75ee168184473f07acb9dd95adba8e228770b38d3e2",
-   "bytes": 35022
+   "retrieved_utc": "2026-12-23T20:28:45+00:00",
+   "sha256": "62fb51a2395ffba1272f67a4d545d8c928da7abdd2ad51f19e94bc2025a372eb",
+   "bytes": 36206
   },
   "ngs_receiving": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:39+00:00",
-   "sha256": "8c2317a8d8b740eaf4f98583d81038c36f3f346b2e86c342ea158d1595b784b5",
-   "bytes": 1201272
+   "retrieved_utc": "2026-12-23T20:28:45+00:00",
+   "sha256": "43c2e0d8500573d79c3c80fa6745916b312a7da71a03eb1bdb3830570cc6d106",
+   "bytes": 1201244
   },
   "ngs_rushing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_rushing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:40+00:00",
-   "sha256": "084f2cd236410a1ce5e77e669cde27f9982fe5359594968929ae686b9d8afaee",
-   "bytes": 414268
+   "retrieved_utc": "2026-12-23T20:28:45+00:00",
+   "sha256": "e01f3f30c0351086d1c12b52c0d5ed2b1b56ec1b9efeba68cfcdbbf50cd3cdf3",
+   "bytes": 414261
   },
   "ngs_passing": {
    "url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_passing.parquet",
    "status": "OK",
-   "retrieved_utc": "2026-12-22T20:12:40+00:00",
-   "sha256": "4c70969a2c90adbdb119699014b0a46a9af42b8ffa20b3f7a07e2a13b8cd5b1b",
-   "bytes": 781375
+   "retrieved_utc": "2026-12-23T20:28:45+00:00",
+   "sha256": "643ed2c51e104664464e42e5292867f4585e80e4541a3a262075f7acc72784ce",
+   "bytes": 781346
   },
   "espn_injuries": {
    "status": "OK",
    "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
-   "retrieved_utc": "2026-12-22T20:12:41+00:00"
+   "retrieved_utc": "2026-12-23T20:28:46+00:00"
   },
   "nfl_savant": {
    "status": "SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made",
@@ -7774,7 +13532,7 @@
    "phase": 13,
    "name": "Timestamped book prices",
    "status": "PARTIAL",
-   "detail": "Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, no player props in this run. No FTN model, no true opening line."
+   "detail": "Pinnacle / DraftKings / FanDuel prices with no-vig and first-seen-to-now movement, player props. No FTN model, no true opening line."
   },
   {
    "phase": 14,
@@ -7790,7 +13548,7 @@
   }
  ],
  "connectors": {
-  "checked_utc": "2026-12-22T20:12:41+00:00",
+  "checked_utc": "2026-12-23T20:28:46+00:00",
   "sources": {
    "ODDS_API_KEY": {
     "provider": "The Odds API",
@@ -7814,7 +13572,7 @@
  "coverage_map": {
   "status": "OK",
   "through_week": 15,
-  "pulled_utc": "2026-12-22T20:13+00:00",
+  "pulled_utc": "2026-12-23T20:29+00:00",
   "weight": 0,
   "carry_forward": "Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
   "layers": [
@@ -7833,8 +13591,8 @@
    [
     "Lineups",
     "Listed",
-    "Depth charts posted 2026-12-22",
-    "Injuries from ESPN's live list on 2026-12-22 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones."
+    "Depth charts posted 2026-12-23",
+    "Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones."
    ],
    [
     "Starting quarterback, last seven games",
@@ -7933,49 +13691,71 @@
       "vs_league": 1.295
      }
     },
-    "mismatches_estimated": [],
+    "mismatches_estimated": [
+     {
+      "player": "Mack Hollins",
+      "position": "WR",
+      "defender": "Brandon Stephens",
+      "likely_pct": 26,
+      "coverage_vs_average": 1.15
+     },
+     {
+      "player": "Hunter Henry",
+      "position": "TE",
+      "defender": "Jamien Sherwood",
+      "likely_pct": 22,
+      "coverage_vs_average": 1.12
+     },
+     {
+      "player": "Rhamondre Stevenson",
+      "position": "RB",
+      "defender": "Jamien Sherwood",
+      "likely_pct": 40,
+      "coverage_vs_average": 1.16
+     }
+    ],
     "average_starter_allows": {
      "CB": {
-      "ypg": 33.4,
+      "ypg": 33.2,
       "rpg": 2.8,
-      "n": 92
+      "n": 94
      },
      "LB": {
-      "ypg": 21.4,
-      "rpg": 2.4,
-      "n": 65
+      "ypg": 21.1,
+      "rpg": 2.3,
+      "n": 66
      },
      "S": {
-      "ypg": 24.6,
+      "ypg": 24.9,
       "rpg": 1.8,
-      "n": 60
+      "n": 62
      }
     },
     "coverage_last_seven": {
      "source": "Pro Football Reference charting",
      "groups": {
       "CB": {
-       "ypg": 33.2,
-       "rpg": 2.6,
-       "ypt": 7.7,
+       "ypg": 35.3,
+       "rpg": 2.7,
+       "ypt": 7.3,
        "n": 3,
-       "rank": 18,
+       "rank": 22,
        "of": 32
       },
       "LB": {
-       "ypg": 22.4,
-       "rpg": 2.5,
-       "ypt": 6.8,
+       "ypg": 24.0,
+       "rpg": 2.7,
+       "ypt": 7.3,
        "n": 2,
-       "rank": 21,
+       "rank": 26,
        "of": 32
       },
       "S": {
-       "ypg": 24.8,
+       "ypg": 25.8,
        "rpg": 1.8,
-       "ypt": 7.5,
+       "ypt": 6.8,
        "n": 2,
-       "rank": 18,
+       "rank": 20,
        "of": 32
       }
      },
@@ -7983,6 +13763,28 @@
       "Demario Davis": {
        "spot": "WLB",
        "games": [
+        {
+         "week": 15,
+         "opponent": "ARI",
+         "targets": 1,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Trey McBride",
+           "TE2",
+           71,
+           6
+          ],
+          [
+           "Elijah Higgins",
+           "TE44",
+           23,
+           1
+          ]
+         ]
+        },
         {
          "week": 14,
          "opponent": "DEN",
@@ -8114,52 +13916,52 @@
            3
           ]
          ]
-        },
-        {
-         "week": 7,
-         "opponent": "MIA",
-         "targets": 2,
-         "catches": 0,
-         "yards": 0,
-         "td": 0,
-         "opponent_top_producers_not_attributed": [
-          [
-           "Greg Dulcich",
-           "TE23",
-           86,
-           5
-          ],
-          [
-           "Jaylen Wright",
-           "RB63",
-           0,
-           0
-          ]
-         ]
         }
        ],
        "g": 7,
-       "from": 7,
-       "to": 14,
-       "tgt": 18,
+       "from": 8,
+       "to": 15,
+       "tgt": 17,
        "rec": 16,
        "yds": 138,
        "td": 0,
        "int": 0,
-       "mt": 4,
+       "mt": 2,
        "ypg": 19.7,
        "rpg": 2.3,
-       "tpg": 2.6,
-       "ypt": 7.7,
-       "rate": 98.6,
-       "avg": 21.4,
-       "rank": 25,
-       "of": 65,
+       "tpg": 2.4,
+       "ypt": 8.1,
+       "rate": 100.5,
+       "avg": 21.1,
+       "rank": 29,
+       "of": 66,
        "weak": false
       },
       "Jamien Sherwood": {
        "spot": "MLB",
        "games": [
+        {
+         "week": 15,
+         "opponent": "ARI",
+         "targets": 5,
+         "catches": 5,
+         "yards": 37,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Trey McBride",
+           "TE2",
+           71,
+           6
+          ],
+          [
+           "Elijah Higgins",
+           "TE44",
+           23,
+           1
+          ]
+         ]
+        },
         {
          "week": 14,
          "opponent": "DEN",
@@ -8291,52 +14093,52 @@
            3
           ]
          ]
-        },
-        {
-         "week": 7,
-         "opponent": "MIA",
-         "targets": 4,
-         "catches": 2,
-         "yards": 15,
-         "td": 0,
-         "opponent_top_producers_not_attributed": [
-          [
-           "Greg Dulcich",
-           "TE23",
-           86,
-           5
-          ],
-          [
-           "Jaylen Wright",
-           "RB63",
-           0,
-           0
-          ]
-         ]
         }
        ],
        "g": 7,
-       "from": 7,
-       "to": 14,
-       "tgt": 28,
-       "rec": 19,
-       "yds": 176,
+       "from": 8,
+       "to": 15,
+       "tgt": 29,
+       "rec": 22,
+       "yds": 198,
        "td": 2,
        "int": 0,
        "mt": 2,
-       "ypg": 25.1,
-       "rpg": 2.7,
-       "tpg": 4.0,
-       "ypt": 6.3,
-       "rate": 108.6,
-       "avg": 21.4,
-       "rank": 47,
-       "of": 65,
-       "weak": false
+       "ypg": 28.3,
+       "rpg": 3.1,
+       "tpg": 4.1,
+       "ypt": 6.8,
+       "rate": 116.7,
+       "avg": 21.1,
+       "rank": 55,
+       "of": 66,
+       "weak": true
       },
       "Azareye'h Thomas": {
        "spot": "LCB",
        "games": [
+        {
+         "week": 15,
+         "opponent": "ARI",
+         "targets": 5,
+         "catches": 3,
+         "yards": 109,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Harrison Wallace III",
+           "WR29",
+           84,
+           5
+          ],
+          [
+           "Reggie Virgil",
+           "WR40",
+           79,
+           5
+          ]
+         ]
+        },
         {
          "week": 14,
          "opponent": "DEN",
@@ -8468,52 +14270,52 @@
            0
           ]
          ]
-        },
-        {
-         "week": 7,
-         "opponent": "MIA",
-         "targets": 2,
-         "catches": 2,
-         "yards": 16,
-         "td": 1,
-         "opponent_top_producers_not_attributed": [
-          [
-           "Caleb Douglas",
-           "WR34",
-           70,
-           2
-          ],
-          [
-           "Malik Washington",
-           "WR62",
-           27,
-           3
-          ]
-         ]
         }
        ],
        "g": 7,
-       "from": 7,
-       "to": 14,
-       "tgt": 32,
-       "rec": 16,
-       "yds": 211,
+       "from": 8,
+       "to": 15,
+       "tgt": 35,
+       "rec": 17,
+       "yds": 304,
        "td": 2,
-       "int": 2,
+       "int": 3,
        "mt": 3,
-       "ypg": 30.1,
-       "rpg": 2.3,
-       "tpg": 4.6,
-       "ypt": 6.6,
-       "rate": 66.0,
-       "avg": 33.4,
-       "rank": 45,
-       "of": 92,
-       "weak": false
+       "ypg": 43.4,
+       "rpg": 2.4,
+       "tpg": 5.0,
+       "ypt": 8.7,
+       "rate": 62.1,
+       "avg": 33.2,
+       "rank": 75,
+       "of": 94,
+       "weak": true
       },
       "Dane Belton": {
        "spot": "SS",
        "games": [
+        {
+         "week": 15,
+         "opponent": "ARI",
+         "targets": 4,
+         "catches": 0,
+         "yards": 0,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Harrison Wallace III",
+           "WR29",
+           84,
+           5
+          ],
+          [
+           "Reggie Virgil",
+           "WR40",
+           79,
+           5
+          ]
+         ]
+        },
         {
          "week": 14,
          "opponent": "DEN",
@@ -8645,52 +14447,52 @@
            5
           ]
          ]
-        },
-        {
-         "week": 7,
-         "opponent": "MIA",
-         "targets": 4,
-         "catches": 4,
-         "yards": 48,
-         "td": 0,
-         "opponent_top_producers_not_attributed": [
-          [
-           "Greg Dulcich",
-           "TE23",
-           86,
-           5
-          ],
-          [
-           "Caleb Douglas",
-           "WR34",
-           70,
-           2
-          ]
-         ]
         }
        ],
        "g": 7,
-       "from": 7,
-       "to": 14,
+       "from": 8,
+       "to": 15,
        "tgt": 27,
-       "rec": 14,
-       "yds": 197,
+       "rec": 10,
+       "yds": 149,
        "td": 0,
        "int": 0,
-       "mt": 3,
-       "ypg": 28.1,
-       "rpg": 2.0,
+       "mt": 1,
+       "ypg": 21.3,
+       "rpg": 1.4,
        "tpg": 3.9,
-       "ypt": 7.3,
-       "rate": 75.7,
-       "avg": 24.6,
-       "rank": 42,
-       "of": 60,
+       "ypt": 5.5,
+       "rate": 55.9,
+       "avg": 24.9,
+       "rank": 26,
+       "of": 62,
        "weak": false
       },
       "Minkah Fitzpatrick": {
        "spot": "FS",
        "games": [
+        {
+         "week": 15,
+         "opponent": "ARI",
+         "targets": 8,
+         "catches": 4,
+         "yards": 62,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Harrison Wallace III",
+           "WR29",
+           84,
+           5
+          ],
+          [
+           "Reggie Virgil",
+           "WR40",
+           79,
+           5
+          ]
+         ]
+        },
         {
          "week": 12,
          "opponent": "MIA",
@@ -8822,52 +14624,52 @@
            2
           ]
          ]
-        },
-        {
-         "week": 6,
-         "opponent": "NE",
-         "targets": 1,
-         "catches": 0,
-         "yards": 0,
-         "td": 0,
-         "opponent_top_producers_not_attributed": [
-          [
-           "DeMario Douglas",
-           "WR52",
-           86,
-           7
-          ],
-          [
-           "Hunter Henry",
-           "TE11",
-           48,
-           4
-          ]
-         ]
         }
        ],
        "g": 7,
-       "from": 6,
-       "to": 12,
-       "tgt": 19,
-       "rec": 11,
-       "yds": 150,
+       "from": 7,
+       "to": 15,
+       "tgt": 26,
+       "rec": 15,
+       "yds": 212,
        "td": 3,
-       "int": 1,
+       "int": 2,
        "mt": 2,
-       "ypg": 21.4,
-       "rpg": 1.6,
-       "tpg": 2.7,
-       "ypt": 7.9,
-       "rate": 100.9,
-       "avg": 24.6,
-       "rank": 26,
-       "of": 60,
-       "weak": false
+       "ypg": 30.3,
+       "rpg": 2.1,
+       "tpg": 3.7,
+       "ypt": 8.2,
+       "rate": 90.5,
+       "avg": 24.9,
+       "rank": 48,
+       "of": 62,
+       "weak": true
       },
       "Brandon Stephens": {
        "spot": "RCB",
        "games": [
+        {
+         "week": 15,
+         "opponent": "ARI",
+         "targets": 9,
+         "catches": 2,
+         "yards": 4,
+         "td": 1,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Harrison Wallace III",
+           "WR29",
+           84,
+           5
+          ],
+          [
+           "Reggie Virgil",
+           "WR40",
+           79,
+           5
+          ]
+         ]
+        },
         {
          "week": 14,
          "opponent": "DEN",
@@ -8999,52 +14801,52 @@
            0
           ]
          ]
-        },
-        {
-         "week": 7,
-         "opponent": "MIA",
-         "targets": 4,
-         "catches": 2,
-         "yards": 40,
-         "td": 0,
-         "opponent_top_producers_not_attributed": [
-          [
-           "Caleb Douglas",
-           "WR34",
-           70,
-           2
-          ],
-          [
-           "Malik Washington",
-           "WR62",
-           27,
-           3
-          ]
-         ]
         }
        ],
        "g": 7,
-       "from": 7,
-       "to": 14,
-       "tgt": 38,
+       "from": 8,
+       "to": 15,
+       "tgt": 43,
        "rec": 26,
-       "yds": 351,
-       "td": 2,
+       "yds": 315,
+       "td": 3,
        "int": 1,
        "mt": 2,
-       "ypg": 50.1,
+       "ypg": 45.0,
        "rpg": 3.7,
-       "tpg": 5.4,
-       "ypt": 9.2,
-       "rate": 104.2,
-       "avg": 33.4,
-       "rank": 82,
-       "of": 92,
+       "tpg": 6.1,
+       "ypt": 7.3,
+       "rate": 96.6,
+       "avg": 33.2,
+       "rank": 80,
+       "of": 94,
        "weak": true
       },
       "D'Angelo Ponds": {
        "spot": "NB",
        "games": [
+        {
+         "week": 15,
+         "opponent": "ARI",
+         "targets": 6,
+         "catches": 3,
+         "yards": 35,
+         "td": 0,
+         "opponent_top_producers_not_attributed": [
+          [
+           "Harrison Wallace III",
+           "WR29",
+           84,
+           5
+          ],
+          [
+           "Reggie Virgil",
+           "WR40",
+           79,
+           5
+          ]
+         ]
+        },
         {
          "week": 14,
          "opponent": "DEN",
@@ -9176,47 +14978,25 @@
            3
           ]
          ]
-        },
-        {
-         "week": 6,
-         "opponent": "NE",
-         "targets": 3,
-         "catches": 2,
-         "yards": 48,
-         "td": 1,
-         "opponent_top_producers_not_attributed": [
-          [
-           "DeMario Douglas",
-           "WR52",
-           86,
-           7
-          ],
-          [
-           "Romeo Doubs",
-           "WR59",
-           42,
-           1
-          ]
-         ]
         }
        ],
        "g": 7,
-       "from": 6,
-       "to": 14,
-       "tgt": 20,
-       "rec": 12,
-       "yds": 135,
-       "td": 2,
+       "from": 7,
+       "to": 15,
+       "tgt": 23,
+       "rec": 13,
+       "yds": 122,
+       "td": 1,
        "int": 0,
        "mt": 0,
-       "ypg": 19.3,
-       "rpg": 1.7,
-       "tpg": 2.9,
-       "ypt": 6.8,
-       "rate": 113.5,
-       "avg": 33.4,
-       "rank": 12,
-       "of": 92,
+       "ypg": 17.4,
+       "rpg": 1.9,
+       "tpg": 3.3,
+       "ypt": 5.3,
+       "rate": 85.8,
+       "avg": 33.2,
+       "rank": 9,
+       "of": 94,
        "weak": false
       }
      }
@@ -9257,6 +15037,26 @@
        "zone": "deep_right",
        "size": 79.5,
        "seen_in": "play-by-play"
+      },
+      {
+       "week": 15,
+       "off": "ARI",
+       "kind": "defender_attacked",
+       "text": "ARI went at Azareye'h Thomas: 3 of 5 for 109 yards, 1 TD.",
+       "n": 5,
+       "player": "Azareye'h Thomas",
+       "size": 109,
+       "seen_in": "PFR charting"
+      },
+      {
+       "week": 15,
+       "off": "ARI",
+       "kind": "defender_attacked",
+       "text": "ARI went at Minkah Fitzpatrick: 4 of 8 for 62 yards.",
+       "n": 8,
+       "player": "Minkah Fitzpatrick",
+       "size": 62,
+       "seen_in": "PFR charting"
       },
       {
        "week": 15,
@@ -9438,20 +15238,20 @@
      "sacks": 19,
      "epa": -0.04,
      "blitz": [
-      44,
-      -0.07
+      61,
+      0.03
      ],
      "calm": [
-      75,
-      -0.17
+      98,
+      -0.09
      ],
      "pa": [
-      18,
-      0.14
+      25,
+      0.2
      ],
      "nopa": [
-      101,
-      -0.18
+      134,
+      -0.09
      ],
      "ttt": 2.94,
      "cpoe": -0.6,
@@ -9460,8 +15260,7 @@
     "role_changes": [
      "Demario Davis: smaller role, 61% of snaps last game against 89% before",
      "Trevin Wallace: no snaps for this team yet",
-     "D'Angelo Ponds: bigger role, 72% of snaps last game against 48% before",
-     "Reggie Gilliam: questionable (ESPN 2026-12-22: Gilliam will undergo further tests for a wrist injury sustained in Monday night's win over the Chiefs, Andrew Callahan of the Boston Herald reports.)"
+     "D'Angelo Ponds: bigger role, 72% of snaps last game against 48% before"
     ],
     "receivers": {
      "Romeo Doubs": {
@@ -9511,8 +15310,8 @@
       },
       "likely_defenders_estimated": {
        "Brandon Stephens": 28,
-       "Azareye'h Thomas": 25,
-       "D'Angelo Ponds": 11
+       "Azareye'h Thomas": 24,
+       "D'Angelo Ponds": 13
       }
      },
      "Mack Hollins": {
@@ -9561,9 +15360,9 @@
        ]
       },
       "likely_defenders_estimated": {
-       "Azareye'h Thomas": 28,
+       "Azareye'h Thomas": 26,
        "Brandon Stephens": 26,
-       "D'Angelo Ponds": 11
+       "D'Angelo Ponds": 13
       }
      },
      "DeMario Douglas": {
@@ -9613,8 +15412,8 @@
       },
       "likely_defenders_estimated": {
        "Brandon Stephens": 27,
-       "Azareye'h Thomas": 24,
-       "D'Angelo Ponds": 11
+       "Azareye'h Thomas": 23,
+       "D'Angelo Ponds": 12
       }
      },
      "Hunter Henry": {
@@ -9663,18 +15462,18 @@
        ]
       },
       "likely_defenders_estimated": {
-       "Jamien Sherwood": 21,
+       "Jamien Sherwood": 22,
        "Demario Davis": 19,
-       "Dane Belton": 17
+       "Minkah Fitzpatrick": 17
       }
      },
      "Eli Raridon": {
       "spot": "TE2",
       "routes": null,
       "likely_defenders_estimated": {
-       "Jamien Sherwood": 21,
-       "Dane Belton": 18,
-       "Minkah Fitzpatrick": 17
+       "Jamien Sherwood": 22,
+       "Minkah Fitzpatrick": 18,
+       "Dane Belton": 17
       }
      },
      "Cameron Latu": {
@@ -9728,9 +15527,9 @@
        ]
       },
       "likely_defenders_estimated": {
-       "Jamien Sherwood": 39,
-       "Demario Davis": 27,
-       "Minkah Fitzpatrick": 8
+       "Jamien Sherwood": 40,
+       "Demario Davis": 26,
+       "Minkah Fitzpatrick": 9
       }
      },
      "Corey Kiner": {
@@ -9755,8 +15554,8 @@
        ]
       },
       "likely_defenders_estimated": {
-       "Jamien Sherwood": 39,
-       "Demario Davis": 28,
+       "Jamien Sherwood": 40,
+       "Demario Davis": 27,
        "Minkah Fitzpatrick": 8
       }
      }
@@ -9851,31 +15650,31 @@
       "position": "TE",
       "defender": "Christian Elliss",
       "likely_pct": 20,
-      "coverage_vs_average": 1.12
+      "coverage_vs_average": 1.13
      },
      {
       "player": "Breece Hall",
       "position": "RB",
       "defender": "Christian Elliss",
       "likely_pct": 36,
-      "coverage_vs_average": 1.17
+      "coverage_vs_average": 1.18
      }
     ],
     "average_starter_allows": {
      "CB": {
-      "ypg": 33.4,
+      "ypg": 33.2,
       "rpg": 2.8,
-      "n": 92
+      "n": 94
      },
      "LB": {
-      "ypg": 21.4,
-      "rpg": 2.4,
-      "n": 65
+      "ypg": 21.1,
+      "rpg": 2.3,
+      "n": 66
      },
      "S": {
-      "ypg": 24.6,
+      "ypg": 24.9,
       "rpg": 1.8,
-      "n": 60
+      "n": 62
      }
     },
     "coverage_last_seven": {
@@ -9894,7 +15693,7 @@
        "rpg": 2.6,
        "ypt": 5.5,
        "n": 2,
-       "rank": 23,
+       "rank": 24,
        "of": 32
       },
       "S": {
@@ -9902,7 +15701,7 @@
        "rpg": 1.2,
        "ypt": 6.8,
        "n": 2,
-       "rank": 7,
+       "rank": 6,
        "of": 32
       }
      },
@@ -10252,9 +16051,9 @@
        "tpg": 4.4,
        "ypt": 7.2,
        "rate": 112.7,
-       "avg": 21.4,
-       "rank": 59,
-       "of": 65,
+       "avg": 21.1,
+       "rank": 62,
+       "of": 66,
        "weak": true
       },
       "Robert Spillane": {
@@ -10429,9 +16228,9 @@
        "tpg": 4.0,
        "ypt": 3.7,
        "rate": 62.1,
-       "avg": 21.4,
-       "rank": 15,
-       "of": 65,
+       "avg": 21.1,
+       "rank": 14,
+       "of": 66,
        "weak": false
       },
       "Dre'Mont Jones": {
@@ -10757,9 +16556,9 @@
        "tpg": 6.0,
        "ypt": 8.4,
        "rate": 101.5,
-       "avg": 33.4,
-       "rank": 83,
-       "of": 92,
+       "avg": 33.2,
+       "rank": 84,
+       "of": 94,
        "weak": true
       },
       "Craig Woodson": {
@@ -10934,9 +16733,9 @@
        "tpg": 2.7,
        "ypt": 4.3,
        "rate": 33.0,
-       "avg": 24.6,
+       "avg": 24.9,
        "rank": 4,
-       "of": 60,
+       "of": 62,
        "weak": false
       },
       "Kevin Byard": {
@@ -11111,9 +16910,9 @@
        "tpg": 2.9,
        "ypt": 9.2,
        "rate": 71.9,
-       "avg": 24.6,
-       "rank": 33,
-       "of": 60,
+       "avg": 24.9,
+       "rank": 38,
+       "of": 62,
        "weak": false
       },
       "Christian Gonzalez": {
@@ -11288,9 +17087,9 @@
        "tpg": 6.4,
        "ypt": 11.1,
        "rate": 103.8,
-       "avg": 33.4,
-       "rank": 92,
-       "of": 92,
+       "avg": 33.2,
+       "rank": 94,
+       "of": 94,
        "weak": true
       },
       "Marcus Jones": {
@@ -11465,9 +17264,9 @@
        "tpg": 4.0,
        "ypt": 6.0,
        "rate": 68.6,
-       "avg": 33.4,
-       "rank": 22,
-       "of": 92,
+       "avg": 33.2,
+       "rank": 25,
+       "of": 94,
        "weak": false
       }
      }
@@ -11489,6 +17288,15 @@
       "short_middle": 1
      },
      "findings": [
+      {
+       "week": 15,
+       "off": "KC",
+       "kind": "blitz",
+       "text": "-0.75 points a dropback for KC when NE blitzed (9 plays), -0.16 when they did not (23).",
+       "n": 32,
+       "size": -0.6,
+       "seen_in": "FTN charting"
+      },
       {
        "week": 15,
        "off": "KC",

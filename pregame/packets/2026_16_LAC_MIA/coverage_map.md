@@ -1,8 +1,8 @@
 # 2026_16_LAC_MIA: coverage map
 
-Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
 
-The map has Malik Willis at quarterback for MIA, but the schedule file lists Kyle McCord. ESPN on 2026-12-20: Willis (groin) is officially listed as active for Sunday's game against the Packers.
+The map has Malik Willis at quarterback for MIA, but the schedule file lists Kyle McCord. ESPN on 2026-12-23: Coach Jeff Hafley confirmed Wednesday that Willis will start Sunday's game against the Chargers, Travis Wingfield of the Dolphins' official site reports.
 
 ## Miami Dolphins defense vs Los Angeles Chargers offense
 
@@ -31,20 +31,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Jordyn Brooks | WLB | 7 | 29 | 2.1 | 19.1 | 4.6 | 0 | 0 | 64.4 | 7 | 24 of 65 | 22.7 |  |
-| Jacob Rodriguez | MLB | 7 | 35 | 3.1 | 37.4 | 7.5 | 1 | 2 | 71.4 | 4 | 62 of 65 | 36.2 | *** weak |
-| Willie Gay Jr. | SLB | 7 | 12 | 1.4 | 21.7 | 12.7 | 2 | 0 | 158.3 | 3 | 35 of 65 | 20.8 |  |
-| Jason Marshall Jr. | LCB | 7 | 30 | 2.3 | 27.1 | 6.3 | 2 | 0 | 95.1 | 1 | 31 of 92 | 31.2 |  |
-| Zayne Anderson | SS | 7 | 14 | 0.7 | 8.1 | 4.1 | 3 | 1 | 58.6 | 3 | 1 of 60 | 6.9 |  |
-| Michael Taaffe | FS | 7 | 18 | 1.6 | 26.6 | 10.3 | 1 | 1 | 91.4 | 2 | 34 of 60 | 29.2 |  |
-| JuJu Brents | RCB | 7 | 31 | 2.7 | 36.6 | 8.3 | 2 | 0 | 109.1 | 4 | 59 of 92 | 30.8 |  |
-| Jaylin Simpson | NB | 2 | 3 | 1.0 | 35.5 | 23.7 | 1 | 0 | 149.3 | 0 | too few throws | 35.5 |  |
+| Jordyn Brooks | WLB | 7 | 29 | 2.0 | 21.1 | 5.1 | 1 | 0 | 75.1 | 3 | 35 of 66 | 22.8 |  |
+| Jacob Rodriguez | MLB | 7 | 38 | 3.4 | 41.7 | 7.7 | 1 | 2 | 73.6 | 3 | 65 of 66 | 36.2 | *** weak |
+| Willie Gay Jr. | SLB | 7 | 12 | 1.4 | 21.7 | 12.7 | 2 | 0 | 158.3 | 3 | 38 of 66 | 20.8 |  |
+| Jason Marshall Jr. | LCB | 7 | 33 | 2.7 | 25.6 | 5.4 | 1 | 0 | 82.8 | 1 | 34 of 94 | 33.0 |  |
+| Zayne Anderson | SS | 7 | 16 | 1.0 | 10.9 | 4.8 | 2 | 1 | 71.9 | 6 | 3 of 62 | 10.8 |  |
+| Michael Taaffe | FS | 7 | 19 | 1.3 | 16.7 | 6.2 | 0 | 1 | 45.3 | 2 | 9 of 62 | 27.1 |  |
+| JuJu Brents | RCB | 7 | 30 | 2.7 | 38.1 | 8.9 | 2 | 0 | 114.2 | 4 | 61 of 94 | 30.4 |  |
+| Jaylin Simpson | NB | 3 | 7 | 2.0 | 33.3 | 14.3 | 2 | 0 | 158.3 | 2 | too few throws | 33.3 |  |
 
-- Cornerbacks: average 31.9 yards and 2.5 catches a man each game, 7.3 yards a target, rank 16 of 32 teams (2 men).
-- Linebackers: average 26.1 yards and 2.2 catches a man each game, 7.2 yards a target, rank 27 of 32 teams (3 men).
-- Safeties: average 17.4 yards and 1.1 catches a man each game, 7.6 yards a target, rank 5 of 32 teams (2 men).
+- Cornerbacks: average 31.9 yards and 2.7 catches a man each game, 7.1 yards a target, rank 14 of 32 teams (2 men).
+- Linebackers: average 28.2 yards and 2.3 catches a man each game, 7.5 yards a target, rank 30 of 32 teams (3 men).
+- Safeties: average 13.8 yards and 1.1 catches a man each game, 5.5 yards a target, rank 1 of 32 teams (2 men).
 
-The average starter allows: corner 33.4 yards and 2.8 catches a game, linebacker 21.4 yards and 2.4 catches a game, safety 24.6 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -60,7 +60,7 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Keaton Mitchell (RB) | RB2 | +5% | behind the line left | 21% | 2.8 | 1.6 | 11% |
 
 The numbers pick: breakout nobody clears the bar; edge nobody clears the bar.
-Personnel: 11 42%, 21 26%, 12 17%, 22 8%.
+Personnel: 11 44%, 21 25%, 12 16%, 22 7%.
 
 ### Who produced against MIA's weak defenders
 
@@ -70,13 +70,13 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
+| 15 | GB | 37 yards, 3 of 4 | Chris Brooks (RB45) 29 yards; Josh Jacobs (RB18) 23 yards |
 | 14 | CHI | 43 yards, 3 of 6 | Sam Roush (TE48) 28 yards; Kyle Monangai (RB56) 10 yards |
 | 13 | DEN | 44 yards, 3 of 4 | RJ Harvey (RB4) 49 yards; Nate Adkins (TE74) 6 yards |
 | 12 | NYJ | 84 yards, 3 of 6, 1 TD | Mason Taylor (TE24) 50 yards; Braelon Allen (RB57) 20 yards |
 | 11 | BUF | 40 yards, 6 of 9 | Ty Johnson (RB9) 55 yards; Dawson Knox (TE71) 31 yards |
 | 10 | IND | 0 yards, 0 of 1 | Jonathan Taylor (RB14) 20 yards; Andrew Ogletree (TE91) 5 yards |
 | 9 | DET | 44 yards, 6 of 8 | Sam LaPorta (TE9) 32 yards; Sione Vaki (RB67) 7 yards |
-| 8 | NE | 7 yards, 1 of 1 | Hunter Henry (TE11) 30 yards; Rhamondre Stevenson (RB10) 8 yards |
 
 ### Who is likely to draw MIA's weak defenders (estimated coverage)
 
@@ -89,7 +89,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 - MIA Zayne Anderson (SS): bigger role, 81% of snaps last game against 52% before.
 - MIA JuJu Brents (RCB): bigger role, 100% of snaps last game against 77% before.
 - MIA Jaylin Simpson (NB): bigger role, 38% of snaps last game against 13% before.
-- LAC Tre' Harris (SLOT): did not play a snap in the last game; questionable (ESPN 2026-12-22).
+- LAC Tre' Harris (SLOT): did not play a snap in the last game; questionable (ESPN 2026-12-22: Harris (back) didn't appear to be participating in Tuesday's bonus practice, Alanis Thames of ESPN.com reports.).
 
 ### Justin Herbert, last 7 games (measured)
 
@@ -115,12 +115,12 @@ Splits (FTN): blitzed +0.06 EPA on 58; not blitzed -0.09 EPA on 160; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Quentin Johnston (X) | 2025, 84 targets: go 15% (6 for 214 yards), hitch 15% (9 for 91 yards), post 12% (5 for 79 yards), quick out 12% (7 for 59 yards) | Jason Marshall Jr. (LCB) 27%, JuJu Brents (RCB) 26%, Jaylin Simpson (NB) 11% |
-| Ladd McConkey (Z) | 2025, 106 targets: hitch 21% (20 for 204 yards), dig 12% (9 for 146 yards), slant 12% (8 for 106 yards), drag 12% (7 for 77 yards) | Jason Marshall Jr. (LCB) 28%, JuJu Brents (RCB) 25%, Jaylin Simpson (NB) 11% |
-| Tre' Harris (SLOT) | 2025, 43 targets: dig 16% (6 for 83 yards), slant 16% (5 for 38 yards), quick out 14% (4 for 28 yards), hitch 12% (4 for 39 yards) | Jason Marshall Jr. (LCB) 26%, JuJu Brents (RCB) 25%, Jaylin Simpson (NB) 11% |
+| Quentin Johnston (X) | 2025, 84 targets: go 15% (6 for 214 yards), hitch 15% (9 for 91 yards), post 12% (5 for 79 yards), quick out 12% (7 for 59 yards) | Jason Marshall Jr. (LCB) 26%, JuJu Brents (RCB) 24%, Jaylin Simpson (NB) 15% |
+| Ladd McConkey (Z) | 2025, 106 targets: hitch 21% (20 for 204 yards), dig 12% (9 for 146 yards), slant 12% (8 for 106 yards), drag 12% (7 for 77 yards) | Jason Marshall Jr. (LCB) 26%, JuJu Brents (RCB) 23%, Jaylin Simpson (NB) 14% |
+| Tre' Harris (SLOT) | 2025, 43 targets: dig 16% (6 for 83 yards), slant 16% (5 for 38 yards), quick out 14% (4 for 28 yards), hitch 12% (4 for 39 yards) | Jason Marshall Jr. (LCB) 25%, JuJu Brents (RCB) 23%, Jaylin Simpson (NB) 14% |
 | David Njoku (TE1) | 2025 with CLE, 47 targets: hitch 26% (11 for 91 yards), quick out 17% (6 for 28 yards), drag 13% (4 for 37 yards), slant 13% (3 for 25 yards) | Jacob Rodriguez (MLB) 19%, Michael Taaffe (FS) 17%, Zayne Anderson (SS) 16% |
-| Charlie Kolar (TE2) | 2025 with BAL, 14 targets: hitch 29% (2 for 22 yards), post 14% (2 for 37 yards), quick out 14% (1 for 23 yards), go 14% (1 for 19 yards) | Zayne Anderson (SS) 17%, Jacob Rodriguez (MLB) 17%, Michael Taaffe (FS) 16% |
-| Oronde Gadsden (TE3) | 2025, 69 targets: hitch 25% (14 for 132 yards), quick out 16% (10 for 68 yards), post 12% (5 for 90 yards), deep out 10% (2 for 22 yards) | Jacob Rodriguez (MLB) 17%, Zayne Anderson (SS) 17%, Michael Taaffe (FS) 16% |
+| Charlie Kolar (TE2) | 2025 with BAL, 14 targets: hitch 29% (2 for 22 yards), post 14% (2 for 37 yards), quick out 14% (1 for 23 yards), go 14% (1 for 19 yards) | Zayne Anderson (SS) 18%, Jacob Rodriguez (MLB) 17%, Jordyn Brooks (WLB) 16% |
+| Oronde Gadsden (TE3) | 2025, 69 targets: hitch 25% (14 for 132 yards), quick out 16% (10 for 68 yards), post 12% (5 for 90 yards), deep out 10% (2 for 22 yards) | Zayne Anderson (SS) 18%, Jacob Rodriguez (MLB) 17%, Michael Taaffe (FS) 16% |
 | Omarion Hampton (RB1) | 2025, 35 targets: screen 29% (10 for 48 yards), quick out 26% (7 for 37 yards), swing 23% (7 for 44 yards), hitch 17% (6 for 58 yards) | Jacob Rodriguez (MLB) 31%, Jordyn Brooks (WLB) 26%, Willie Gay Jr. (SLB) 12% |
 | Keaton Mitchell (RB2) | 2025 with BAL, 12 targets: screen 42% (3 for 29 yards), quick out 25% (3 for 21 yards), swing 17% (1 for 6 yards), hitch 8% (1 for 7 yards) | Jacob Rodriguez (MLB) 30%, Jordyn Brooks (WLB) 25%, Willie Gay Jr. (SLB) 12% |
 
@@ -131,11 +131,11 @@ Leaked well past normal more than once: no zone.
 - Week 15 vs GB: MIA leaked behind the line middle: 31 yards on 3 targets, where 0 was normal for them. (play-by-play)
 - Week 15 vs GB: MIA leaked short left: 94 yards on 11 targets, where 39 was normal for them. (play-by-play)
 - Week 15 vs GB: Matthew Golden got open but was not paid: 4.2 yards of separation on 5 targets, only 38 yards against a 94 average. (Next Gen Stats)
+- Week 15 vs GB: GB went at Jason Marshall: 6 of 8 for 55 yards. (PFR charting)
 - Week 15 vs GB: +1.05 points a dropback for GB when MIA blitzed (8 plays), +0.17 when they did not (28). (FTN charting)
 - Week 14 vs CHI: CHI went at Julius Brents: 3 of 6 for 50 yards, 1 TD. (PFR charting)
 - Week 14 vs CHI: +0.44 points a dropback for CHI when MIA blitzed (8 plays), -0.11 when they did not (20). (FTN charting)
 - Week 14 vs CHI: Caleb Williams completed 10 points fewer than the throws called for, holding the ball 3.56 seconds. (Next Gen Stats)
-- Week 13 vs DEN: MIA leaked behind the line left: 39 yards on 3 targets, where 12 was normal for them. (play-by-play)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -168,19 +168,19 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Tuli Tuipulotu | WLB | 7 | 5 | 0.7 | 5.6 | 7.8 | 0 | 0 | 99.2 | 5 | too few throws | 4.2 |  |
 | Troy Dye | LILB | 7 | 4 | 0.4 | 5.1 | 9.0 | 0 | 0 | 102.1 | 3 | too few throws | 5.6 |  |
-| Del'Shawn Phillips | RILB | 7 | 20 | 2.3 | 16.3 | 5.7 | 1 | 1 | 86.2 | 1 | 18 of 65 | 14.6 |  |
+| Del'Shawn Phillips | RILB | 7 | 20 | 2.3 | 16.3 | 5.7 | 1 | 1 | 86.2 | 1 | 17 of 66 | 14.6 |  |
 | Khalil Mack | SLB | 7 | 5 | 0.3 | 3.6 | 5.0 | 0 | 0 | 56.2 | 3 | too few throws | 2.3 |  |
-| Cam Hart | LCB | 7 | 32 | 3.0 | 43.3 | 9.5 | 0 | 2 | 70.2 | 2 | 72 of 92 | 37.4 | weak |
-| Derwin James Jr. | SS | 4 | 12 | 1.8 | 10.8 | 3.6 | 1 | 0 | 93.4 | 3 | 3 of 60 | 10.8 |  |
-| Elijah Molden | FS | 7 | 20 | 2.4 | 40.0 | 14.0 | 2 | 0 | 152.1 | 1 | 57 of 60 | 30.3 | weak |
-| Donte Jackson | RCB | 7 | 19 | 2.0 | 40.6 | 14.9 | 5 | 0 | 155.2 | 3 | 67 of 92 | 32.1 |  |
-| Tarheeb Still | NB | 7 | 40 | 3.9 | 47.6 | 8.3 | 4 | 1 | 115.9 | 3 | 79 of 92 | 34.7 | *** weak |
+| Cam Hart | LCB | 7 | 32 | 3.0 | 43.3 | 9.5 | 0 | 2 | 70.2 | 2 | 74 of 94 | 37.4 | weak |
+| Derwin James Jr. | SS | 4 | 12 | 1.8 | 10.8 | 3.6 | 1 | 0 | 93.4 | 3 | 2 of 62 | 10.8 |  |
+| Elijah Molden | FS | 7 | 20 | 2.4 | 40.0 | 14.0 | 2 | 0 | 152.1 | 1 | 58 of 62 | 30.3 | weak |
+| Donte Jackson | RCB | 7 | 19 | 2.0 | 40.6 | 14.9 | 5 | 0 | 155.2 | 3 | 67 of 94 | 32.1 |  |
+| Tarheeb Still | NB | 7 | 40 | 3.9 | 47.6 | 8.3 | 4 | 1 | 115.9 | 3 | 82 of 94 | 34.7 | *** weak |
 
 - Cornerbacks: average 43.8 yards and 3.0 catches a man each game, 10.1 yards a target, rank 30 of 32 teams (3 men).
-- Linebackers: average 16.3 yards and 2.3 catches a man each game, 5.7 yards a target, rank 6 of 32 teams (1 men).
-- Safeties: average 25.4 yards and 2.1 catches a man each game, 10.1 yards a target, rank 20 of 32 teams (2 men).
+- Linebackers: average 16.3 yards and 2.3 catches a man each game, 5.7 yards a target, rank 7 of 32 teams (1 men).
+- Safeties: average 25.4 yards and 2.1 catches a man each game, 10.1 yards a target, rank 19 of 32 teams (2 men).
 
-The average starter allows: corner 33.4 yards and 2.8 catches a game, linebacker 21.4 yards and 2.4 catches a game, safety 24.6 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -195,7 +195,7 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Jaylen Wright (RB) | RB2 | +3% | behind the line left | 30% | 8.0 | 1.4 | 43% |
 
 The numbers pick: breakout Ollie Gordon II; edge Greg Dulcich.
-Personnel: 11 58%, 21 28%, 12 8%.
+Personnel: 11 57%, 21 28%, 12 9%.
 
 ### Who produced against LAC's weak defenders
 
@@ -239,7 +239,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw LAC's weak defenders (estimated coverage)
 
-- **Caleb Douglas (WR)**: 27% likely near Tarheeb Still (CB), who allows 47.6 yards a game against 33.4 for the average, 79 of 92. All his likely coverage gives up 19% more than average.
+- **Caleb Douglas (WR)**: 27% likely near Tarheeb Still (CB), who allows 47.6 yards a game against 33.2 for the average, 82 of 94. All his likely coverage gives up 20% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
@@ -250,8 +250,8 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 - LAC Donte Jackson (RCB): smaller role, 51% of snaps last game against 75% before; questionable (ESPN 2026-12-18: Jackson (hamstring) is questionable to return to Thursday's game versus the 49ers, Noah Furtado of The Athletic reports.).
 - MIA Will Kacmarek (TE2): bigger role, 66% of snaps last game against 41% before.
 - MIA Justin Joly (TE3): no snaps for this team yet.
-- MIA Ollie Gordon II (RB1): did not play a snap in the last game; questionable (ESPN 2026-12-22).
-- MIA Jaylen Wright (RB2): questionable (ESPN 2026-12-21: Head coach Jeff Hafley said Monday that Wright is being viewed as day-to-day after sustaining a shoulder injury during Sunday's 28-7 loss to the Packers, Travis Wingfield of the Dolphins' official...).
+- MIA Ollie Gordon II (RB1): did not play a snap in the last game; questionable (ESPN 2026-12-23: Gordon (ankle) will be limited at practice Wednesday, Travis Wingfield of the Dolphins' official site reports.).
+- MIA Jaylen Wright (RB2): questionable (ESPN 2026-12-23: Dolphins head coach Jeff Hafley said that Wright (shoulder) will be a limited participant in Wednesday's practice, C. Isaiah Smalls II of the Miami Herald reports.).
 
 ### Malik Willis, last 7 games (measured)
 
@@ -306,7 +306,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-22 | Injuries from ESPN's live list on 2026-12-22 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

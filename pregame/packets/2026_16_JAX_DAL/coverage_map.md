@@ -1,6 +1,6 @@
 # 2026_16_JAX_DAL: coverage map
 
-Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Quinn Ewers at quarterback for JAX, but the schedule file lists Trevor Lawrence. ESPN on 2026-12-21: Ewers completed 11 of 23 passes for 80 yards with an interception in Sunday's 16-10 win over the Texans.
 
@@ -31,21 +31,21 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Rashan Gary | WLB | 7 | 3 | 0.4 | 3.7 | 8.7 | 0 | 0 | 102.8 | 0 | too few throws | 2.8 |  |
-| Shemar James | LILB | 7 | 18 | 2.0 | 13.3 | 5.2 | 0 | 1 | 65.0 | 3 | 10 of 65 | 15.3 |  |
-| Dee Winters | RILB | 7 | 23 | 2.1 | 25.0 | 7.6 | 1 | 1 | 84.5 | 2 | 45 of 65 | 27.0 |  |
-| Donovan Ezeiruaku | SLB | 7 | 2 | 0.3 | 4.7 | 16.5 | 0 | 0 | 118.8 | 1 | too few throws | 3.9 |  |
-| Joey Porter Jr. | LCB | 6 | 16 | 0.7 | 3.8 | 1.4 | 0 | 0 | 39.6 | 0 | 1 of 92 | 3.8 |  |
-| Jalen Thompson | SS | 3 | 6 | 1.7 | 18.0 | 9.0 | 0 | 0 | 104.2 | 2 | too few throws | 18.0 |  |
-| Malik Hooker | FS | 7 | 11 | 0.9 | 12.7 | 8.1 | 0 | 0 | 81.2 | 1 | 6 of 60 | 15.9 |  |
-| Cobie Durant | RCB | 7 | 26 | 2.4 | 34.7 | 9.3 | 1 | 0 | 108.3 | 8 | 55 of 92 | 34.7 |  |
-| Caleb Downs | NB | 7 | 27 | 2.9 | 35.4 | 9.2 | 1 | 1 | 99.0 | 5 | 56 of 92 | 29.0 | *** |
+| Rashan Gary | WLB | 7 | 4 | 0.6 | 3.9 | 6.8 | 0 | 0 | 94.8 | 0 | too few throws | 2.7 |  |
+| Shemar James | LILB | 7 | 19 | 2.3 | 17.0 | 6.3 | 1 | 1 | 88.4 | 5 | 19 of 66 | 18.7 |  |
+| Dee Winters | RILB | 7 | 24 | 2.1 | 24.1 | 7.0 | 1 | 1 | 80.0 | 2 | 43 of 66 | 25.1 |  |
+| Donovan Ezeiruaku | SLB | 7 | 3 | 0.3 | 4.7 | 11.0 | 0 | 0 | 103.5 | 1 | too few throws | 3.6 |  |
+| Joey Porter Jr. | LCB | 7 | 17 | 0.7 | 4.3 | 1.8 | 0 | 0 | 39.6 | 1 | 1 of 94 | 4.3 |  |
+| Jalen Thompson | SS | 4 | 10 | 2.0 | 20.0 | 8.0 | 0 | 0 | 100.0 | 2 | 22 of 62 | 20.0 |  |
+| Malik Hooker | FS | 7 | 11 | 0.9 | 12.7 | 8.1 | 0 | 0 | 81.2 | 1 | 5 of 62 | 15.9 |  |
+| Cobie Durant | RCB | 7 | 27 | 2.9 | 36.0 | 9.3 | 1 | 0 | 115.0 | 8 | 55 of 94 | 33.8 | *** |
+| Caleb Downs | NB | 7 | 22 | 2.1 | 26.4 | 8.4 | 1 | 1 | 90.2 | 5 | 36 of 94 | 29.8 |  |
 
-- Cornerbacks: average 24.7 yards and 2.0 catches a man each game, 7.4 yards a target, rank 2 of 32 teams (3 men).
-- Linebackers: average 19.1 yards and 2.1 catches a man each game, 6.5 yards a target, rank 11 of 32 teams (2 men).
-- Safeties: average 12.7 yards and 0.9 catches a man each game, 8.1 yards a target, rank 2 of 32 teams (1 men).
+- Cornerbacks: average 22.2 yards and 1.9 catches a man each game, 7.1 yards a target, rank 2 of 32 teams (3 men).
+- Linebackers: average 20.6 yards and 2.2 catches a man each game, 6.7 yards a target, rank 18 of 32 teams (2 men).
+- Safeties: average 16.4 yards and 1.4 catches a man each game, 8.0 yards a target, rank 2 of 32 teams (2 men).
 
-The average starter allows: corner 33.4 yards and 2.8 catches a game, linebacker 21.4 yards and 2.4 catches a game, safety 24.6 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -59,23 +59,23 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Bhayshul Tuten (RB) | RB1 | -5% | short right | 10% | 8.8 | 2.0 | 53% |
 
 The numbers pick: breakout Parker Washington; edge Jakobi Meyers.
-Personnel: 11 65%, 12 24%, 13 10%.
+Personnel: 11 64%, 12 24%, 13 11%.
 
 ### Who produced against DAL's weak defenders
 
 Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.
 
-**Caleb Downs (NB)**: 51 yards a game in 2 against offenses where a top-12 receiver led the way, 29 in the other 5.
+**Cobie Durant (RCB)**: 20 yards a game in 1 against offenses where a top-12 receiver led the way, 39 in the other 6.
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 13 | SEA | 0 yards, 0 of 0 | Jaxon Smith-Njigba (WR1) 32 yards; Rashid Shaheed (WR120) 22 yards |
-| 11 | TEN | 19 yards, 3 of 3 | Chimere Dike (WR88) 69 yards; Calvin Ridley (WR124) 68 yards |
-| 10 | SF | 73 yards, 5 of 6 | Keenan Allen (WR53) 61 yards; Jordan Watkins (WR63) 49 yards |
-| 9 | IND | 0 yards, 0 of 5 | Ashton Dulin (WR114) 55 yards; Keenan Allen (WR53) 26 yards |
-| 8 | ARI | 54 yards, 4 of 4, 1 TD | Michael Wilson (WR27) 111 yards; Kendrick Bourne (WR68) 29 yards |
-| 7 | PHI | 0 yards, 0 of 1 | Makai Lemon (WR73) 67 yards; Marquise Brown (WR) 30 yards |
-| 6 | GB | 102 yards, 8 of 8 | Matthew Golden (WR8) 104 yards; Christian Watson (WR6) 64 yards |
+| 15 | LA | 27 yards, 4 of 4 | Konata Mumpfield (WR77) 45 yards; CJ Daniels (WR142) 12 yards |
+| 13 | SEA | 20 yards, 2 of 2 | Jaxon Smith-Njigba (WR1) 32 yards; Rashid Shaheed (WR120) 22 yards |
+| 11 | TEN | 115 yards, 5 of 6, 1 TD | Chimere Dike (WR88) 69 yards; Calvin Ridley (WR124) 68 yards |
+| 10 | SF | 49 yards, 3 of 6 | Keenan Allen (WR53) 61 yards; Jordan Watkins (WR63) 49 yards |
+| 9 | IND | 18 yards, 2 of 2 | Ashton Dulin (WR114) 55 yards; Keenan Allen (WR53) 26 yards |
+| 8 | ARI | 23 yards, 4 of 5 | Michael Wilson (WR27) 111 yards; Kendrick Bourne (WR68) 29 yards |
+| 2 | WAS | 0 yards, 0 of 2 | Terry McLaurin (WR47) 50 yards; Stefon Diggs (WR39) 47 yards |
 
 ### Who is likely to draw DAL's weak defenders (estimated coverage)
 
@@ -113,14 +113,14 @@ Splits (FTN): blitzed -0.20 EPA on 35; not blitzed -0.09 EPA on 80; play action 
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Parker Washington (X) | 2025, 95 targets: dig 19% (12 for 239 yards), quick out 16% (11 for 169 yards), deep out 15% (8 for 105 yards), hitch 15% (9 for 79 yards) | Caleb Downs (NB) 24%, Cobie Durant (RCB) 22%, Joey Porter Jr. (LCB) 18% |
-| Brian Thomas Jr. (Z) | 2025, 90 targets: go 27% (8 for 223 yards), hitch 17% (10 for 118 yards), dig 13% (7 for 140 yards), deep out 11% (7 for 78 yards) | Caleb Downs (NB) 25%, Cobie Durant (RCB) 24%, Joey Porter Jr. (LCB) 18% |
-| Jakobi Meyers (SLOT) | 2025, 109 targets: hitch 22% (19 for 160 yards), quick out 19% (18 for 120 yards), dig 17% (11 for 190 yards), deep out 10% (5 for 45 yards) | Caleb Downs (NB) 24%, Cobie Durant (RCB) 22%, Joey Porter Jr. (LCB) 19% |
-| Brenton Strange (TE1) | 2025, 58 targets: drag 22% (10 for 82 yards), quick out 21% (9 for 104 yards), hitch 19% (10 for 102 yards), deep out 7% (3 for 70 yards) | Dee Winters (RILB) 19%, Malik Hooker (FS) 18%, Jalen Thompson (SS) 16% |
-| Nate Boerkircher (TE2) | none charted | Malik Hooker (FS) 20%, Dee Winters (RILB) 20%, Jalen Thompson (SS) 15% |
-| Tanner Koziol (TE3) | none charted | Dee Winters (RILB) 19%, Malik Hooker (FS) 17%, Jalen Thompson (SS) 17% |
-| Bhayshul Tuten (RB1) | 2025, 14 targets: hitch 36% (4 for 27 yards), quick out 29% (2 for 10 yards), swing 14% (2 for 2 yards), screen 7% (1 for 24 yards) | Dee Winters (RILB) 38%, Shemar James (LILB) 22%, Malik Hooker (FS) 9% |
-| J.K. Dobbins (RB2) | 2025 with DEN, 14 targets: swing 36% (4 for 13 yards), screen 36% (4 for 8 yards), quick out 14% (2 for 10 yards), drag 14% (1 for 6 yards) | Dee Winters (RILB) 38%, Shemar James (LILB) 21%, Malik Hooker (FS) 8% |
+| Parker Washington (X) | 2025, 95 targets: dig 19% (12 for 239 yards), quick out 16% (11 for 169 yards), deep out 15% (8 for 105 yards), hitch 15% (9 for 79 yards) | Caleb Downs (NB) 25%, Cobie Durant (RCB) 23%, Joey Porter Jr. (LCB) 17% |
+| Brian Thomas Jr. (Z) | 2025, 90 targets: go 27% (8 for 223 yards), hitch 17% (10 for 118 yards), dig 13% (7 for 140 yards), deep out 11% (7 for 78 yards) | Caleb Downs (NB) 25%, Cobie Durant (RCB) 25%, Joey Porter Jr. (LCB) 17% |
+| Jakobi Meyers (SLOT) | 2025, 109 targets: hitch 22% (19 for 160 yards), quick out 19% (18 for 120 yards), dig 17% (11 for 190 yards), deep out 10% (5 for 45 yards) | Caleb Downs (NB) 24%, Cobie Durant (RCB) 22%, Joey Porter Jr. (LCB) 18% |
+| Brenton Strange (TE1) | 2025, 58 targets: drag 22% (10 for 82 yards), quick out 21% (9 for 104 yards), hitch 19% (10 for 102 yards), deep out 7% (3 for 70 yards) | Jalen Thompson (SS) 18%, Dee Winters (RILB) 18%, Malik Hooker (FS) 16% |
+| Nate Boerkircher (TE2) | none charted | Dee Winters (RILB) 19%, Malik Hooker (FS) 18%, Jalen Thompson (SS) 17% |
+| Tanner Koziol (TE3) | none charted | Jalen Thompson (SS) 18%, Dee Winters (RILB) 17%, Malik Hooker (FS) 16% |
+| Bhayshul Tuten (RB1) | 2025, 14 targets: hitch 36% (4 for 27 yards), quick out 29% (2 for 10 yards), swing 14% (2 for 2 yards), screen 7% (1 for 24 yards) | Dee Winters (RILB) 36%, Shemar James (LILB) 23%, Malik Hooker (FS) 8% |
+| J.K. Dobbins (RB2) | 2025 with DEN, 14 targets: swing 36% (4 for 13 yards), screen 36% (4 for 8 yards), quick out 14% (2 for 10 yards), drag 14% (1 for 6 yards) | Dee Winters (RILB) 36%, Shemar James (LILB) 23%, Jalen Thompson (SS) 8% |
 
 ### What the DAL defense's last 3 finished maps showed (weeks 12, 13, 15)
 
@@ -164,20 +164,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Foyesade Oluokun | WLB | 7 | 28 | 3.7 | 28.0 | 7.0 | 2 | 0 | 119.6 | 7 | 55 of 65 | 30.1 | weak |
-| Ventrell Miller | MLB | 7 | 22 | 2.6 | 13.9 | 4.4 | 0 | 0 | 85.0 | 8 | 13 of 65 | 16.0 |  |
-| Dennis Gardeck | SLB | 7 | 7 | 0.7 | 2.3 | 2.3 | 0 | 0 | 74.1 | 1 | too few throws | 6.1 |  |
-| Travis Hunter | LCB | 7 | 35 | 3.4 | 52.4 | 10.5 | 1 | 2 | 88.6 | 5 | 85 of 92 | 47.2 | *** weak |
-| Jessie Bates III | SS | 7 | 24 | 2.3 | 20.6 | 6.0 | 1 | 1 | 79.2 | 1 | 24 of 60 | 25.7 |  |
-| Antonio Johnson | FS | 7 | 28 | 1.9 | 13.0 | 3.2 | 2 | 0 | 78.1 | 2 | 7 of 60 | 18.3 |  |
-| Montaric Brown | RCB | 7 | 33 | 2.7 | 23.4 | 5.0 | 1 | 1 | 68.2 | 3 | 19 of 92 | 35.7 |  |
-| Jourdan Lewis | NB | 7 | 24 | 2.1 | 18.9 | 5.5 | 1 | 1 | 73.6 | 1 | 9 of 92 | 20.8 |  |
+| Foyesade Oluokun | WLB | 7 | 23 | 3.0 | 27.9 | 8.5 | 3 | 0 | 141.6 | 8 | 53 of 66 | 30.5 | weak |
+| Ventrell Miller | MLB | 7 | 25 | 3.1 | 17.1 | 4.8 | 0 | 0 | 86.7 | 10 | 20 of 66 | 16.5 |  |
+| Dennis Gardeck | SLB | 7 | 8 | 0.9 | 3.3 | 2.9 | 0 | 0 | 77.1 | 1 | too few throws | 6.2 |  |
+| Travis Hunter | LCB | 7 | 43 | 3.7 | 51.7 | 8.4 | 1 | 3 | 66.2 | 5 | 85 of 94 | 45.9 | *** weak |
+| Jessie Bates III | SS | 7 | 25 | 2.1 | 20.1 | 5.6 | 1 | 1 | 72.2 | 2 | 23 of 62 | 24.5 |  |
+| Antonio Johnson | FS | 7 | 30 | 1.9 | 16.1 | 3.8 | 2 | 0 | 76.1 | 2 | 7 of 62 | 19.6 |  |
+| Montaric Brown | RCB | 7 | 38 | 3.1 | 29.9 | 5.5 | 1 | 2 | 60.1 | 5 | 44 of 94 | 38.8 |  |
+| Jourdan Lewis | NB | 7 | 25 | 2.4 | 22.6 | 6.3 | 1 | 1 | 81.8 | 2 | 20 of 94 | 21.3 |  |
 
-- Cornerbacks: average 31.6 yards and 2.8 catches a man each game, 7.2 yards a target, rank 14 of 32 teams (3 men).
-- Linebackers: average 20.9 yards and 3.1 catches a man each game, 5.9 yards a target, rank 17 of 32 teams (2 men).
-- Safeties: average 16.8 yards and 2.1 catches a man each game, 4.5 yards a target, rank 4 of 32 teams (2 men).
+- Cornerbacks: average 34.7 yards and 3.1 catches a man each game, 6.9 yards a target, rank 20 of 32 teams (3 men).
+- Linebackers: average 22.5 yards and 3.1 catches a man each game, 6.6 yards a target, rank 22 of 32 teams (2 men).
+- Safeties: average 18.1 yards and 2.0 catches a man each game, 4.6 yards a target, rank 4 of 32 teams (2 men).
 
-The average starter allows: corner 33.4 yards and 2.8 catches a game, linebacker 21.4 yards and 2.4 catches a game, safety 24.6 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -186,11 +186,11 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | George Pickens (WR) | X | +6% | deep right | 7% | 85.4 | 10.6 | 73% |
 | CeeDee Lamb (WR) | Z | +5% | deep right | 7% | 91.6 | 9.6 | 85% |
 | Ryan Flournoy (WR) | SLOT | +5% | behind the line left | 7% | 29.4 | 3.8 | 77% |
-| Brevyn Spann-Ford (TE) | TE2 | -17% | behind the line left | 8% | 19.2 | 2.2 | 80% |
+| Brevyn Spann-Ford (TE) | TE1 | -17% | behind the line left | 8% | 19.2 | 2.2 | 80% |
 | Javonte Williams (RB) | RB1 | -7% | behind the line left | 26% | 15.4 | 2.4 | 76% |
 
 The numbers pick: breakout Ryan Flournoy; edge George Pickens.
-Personnel: 11 69%, 12 16%, 21 8%.
+Personnel: 11 69%, 12 16%, 21 7%.
 
 ### Who produced against JAX's weak defenders
 
@@ -200,25 +200,25 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
+| 15 | HOU | 36 yards, 2 of 2, 1 TD | Dalton Schultz (TE18) 36 yards; Woody Marks (RB38) 9 yards |
 | 14 | PIT | 7 yards, 2 of 2 | Pat Freiermuth (TE25) 52 yards; Jaylen Warren (RB8) 22 yards |
 | 13 | CHI | 40 yards, 3 of 3 | Kyle Monangai (RB56) 13 yards; Stephen Carlson (TE) 10 yards |
 | 12 | TEN | 11 yards, 2 of 2 | Gunnar Helm (TE33) 25 yards; Tony Pollard (RB41) 17 yards |
 | 11 | NYG | 18 yards, 2 of 4 | Isaiah Likely (TE5) 35 yards; Theo Johnson (TE62) 15 yards |
 | 10 | TEN | 74 yards, 8 of 8, 2 TD | Tony Pollard (RB41) 66 yards; Gunnar Helm (TE33) 23 yards |
 | 9 | BAL | 9 yards, 2 of 2 | Mark Andrews (TE31) 19 yards; Justice Hill (RB23) 7 yards |
-| 8 | IND | 37 yards, 7 of 7 | Jonathan Taylor (RB14) 24 yards; Tyler Warren (TE12) 18 yards |
 
-**Travis Hunter (LCB)**: 0 yards a game in 1 against offenses where a top-12 receiver led the way, 61 in the other 6.
+**Travis Hunter (LCB)**: 0 yards a game in 1 against offenses where a top-12 receiver led the way, 60 in the other 6.
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
+| 15 | HOU | 29 yards, 5 of 11 | Tank Dell (WR43) 68 yards; Marvin Harrison Jr. (WR78) 58 yards |
 | 14 | PIT | 95 yards, 5 of 7 | DK Metcalf (WR41) 91 yards; Germie Bernard (WR74) 26 yards |
 | 13 | CHI | 56 yards, 2 of 6, 1 TD | Rome Odunze (WR21) 129 yards; Zavion Thomas (WR116) 39 yards |
 | 12 | TEN | 82 yards, 6 of 8 | Carnell Tate (WR15) 141 yards; Elic Ayomanor (WR75) 28 yards |
 | 11 | NYG | 32 yards, 4 of 5 | Malik Nabers (WR18) 55 yards; Malachi Fields (WR67) 25 yards |
 | 10 | TEN | 68 yards, 4 of 5 | Elic Ayomanor (WR75) 79 yards; Xavier Restrepo (WR88) 31 yards |
 | 9 | BAL | 0 yards, 0 of 1 | LaJohntay Wester (WR137) 14 yards; Zay Flowers (WR11) 6 yards |
-| 8 | IND | 34 yards, 3 of 3 | Keenan Allen (WR53) 67 yards; Josh Downs (WR66) 23 yards |
 
 ### Who is likely to draw JAX's weak defenders (estimated coverage)
 
@@ -228,7 +228,6 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- DAL Jake Ferguson (TE1): did not play a snap in the last game; questionable (ESPN 2026-12-22).
 - DAL Javonte Williams (RB1): bigger role, 91% of snaps last game against 70% before.
 
 ### Dak Prescott, last 7 games (measured)
@@ -255,12 +254,13 @@ Splits (FTN): blitzed +0.05 EPA on 81; not blitzed +0.25 EPA on 159; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| George Pickens (X) | 2025, 136 targets: hitch 22% (24 for 272 yards), slant 20% (20 for 293 yards), go 15% (8 for 244 yards), dig 13% (13 for 263 yards) | Travis Hunter (LCB) 26%, Montaric Brown (RCB) 22%, Jourdan Lewis (NB) 19% |
-| CeeDee Lamb (Z) | 2025, 115 targets: hitch 17% (12 for 116 yards), dig 16% (11 for 207 yards), quick out 16% (15 for 104 yards), go 15% (8 for 301 yards) | Travis Hunter (LCB) 23%, Montaric Brown (RCB) 21%, Jourdan Lewis (NB) 18% |
-| Ryan Flournoy (SLOT) | 2025, 56 targets: hitch 30% (12 for 89 yards), dig 9% (4 for 64 yards), deep out 9% (2 for 27 yards), corner 7% (2 for 38 yards) | Travis Hunter (LCB) 24%, Montaric Brown (RCB) 21%, Jourdan Lewis (NB) 18% |
-| Brevyn Spann-Ford (TE2) | 2025, 13 targets: quick out 31% (4 for 18 yards), go 23% (1 for 23 yards), dig 15% (2 for 11 yards), post 8% (1 for 31 yards) | Foyesade Oluokun (WLB) 23%, Ventrell Miller (MLB) 17%, Jessie Bates III (SS) 16% |
-| Luke Schoonmaker (TE3) | 2025, 23 targets: quick out 43% (8 for 50 yards), hitch 26% (5 for 68 yards), drag 9% (1 for 14 yards), corner 9% (0 for 0 yards) | Foyesade Oluokun (WLB) 18%, Jessie Bates III (SS) 18%, Antonio Johnson (FS) 17% |
-| Javonte Williams (RB1) | 2025, 51 targets: swing 31% (15 for 62 yards), hitch 24% (6 for 40 yards), screen 20% (6 for 15 yards), quick out 18% (7 for 13 yards) | Foyesade Oluokun (WLB) 34%, Ventrell Miller (MLB) 25%, Dennis Gardeck (SLB) 10% |
+| George Pickens (X) | 2025, 136 targets: hitch 22% (24 for 272 yards), slant 20% (20 for 293 yards), go 15% (8 for 244 yards), dig 13% (13 for 263 yards) | Travis Hunter (LCB) 27%, Montaric Brown (RCB) 22%, Jourdan Lewis (NB) 18% |
+| CeeDee Lamb (Z) | 2025, 115 targets: hitch 17% (12 for 116 yards), dig 16% (11 for 207 yards), quick out 16% (15 for 104 yards), go 15% (8 for 301 yards) | Travis Hunter (LCB) 24%, Montaric Brown (RCB) 22%, Jourdan Lewis (NB) 17% |
+| Ryan Flournoy (SLOT) | 2025, 56 targets: hitch 30% (12 for 89 yards), dig 9% (4 for 64 yards), deep out 9% (2 for 27 yards), corner 7% (2 for 38 yards) | Travis Hunter (LCB) 25%, Montaric Brown (RCB) 21%, Jourdan Lewis (NB) 17% |
+| Brevyn Spann-Ford (TE1) | 2025, 13 targets: quick out 31% (4 for 18 yards), go 23% (1 for 23 yards), dig 15% (2 for 11 yards), post 8% (1 for 31 yards) | Foyesade Oluokun (WLB) 22%, Ventrell Miller (MLB) 17%, Jessie Bates III (SS) 16% |
+| Luke Schoonmaker (TE2) | 2025, 23 targets: quick out 43% (8 for 50 yards), hitch 26% (5 for 68 yards), drag 9% (1 for 14 yards), corner 9% (0 for 0 yards) | Foyesade Oluokun (WLB) 18%, Jessie Bates III (SS) 17%, Antonio Johnson (FS) 17% |
+| James Mitchell (TE3) | 2025 with CAR, 3 targets: quick out 67% (2 for 20 yards), hitch 33% (1 for 8 yards) | Foyesade Oluokun (WLB) 19%, Antonio Johnson (FS) 17%, Jessie Bates III (SS) 17% |
+| Javonte Williams (RB1) | 2025, 51 targets: swing 31% (15 for 62 yards), hitch 24% (6 for 40 yards), screen 20% (6 for 15 yards), quick out 18% (7 for 13 yards) | Foyesade Oluokun (WLB) 33%, Ventrell Miller (MLB) 26%, Dennis Gardeck (SLB) 11% |
 
 ### What the JAX defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -268,12 +268,12 @@ Leaked well past normal more than once: no zone.
 
 - Week 15 vs HOU: JAX leaked intermediate middle: 43 yards on 3 targets, where 10 was normal for them. (play-by-play)
 - Week 15 vs HOU: Xavier Hutchinson got open but was not paid: 3.8 yards of separation on 6 targets, only 24 yards against a 40 average. (Next Gen Stats)
+- Week 15 vs HOU: HOU went at Montaric Brown: 6 of 8 for 72 yards. (PFR charting)
 - Week 15 vs HOU: -0.59 points a dropback for HOU when JAX blitzed (16 plays), -0.10 when they did not (33). (FTN charting)
 - Week 14 vs PIT: JAX leaked intermediate left: 74 yards on 4 targets, where 16 was normal for them. (play-by-play)
 - Week 14 vs PIT: PIT went at Travis Hunter: 5 of 7 for 95 yards. (PFR charting)
 - Week 14 vs PIT: -0.70 points a dropback for PIT with PIT motion before the snap (9 plays), -0.10 without it (24). (FTN charting)
 - Week 13 vs CHI: JAX leaked deep right: 125 yards on 3 targets, where 12 was normal for them. (play-by-play)
-- Week 13 vs CHI: Luther Burden III got open but was not paid: 3.9 yards of separation on 6 targets, only 35 yards against a 65 average. (Next Gen Stats)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -283,7 +283,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-22 | Injuries from ESPN's live list on 2026-12-22 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |
