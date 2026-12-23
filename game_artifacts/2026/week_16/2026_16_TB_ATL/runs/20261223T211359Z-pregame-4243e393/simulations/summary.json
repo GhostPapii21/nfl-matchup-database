@@ -1,0 +1,71 @@
+{
+ "trials_required": 100000,
+ "trials_requested": 100000,
+ "independent_methods": {
+  "mc": {
+   "engine": "engines.sim_v7",
+   "accepted_trials_by_scenario": {
+    "favorite_controls": 100000,
+    "competitive": 100000,
+    "underdog_chases": 100000
+   },
+   "met_trials": true
+  },
+  "gr": {
+   "engine": "engines.sim_v7",
+   "accepted_trials_by_scenario": {
+    "favorite_controls": 100000,
+    "competitive": 100000,
+    "underdog_chases": 100000
+   },
+   "met_trials": true
+  },
+  "sp": {
+   "engine": "engines.spatial",
+   "trials": 100000,
+   "met_trials": true,
+   "invariants_hold": true,
+   "script_frequency": {
+    "ATL": {
+     "trailing_8plus": 0.35419,
+     "within_7": 0.43825,
+     "leading_8plus": 0.20756
+    },
+    "TB": {
+     "trailing_8plus": 0.20756,
+     "within_7": 0.43825,
+     "leading_8plus": 0.35419
+    }
+   },
+   "note": "one unconditional 100,000-game run split into three scripts by simulated margin; the margin is drawn around the market spread"
+  }
+ },
+ "derived_methods": {
+  "bias": {
+   "engine": "engines.sim_v7",
+   "accepted_trials_by_scenario": {
+    "favorite_controls": 0,
+    "competitive": 0,
+    "underdog_chases": 0
+   },
+   "met_trials": false,
+   "note": "monotone recalibration of the mc draws; not an independent method"
+  }
+ },
+ "classification": "RESEARCH_ONLY_UNCERTIFIED",
+ "failures": [],
+ "play_by_play_input": {
+  "path": "data/historical/nflverse/pbp_2026_w1_15_pulled_20261222T1406ET.parquet",
+  "through_week": 15
+ },
+ "stale_inputs": [
+  "ngs_passing",
+  "ngs_receiving",
+  "sharp_coverage"
+ ],
+ "lessons_applied": {
+  "ATL": [],
+  "TB": []
+ },
+ "dual_board_evidence_gate_open": false
+}
