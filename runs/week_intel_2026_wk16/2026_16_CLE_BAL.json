@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T20:20:36+00:00",
+ "generated_utc": "2026-12-23T20:38:37+00:00",
  "as_of_utc": "2026-12-27T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_CLE_BAL",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
-  "pulled_utc": "2026-12-22T19:53:18+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+  "pulled_utc": "2026-12-23T19:41:41+00:00",
   "home_spread": -3.0,
   "away_spread": 3.0,
   "total": 40.5,
@@ -2120,7 +2120,7 @@
       "player_id": "00-0036550",
       "name": "Rashod Bateman",
       "position": "WR",
-      "roster_status_latest": "ACT",
+      "roster_status_latest": "EXE",
       "windows": {
        "last5": {
         "games_played": 4,
@@ -2882,8 +2882,78 @@
       }
      }
     ],
-    "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "injury_redistribution": [
+     {
+      "absent_player_id": "00-0036550",
+      "absent_name": "Rashod Bateman",
+      "position": "WR",
+      "season_target_share": 0.118,
+      "season_carry_share": 0.0,
+      "games_with": 13,
+      "games_without": 1,
+      "games_without_ids": [
+       "2026_14_TB_BAL"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0034753",
+        "name": "Mark Andrews",
+        "position": "TE",
+        "target_share_with": 0.161,
+        "target_share_without": 0.069,
+        "carry_share_with": 0.006,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040887",
+        "name": "Josh Cuevas",
+        "position": "TE",
+        "target_share_with": 0.05,
+        "target_share_without": 0.138,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0039792",
+        "name": "Devontez Walker",
+        "position": "WR",
+        "target_share_with": 0.029,
+        "target_share_without": 0.103,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.045
+       },
+       {
+        "player_id": "00-0040879",
+        "name": "Matthew Hibner",
+        "position": "TE",
+        "target_share_with": 0.039,
+        "target_share_without": 0.103,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040870",
+        "name": "Ja'Kobi Lane",
+        "position": "WR",
+        "target_share_with": 0.084,
+        "target_share_without": 0.138,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0039064",
+        "name": "Zay Flowers",
+        "position": "WR",
+        "target_share_with": 0.261,
+        "target_share_without": 0.31,
+        "carry_share_with": 0.026,
+        "carry_share_without": 0.045
+       }
+      ],
+      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
+     }
+    ],
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6127,7 +6197,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6508,10 +6578,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T19:53:18+00:00",
-    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
+    "pulled_utc": "2026-12-23T19:41:41+00:00",
+    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6588,8 +6658,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "ae3d9088198a3367635b755547c657c44dacd0027d747025a6336b2377142007",
-  "as_of": "2026-12-22T20:20:21Z",
+  "receipt_id": "7263bd8be9236bec8be3bc7bae511fa3ac466749b29df340cf684435eb8457b2",
+  "as_of": "2026-12-23T20:38:20Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

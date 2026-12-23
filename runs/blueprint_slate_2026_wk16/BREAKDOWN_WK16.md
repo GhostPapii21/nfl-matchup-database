@@ -1,6 +1,6 @@
 # Week 16 Sunday slate breakdown (2026-12-24)
 
-Built 2026-12-22T20:19:55+00:00 from data through 2026-12-22T05:45:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-23T20:37:52+00:00 from data through 2026-12-23T01:20:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 
@@ -10,13 +10,13 @@ Built 2026-12-22T20:19:55+00:00 from data through 2026-12-22T05:45:00+00:00 (eve
 
 ## HOU @ PHI
 
-**Weather:** NWS forecast; wind 10.0 mph, gust 15.0 mph, temperature low 51 F, precipitation chance 95%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 10.0 mph, gust 16.1 mph, temperature low 51 F, precipitation chance 100%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
-- Market: PHI +7.0, total 36.5. Wind: 10.0 mph (NWS forecast).
-- HOU: sim points 17 / 24 / 30 (market implied 21.8), plays 55 / 60 / 64, 3rd-down conv 37%, three-and-out rate 25%.
-- PHI: sim points 16 / 21 / 27 (market implied 14.8), plays 54 / 58 / 63, 3rd-down conv 35%, three-and-out rate 27%.
+- Market: PHI +7.0, total 35.5. Wind: 10.0 mph (NWS forecast).
+- HOU: sim points 17 / 24 / 30 (market implied 21.2), plays 55 / 60 / 64, 3rd-down conv 37%, three-and-out rate 26%.
+- PHI: sim points 16 / 21 / 27 (market implied 14.2), plays 54 / 58 / 63, 3rd-down conv 36%, three-and-out rate 27%.
 
 ### Trench, blitz and QB pressure battle
 
@@ -25,29 +25,29 @@ Built 2026-12-22T20:19:55+00:00 from data through 2026-12-22T05:45:00+00:00 (eve
 
 ### Spatial and route matchup edges
 
-- HOU target zones in sim: R_SHORT 20%, L_SHORT 16%, M_SHORT 12%, R_INT 10%. Short/behind-LOS share of throws under stress 59%.
-- PHI target zones in sim: R_SHORT 19%, L_SHORT 17%, M_SHORT 11%, R_INT 9%. Short/behind-LOS share of throws under stress 62%.
+- HOU target zones in sim: R_SHORT 20%, L_SHORT 16%, M_SHORT 12%, R_INT 10%. Short/behind-LOS share of throws under stress 60%.
+- PHI target zones in sim: R_SHORT 19%, L_SHORT 17%, M_SHORT 11%, R_INT 9%. Short/behind-LOS share of throws under stress 61%.
 
 ### Player projections and takeaways
 
 | Player | Pos | Line (P25 / P50 / P75) | Season avg | FanDuel line -> blend | Tags | Why |
 |---|---|---|---|---|---|---|
-| C.Stroud (HOU) | QB | pass 244 / 289 / 331; rush 0 / 0 / 0 | 266.357 |  |  | Usage-driven: no matchup edge fired. |
-| W.Marks (HOU) | RB | rush 30 / 44 / 61; rec 5 / 13 / 25 | 38.154 |  | BREAKOUT_SPOT (unproven) | HOU is a -7.0 favourite; leading scripts add 4th-quarter clock-killing carries. |
-| N.Collins (HOU) | WR | rec yds 26 / 45 / 67; catches 2 / 3 / 5 | 64.417 |  |  | Usage-driven: no matchup edge fired. |
-| M.Harrison (HOU) | WR | rec yds 15 / 32 / 54; catches 1 / 2 / 3 | 32.0 |  |  | Usage-driven: no matchup edge fired. |
-| X.Hutchinson (HOU) | WR | rec yds 14 / 30 / 50; catches 2 / 3 / 4 | 37.357 |  |  | Usage-driven: no matchup edge fired. |
-| D.Schultz (HOU) | TE | rec yds 13 / 27 / 45; catches 2 / 3 / 4 | 34.571 |  |  | Usage-driven: no matchup edge fired. |
-| E.Demercado (HOU) | RB | rush 16 / 26 / 40; rec 0 / 0 / 0 | 16.0 |  |  | Usage-driven: no matchup edge fired. |
-| T.Dell (HOU) | WR | rec yds 7 / 22 / 41; catches 1 / 2 / 3 | 47.875 |  |  | Usage-driven: no matchup edge fired. |
-| D.Smith (PHI) | WR | rec yds 30 / 51 / 79; catches 2 / 4 / 5 | 78.889 |  |  | Usage-driven: no matchup edge fired. |
-| S.Barkley (PHI) | RB | rush 13 / 23 / 38; rec 0 / 0 / 10 | 46.5 |  | SCRIPT_LIMITED (unproven) | PHI is a +7.0 underdog; trailing scripts cut early-down rushing; carries move to passes. |
-| E.Mitchell (PHI) | RB | rush 6 / 12 / 22; rec 2 / 11 / 25 | 17.0 |  |  | Usage-driven: no matchup edge fired. |
-| M.Lemon (PHI) | WR | rec yds 10 / 23 / 42; catches 1 / 2 / 3 | 35.571 |  |  | Usage-driven: no matchup edge fired. |
-| D.Goedert (PHI) | TE | rec yds 8 / 19 / 36; catches 1 / 2 / 3 | 39.444 |  |  | Usage-driven: no matchup edge fired. |
-| W.Shipley (PHI) | RB | rush 7 / 14 / 25; rec 0 / 0 / 10 | 17.778 |  |  | Usage-driven: no matchup edge fired. |
-| D.Cooper (PHI) | WR | rec yds 5 / 18 / 38; catches 1 / 1 / 2 | 27.727 |  |  | Usage-driven: no matchup edge fired. |
-| T.Bigsby (PHI) | RB | rush 4 / 11 / 20; rec 0 / 0 / 0 | 18.167 |  |  | Usage-driven: no matchup edge fired. |
+| C.Stroud (HOU) | QB | pass 240 / 284 / 331; rush 0 / 0 / 0 | 266.357 |  |  | Usage-driven: no matchup edge fired. |
+| W.Marks (HOU) | RB | rush 29 / 44 / 61; rec 4 / 13 / 25 | 38.154 |  | BREAKOUT_SPOT (unproven) | HOU is a -7.0 favourite; leading scripts add 4th-quarter clock-killing carries. |
+| N.Collins (HOU) | WR | rec yds 25 / 46 / 69; catches 2 / 3 / 5 | 64.417 |  |  | Usage-driven: no matchup edge fired. |
+| M.Harrison (HOU) | WR | rec yds 14 / 31 / 51; catches 1 / 2 / 3 | 32.0 |  |  | Usage-driven: no matchup edge fired. |
+| X.Hutchinson (HOU) | WR | rec yds 16 / 30 / 50; catches 2 / 3 / 4 | 37.357 |  |  | Usage-driven: no matchup edge fired. |
+| D.Schultz (HOU) | TE | rec yds 13 / 25 / 44; catches 2 / 3 / 4 | 34.571 |  |  | Usage-driven: no matchup edge fired. |
+| T.Dell (HOU) | WR | rec yds 8 / 22 / 43; catches 1 / 2 / 3 | 47.875 |  |  | Usage-driven: no matchup edge fired. |
+| E.Demercado (HOU) | RB | rush 15 / 27 / 40; rec 0 / 0 / 0 | 16.0 |  |  | Usage-driven: no matchup edge fired. |
+| D.Smith (PHI) | WR | rec yds 29 / 52 / 77; catches 2 / 3 / 5 | 78.889 |  |  | Usage-driven: no matchup edge fired. |
+| S.Barkley (PHI) | RB | rush 13 / 24 / 39; rec 0 / 0 / 10 | 46.5 |  | SCRIPT_LIMITED (unproven) | PHI is a +7.0 underdog; trailing scripts cut early-down rushing; carries move to passes. |
+| E.Mitchell (PHI) | RB | rush 6 / 13 / 22; rec 3 / 12 / 25 | 17.0 |  |  | Usage-driven: no matchup edge fired. |
+| M.Lemon (PHI) | WR | rec yds 10 / 23 / 43; catches 1 / 2 / 3 | 35.571 |  |  | Usage-driven: no matchup edge fired. |
+| W.Shipley (PHI) | RB | rush 6 / 14 / 25; rec 0 / 0 / 11 | 17.778 |  |  | Usage-driven: no matchup edge fired. |
+| D.Cooper (PHI) | WR | rec yds 6 / 19 / 38; catches 1 / 1 / 2 | 27.727 |  |  | Usage-driven: no matchup edge fired. |
+| D.Goedert (PHI) | TE | rec yds 8 / 20 / 34; catches 1 / 2 / 3 | 39.444 |  |  | Usage-driven: no matchup edge fired. |
+| T.Bigsby (PHI) | RB | rush 5 / 11 / 20; rec 0 / 0 / 0 | 18.167 |  |  | Usage-driven: no matchup edge fired. |
 
 ## What this system cannot see
 

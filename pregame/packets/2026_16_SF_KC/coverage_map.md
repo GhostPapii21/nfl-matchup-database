@@ -1,6 +1,6 @@
 # 2026_16_SF_KC: coverage map
 
-Data through week 15, pulled 2026-12-22T20:13+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Kansas City Chiefs defense vs San Francisco 49ers offense
 
@@ -29,20 +29,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Drue Tranquill | WLB | 7 | 28 | 2.9 | 25.9 | 6.5 | 1 | 0 | 100.4 | 5 | 49 of 65 | 20.2 | weak |
-| Nick Bolton | MLB | 7 | 16 | 1.1 | 6.3 | 2.8 | 0 | 0 | 56.2 | 3 | 1 of 65 | 14.9 |  |
+| Drue Tranquill | WLB | 7 | 28 | 2.9 | 25.9 | 6.5 | 1 | 0 | 100.4 | 5 | 47 of 66 | 20.2 |  |
+| Nick Bolton | MLB | 7 | 16 | 1.1 | 6.3 | 2.8 | 0 | 0 | 56.2 | 3 | 2 of 66 | 14.9 |  |
 | Jeffrey Bassa | SLB | 5 | 3 | 0.2 | 1.0 | 1.7 | 0 | 0 | 42.4 | 0 | too few throws | 1.0 |  |
-| Nohl Williams | LCB | 7 | 37 | 2.4 | 23.9 | 4.5 | 2 | 2 | 54.7 | 6 | 22 of 92 | 24.6 |  |
-| Chamarri Conner | SS | 7 | 20 | 1.7 | 28.4 | 9.9 | 0 | 0 | 93.5 | 3 | 45 of 60 | 27.1 |  |
+| Nohl Williams | LCB | 7 | 37 | 2.4 | 23.9 | 4.5 | 2 | 2 | 54.7 | 6 | 25 of 94 | 24.6 |  |
+| Chamarri Conner | SS | 7 | 20 | 1.7 | 28.4 | 9.9 | 0 | 0 | 93.5 | 3 | 44 of 62 | 27.1 |  |
 | Alohi Gilman | FS | 7 | 8 | 0.6 | 5.9 | 5.1 | 1 | 0 | 104.7 | 2 | too few throws | 9.3 |  |
-| Mansoor Delane | RCB | 7 | 18 | 1.3 | 25.0 | 9.7 | 1 | 0 | 102.8 | 1 | 26 of 92 | 29.2 |  |
-| L'Jarius Sneed | NB | 6 | 43 | 5.7 | 56.8 | 7.9 | 1 | 0 | 107.5 | 1 | 88 of 92 | 56.8 | *** weak |
+| Mansoor Delane | RCB | 7 | 18 | 1.3 | 25.0 | 9.7 | 1 | 0 | 102.8 | 1 | 32 of 94 | 29.2 |  |
+| L'Jarius Sneed | NB | 6 | 43 | 5.7 | 56.8 | 7.9 | 1 | 0 | 107.5 | 1 | 88 of 94 | 56.8 | *** weak |
 
-- Cornerbacks: average 35.2 yards and 3.1 catches a man each game, 7.0 yards a target, rank 23 of 32 teams (3 men).
-- Linebackers: average 16.1 yards and 2.0 catches a man each game, 5.1 yards a target, rank 4 of 32 teams (2 men).
+- Cornerbacks: average 35.2 yards and 3.1 catches a man each game, 7.0 yards a target, rank 21 of 32 teams (3 men).
+- Linebackers: average 16.1 yards and 2.0 catches a man each game, 5.1 yards a target, rank 5 of 32 teams (2 men).
 - Safeties: average 28.4 yards and 1.7 catches a man each game, 10.0 yards a target, rank 26 of 32 teams (1 men).
 
-The average starter allows: corner 33.4 yards and 2.8 catches a game, linebacker 21.4 yards and 2.4 catches a game, safety 24.6 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -61,18 +61,6 @@ Personnel: 11 34%, 21 34%, 12 18%, 22 11%.
 ### Who produced against KC's weak defenders
 
 Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.
-
-**Drue Tranquill (WLB)**
-
-| Week | Opponent | He allowed | Their top producers |
-|---|---|---|---|
-| 14 | CIN | 14 yards, 3 of 5 | Mike Gesicki (TE26) 39 yards; Chase Brown (RB15) 30 yards |
-| 13 | LA | 38 yards, 3 of 4, 1 TD | Tyler Higbee (TE28) 33 yards; Colby Parkinson (TE38) 29 yards |
-| 11 | ARI | 34 yards, 4 of 5 | Trey McBride (TE2) 54 yards; Hunter Long (TE75) 11 yards |
-| 10 | ATL | -1 yards, 1 of 1 | Kyle Pitts (TE29) 50 yards; Austin Hooper (TE72) 8 yards |
-| 9 | NYJ | 69 yards, 7 of 7 | Kenyon Sadiq (TE35) 49 yards; Breece Hall (RB12) 26 yards |
-| 8 | DEN | 8 yards, 1 of 4 | Jonah Coleman (RB13) 63 yards; Adam Trautman (TE55) 30 yards |
-| 7 | SEA | 19 yards, 1 of 2 | AJ Barner (TE36) 42 yards; Eric Saubert (TE89) 17 yards |
 
 **L'Jarius Sneed (NB)**: 83 yards a game in 1 against offenses where a top-12 receiver led the way, 52 in the other 5.
 
@@ -94,8 +82,8 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Role changes and questionable players (snap counts, ESPN)
 
 - KC L'Jarius Sneed (NB): smaller role, 29% of snaps last game against 54% before.
-- SF Mike Evans (X): questionable (ESPN 2026-12-18: Head coach Kyle Shanahan said Friday that the left Achilles injury suffered by Evans during Thursday's win at the Chargers "doesn't seem as bad" as his previous right Achilles issue, Matt Barrows of...).
-- SF Deebo Samuel (SLOT): questionable (ESPN 2026-12-18: Samuel (shoulder) and Mike Evans (Achilles) aren't expected to require long-term absences after making early exits from Thursday's 31-21 win over the Chargers, Nick Wagoner of ESPN reports.).
+- SF Mike Evans (X): questionable (ESPN 2026-12-23: Evans (Achilles) won't practice Wednesday, Matt Barrows of The Athletic reports.).
+- SF Deebo Samuel (SLOT): questionable (ESPN 2026-12-23: Samuel (shoulder) won't practice Wednesday, Matt Barrows of The Athletic reports.).
 
 ### Brock Purdy, last 7 games (measured)
 
@@ -135,6 +123,7 @@ Leaked well past normal more than once: no zone.
 
 - Week 15 vs NE: KC leaked short left: 93 yards on 6 targets, where 37 was normal for them. (play-by-play)
 - Week 15 vs NE: KC leaked short right: 76 yards on 13 targets, where 45 was normal for them. (play-by-play)
+- Week 15 vs NE: -0.37 points a dropback for NE with NE motion before the snap (13 plays), +0.50 without it (27). (FTN charting)
 - Week 14 vs CIN: KC leaked behind the line right: 52 yards on 7 targets, where 13 was normal for them. (play-by-play)
 - Week 14 vs CIN: KC leaked intermediate right: 37 yards on 4 targets, where 10 was normal for them. (play-by-play)
 - Week 14 vs CIN: Ja'Marr Chase got open but was not paid: 4.4 yards of separation on 8 targets, only 80 yards against a 106 average. (Next Gen Stats)
@@ -170,20 +159,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Dre Greenlaw | WLB | 7 | 33 | 3.3 | 21.4 | 4.5 | 0 | 1 | 66.5 | 7 | 33 of 65 | 19.5 |  |
-| Fred Warner | MLB | 7 | 25 | 2.6 | 20.9 | 5.8 | 1 | 0 | 99.8 | 3 | 29 of 65 | 25.2 |  |
-| Jaden Dugger | SLB | 7 | 21 | 2.7 | 16.7 | 5.6 | 1 | 1 | 85.9 | 5 | 19 of 65 | 12.9 |  |
-| Renardo Green | LCB | 7 | 41 | 4.9 | 52.7 | 9.0 | 0 | 1 | 94.0 | 2 | 86 of 92 | 45.1 | *** weak |
-| Marques Sigle | SS | 7 | 16 | 1.3 | 25.3 | 11.1 | 0 | 0 | 95.1 | 2 | 30 of 60 | 17.6 |  |
-| Ji'Ayir Brown | FS | 7 | 23 | 1.9 | 18.6 | 5.7 | 2 | 4 | 62.1 | 1 | 17 of 60 | 21.9 |  |
+| Dre Greenlaw | WLB | 7 | 33 | 3.3 | 21.4 | 4.5 | 0 | 1 | 66.5 | 7 | 36 of 66 | 19.5 |  |
+| Fred Warner | MLB | 7 | 25 | 2.6 | 20.9 | 5.8 | 1 | 0 | 99.8 | 3 | 34 of 66 | 25.2 |  |
+| Jaden Dugger | SLB | 7 | 21 | 2.7 | 16.7 | 5.6 | 1 | 1 | 85.9 | 5 | 18 of 66 | 12.9 |  |
+| Renardo Green | LCB | 7 | 41 | 4.9 | 52.7 | 9.0 | 0 | 1 | 94.0 | 2 | 86 of 94 | 45.1 | *** weak |
+| Marques Sigle | SS | 7 | 16 | 1.3 | 25.3 | 11.1 | 0 | 0 | 95.1 | 2 | 35 of 62 | 17.6 |  |
+| Ji'Ayir Brown | FS | 7 | 23 | 1.9 | 18.6 | 5.7 | 2 | 4 | 62.1 | 1 | 17 of 62 | 21.9 |  |
 | Nate Hobbs | RCB | 3 | 11 | 2.3 | 32.0 | 8.7 | 0 | 0 | 91.5 | 2 | too few throws | 32.0 |  |
-| Upton Stout | NB | 7 | 20 | 1.9 | 23.6 | 8.2 | 3 | 2 | 90.6 | 0 | 20 of 92 | 33.8 |  |
+| Upton Stout | NB | 7 | 20 | 1.9 | 23.6 | 8.2 | 3 | 2 | 90.6 | 0 | 22 of 94 | 33.8 |  |
 
 - Cornerbacks: average 38.1 yards and 3.4 catches a man each game, 8.8 yards a target, rank 25 of 32 teams (2 men).
 - Linebackers: average 19.7 yards and 2.9 catches a man each game, 5.2 yards a target, rank 14 of 32 teams (3 men).
-- Safeties: average 21.9 yards and 1.6 catches a man each game, 7.9 yards a target, rank 10 of 32 teams (2 men).
+- Safeties: average 21.9 yards and 1.6 catches a man each game, 7.9 yards a target, rank 11 of 32 teams (2 men).
 
-The average starter allows: corner 33.4 yards and 2.8 catches a game, linebacker 21.4 yards and 2.4 catches a game, safety 24.6 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -198,7 +187,7 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Emmett Johnson (RB) | RB2 | -1% | short left | 15% | 18.8 | 2.4 | 20% |
 
 The numbers pick: breakout Noah Gray; edge Travis Kelce.
-Personnel: 11 54%, 12 35%, 13 10%.
+Personnel: 11 54%, 12 34%, 13 10%.
 
 ### Who produced against SF's weak defenders
 
@@ -231,7 +220,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 ### Patrick Mahomes, last 7 games (measured)
 
 Games: 2026_15_NE_KC, 2026_14_KC_CIN, 2026_13_KC_LA, 2026_12_KC_BUF, 2026_11_ARI_KC, 2026_10_KC_ATL, 2026_09_NYJ_KC. 148 of 236 for 1755 yards, 12 TD, 4 INT, 9 sacks, +0.13 EPA a dropback. Time to throw 2.73 seconds, completions -1.7 points against expected (Next Gen Stats, 7 games).
-Splits (FTN): blitzed +0.18 EPA on 59; not blitzed +0.20 EPA on 157; play action +0.13 EPA on 52; no play action +0.22 EPA on 164.
+Splits (FTN): blitzed +0.06 EPA on 68; not blitzed +0.16 EPA on 177; play action +0.07 EPA on 62; no play action +0.15 EPA on 183.
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | SF yards allowed a game | SF rank |
 |---|---|---|---|---|---|---|---|---|
@@ -282,7 +271,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-22 | Injuries from ESPN's live list on 2026-12-22 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T20:20:33+00:00",
+ "generated_utc": "2026-12-23T20:38:33+00:00",
  "as_of_utc": "2026-12-26T21:30:00+00:00",
  "game": {
   "game_id": "2026_16_CIN_IND",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
-  "pulled_utc": "2026-12-22T19:53:18+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+  "pulled_utc": "2026-12-23T19:41:41+00:00",
   "home_spread": 7.0,
   "away_spread": -7.0,
   "total": 53.5,
@@ -2816,7 +2816,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3152,6 +3152,12 @@
     },
     "key_defenders_unavailable": [
      {
+      "player": "CJ Allen",
+      "position": "LB",
+      "season_def_snap_pct": 0.643,
+      "roster_status": "RES"
+     },
+     {
       "player": "Akeem Davis-Gaither",
       "position": "LB",
       "season_def_snap_pct": 0.917,
@@ -3161,6 +3167,12 @@
       "player": "Sauce Gardner",
       "position": "CB",
       "season_def_snap_pct": 0.836,
+      "roster_status": "RES"
+     },
+     {
+      "player": "Grover Stewart",
+      "position": "DT",
+      "season_def_snap_pct": 0.594,
       "roster_status": "RES"
      }
     ]
@@ -6046,7 +6058,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6419,10 +6431,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T19:53:18+00:00",
-    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
+    "pulled_utc": "2026-12-23T19:41:41+00:00",
+    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6499,8 +6511,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "aff5542a6253b3bd439ac01a292324db724cb7494a1442ff2527b2316fe23e0e",
-  "as_of": "2026-12-22T20:20:21Z",
+  "receipt_id": "36e662ff05679b722c551b7df299eff525be5fff2af61f554fd07ad1cb2649c9",
+  "as_of": "2026-12-23T20:38:20Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

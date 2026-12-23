@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T20:20:35+00:00",
+ "generated_utc": "2026-12-23T20:38:36+00:00",
  "as_of_utc": "2026-12-27T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_TB_ATL",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
-  "pulled_utc": "2026-12-22T19:53:18+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+  "pulled_utc": "2026-12-23T19:41:41+00:00",
   "home_spread": 3.0,
   "away_spread": -3.0,
   "total": 42.5,
@@ -3008,7 +3008,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6281,7 +6281,7 @@
       "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6663,10 +6663,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T19:53:18+00:00",
-    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
+    "pulled_utc": "2026-12-23T19:41:41+00:00",
+    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6743,8 +6743,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "815ec795aa3cb4ac6a46664db426e6c370cb2051d1b0f1255d4e53d427b7f59c",
-  "as_of": "2026-12-22T20:20:21Z",
+  "receipt_id": "6ab9d214cba15fc3b9c31f2a44ca11d3ead74691d295097301967cae74285c1e",
+  "as_of": "2026-12-23T20:38:20Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-22T20:20:43+00:00",
+ "generated_utc": "2026-12-23T20:38:45+00:00",
  "as_of_utc": "2026-12-27T21:25:00+00:00",
  "game": {
   "game_id": "2026_16_SF_KC",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
-  "pulled_utc": "2026-12-22T19:53:18+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+  "pulled_utc": "2026-12-23T19:41:41+00:00",
   "home_spread": 3.0,
   "away_spread": -3.0,
   "total": 46.5,
@@ -2899,7 +2899,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -2927,10 +2927,10 @@
       "qb_hit_rate_per_dropback": 0.176,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 125,
+       "charted_dropbacks": 165,
        "dropbacks": 165,
-       "blitz_rate_5plus": 0.256,
-       "avg_pass_rushers": 4.33,
+       "blitz_rate_5plus": 0.297,
+       "avg_pass_rushers": 4.41,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -2984,10 +2984,10 @@
       "qb_hit_rate_per_dropback": 0.144,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 320,
+       "charted_dropbacks": 360,
        "dropbacks": 360,
-       "blitz_rate_5plus": 0.253,
-       "avg_pass_rushers": 4.31,
+       "blitz_rate_5plus": 0.272,
+       "avg_pass_rushers": 4.34,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -3045,10 +3045,10 @@
       "qb_hit_rate_per_dropback": 0.139,
       "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
       "blitz": {
-       "charted_dropbacks": 478,
+       "charted_dropbacks": 518,
        "dropbacks": 518,
-       "blitz_rate_5plus": 0.264,
-       "avg_pass_rushers": 4.33,
+       "blitz_rate_5plus": 0.276,
+       "avg_pass_rushers": 4.36,
        "source": "FTN charting (n_pass_rushers), directly charted"
       },
       "positional": {
@@ -6173,7 +6173,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6554,10 +6554,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261222T1953Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-22T19:53:18+00:00",
-    "sha256": "0754bac7ebb66c14139eeddbd30fa27eeedf51d5cb0a5caf4303e31b8d23c2f0",
+    "pulled_utc": "2026-12-23T19:41:41+00:00",
+    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6634,8 +6634,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "50222999ae0b5406da461424c42fb8268d96c5160954935c652ecfd5c64262cb",
-  "as_of": "2026-12-22T20:20:21Z",
+  "receipt_id": "afbe774e9ce318a68222ff567f7fda8f6d2be4223f477f3aa0ed68d12d021e5c",
+  "as_of": "2026-12-23T20:38:20Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"
