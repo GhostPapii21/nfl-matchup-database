@@ -60,6 +60,9 @@ def test_save_keeps_records_only_the_branch_has(tmp_path):
     bare = _seed_branch(tmp_path, ['{"rid":"a"}', '{"rid":"other_writer"}'])
     work = tmp_path / "work"
     (work / J).parent.mkdir(parents=True)
+    r = _run(work, "save", bare)   # the stale-base guard: nothing may be saved that was not restored first
+    assert r.returncode == 3 and "RESTORE_REQUIRED" in r.stdout
+    assert _run(work, "restore", bare).returncode == 0
     (work / J).write_text('{"rid":"a"}\n{"rid":"mine"}\n')
     r = _run(work, "save", bare)
     assert r.returncode == 0, r.stdout + r.stderr

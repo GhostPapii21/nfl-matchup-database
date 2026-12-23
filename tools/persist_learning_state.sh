@@ -31,6 +31,21 @@ merge_journal() {  # merge_journal SRC_DIR DEST_DIR
     fi
   done < <(find "$src" -type f -name '*.jsonl' -not -path '*/leases/*' -print0)
 }
+# Game bundles (tools/ghost6_game_bundle.py) are write-once. save only adds files; a different copy of a saved file is
+# refused. restore does not bring them all back: `python -m tools.ghost6_game_bundle fetch --game-id ID` gets one game.
+ARTIFACTS=game_artifacts
+add_artifacts() {  # add_artifacts SRC_DIR DEST_DIR
+  local src="$1" dest="$2" rel
+  [ -d "$src" ] || return 0
+  while IFS= read -r -d '' f; do
+    rel="${f#"$src"/}"
+    if [ -f "$dest/$rel" ]; then
+      cmp -s "$f" "$dest/$rel" || { echo "LEARNING_PERSIST=ARTIFACT_IMMUTABLE_CONFLICT $rel"; return 3; }
+    else
+      mkdir -p "$dest/$(dirname "$rel")" && cp "$f" "$dest/$rel" || return 3
+    fi
+  done < <(find "$src" -type f -path '*/runs/*' -print0)
+}
 if [ -z "${LEARNING_STATE_TOKEN:-}" ]; then
   echo "LEARNING_PERSIST=MISSING_TOKEN mode=$MODE (set LEARNING_STATE_TOKEN on the cron to persist)"
   exit 4
@@ -107,6 +122,7 @@ case "$MODE" in
         find "$WORK/state/$d" -type f \( -name "*.lock" -o -name "*.tmp" -o -name "index.sqlite*" \) -delete
       fi
     done
+    add_artifacts "$ARTIFACTS" "$WORK/state/$ARTIFACTS" || exit 3
     # SQLite and leases are rebuildable/local; share only the append-only journal records.
     merge_journal "$JOURNAL" "$WORK/state/$JOURNAL" || exit 3
     find "$WORK/state/$JOURNAL" -type d -name leases -prune -exec rm -rf {} + 2>/dev/null || true

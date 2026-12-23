@@ -1,0 +1,66 @@
+# Learning memory
+
+[Command center](../../GHOST6_COMMAND_CENTER.md)
+
+Current memory is on the branch `data/learning-state`. The copy on `main` is older. Only `tools/persist_learning_state.sh` writes it.
+
+- [What was repaired and what is still open](../../GHOST6_LEARNING_REPAIR.md)
+- [Does a lesson change a number? Week 16 trace](lesson_application_2026_w16.json)
+- [HYPOTHESES.md](../../../HYPOTHESES.md)
+
+**Four grade inventories, never added together**
+
+| Inventory | Meaning |
+|---|---|
+| Original | The packet is proven to have been published before kickoff |
+| Retrospective | Built later from earlier data |
+| Proxy | Kickoff or time was estimated |
+| Diagnostic counterfactual | "What if" runs |
+
+**Recovery.** Restore with `bash tools/persist_learning_state.sh restore`. To go back, use an earlier commit of `data/learning-state`; its history is never rewritten. A save is refused when the branch moved since the restore, so restore again first. If the lesson store cannot be rebuilt, the last good copy stays in use and its status says `DEGRADED_LAST_KNOWN_GOOD`.
+
+<!-- generated: python -m tools.ghost6_inventory docs -->
+### Components
+
+| Component | Status | Authoritative file | What it does | Inputs | Output | Tests |
+|---|---|---|---|---|---|---|
+| `lesson_ledger` | ACTIVE | [engines/learning_memory.py](../../../engines/learning_memory.py) | Lesson schema, holdout activation, recall, authorized shift | game books | research/learning_memory/ledger.json | [engines/sim_v7/tests/test_bound_game_recall.py](../../../engines/sim_v7/tests/test_bound_game_recall.py), [engines/sim_v7/tests/test_downstream_frozen_recall.py](../../../engines/sim_v7/tests/test_downstream_frozen_recall.py), [engines/sim_v7/tests/test_lesson_chronology.py](../../../engines/sim_v7/tests/test_lesson_chronology.py) and 17 more |
+| `learning_cycle` | ACTIVE | [tools/run_learning_cycle.py](../../../tools/run_learning_cycle.py) | Weekly learning on GitHub Actions and Render | final games | ledger | [tests/test_learning_cycle_source_revision.py](../../../tests/test_learning_cycle_source_revision.py), [tests/test_learning_memory.py](../../../tests/test_learning_memory.py), [tests/test_learning_persistence_idempotent.py](../../../tests/test_learning_persistence_idempotent.py) and 1 more |
+| `final_watch` | ACTIVE | [postgame_review/final_watch.py](../../../postgame_review/final_watch.py) | Detects finals and runs postgame learning per game | ESPN | watch state | [tests/test_ghost6_postgame_bridge.py](../../../tests/test_ghost6_postgame_bridge.py), [tests/test_learning_gates.py](../../../tests/test_learning_gates.py), [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
+| `original_forecasts` | ACTIVE | [postgame_review/original_forecasts.py](../../../postgame_review/original_forecasts.py) | Finds forecasts proven to predate kickoff; keeps four inventories apart | git history | inventory | [tests/test_learning_gates.py](../../../tests/test_learning_gates.py) |
+| `learning_gates` | ACTIVE | [postgame_review/learning_gates.py](../../../postgame_review/learning_gates.py) | Thirteen completion gates per game and the backlog | all learning state | backlog | [tests/test_learning_gates.py](../../../tests/test_learning_gates.py) |
+| `learning_effectiveness` | ACTIVE | [postgame_review/learning_effectiveness.py](../../../postgame_review/learning_effectiveness.py) | Forecasts with and without lessons, walk-forward | ledger grades | report | [tests/test_learning_gates.py](../../../tests/test_learning_gates.py) |
+| `lesson_application` | ACTIVE | [postgame_review/lesson_application.py](../../../postgame_review/lesson_application.py) | Traces each lesson from ledger to simulation factor | ledger, recall | application report | [tests/test_lesson_application.py](../../../tests/test_lesson_application.py) |
+| `recall` | ACTIVE | [ghost6/recall.py](../../../ghost6/recall.py) | Mandatory pregame recall with receipts | memory | receipt | [ghost6/tests/test_integration.py](../../../ghost6/tests/test_integration.py), [ghost6/tests/test_recall.py](../../../ghost6/tests/test_recall.py), [ghost6/tests/test_reconciled_research_intake.py](../../../ghost6/tests/test_reconciled_research_intake.py) and 2 more |
+| `lesson_store` | ACTIVE | [tools/lesson_store_guard.py](../../../tools/lesson_store_guard.py) | Rebuilds the shadow store or keeps the last good one and says so | ledger | lesson_store_status.json | [tests/test_production_safety.py](../../../tests/test_production_safety.py) |
+| `quarantine` | ACTIVE | [engines/learning_quarantine.py](../../../engines/learning_quarantine.py) | Holds lessons that failed the holdout, with the reason | ledger | quarantine rows | [engines/tests/test_sunday_team_style.py](../../../engines/tests/test_sunday_team_style.py), [tests/test_learning_quarantine.py](../../../tests/test_learning_quarantine.py) |
+| `error_attribution` | RESEARCH_ONLY | [postgame_review/attribute.py](../../../postgame_review/attribute.py) | Why a miss missed | grades | diagnoses | none found |
+| `durable_store` | ACTIVE | [tools/persist_learning_state.sh](../../../tools/persist_learning_state.sh) | Restore and save on data/learning-state with a stale-base guard |  | branch data/learning-state | [tests/test_persist_learning_concurrency.py](../../../tests/test_persist_learning_concurrency.py), [tests/test_production_safety.py](../../../tests/test_production_safety.py), [tests/test_repository_structure.py](../../../tests/test_repository_structure.py) |
+| `continuity` | ACTIVE | [tools/verify_durable_store.py](../../../tools/verify_durable_store.py) | Proves state survived a restart and crossed environments | ledger, markers | continuity.json | [tests/test_durable_original_grade_telemetry.py](../../../tests/test_durable_original_grade_telemetry.py), [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
+| `film_learning` | BLOCKED | [engines/film_providers.py](../../../engines/film_providers.py) | Video model review of highlights. Needs GEMINI_API_KEY and YOUTUBE_API_KEY in Actions secrets | NFL.com, YouTube | film notes | [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
+
+### Entry points
+
+| File | Status | Runs on | Schedule (UTC) | Purpose |
+|---|---|---|---|---|
+| [postgame_review/final_watch.py](../../../postgame_review/final_watch.py) | ACTIVE | command line and workflows |  | Postgame learning |
+| [ghost6/__main__.py](../../../ghost6/__main__.py) | ACTIVE | command line and workflows |  | Ghost6 CLI |
+
+### Where files of this category live
+
+| Path | Default status | Holds |
+|---|---|---|
+| `docs/ghost6/07_learning_memory/` | ACTIVE | Navigation and records for this category |
+| `HYPOTHESES.md` | ACTIVE | Testable ideas and their results |
+| `ghost6/` | by use | Ghost6 memory, journal, recall, health and jobs |
+| `data/historical/original_forecasts/` | ACTIVE | Proven original pregame packets |
+| `data/historical/postgame_lessons/` | ACTIVE | Postgame lesson records |
+| `data/historical/postmortems/` | ACTIVE | Postgame reviews |
+| `research/learning_memory/` | ACTIVE | Lesson ledger snapshot (current copy: data/learning-state) |
+| `research/learning_state/` | ACTIVE | Continuity, watch and receipt state |
+| `research/ghost6_state/` | ACTIVE | Append-only Ghost6 journal and health |
+| `research/week14_p2_native_grading/` | ACTIVE | Original forecast grading |
+| `learning/` | by use | Shadow lesson store and its loader |
+| `postgame_review/` | by use | Postgame loop, gates and grading inventories |
+| `grading/` | by use | Pick and forecast grading |
+<!-- /generated -->

@@ -1,25 +1,25 @@
 {
  "actual_sources": {
   "games": {
-   "retrieved_utc": "2026-12-23T20:54:29+00:00",
-   "sha256": "868ab14d68c64c09cbd96e89b92c133e7a09df36c4d498b7f12205ba36d7df06",
+   "retrieved_utc": "2026-12-23T20:07:41+00:00",
+   "sha256": "5accc998e461721724f860229acf6cdc2f8559ad6af146b5e54759bc1a33ca13",
    "status": "OK",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
   },
   "pbp": {
-   "retrieved_utc": "2026-12-23T20:54:29+00:00",
+   "retrieved_utc": "2026-12-23T20:07:41+00:00",
    "sha256": "8dd37f851f689206dc0d4c615ad84fbba634a1311982381fa1aafe20b897d8f1",
    "status": "OK",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
   },
   "rosters": {
-   "retrieved_utc": "2026-12-23T20:54:29+00:00",
+   "retrieved_utc": "2026-12-23T20:07:41+00:00",
    "sha256": "69ab3e1d9e4dbde261d16916fde5b96124a2a0fe7bafeac213b6c79bfa5fde8a",
    "status": "OK",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
   },
   "snap_counts": {
-   "retrieved_utc": "2026-12-23T20:54:29+00:00",
+   "retrieved_utc": "2026-12-23T20:07:41+00:00",
    "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
    "status": "OK",
    "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
@@ -54,12 +54,12 @@
  "final_score": {
   "HOU": 10,
   "JAX": 16,
-  "pulled_utc": "2026-12-23T20:54:29+00:00",
-  "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet sha256=868ab14d68c64c09cbd96e89b92c133e7a09df36c4d498b7f12205ba36d7df06"
+  "pulled_utc": "2026-12-23T20:07:41+00:00",
+  "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet sha256=5accc998e461721724f860229acf6cdc2f8559ad6af146b5e54759bc1a33ca13"
  },
  "freeze_ref": "working tree",
  "game_id": "2026_15_JAX_HOU",
- "graded_utc": "2026-12-23T20:54:29+00:00",
+ "graded_utc": "2026-12-23T20:07:41+00:00",
  "holdout_by_market_type": {
   "moneyline": {
    "beat_close": 0,
@@ -70,19 +70,19 @@
    "positive": false
   },
   "receiving_yards": {
-   "beat_close": 1,
-   "did_not_beat": 7,
-   "holdout_ready": false,
+   "beat_close": 14,
+   "did_not_beat": 35,
+   "holdout_ready": true,
    "min_n": 30,
-   "n": 8,
+   "n": 49,
    "positive": false
   },
   "receptions": {
-   "beat_close": 1,
-   "did_not_beat": 8,
-   "holdout_ready": false,
+   "beat_close": 13,
+   "did_not_beat": 24,
+   "holdout_ready": true,
    "min_n": 30,
-   "n": 9,
+   "n": 37,
    "positive": false
   },
   "rush_rec_yards": {
@@ -94,11 +94,11 @@
    "positive": false
   },
   "rushing_yards": {
-   "beat_close": 2,
-   "did_not_beat": 1,
+   "beat_close": 11,
+   "did_not_beat": 12,
    "holdout_ready": false,
    "min_n": 30,
-   "n": 3,
+   "n": 23,
    "positive": false
   },
   "spread": {
@@ -119,9 +119,9 @@
   }
  },
  "kickoff_utc": "2026-12-20T18:00:00+00:00",
- "packet_source": "git:160d9128d4cba663357ba5e2e4d856642c17240f:pregame/packets/2026_15_JAX_HOU/packet.json",
+ "packet_source": "git:64a1a19f41baf0c3376beaf371c1302cb275dbb9:pregame/packets/2026_15_JAX_HOU/packet.json",
  "projection_ready": false,
  "research_artifacts": {},
  "schema": "grading.summary.v1",
- "validation": "research only, not validated"
+ "validation": "holdout met for some market types"
 }

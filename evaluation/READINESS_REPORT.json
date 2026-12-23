@@ -1,6 +1,6 @@
 {
  "schema": "readiness-report/1",
- "evaluated_utc": "2026-12-23T20:52:45+00:00",
+ "evaluated_utc": "2026-12-23T20:04:32+00:00",
  "report_only": true,
  "projection_ready_flag": false,
  "projection_ready_may_flip": false,
@@ -97,25 +97,33 @@
  },
  "holdout_first_week": 10,
  "spots_excluded": {
-  "no_real_price": 20,
-  "no_elected_scored_priced_lock": 2316,
-  "push_or_unknown": 3813,
-  "packet_not_bound_to_elected_lock": 941,
-  "unverified_pregame_timing": 1271
+  "no_real_price": 96,
+  "no_elected_scored_priced_lock": 3347,
+  "push_or_unknown": 6190,
+  "packet_not_bound_to_elected_lock": 407,
+  "result_not_reproduced_from_final": 37,
+  "duplicate_exact_wager": 13,
+  "unverified_pregame_timing": 2926
  },
  "markets": [
   {
    "market": "ALL",
-   "spots": 0,
-   "independent_games": 0,
-   "wins": 0,
-   "hit_rate": null,
-   "mean_break_even": null,
-   "edge_points": null,
-   "ci95_points": null,
-   "weeks": [],
+   "spots": 679,
+   "independent_games": 7,
+   "wins": 330,
+   "hit_rate": 0.486,
+   "mean_break_even": 0.5416,
+   "edge_points": -5.56,
+   "ci95_points": [
+    -14.13,
+    3.5
+   ],
+   "weeks": [
+    11,
+    12
+   ],
    "checks": {
-    "spots>=30": false,
+    "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
     "weeks>=4": false
@@ -160,16 +168,22 @@
   },
   {
    "market": "prop:receiving_yards",
-   "spots": 0,
-   "independent_games": 0,
-   "wins": 0,
-   "hit_rate": null,
-   "mean_break_even": null,
-   "edge_points": null,
-   "ci95_points": null,
-   "weeks": [],
+   "spots": 313,
+   "independent_games": 7,
+   "wins": 165,
+   "hit_rate": 0.5272,
+   "mean_break_even": 0.5368,
+   "edge_points": -0.96,
+   "ci95_points": [
+    -12.56,
+    8.98
+   ],
+   "weeks": [
+    11,
+    12
+   ],
    "checks": {
-    "spots>=30": false,
+    "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
     "weeks>=4": false
@@ -178,16 +192,22 @@
   },
   {
    "market": "prop:receptions",
-   "spots": 0,
-   "independent_games": 0,
-   "wins": 0,
-   "hit_rate": null,
-   "mean_break_even": null,
-   "edge_points": null,
-   "ci95_points": null,
-   "weeks": [],
+   "spots": 225,
+   "independent_games": 7,
+   "wins": 99,
+   "hit_rate": 0.44,
+   "mean_break_even": 0.5432,
+   "edge_points": -10.32,
+   "ci95_points": [
+    -22.32,
+    2.49
+   ],
+   "weeks": [
+    11,
+    12
+   ],
    "checks": {
-    "spots>=30": false,
+    "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
     "weeks>=4": false
@@ -196,16 +216,22 @@
   },
   {
    "market": "prop:rushing_yards",
-   "spots": 0,
-   "independent_games": 0,
-   "wins": 0,
-   "hit_rate": null,
-   "mean_break_even": null,
-   "edge_points": null,
-   "ci95_points": null,
-   "weeks": [],
+   "spots": 112,
+   "independent_games": 6,
+   "wins": 50,
+   "hit_rate": 0.4464,
+   "mean_break_even": 0.5451,
+   "edge_points": -9.87,
+   "ci95_points": [
+    -29.67,
+    5.98
+   ],
+   "weeks": [
+    11,
+    12
+   ],
    "checks": {
-    "spots>=30": false,
+    "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
     "weeks>=4": false
@@ -214,14 +240,20 @@
   },
   {
    "market": "team:moneyline",
-   "spots": 0,
-   "independent_games": 0,
-   "wins": 0,
-   "hit_rate": null,
-   "mean_break_even": null,
-   "edge_points": null,
-   "ci95_points": null,
-   "weeks": [],
+   "spots": 9,
+   "independent_games": 7,
+   "wins": 6,
+   "hit_rate": 0.6667,
+   "mean_break_even": 0.6644,
+   "edge_points": 0.23,
+   "ci95_points": [
+    -19.73,
+    16.75
+   ],
+   "weeks": [
+    11,
+    12
+   ],
    "checks": {
     "spots>=30": false,
     "edge>=+3pts": false,
@@ -232,17 +264,23 @@
   },
   {
    "market": "team:spread",
-   "spots": 0,
-   "independent_games": 0,
-   "wins": 0,
-   "hit_rate": null,
-   "mean_break_even": null,
-   "edge_points": null,
-   "ci95_points": null,
-   "weeks": [],
+   "spots": 10,
+   "independent_games": 7,
+   "wins": 6,
+   "hit_rate": 0.6,
+   "mean_break_even": 0.5275,
+   "edge_points": 7.25,
+   "ci95_points": [
+    -12.28,
+    33.56
+   ],
+   "weeks": [
+    11,
+    12
+   ],
    "checks": {
     "spots>=30": false,
-    "edge>=+3pts": false,
+    "edge>=+3pts": true,
     "ci_lower>0": false,
     "weeks>=4": false
    },
@@ -250,14 +288,20 @@
   },
   {
    "market": "team:total",
-   "spots": 0,
-   "independent_games": 0,
-   "wins": 0,
-   "hit_rate": null,
-   "mean_break_even": null,
-   "edge_points": null,
-   "ci95_points": null,
-   "weeks": [],
+   "spots": 10,
+   "independent_games": 7,
+   "wins": 4,
+   "hit_rate": 0.4,
+   "mean_break_even": 0.5246,
+   "edge_points": -12.46,
+   "ci95_points": [
+    -37.85,
+    7.7
+   ],
+   "weeks": [
+    11,
+    12
+   ],
    "checks": {
     "spots>=30": false,
     "edge>=+3pts": false,
@@ -271,10 +315,10 @@
   "binding": "ELECTED_LOCK_EXACT_PACKET_SELECTION_PRICE_AND_FINAL",
   "bootstrap": "WHOLE_GAME_SPOT_WEIGHTED",
   "error": null,
-  "legacy_unjoined_spots_research_only": 4528,
+  "legacy_unjoined_spots_research_only": 7409,
   "legacy_unjoined_excluded": {
-   "push_or_unknown": 3813,
-   "no_real_price": 20,
+   "push_or_unknown": 6190,
+   "no_real_price": 96,
    "price_after_kickoff": 0,
    "seen_week": 0
   }
