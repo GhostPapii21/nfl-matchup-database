@@ -1,7 +1,8 @@
 """How the simulation methods become one published number.
 
 Monte Carlo and Bias run the same model (their errors correlate .994 to .9996), so they are ONE family and Bias has
-weight zero. For receiving and rushing yards the published distribution is half Monte Carlo and half the player's last
+weight zero. Game Randomness has no weight either: on 2025, pooling it in made receptions, targets, attempts and
+completions worse. Its job is the second vote in the disagreement pass. For receiving and rushing yards the published distribution is half Monte Carlo and half the player's last
 ten games, averaged quantile by quantile, so its median is exactly the 50/50 blend of the two medians.
 
 A prop where Monte Carlo and Game Randomness sit on opposite sides of the line is a pass. Agreement is not an edge.
@@ -14,7 +15,7 @@ import numpy as np
 from . import data as D
 from . import engine as E
 
-METHOD_WEIGHTS = {"mc": 0.5, "gr": 0.5, "bias": 0.0}
+METHOD_WEIGHTS = {"mc": 1.0, "gr": 0.0, "bias": 0.0}   # share of the simulated part of the published number
 FAMILY = {"mc": "monte_carlo", "bias": "monte_carlo", "gr": "game_randomness"}
 BLEND_MARKETS = {"rec_yds": "recyds", "rush_yds": "rushyds"}
 L10_WEIGHT = 0.5
@@ -34,20 +35,6 @@ def blend_last_ten(draws, last_ten, weight: float = L10_WEIGHT) -> np.ndarray:
     level = np.empty(len(x))
     level[order] = (np.arange(len(x)) + 0.5) / len(x)
     return (1.0 - weight) * x + weight * np.quantile(recent, level)
-
-
-def combine(by_method: dict) -> np.ndarray:
-    """Pool methods by weight for markets without a last-ten blend. Bias never adds draws."""
-    use = {m: np.asarray(x, dtype=float) for m, x in by_method.items() if METHOD_WEIGHTS.get(m, 0) > 0 and len(x)}
-    if not use:
-        return np.zeros(0)
-    size = min(len(x) for x in use.values())
-    total = sum(METHOD_WEIGHTS[m] for m in use)
-    parts = []
-    for m, x in use.items():
-        take = int(round(size * METHOD_WEIGHTS[m] / total))
-        parts.append(np.quantile(x, (np.arange(take) + 0.5) / take, method="inverted_cdf"))
-    return np.concatenate(parts)
 
 
 def side(median: float, line: float) -> int:
@@ -98,14 +85,12 @@ def records(draws: dict, ctxs: dict, lines: dict, cutoff: str, common: dict) -> 
 
 def publish(market: str, role: str, by_method: dict, last_ten=None) -> tuple:
     """(draws, recipe) for one player market."""
-    if market in BLEND_MARKETS and role != "QB":
-        x = by_method.get("mc")
-        if x is None or not len(x):
-            return np.zeros(0), "MISSING_MC"
-        games = [] if last_ten is None else last_ten
-        if len(games) < L10_MIN_GAMES:
-            return np.asarray(x, dtype=float), "MC_ONLY_FEWER_THAN_3_GAMES"
-        return blend_last_ten(x, games), "MC50_LAST10_50"
-    out = combine(by_method)
-    used = [m for m in ("mc", "gr") if by_method.get(m) is not None and len(by_method[m])]
-    return out, "POOL_" + "_".join(used).upper() if used else "MISSING"
+    x = by_method.get("mc")
+    if x is None or not len(x):
+        return np.zeros(0), "MISSING_MC"
+    x = np.asarray(x, dtype=float)
+    if market not in BLEND_MARKETS or role == "QB":
+        return x, "MC_ONLY"
+    if len(last_ten or []) < L10_MIN_GAMES:
+        return x, "MC_ONLY_FEWER_THAN_3_GAMES"
+    return blend_last_ten(x, last_ten), "MC50_LAST10_50"

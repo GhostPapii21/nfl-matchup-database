@@ -26,13 +26,15 @@ def test_short_history_stays_pure_monte_carlo():
 def test_blend_only_touches_skill_yards():
     assert ENS.publish("rec_yds", "SKILL", {"mc": MC}, LAST)[1] == "MC50_LAST10_50"
     assert ENS.publish("rush_yds", "SKILL", {"mc": MC}, LAST)[1] == "MC50_LAST10_50"
-    assert ENS.publish("rush_yds", "QB", {"mc": MC}, LAST)[1] == "POOL_MC"
-    assert ENS.publish("receptions", "SKILL", {"mc": MC, "gr": MC}, None)[1] == "POOL_MC_GR"
+    assert ENS.publish("rush_yds", "QB", {"mc": MC}, LAST)[1] == "MC_ONLY"
+    assert ENS.publish("receptions", "SKILL", {"mc": MC, "gr": MC}, None)[1] == "MC_ONLY"
+    assert ENS.publish("rec_yds", "SKILL", {"gr": MC, "bias": MC}, LAST)[1] == "MISSING_MC"
 
 
 def test_bias_has_zero_weight_and_no_vote():
     assert ENS.METHOD_WEIGHTS["bias"] == 0
-    assert np.array_equal(ENS.combine({"mc": MC, "gr": MC + 5, "bias": MC + 999}), ENS.combine({"mc": MC, "gr": MC + 5}))
+    with_bias = ENS.publish("receptions", "SKILL", {"mc": MC, "gr": MC + 5, "bias": MC + 999})[0]
+    assert np.array_equal(with_bias, ENS.publish("receptions", "SKILL", {"mc": MC, "gr": MC + 5})[0])
     f = ENS.disagreement_filter({"mc": 60, "bias": 61}, 50)
     assert f["decision"] == "PASS_ONE_FAMILY_ONLY" and f["families_voting"] == 1
 

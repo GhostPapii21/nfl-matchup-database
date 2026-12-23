@@ -47,8 +47,7 @@ def over(q, line: float) -> tuple:
 
 
 def load(folder: str) -> dict:
-    """{(game, player, market): row}. Each row holds one quantile grid per method; "ens" is the published one and
-    "blend" is Monte Carlo with only the skill-yards blend applied."""
+    """{(game, player, market): row}. Each row holds one quantile grid per method; "ens" is the published one."""
     out, status = {}, {}
     for f in sorted(glob.glob(os.path.join(folder, "*.pkl"))):
         with open(f, "rb") as fh:
@@ -67,9 +66,7 @@ def load(folder: str) -> dict:
                 continue
             row["last"] = rec["last_ten"].get((pid, market)) or []
             x, row["recipe"] = ENS.publish(market, row["role"], row["grid"], row["last"])
-            ens = np.sort(x)      # a pool of two grids has to be put back in order
-            skill = market in ENS.BLEND_MARKETS and row["role"] != "QB"
-            row["grid"]["ens"], row["grid"]["blend"] = ens, ens if skill else row["grid"]["mc"]
+            row["grid"]["ens"] = np.sort(x)
         out.update(game)
     print(folder, status, file=sys.stderr)
     return out
