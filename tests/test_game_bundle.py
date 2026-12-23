@@ -1,4 +1,5 @@
 """tools/ghost6_game_bundle.py: both boards every time, honest gaps, write-once runs, verifiable retrieval."""
+import gzip
 import json
 import shutil
 import subprocess
@@ -19,10 +20,11 @@ def fake_sims(ok=("mc", "gr", "sp"), failures=()):
 
 
 def make(tmp_path, **kw):
-    if not (ROOT / "dashboard/data" / f"{GID}.json").exists():
-        pytest.skip("board not in this checkout")
+    # The frozen board of a committed bundle: the live one is refreshed several times a day and closes at kickoff.
+    frozen = sorted((ROOT / "game_artifacts/2026/week_16" / GID / "runs").glob("*-pregame-*"))[0]
     kw.setdefault("sims", "skip")
-    return B.build(GID, store_root=tmp_path, as_of="2026-12-23T12:00:00+00:00", **kw)
+    return B.build(GID, store_root=tmp_path, board_raw=gzip.decompress((frozen / "evidence/board.json.gz").read_bytes()),
+                   as_of=json.loads((frozen / "manifest.json").read_text())["evidence_cutoff"], **kw)
 
 
 def test_bundle_has_both_boards_all_parts_and_verifies(tmp_path):

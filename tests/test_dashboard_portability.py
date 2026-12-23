@@ -3,11 +3,13 @@
 These prove the controls work and the boards are not tied to one game. They do not approve the look: only the owner can
 do that, against fixtures/ghost6_dual_board/. No screenshot here is saved as an approved baseline.
 """
+import gzip
 import json
 import os
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -21,9 +23,10 @@ GAMES = ["2026_16_HOU_PHI", "2026_16_SF_KC", "2026_16_TB_ATL"]
 
 
 def payload(gid):
-    p = ROOT / "dashboard/data" / f"{gid}.json"
-    if not p.exists():
-        pytest.skip(f"{gid} board is not in this checkout")
+    # The frozen boards of committed bundles, so a data refresh or a kickoff cannot change what is tested.
+    raw = sorted((ROOT / "game_artifacts/2026/week_16" / gid / "runs").glob("*-pregame-*/evidence/board.json.gz"))[0]
+    p = Path(tempfile.mkdtemp()) / f"{gid}.json"
+    p.write_bytes(gzip.decompress(raw.read_bytes()))
     return build_payload(p, cutoff=json.loads(p.read_text())["board_built_utc"], repo=str(ROOT))
 
 
