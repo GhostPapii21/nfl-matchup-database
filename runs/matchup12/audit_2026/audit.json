@@ -1,0 +1,250 @@
+{
+ "season": 2026,
+ "weeks": [
+  4,
+  14
+ ],
+ "players_scored": 3269,
+ "breakouts": 183,
+ "breakout_rate": 0.0559804221474457,
+ "miss_summary": {
+  "FN": {
+   "n": 117,
+   "driver": {
+    "volume": 59,
+    "efficiency": 58
+   },
+   "cause": {
+    "injury_role": 59,
+    "scheme_zone": 41,
+    "turnover_luck": 12,
+    "variance": 5
+   },
+   "by_pos": {
+    "RB": {
+     "efficiency": 25,
+     "volume": 17
+    },
+    "TE": {
+     "efficiency": 7,
+     "volume": 8
+    },
+    "WR": {
+     "efficiency": 26,
+     "volume": 34
+    }
+   }
+  },
+  "FP": {
+   "n": 68,
+   "driver": {
+    "efficiency": 50,
+    "volume": 18
+   },
+   "cause": {
+    "scheme_zone": 31,
+    "injury_role": 18,
+    "variance": 12,
+    "turnover_luck": 7
+   },
+   "by_pos": {
+    "RB": {
+     "efficiency": 27,
+     "volume": 7
+    },
+    "TE": {
+     "efficiency": 1,
+     "volume": 0
+    },
+    "WR": {
+     "efficiency": 22,
+     "volume": 11
+    }
+   }
+  }
+ },
+ "ablation_weeks": [
+  9,
+  14
+ ],
+ "ablation": {
+  "baseline": {
+   "hits": 23,
+   "calls": 60,
+   "q90": 1.1530434912918488,
+   "rmse": 5.629976082834822,
+   "logloss": 0.14776735860112583
+  },
+  "all zone + interaction": {
+   "hits": 26,
+   "hits_minus_baseline": 3,
+   "hits_ci95": [
+    -1.0,
+    6.0
+   ],
+   "q90_minus_baseline": 0.00043146044598355954,
+   "q90_ci95": [
+    -0.009433242922613383,
+    0.008647939299304297
+   ],
+   "rmse_minus_baseline": 0.01069576448555439,
+   "logloss_minus_baseline": 0.001196246814948056
+  },
+  "mismatch": {
+   "hits": 25,
+   "hits_minus_baseline": 2,
+   "hits_ci95": [
+    -2.0,
+    5.0
+   ],
+   "q90_minus_baseline": 0.002044940260160074,
+   "q90_ci95": [
+    -0.006611947099735597,
+    0.01099462044080679
+   ],
+   "rmse_minus_baseline": 0.0008065874333587075,
+   "logloss_minus_baseline": 0.00012604396717387037
+  },
+  "qb_fit": {
+   "hits": 23,
+   "hits_minus_baseline": 0,
+   "hits_ci95": [
+    0.0,
+    0.0
+   ],
+   "q90_minus_baseline": 0.0015059908470033874,
+   "q90_ci95": [
+    -0.0022042916193439907,
+    0.0056598961422887895
+   ],
+   "rmse_minus_baseline": 0.0025535964672864786,
+   "logloss_minus_baseline": 0.0005095081457408418
+  },
+  "def_fit": {
+   "hits": 26,
+   "hits_minus_baseline": 3,
+   "hits_ci95": [
+    -1.0,
+    7.025000000000091
+   ],
+   "q90_minus_baseline": -0.0009400664324191732,
+   "q90_ci95": [
+    -0.008558676530953813,
+    0.007204068210175607
+   ],
+   "rmse_minus_baseline": -0.0005940489478910571,
+   "logloss_minus_baseline": -0.00017063081328658655
+  },
+  "opp_pos_ppr_rel": {
+   "hits": 22,
+   "hits_minus_baseline": -1,
+   "hits_ci95": [
+    -3.0,
+    0.0
+   ],
+   "q90_minus_baseline": -0.0025556407001920225,
+   "q90_ci95": [
+    -0.006973267799385161,
+    0.0019104083112858605
+   ],
+   "rmse_minus_baseline": -0.0015127879101114832,
+   "logloss_minus_baseline": 0.00020514220719926776
+  },
+  "mismatch_x_vol": {
+   "hits": 25,
+   "hits_minus_baseline": 2,
+   "hits_ci95": [
+    -2.0,
+    5.0
+   ],
+   "q90_minus_baseline": -5.8871946505926566e-05,
+   "q90_ci95": [
+    -0.0038986408706441766,
+    0.004170699163254738
+   ],
+   "rmse_minus_baseline": 0.0018343631808967291,
+   "logloss_minus_baseline": -9.811516444587405e-05
+  },
+  "deep_overlap_wx": {
+   "hits": 22,
+   "hits_minus_baseline": -1,
+   "hits_ci95": [
+    -3.0,
+    0.0
+   ],
+   "q90_minus_baseline": -0.0015479134190281574,
+   "q90_ci95": [
+    -0.002645636715870222,
+    -0.0005294293481012217
+   ],
+   "rmse_minus_baseline": 0.0007120262803792521,
+   "logloss_minus_baseline": 0.00016474911938748246
+  },
+  "blitz_quick": {
+   "hits": 23,
+   "hits_minus_baseline": 0,
+   "hits_ci95": [
+    0.0,
+    0.0
+   ],
+   "q90_minus_baseline": 0.002168082434066928,
+   "q90_ci95": [
+    -0.0038626187070742724,
+    0.007887195252148463
+   ],
+   "rmse_minus_baseline": 0.00018411766941609878,
+   "logloss_minus_baseline": 8.92197349228648e-05
+  },
+  "box_rush": {
+   "hits": 25,
+   "hits_minus_baseline": 2,
+   "hits_ci95": [
+    -2.0,
+    5.0
+   ],
+   "q90_minus_baseline": -0.0001793144151040297,
+   "q90_ci95": [
+    -0.004179683786702119,
+    0.005927246455282827
+   ],
+   "rmse_minus_baseline": -0.0021582027490042086,
+   "logloss_minus_baseline": -0.00014363553305546858
+  },
+  "croe_l7": {
+   "hits": 23,
+   "hits_minus_baseline": 0,
+   "hits_ci95": [
+    0.0,
+    0.0
+   ],
+   "q90_minus_baseline": 0.0017804932054941898,
+   "q90_ci95": [
+    -0.00023340500431290323,
+    0.004436938700827842
+   ],
+   "rmse_minus_baseline": 0.0018397618606485662,
+   "logloss_minus_baseline": 4.472905457353349e-06
+  },
+  "ryoe_att": {
+   "hits": 23,
+   "hits_minus_baseline": 0,
+   "hits_ci95": [
+    -4.0,
+    4.0
+   ],
+   "q90_minus_baseline": -0.004944838208192322,
+   "q90_ci95": [
+    -0.00991195562089553,
+    7.20924229783056e-05
+   ],
+   "rmse_minus_baseline": 0.002043932309271135,
+   "logloss_minus_baseline": -7.918324017316958e-05
+  }
+ },
+ "thresholds": {
+  "QB": "pass yds > 300 and total TD >= 3, or > 26 pts (4-pt pass TD)",
+  "RB": "scrimmage yds > 130 and TD >= 1, or PPR > 22",
+  "WR": "rec yds > 110 or PPR > 22",
+  "TE": "rec yds > 110 or PPR > 22"
+ }
+}
