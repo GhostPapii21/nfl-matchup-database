@@ -46,5 +46,7 @@ run .                                   engines/coverage_map/tests
 # defensive profiles and the RB_V3 allocation flag. Keep them in CI.
 run .                                   engines/sim_v7/tests
 run . tools/tests/test_dual_board_data.py tools/tests/test_dual_board_gate.py tools/tests/test_dual_board_pbp.py tools/tests/test_ghost6_dual_board_render.py tools/tests/test_spatial_v4_gate.py ghost6/tests/test_dual_board_learning.py
+run .                                   tests --ignore=tests/test_postgame_learning_loop.py
+run .                                   ghost6/tests --ignore=ghost6/tests/test_dual_board_learning.py
 [ "$status" = 0 ] && echo "test_offline: all suites passed" || echo "test_offline: FAILURES above"
 exit "$status"

@@ -1,0 +1,683 @@
+{
+ "schema": "ghost6-inventory/1",
+ "commit": "18b1b96d66ef1b48874d928992e2c788917e18e1",
+ "files": 18976,
+ "unmapped": [],
+ "by_status": {
+  "ACTIVE": 11914,
+  "RESEARCH_ONLY": 6953,
+  "LEGACY": 49,
+  "UNKNOWN": 33,
+  "ARCHIVED": 1,
+  "EXPERIMENTAL": 25,
+  "BLOCKED": 1
+ },
+ "by_category": {
+  "01_command_center": 45,
+  "02_data_intelligence": 10643,
+  "03_football_intelligence": 184,
+  "04_opportunity_intelligence": 612,
+  "05_dashboards": 184,
+  "06_simulation_engines": 437,
+  "07_learning_memory": 693,
+  "08_game_research": 5429,
+  "09_quality_assurance": 185,
+  "10_production_operations": 509,
+  "11_archive": 55
+ },
+ "code_files_reachable_from_production": 358,
+ "code_with_no_static_consumer": [
+  "dashboard/breakdown.py",
+  "dashboard/breakdown_render.py",
+  "dashboard/rb_market_tracker.py",
+  "data/historical/odds_canonical/blitz_v2/build.py",
+  "data/historical/odds_canonical/blitz_v2/canonical/build_canonical.py",
+  "data/historical/odds_canonical/ghost6_inventory/build_inventory.py",
+  "data/historical/odds_canonical/ghost6_inventory/canonical/build_canonical.py",
+  "data/historical/odds_canonical/ghost6_inventory/finalize_inventory.py",
+  "data/historical/penalties/build.py",
+  "data/historical/penalties/build_all.py",
+  "data/historical/penalties/validate.py",
+  "data/historical/period_w1_8/scripts/build_ledger.py",
+  "data/historical/playlogs/tools/backfill_pbp_wk1_8.py",
+  "data/historical/playlogs/tools/build_edges_wk8.py",
+  "data/historical/playlogs/tools/defense_dissect_wk8.py",
+  "data/historical/playlogs/tools/enrich_chi_sea_mnf.py",
+  "data/historical/playlogs/tools/write_dissect_wk8.py",
+  "data/historical/playlogs/tools/write_dissect_wk8_4pm.py",
+  "data/historical/playlogs/tools/write_edges_wk8.py",
+  "data/historical/refreshes/week9/tools/build.py",
+  "data/historical/refreshes/week9/tools/build_20261102.py",
+  "data/historical/refreshes/week9/tools/build_20261103.py",
+  "data/historical/refreshes/week9/tools/slate.py",
+  "data/historical/refreshes/week9/tools/weather.py",
+  "data/historical/research/bal_def_snapshot/build.py",
+  "data/historical/research/bal_def_snapshot/hamilton_test.py",
+  "data/historical/research/bal_secondary/build_defenders.py",
+  "data/historical/research/bal_secondary/build_explosives.py",
+  "data/historical/research/fagnano/drive_sim.py",
+  "data/historical/research/fagnano/profile_v2/rico_sim.py",
+  "data/historical/research/fagnano/project.py",
+  "data/historical/research/jax_usage/build.py",
+  "data/historical/research/meyers_wash_strange/offense/runA/build_a.py",
+  "data/historical/research/meyers_wash_strange/offense/runB/build_notes.py",
+  "data/historical/research/meyers_wash_strange/offense/runB/fetch_pages.py",
+  "data/historical/research/nyg_was_route_matchups_2026-11-10/alignment_sources.py",
+  "data/historical/research/nyg_was_route_matchups_2026-11-10/build.py",
+  "data/historical/research/nyg_was_route_matchups_2026-11-10/plots.py",
+  "data/historical/research/was_no_mclaurin_2026-11-10/build_was_splits.py",
+  "data/historical/research/was_pass_def_2026-11-10/build_was_pass_def.py",
+  "data/odds_history/alt_ladders_wk8_9/backtest/grade_alt_ladders.py",
+  "data/odds_history/alt_ladders_wk8_9/pull_alt_ladders_wk8_9.py",
+  "data/pff_captures_w1_8/validation/reconcile.py",
+  "data/pff_captures_w1_8/validation/reconcile_espn_v2.py",
+  "data/pff_captures_w1_8/validation/team_totals_v2.py",
+  "data/redistributable/teams/build.py",
+  "data/redistributable/teams/build_team_db.py",
+  "data/redistributable/teams/xcheck_corr.py",
+  "market_scanner/recheck.py",
+  "postgame_review/day_report.py",
+  "research/week14_p2_native_grading/aggregate.py",
+  "research/week14_p2_native_grading/grade_supplement.py",
+  "source_adapters/penalties/fetch.py",
+  "tools/build_qb_scenario_profiles.py",
+  "tools/build_week14_recall_intake.py",
+  "tools/receiver_tier_scorer.py",
+  "tools/verify_learning_persistence.py"
+ ],
+ "dynamic_discovery": [
+  ".github/workflows/nfl-live-tracker.yml",
+  "analytics/learning_blueprint.py",
+  "analytics/pit_data.py",
+  "analytics/week_intel/data.py",
+  "analytics/week_intel/players.py",
+  "calibration/backtest.py",
+  "calibration/common.py",
+  "calibration/selective_edge_run.py",
+  "core/possession_engine_v0/runs/dal_ind_invariance_decontam_2026-11-06/validate.py",
+  "core/possession_engine_v0/tests/test_environment_adjust.py",
+  "dashboard/engine_board.py",
+  "dashboard/research_layer.py",
+  "engines/big_game_study.py",
+  "engines/board_feed.py",
+  "engines/clearance_study.py",
+  "engines/coverage_map/build.py",
+  "engines/coverage_map/carryforward.py",
+  "engines/defense_role_memory.py",
+  "engines/defense_side_study.py",
+  "engines/film_analyze.py",
+  "engines/film_intake.py",
+  "engines/film_providers.py",
+  "engines/film_watch.py",
+  "engines/gamebook_intelligence.py",
+  "engines/matchup_recall.py",
+  "engines/player_allowed.py",
+  "engines/positional_memory.py",
+  "engines/pregame_board.py",
+  "engines/qb_learning.py",
+  "engines/sim_v7/calibration.py",
+  "engines/sim_v7/cli.py",
+  "engines/sim_v7/data.py",
+  "engines/sim_v7/engine.py",
+  "engines/sim_v7/market_clv_archive.py",
+  "engines/spatial/case_study.py",
+  "engines/spatial/qdre.py",
+  "engines/spatial/slate.py",
+  "engines/spatial/validate.py",
+  "engines/target_share_study.py",
+  "engines/throw_location_study.py",
+  "evaluation/market_evidence.py",
+  "evaluation/protocol.py",
+  "evaluation/readiness.py",
+  "ghost6/intake.py",
+  "ghost6/journal.py",
+  "ghost6/memory.py",
+  "ghost6/recall.py",
+  "ghost6/registry.py",
+  "ghost6/schedule.py",
+  "ghost6/services.py",
+  "ghost6/tests/test_memory.py",
+  "grading/espn.py",
+  "grading/grade.py",
+  "grading/research_runs.py",
+  "grading/scorecard.py",
+  "grading/sources.py",
+  "learning/build_lessons_store.py",
+  "phase15/official_inactives.py",
+  "pipeline/hooks.py",
+  "pipeline/nfl43_exclusions.py",
+  "pipeline/prepare_week.py",
+  "pipeline/rush_dist.py",
+  "pipeline/sim100k.py",
+  "postgame_review/contact_review.py",
+  "postgame_review/data.py",
+  "postgame_review/final_watch.py",
+  "postgame_review/game_review.py",
+  "postgame_review/learning_effectiveness.py",
+  "postgame_review/learning_gates.py",
+  "postgame_review/original_forecasts.py",
+  "postgame_review/pbp_log.py",
+  "postgame_review/pfr_adv.py",
+  "pregame/sportsbooks.py",
+  "research/edge_2026/fair_price.py",
+  "research/edge_2026/ladder.py",
+  "research/season_context_2026/build.py",
+  "research/weather/fit_rain_effects.py",
+  "research/week14_p0_acceptance/audit.py",
+  "research/week14_p2_native_grading/reconcile_ledger.py",
+  "rico_slips/td_model.py",
+  "rocket_gate/cli.py",
+  "sim/grade_theses.py",
+  "snapshots/lock.py",
+  "snapshots/make_configs.py",
+  "snapshots/score.py",
+  "sunday/kickoff.py",
+  "tools/autonomous_engine_adapters.py",
+  "tools/dual_board_gate.py",
+  "tools/dual_board_pbp.py",
+  "tools/execution_receipts.py",
+  "tools/ghost6_game_bundle.py",
+  "tools/phase1_film_gamebook_learning.py",
+  "tools/refresh_fanduel_draftkings.py",
+  "tools/sunday_full_breakdown.py"
+ ],
+ "environment_variable_names": {
+  "ARGS": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "AS_OF": [
+   "tools/run_first_sunday_v7.sh"
+  ],
+  "BUNDLE_SLATE": [
+   "tools/run_autonomous_research.sh"
+  ],
+  "CC_CUTOFF": [
+   "calibration/simv56/engines/cc_sim_v5.py"
+  ],
+  "CC_N": [
+   "backtests/selective_under_alt_2026-11-12/s2_run_alt_sims.py"
+  ],
+  "CC_OPP": [
+   "calibration/simv56/engines/cc_sim_v5.py",
+   "calibration/simv56/engines/cc_sim_v6.py",
+   "calibration/simv56/engines/cc_sim_v6_fix.py"
+  ],
+  "CC_SRC": [
+   "calibration/simv56/engines/cc_sim_v5.py"
+  ],
+  "CHECKSUM": [
+   "tools/persist_learning_state.sh"
+  ],
+  "DIRS": [
+   "tools/persist_learning_state.sh"
+  ],
+  "DOOE_SLOW": [
+   "engines/dooe/tests/test_dooe.py"
+  ],
+  "FILES": [
+   "tools/persist_learning_state.sh"
+  ],
+  "FILM_CACHE_DIR": [
+   "engines/film_watch.py",
+   "research/film_archive/fetch_film.py"
+  ],
+  "FILM_WATCH": [
+   "tools/run_learning_cycle.py"
+  ],
+  "FILM_WATCH_LIMIT": [
+   "tools/run_learning_cycle.py"
+  ],
+  "FILM_WATCH_MODEL": [
+   "engines/film_watch.py"
+  ],
+  "GAME": [
+   ".github/workflows/nfl-gameday-gate.yml",
+   "tools/run_first_sunday_v7.sh"
+  ],
+  "GAMES": [
+   "tools/run_sunday_v72_scheduled.sh"
+  ],
+  "GATE_REQUIRED_BOOKS": [
+   "pipeline/hooks.py"
+  ],
+  "GEMINI_API_KEY": [
+   ".github/workflows/nfl-final-watch.yml",
+   "engines/film_providers.py"
+  ],
+  "GEMINI_VIDEO_MODEL": [
+   "engines/film_providers.py"
+  ],
+  "GHOST6_BUNDLE_SIMS": [
+   "tools/run_autonomous_research.sh"
+  ],
+  "GHOST6_DUAL_BOARD_AS_OF": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_DUAL_BOARD_OUT": [
+   "tools/run_autonomous_research.sh",
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_DUAL_BOARD_RUN_ID": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_DUAL_BOARD_TIMEOUT": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_EXECUTION_TARGET": [
+   "ghost6/core.py"
+  ],
+  "GHOST6_GQL_MAX_COMPLEXITY": [
+   "ghost6/gql/api.py"
+  ],
+  "GHOST6_GQL_MAX_DEPTH": [
+   "ghost6/gql/api.py"
+  ],
+  "GHOST6_GQL_RATE_PER_MIN": [
+   "ghost6/gql/api.py"
+  ],
+  "GHOST6_GRAPHQL_TOKENS": [
+   "ghost6/gql/api.py"
+  ],
+  "GHOST6_GRAPHQL_TOKENS_FILE": [
+   "ghost6/gql/api.py"
+  ],
+  "GHOST6_OPPORTUNITY_INDEX": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_OPPORTUNITY_INDEX_SHA256": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_RECALL_MODE": [
+   "ghost6/recall.py"
+  ],
+  "GHOST6_REQUIRE_BROWSER": [
+   "tests/test_dashboard_portability.py"
+  ],
+  "GHOST6_RUN_ID": [
+   "tools/execution_receipts.py",
+   "tools/run_autonomous_research.sh"
+  ],
+  "GHOST6_SCHEDULE_EXTRA": [
+   "ghost6/schedule.py"
+  ],
+  "GHOST6_SIMULATION": [
+   "ghost6/continuity.py"
+  ],
+  "GHOST6_SPATIAL_INDEX": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_SPATIAL_INDEX_SHA256": [
+   "tools/run_dual_board_slate.sh"
+  ],
+  "GHOST6_STATE_DIR": [
+   "ghost6/core.py",
+   "ghost6/recall.py"
+  ],
+  "GHOST6_TRIGGER": [
+   "ghost6/recall.py"
+  ],
+  "GHOST6_WRITER_ID": [
+   "ghost6/core.py"
+  ],
+  "GITHUB_ACTIONS": [
+   "engines/learning_memory.py",
+   "ghost6/core.py",
+   "postgame_review/final_watch.py",
+   "tools/execution_receipts.py"
+  ],
+  "GITHUB_EVENT_NAME": [
+   "ghost6/recall.py"
+  ],
+  "GITHUB_OUTPUT": [
+   ".github/workflows/nfl-gameday-gate.yml",
+   "pipeline/window.py",
+   "postgame_review/final_watch.py"
+  ],
+  "GITHUB_REF_NAME": [
+   ".github/workflows/ghost6-reliability.yml",
+   ".github/workflows/nfl-gameday-gate.yml",
+   ".github/workflows/nfl-live-connector-probe.yml",
+   ".github/workflows/nfl-mnf-100k-conditional-simulation.yml",
+   ".github/workflows/nfl-mnf-route-opportunity-audit.yml",
+   ".github/workflows/nfl-odds-backfill.yml",
+   ".github/workflows/nfl-pregame-packets.yml",
+   ".github/workflows/nfl-sportsdataverse-source-parity.yml"
+  ],
+  "GITHUB_RUN_ID": [
+   "ghost6/continuity.py",
+   "postgame_review/final_watch.py",
+   "tools/verify_durable_store.py"
+  ],
+  "GITHUB_SHA": [
+   ".github/workflows/nfl-gameday-gate.yml",
+   "tools/ghost6_game_bundle.py"
+  ],
+  "GITHUB_TOKEN": [
+   ".github/workflows/nfl-final-watch.yml",
+   "pipeline/source_asof.py"
+  ],
+  "INV": [
+   "backtests/selective_under_alt_2026-11-12/s1_build_alts.py"
+  ],
+  "LEARNING_STATE_BRANCH": [
+   "ghost6/continuity.py",
+   "tools/persist_learning_state.sh",
+   "tools/run_learning_cycle.py"
+  ],
+  "LEARNING_STATE_REPO": [
+   "tools/persist_learning_state.sh",
+   "tools/run_learning_cycle.py"
+  ],
+  "LEARNING_STATE_TOKEN": [
+   "tools/persist_learning_state.sh",
+   "tools/run_autonomous_research.sh",
+   "tools/verify_durable_store.py"
+  ],
+  "LEARNING_STATE_URL": [
+   "tools/persist_learning_state.sh"
+  ],
+  "MARKET_HISTORY_DATABASE_URL": [
+   "tools/persist_market_quotes.py"
+  ],
+  "MAX_WEEK": [
+   "research/parlay_reads_2026-12-05/extract_fd_ladders.py"
+  ],
+  "NFLREADPY_CACHE": [
+   "data/historical/period_w1_8/scripts/build_ledger.py"
+  ],
+  "NFLREADPY_CACHE_DIR": [
+   "data/historical/period_w1_8/scripts/build_ledger.py"
+  ],
+  "NFLVERSE_PBP_DIR": [
+   "calibration/opportunity_fit.py",
+   "market_calibration/tests/test_fitted_dispersion.py",
+   "postgame_review/data.py",
+   "research/rb_audit_2026-12-05/build.py"
+  ],
+  "NFL_API_SPORTS_KEY": [
+   ".github/workflows/nfl-live-connector-probe.yml",
+   ".github/workflows/nfl-pregame-packets.yml",
+   "pregame/install/nfl-pregame-packets.yml"
+  ],
+  "NFL_BDL_API_KEY": [
+   ".github/workflows/nfl-live-connector-probe.yml",
+   ".github/workflows/nfl-pregame-packets.yml",
+   "pregame/install/nfl-pregame-packets.yml"
+  ],
+  "NFL_DISPERSION_MODE": [
+   "market_calibration/fitted_dispersion.py"
+  ],
+  "NFL_KICKOFF_FILE": [
+   "pipeline/kickoffs.py"
+  ],
+  "NFL_LESSONS_BOX_STORE": [
+   "learning/build_lessons_store.py"
+  ],
+  "NFL_LESSONS_STORE": [
+   "learning/lessons_loader.py"
+  ],
+  "NFL_REPO": [
+   "research/film_mechanisms/tools/build_games.py",
+   "research/film_mechanisms/tools/extract_data_mechanisms.py"
+  ],
+  "NOON_MARKET_OUT": [
+   "tools/run_noon_market_lock.sh"
+  ],
+  "ODDS_API_KEY": [
+   ".github/workflows/cin-atl-live-tracker.yml",
+   ".github/workflows/nfl-gameday-gate.yml",
+   ".github/workflows/nfl-odds-api-verify.yml",
+   ".github/workflows/nfl-odds-backfill.yml",
+   ".github/workflows/nfl-pregame-packets.yml",
+   "calibration/clv_tracking.py",
+   "data/odds_history/alt_ladders_wk8_9/pull_alt_ladders_wk8_9.py",
+   "data_ingest/odds_backfill/backfill.py"
+  ],
+  "ODDS_CREDIT_FLOOR": [
+   "pregame/odds.py"
+  ],
+  "ODDS_HISTORY_BRANCH": [
+   "postgame_review/data.py"
+  ],
+  "ONLY": [
+   "research/game_logs_2026_w11/tools/build_logs.py"
+  ],
+  "OUT": [
+   "backtests/selective_under_alt_2026-11-12/common.py",
+   "backtests/selective_under_alt_2026-11-12/s1_build_alts.py",
+   "backtests/selective_under_alt_2026-11-12/s2_run_alt_sims.py",
+   "tools/run_first_sunday_v7.sh"
+  ],
+  "PBP_2023": [
+   "engines/spatial/charting.py"
+  ],
+  "PFF_MATCHUPS_DIR": [
+   "pipeline/matchup_sources.py"
+  ],
+  "PIPESTATUS": [
+   ".github/workflows/nfl-gameday-gate.yml",
+   "scripts/smoke_offline.sh",
+   "tools/persist_learning_state.sh"
+  ],
+  "POSTGAME_ASOF": [
+   "postgame_review/data.py",
+   "postgame_review/live.py"
+  ],
+  "POSTGAME_CACHE": [
+   "postgame_review/data.py"
+  ],
+  "POSTGAME_PAIRED_DRAWS": [
+   "postgame_review/data.py"
+  ],
+  "PROPS": [
+   "backtests/selective_under_alt_2026-11-12/s1_build_alts.py"
+  ],
+  "PYTEST_CURRENT_TEST": [
+   "ghost6/recall.py"
+  ],
+  "QDRE_DOOE": [
+   "engines/spatial/qdre.py"
+  ],
+  "RB_AUDIT_OUT": [
+   "research/rb_audit_2026-12-05/build.py",
+   "research/rb_audit_2026-12-05/common.py"
+  ],
+  "RCV_LAYERS_BOX": [
+   "analysis/receiver_layers/features.py"
+  ],
+  "RECEIVER_BREAKDOWN_DATA": [
+   "analysis/receiver_breakdown/data.py",
+   "engines/sim_v7/receiver_breakdown.py"
+  ],
+  "RECEIVER_BREAKDOWN_FETCH": [
+   "engines/sim_v7/receiver_breakdown.py"
+  ],
+  "RENDER": [
+   "engines/learning_memory.py",
+   "ghost6/core.py",
+   "postgame_review/final_watch.py",
+   "tools/execution_receipts.py"
+  ],
+  "RENDER_GIT_COMMIT": [
+   "tools/ghost6_game_bundle.py"
+  ],
+  "RENDER_INSTANCE_ID": [
+   "ghost6/continuity.py",
+   "postgame_review/final_watch.py",
+   "tools/verify_durable_store.py"
+  ],
+  "RENDER_SERVICE_ID": [
+   "engines/learning_memory.py",
+   "ghost6/core.py",
+   "ghost6/recall.py",
+   "tools/execution_receipts.py"
+  ],
+  "REPO_SLUG": [
+   "tools/persist_learning_state.sh"
+  ],
+  "ROCKET_ACTIVE": [
+   "rocket_gate/cli.py"
+  ],
+  "SBD_BOX_ROOT": [
+   "tools/sunday_full_breakdown.py"
+  ],
+  "SCRIPT_FORM_TEST": [
+   "research/script_slope_2026-11-30/backtest.py"
+  ],
+  "SELECTIVE_CANDIDATES": [
+   "calibration/selective_edge_run.py"
+  ],
+  "SELECTIVE_EDGE_WORK": [
+   "calibration/selective_edge_run.py",
+   "research/runs/2026-11-13_qb_rush_prior_regrade/regrade.py",
+   "research/runs/2026-11-14_qb_rush_abc_regrade/regrade_combined.py"
+  ],
+  "SELECTIVE_LEGS": [
+   "calibration/selective_edge_run.py"
+  ],
+  "SIMV6_FIT_N": [
+   "calibration/simv56/engines/cc_sim_v6.py",
+   "calibration/simv56/engines/cc_sim_v6_fix.py",
+   "engines/sim_v6_recovered/sim_v6.py",
+   "tools/sim_v6_historical.py"
+  ],
+  "SIMV6_FIT_WEEKS": [
+   "calibration/simv56/engines/cc_sim_v6_fix.py"
+  ],
+  "SIMV6_SRC": [
+   "calibration/simv56/engines/cc_sim_v6.py",
+   "calibration/simv56/engines/cc_sim_v6_fix.py",
+   "engines/sim_v6_recovered/sim_v6.py",
+   "tools/sim_v6_historical.py"
+  ],
+  "SIMV7_ENV_RHO": [
+   "engines/sim_v7/engine.py"
+  ],
+  "SIMV7_RB_V3": [
+   "engines/sim_v7/engine.py"
+  ],
+  "SIMV7_RB_V3_KEEP_MASS": [
+   "engines/sim_v7/engine.py"
+  ],
+  "SIMV7_TARGET_FILL": [
+   "engines/sim_v7/engine.py"
+  ],
+  "SIMV7_TD_CAPACITY": [
+   "engines/sim_v7/engine.py"
+  ],
+  "SPORTSGAMEODDS_API_KEY": [
+   ".github/workflows/nfl-sgo-props.yml",
+   "pregame/sgo_props.py"
+  ],
+  "SUNDAY_SIM_V7_BATCH": [
+   "sunday/stack.py"
+  ],
+  "SUNDAY_SIM_V7_N": [
+   "sunday/stack.py"
+  ],
+  "TMPDIR": [
+   "ghost6/tests/conftest.py"
+  ],
+  "V72_FORCE": [
+   "tools/run_sunday_v72_scheduled.sh"
+  ],
+  "V72_N": [
+   "tools/run_sunday_v72_scheduled.sh"
+  ],
+  "V72_OUT": [
+   "tools/run_sunday_v72_scheduled.sh"
+  ],
+  "V72_PRICE_FETCH_TIMEOUT": [
+   "tools/run_sunday_v72_scheduled.sh"
+  ],
+  "WEEK": [
+   "tools/run_autonomous_research.sh"
+  ],
+  "WEEK14_ORIGINAL_GRADES": [
+   "tools/run_learning_cycle.py"
+  ],
+  "WT": [
+   "research/game_logs_2026_w11/tools/to_repo.py"
+  ],
+  "XAI_API_KEY": [
+   "engines/film_watch.py"
+  ],
+  "YOUTUBE_API_KEY": [
+   ".github/workflows/nfl-final-watch.yml",
+   "engines/film_providers.py"
+  ]
+ },
+ "identical_file_groups": 360,
+ "identical_code_groups": [
+  {
+   "git_blob": "638f65aa06189ff79706fc96747f42f1ea2ca484",
+   "bytes": 9537,
+   "most_used_copy": "core/possession_engine_v0/runs/dal_ind_invariance_decontam_2026-11-06/validate.py",
+   "copies": [
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/reviews/dal_ind_invariance_decontam_2026-11-06/validate.py"
+   ]
+  },
+  {
+   "git_blob": "2a73c50b03ec55cd5f90192d21cce571a1471320",
+   "bytes": 6691,
+   "most_used_copy": "core/possession_engine_v0/runs/dal_ind_invariance_decontam_2026-11-06/write_reports.py",
+   "copies": [
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/reviews/dal_ind_invariance_decontam_2026-11-06/write_reports.py"
+   ]
+  },
+  {
+   "git_blob": "041a473dda636a05bb5b2f0d138d42503f0e0bd9",
+   "bytes": 5912,
+   "most_used_copy": "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate.py",
+   "copies": [
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/reviews/dal_ind_suite_fix_2026-11-06/validate.py"
+   ]
+  },
+  {
+   "git_blob": "3ee920ec812bcf88766d8917eee7ed6c103c0cca",
+   "bytes": 5356,
+   "most_used_copy": "core/possession_engine_v0/runs/dal_ind_invariance_decontam_2026-11-06/finalize_reports.py",
+   "copies": [
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/reviews/dal_ind_invariance_decontam_2026-11-06/finalize_reports.py"
+   ]
+  },
+  {
+   "git_blob": "f8fca670a167a8bda924106b2e6089e8ad43e0d7",
+   "bytes": 2381,
+   "most_used_copy": "core/possession_engine_v0/runs/dal_ind_roles_unify/reproduce.py",
+   "copies": [
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/core_roles_unify/reproduce.py",
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/reviews/codex_roles_unify/reproduce.py"
+   ]
+  },
+  {
+   "git_blob": "2656938ea4d4054bc829abcda1a8da93be9e93c6",
+   "bytes": 2378,
+   "most_used_copy": "core/possession_engine_v0/runs/dal_ind_suite_fix_2026-11-06/validate_train_universe.py",
+   "copies": [
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/reviews/dal_ind_suite_fix_2026-11-06/validate_train_universe.py"
+   ]
+  },
+  {
+   "git_blob": "14a62b3983c299abef19b9853273f47ecd7591ee",
+   "bytes": 1363,
+   "most_used_copy": "core/possession_engine_v0/runs/dal_ind_invariance_decontam_2026-11-06/activation_consumer.py",
+   "copies": [
+    "research/nfl_sim_integration_2026-11-06/integration/prospective_wk10_2026-11-08/reviews/dal_ind_invariance_decontam_2026-11-06/activation_consumer.py"
+   ]
+  },
+  {
+   "git_blob": "7830ff246df0badf4d49be876c96db46930c3944",
+   "bytes": 431,
+   "most_used_copy": "data/redistributable/teams/fetch.py",
+   "copies": [
+    "source_adapters/teams/fetch.py"
+   ]
+  }
+ ],
+ "sha256": {
+  "files.csv.gz": "9f32fbbefc08e523b95132e286cbdee3d6d7f16271d56f67aa71f22da95328db",
+  "dependency_graph.json.gz": "e60a048197585f356d85ebf92cbf0c9867785ca9eae41a9ebc7d1d4793d338b3",
+  "identical_files.json.gz": "8e574e6aa1d987bab50932f805da256ce114cdc7833e8e86ade8d06fd8351615"
+ }
+}

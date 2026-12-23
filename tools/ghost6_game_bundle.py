@@ -332,6 +332,16 @@ def build(game_id, stage="pregame", *, n=N_REQUIRED, sims="run", market=False, a
             rows = projections(game_id, sd)
             if rows:
                 (run / "projections/players.json").write_text(json.dumps({"game_id": game_id, "classification": "RESEARCH_ONLY_UNCALIBRATED", "projection_ready": False, "rows": rows}, separators=(",", ":")) + "\n")
+        if stage == "pregame":     # recalled is not applied: say which lessons reach a number, and why the rest do not
+            from postgame_review.lesson_application import trace
+            from ghost6.schedule import catalog
+            game, ledger = catalog().get(game_id), root / "research/learning_memory/ledger.json"
+            if game and game.kickoff_utc and ledger.is_file() and created < utc(game.kickoff_utc):
+                try:
+                    applied = trace(game_id, forecast, game.kickoff_utc, ledger) | {"ledger_sha256": sha(ledger.read_bytes())}
+                except (KeyError, ValueError) as exc:
+                    applied = {"game_id": game_id, "status": "FAILED", "reason": f"{type(exc).__name__}: {exc}"}
+                (run / "learning_recall/lesson_application.json").write_text(json.dumps(applied, indent=1) + "\n")
         gates = None
         if stage == "postgame":
             from postgame_review import learning_gates as L

@@ -2,8 +2,43 @@
 
 [Command center](../../GHOST6_COMMAND_CENTER.md)
 
-Canonical source references (not copies; runtime paths remain unchanged):
+Who gets the ball, how often, and how that changes with the score.
 
-- [tools/spatial_opportunity.py](../../../tools/spatial_opportunity.py)
+**Reserved for the independent Grok research.** Nothing is connected. New opportunity work should plug in here:
 
-New documentation and indexes for this category belong here. Executable code stays in its owning package until dependency and regression checks approve relocation.
+| Point | Contract |
+|---|---|
+| Before simulation | A workload scenario file, as read by `engines/spatial/workload.py` (off by default) |
+| After simulation | An index of reviewed opportunity evidence, passed with `GHOST6_OPPORTUNITY_INDEX` and its SHA-256 to `tools/dual_board_attestation.py` |
+| Proof needed | A walk-forward test in `wf_backtest/` against the current method, recorded in [HYPOTHESES.md](../../../HYPOTHESES.md) |
+
+A board may show opportunity by game state only when that evidence was reviewed. Until then it says so.
+
+<!-- generated: python -m tools.ghost6_inventory docs -->
+### Components
+
+| Component | Status | Authoritative file | What it does | Inputs | Output | Tests |
+|---|---|---|---|---|---|---|
+| `game_script` | RESEARCH_ONLY | [engines/sim_v7/engine.py](../../../engines/sim_v7/engine.py) | Three scripts plus residual, by simulated margin | team contexts | records by scenario | [engines/sim_v7/tests/test_acceptance_receipt.py](../../../engines/sim_v7/tests/test_acceptance_receipt.py), [engines/sim_v7/tests/test_bias_repair.py](../../../engines/sim_v7/tests/test_bias_repair.py), [engines/sim_v7/tests/test_calibration_gate_integrity.py](../../../engines/sim_v7/tests/test_calibration_gate_integrity.py) and 6 more |
+| `possessions` | RESEARCH_ONLY | [core/possession_engine_v0](../../../core/possession_engine_v0) | Possession forecast v0 | drives | possession counts | none found |
+| `play_volume` | EXPERIMENTAL | [engines/dooe/counts.py](../../../engines/dooe/counts.py) | Team play and dropback volume baselines | pbp (nflverse) | counts | none found |
+| `snaps_and_personnel` | ACTIVE | [engines/coverage_map/roles.py](../../../engines/coverage_map/roles.py) | Recent roles from snap counts | snap counts | roles | [engines/coverage_map/tests/test_layers.py](../../../engines/coverage_map/tests/test_layers.py) |
+| `routes` | RESEARCH_ONLY | [engines/sim_v7/ngs_route_matchups.py](../../../engines/sim_v7/ngs_route_matchups.py) | Route and depth against defender matchup | NGS | evidence tiers | [engines/sim_v7/tests/test_ngs_route_matchups.py](../../../engines/sim_v7/tests/test_ngs_route_matchups.py) |
+| `targets` | RESEARCH_ONLY | [engines/sim_v7/coverage_alloc.py](../../../engines/sim_v7/coverage_alloc.py) | Target allocation by coverage | charting | shares | [engines/sim_v7/tests/test_defensive_integration.py](../../../engines/sim_v7/tests/test_defensive_integration.py) |
+| `carries` | RESEARCH_ONLY | [engines/sim_v7/gr_workload.py](../../../engines/sim_v7/gr_workload.py) | Carry allocation in the replay method | carries | shares | [engines/sim_v7/tests/test_gr_inactive_reallocation.py](../../../engines/sim_v7/tests/test_gr_inactive_reallocation.py) |
+| `backfield_rotation` | RESEARCH_ONLY | [engines/sim_v7/opportunity_window.py](../../../engines/sim_v7/opportunity_window.py) | Last five team games of use | pbp | window | [engines/sim_v7/tests/test_opportunity_window_trigger.py](../../../engines/sim_v7/tests/test_opportunity_window_trigger.py) |
+| `redistribution` | EXPERIMENTAL | [engines/spatial/workload.py](../../../engines/spatial/workload.py) | Opt-in workload scenario when a player returns or is out | scenario file | team spec | [engines/sim_v7/tests/test_personnel_workload.py](../../../engines/sim_v7/tests/test_personnel_workload.py) |
+| `conditioned_projections` | RESEARCH_ONLY | [tools/spatial_opportunity.py](../../../tools/spatial_opportunity.py) | Opportunity by game state. Needs reviewed evidence to certify | spatial draws | receipt | none found |
+| `breakout` | RESEARCH_ONLY | [tools/walkforward_breakout_research.py](../../../tools/walkforward_breakout_research.py) | Walk-forward role-volume breakout signal | pbp (nflverse) | CSV | [tools/tests/test_defensive_backtest.py](../../../tools/tests/test_defensive_backtest.py), [tools/tests/test_offensive_walkforward_window.py](../../../tools/tests/test_offensive_walkforward_window.py) |
+| `red_zone_opportunity` | RESEARCH_ONLY | [engines/usage_reliance.py](../../../engines/usage_reliance.py) | Red zone share | pbp (nflverse) | JSON | [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
+| `grok_integration_point` | BLOCKED | none exists | Reserved for the independent opportunity research. Nothing is wired. See the notes above |  |  |  |
+
+### Where files of this category live
+
+| Path | Default status | Holds |
+|---|---|---|
+| `docs/ghost6/04_opportunity_intelligence/` | ACTIVE | Navigation and records for this category |
+| `engines/dooe/` | EXPERIMENTAL | Snap-by-snap opportunity engine |
+| `engines/equations/` | EXPERIMENTAL | Opt-in volume and yardage candidates, off by default |
+| `core/` | RESEARCH_ONLY | Possession and period engines v0 |
+<!-- /generated -->

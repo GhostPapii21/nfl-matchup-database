@@ -1,6 +1,6 @@
 # GHOST6 Command Center
 
-Start here for navigation. Existing runtime paths are preserved. Located files are not automatically production-certified. See [machine-readable registry](ghost6_component_registry.json).
+Start here. New to the repository: [agent quick start](ghost6/01_command_center/AGENT_QUICK_START.md). How it fits together: [architecture](ghost6/01_command_center/ARCHITECTURE.md). What does not work yet: [known limitations](ghost6/09_quality_assurance/KNOWN_LIMITATIONS.md). The authoritative file for every function is in the [machine-readable registry](ghost6_component_registry.json).
 
 ## 01 Command center
 
@@ -74,7 +74,7 @@ Start here for navigation. Existing runtime paths are preserved. Located files a
 
 [Category directory](ghost6/11_archive/README.md)
 
-Inventory pending; no files moved or deleted.
+No files moved or deleted. [Migration record](ghost6/11_archive/MIGRATION_2026-12-23.md).
 
 ## Durable learning state
 

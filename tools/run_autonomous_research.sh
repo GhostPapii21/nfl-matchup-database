@@ -44,6 +44,11 @@ stage --component continuity_check --certifies --output research/learning_state/
 python -m tools.verify_durable_store stalled
 stage --component learning_cycle --certifies --output research/learning_memory/ledger.json -- python -m tools.run_learning_cycle --ledger research/learning_memory/ledger.json || exit 6
 stage --component lesson_store --certifies --input research/learning_memory/ledger.json --output learning/lessons_store/lessons_shadow.json -- python -m tools.lesson_store_guard build || OPERATIONAL_FAILURE=1
+# Which lessons reach a number in the coming week's simulations, and why the others do not.
+WEEK=$(python -c "from datetime import datetime, timezone; from ghost6.core import parse_ts; from ghost6.schedule import catalog; now=datetime.now(timezone.utc); n=min((g.kickoff_utc, k) for k, g in catalog().items() if g.kickoff_utc and parse_ts(g.kickoff_utc) > now); print(*n[1].split('_')[:2])") || WEEK=""
+if [ -n "$WEEK" ]; then
+  stage --component lesson_application --output research/learning_state/lesson_application.json -- python -m postgame_review.lesson_application --season "${WEEK% *}" --week "${WEEK#* }" --out research/learning_state/lesson_application.json || echo "LESSON_APPLICATION_TRACE_FAILED"
+fi
 python -m tools.verify_durable_store mark --env render
 # Ghost6 continuity marker (writer "render" via RENDER_SERVICE_ID); saved to data/learning-state with the journal.
 stage --component ghost6_continuity_marker -- python -m ghost6 continuity-marker || echo "GHOST6_MARKER_FAILED"

@@ -1,0 +1,6 @@
+{
+ "schema": "ghost6-archive-manifest/1",
+ "rule": "Nothing is archived without every field below. Archiving moves a file with git mv; it never deletes one.",
+ "fields": ["original_path", "archived_path", "reason", "replacement", "dependency_verification", "sha256", "date", "recovery"],
+ "archived": []
+}

@@ -163,3 +163,12 @@ def test_bundles_survive_a_fresh_machine_and_cannot_be_rewritten(tmp_path):
     second = machine("two", "rewritten")
     assert second.returncode == 3 and "ARTIFACT_IMMUTABLE_CONFLICT" in second.stdout
     assert _git(tmp_path, "--git-dir", str(bare), "show", "data/learning-state:" + rel) == "original"
+
+
+def test_integrity_error_in_the_learning_cycle_is_a_named_failure(monkeypatch, capsys):
+    from tools import run_learning_cycle as C
+
+    def broken(*a):
+        raise ValueError("hash changed")
+    monkeypatch.setattr(C, "run", broken)
+    assert C.main(["--ledger", "x"]) == 6 and "LEARNING_CYCLE_FAILED ValueError: hash changed" in capsys.readouterr().err
