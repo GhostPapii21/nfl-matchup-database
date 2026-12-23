@@ -1,10 +1,10 @@
 # Readiness report (report only)
 
-Evaluated 2026-12-23T18:45:18+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
+Evaluated 2026-12-23T20:04:32+00:00 UTC by `python -m evaluation.readiness`. projection_ready on main: **False**. May flip: **False**. Nothing here changes a flag.
 
 ## Evidence boundary (derived live)
 
-- Stamp: `2026-12-23T18:45:18+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
+- Stamp: `2026-12-23T20:04:32+00:00` UTC. Counts only committed files on this tree (`derived_live=True`).
 - Pristine holdout cited: **40** scored games, weeks **['10', '11', '12', '13', '14', '15']** (revalidated from current LOCK/SCORE artifacts).
 - Snapshot LOCKs on tree: **40** game ids, weeks **['10', '11', '12', '13', '14', '15']**.
 - Week 12 packets: **16**; with LOCK: **15**; scored: **15**; pre-kickoff without LOCK: **0**; post-kickoff without LOCK (not retroactive): **1**.
@@ -35,17 +35,17 @@ Evaluated 2026-12-23T18:45:18+00:00 UTC by `python -m evaluation.readiness`. pro
 
 ## Market readiness (Rico's rule: 30+ real-price graded spots on unseen games, >= +3 pts over break-even, CI > 0, >= 4 weeks)
 
-Unseen = week >= 10. Exact selected-lock exclusions: {'no_real_price': 20, 'no_elected_scored_priced_lock': 2316, 'push_or_unknown': 3813, 'packet_not_bound_to_elected_lock': 941, 'unverified_pregame_timing': 1271}.
-Loose price grading rows (research only, no gate credit): 4528. Exact evidence error: None.
+Unseen = week >= 10. Exact selected-lock exclusions: {'no_real_price': 96, 'no_elected_scored_priced_lock': 3347, 'push_or_unknown': 6190, 'packet_not_bound_to_elected_lock': 407, 'result_not_reproduced_from_final': 37, 'duplicate_exact_wager': 13, 'unverified_pregame_timing': 2926}.
+Loose price grading rows (research only, no gate credit): 7409. Exact evidence error: None.
 
 | Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 95% CI (pts) | Weeks | Live |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ALL | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
+| ALL | 679 | 7 | 0.486 | 0.5416 | -5.56 | [-14.13, 3.5] | 11,12 | no |
 | prop:carries | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
 | prop:passing_yards | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
-| prop:receiving_yards | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
-| prop:receptions | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
-| prop:rushing_yards | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
-| team:moneyline | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
-| team:spread | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
-| team:total | 0 | 0 | unknown | unknown | unknown | unknown | - | no |
+| prop:receiving_yards | 313 | 7 | 0.5272 | 0.5368 | -0.96 | [-12.56, 8.98] | 11,12 | no |
+| prop:receptions | 225 | 7 | 0.44 | 0.5432 | -10.32 | [-22.32, 2.49] | 11,12 | no |
+| prop:rushing_yards | 112 | 6 | 0.4464 | 0.5451 | -9.87 | [-29.67, 5.98] | 11,12 | no |
+| team:moneyline | 9 | 7 | 0.6667 | 0.6644 | 0.23 | [-19.73, 16.75] | 11,12 | no |
+| team:spread | 10 | 7 | 0.6 | 0.5275 | 7.25 | [-12.28, 33.56] | 11,12 | no |
+| team:total | 10 | 7 | 0.4 | 0.5246 | -12.46 | [-37.85, 7.7] | 11,12 | no |
