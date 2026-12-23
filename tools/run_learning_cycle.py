@@ -360,8 +360,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         run(args.ledger, args.stats, args.url)
-    except RuntimeError as exc:
-        print(str(exc), file=sys.stderr)
+    except (RuntimeError, ValueError) as exc:       # integrity checks raise ValueError; both mean "do not save this"
+        print(f"LEARNING_CYCLE_FAILED {type(exc).__name__}: {exc}", file=sys.stderr)
         return 6
     return 0
 

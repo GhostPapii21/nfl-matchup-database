@@ -35,7 +35,18 @@ def _miss(**over):
     return row
 
 
-def test_a_bad_holdout_flips_into_more_hits_and_a_better_ceiling():
+def test_a_bad_holdout_is_no_longer_flipped_into_an_active_lesson():
+    """Sign-flip approval was turned off in the Dec 23 2026 overhaul."""
+    doc = empty_ledger()
+    doc["lessons"].append(_miss())
+    assert correct_misses(doc) == []
+    assert len(doc["lessons"]) == 1
+    assert doc["lessons"][0]["status"] == "quarantined"
+
+
+def test_the_flip_arithmetic_is_unchanged_when_approval_is_explicitly_enabled(monkeypatch):
+    import engines.miss_correction as MC
+    monkeypatch.setattr(MC, "SIGN_FLIP_APPROVAL_ENABLED", True)
     doc = empty_ledger()
     doc["lessons"].append(_miss())
     added = correct_misses(doc)

@@ -1,0 +1,707 @@
+{
+ "schema": "ghost6-repository-map/1",
+ "rule": "The longest matching path wins. A new top-level location must be added here before files are committed to it.",
+ "areas": [
+  {
+   "path": "docs/",
+   "category": "01_command_center",
+   "kind": "docs",
+   "purpose": "Documentation",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/checkpoint/",
+   "category": "11_archive",
+   "kind": "docs",
+   "purpose": "November checkpoint package",
+   "status": "ARCHIVED"
+  },
+  {
+   "path": "docs/verification/",
+   "category": "09_quality_assurance",
+   "kind": "docs",
+   "purpose": "Verification records",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "docs/ghost6/02_data_intelligence/",
+   "category": "02_data_intelligence",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/03_football_intelligence/",
+   "category": "03_football_intelligence",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/04_opportunity_intelligence/",
+   "category": "04_opportunity_intelligence",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/05_dashboards/",
+   "category": "05_dashboards",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/06_simulation_engines/",
+   "category": "06_simulation_engines",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/07_learning_memory/",
+   "category": "07_learning_memory",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/08_game_research/",
+   "category": "08_game_research",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/09_quality_assurance/",
+   "category": "09_quality_assurance",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/10_production_operations/",
+   "category": "10_production_operations",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "docs/ghost6/11_archive/",
+   "category": "11_archive",
+   "kind": "docs",
+   "purpose": "Navigation and records for this category",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "README.md",
+   "category": "01_command_center",
+   "kind": "docs",
+   "purpose": "Repository front page",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "CLAUDE.md",
+   "category": "01_command_center",
+   "kind": "docs",
+   "purpose": "Standing project instructions",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "MASTER_PROMPT.md",
+   "category": "01_command_center",
+   "kind": "docs",
+   "purpose": "Full breakdown policy",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "MODEL_LOG.md",
+   "category": "06_simulation_engines",
+   "kind": "docs",
+   "purpose": "Every model version and its scores",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "HYPOTHESES.md",
+   "category": "07_learning_memory",
+   "kind": "docs",
+   "purpose": "Testable ideas and their results",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "AUDIT.md",
+   "category": "01_command_center",
+   "kind": "docs",
+   "purpose": "Deliverable 1 audit",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "SYNC.md",
+   "category": "11_archive",
+   "kind": "docs",
+   "purpose": "Dated status note, kept as history",
+   "status": "LEGACY"
+  },
+  {
+   "path": "OPEN_LINEAR_ITEMS.md",
+   "category": "11_archive",
+   "kind": "docs",
+   "purpose": "Dated status note, kept as history",
+   "status": "LEGACY"
+  },
+  {
+   "path": "SOURCES.md",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Published source database and its description",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "DATA_GAPS.md",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Published source database and its description",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "manifest.json",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Published source database and its description",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "schema.sql",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Published source database and its description",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "nfl_matchups.sqlite.gz",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Published source database and its description",
+   "status": "ACTIVE"
+  },
+  {
+   "path": ".gitignore",
+   "category": "10_production_operations",
+   "kind": "config",
+   "purpose": "Git configuration",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "requirements*.txt",
+   "category": "10_production_operations",
+   "kind": "config",
+   "purpose": "Pinned dependencies",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "conftest.py",
+   "category": "09_quality_assurance",
+   "kind": "test",
+   "purpose": "Shared test configuration",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "test_*.py",
+   "category": "09_quality_assurance",
+   "kind": "test",
+   "purpose": "Root tests, run by scripts/test_offline.sh",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "*.py",
+   "category": "02_data_intelligence",
+   "kind": "code",
+   "purpose": "Source database commands named in README.md"
+  },
+  {
+   "path": "rocket",
+   "category": "09_quality_assurance",
+   "kind": "code",
+   "purpose": "Single validation command (NFL-49)",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "rocket_gate/",
+   "category": "09_quality_assurance",
+   "kind": "code",
+   "purpose": "Checks behind the rocket command"
+  },
+  {
+   "path": "tests/",
+   "category": "09_quality_assurance",
+   "kind": "test",
+   "purpose": "Cross-package tests",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "fixtures/",
+   "category": "09_quality_assurance",
+   "kind": "test",
+   "purpose": "Test fixtures and owner reference screenshots",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "scripts/",
+   "category": "10_production_operations",
+   "kind": "code",
+   "purpose": "Workflow helper scripts"
+  },
+  {
+   "path": ".github/",
+   "category": "10_production_operations",
+   "kind": "config",
+   "purpose": "GitHub Actions workflows"
+  },
+  {
+   "path": "tools/",
+   "category": "10_production_operations",
+   "kind": "code",
+   "purpose": "Command-line tools and Render scripts"
+  },
+  {
+   "path": "tools/tests/",
+   "category": "09_quality_assurance",
+   "kind": "test",
+   "purpose": "Tool tests",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "ghost6/",
+   "category": "07_learning_memory",
+   "kind": "code",
+   "purpose": "Ghost6 memory, journal, recall, health and jobs"
+  },
+  {
+   "path": "engines/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Football study engines and the lesson ledger code"
+  },
+  {
+   "path": "engines/sim_v7/",
+   "category": "06_simulation_engines",
+   "kind": "code",
+   "purpose": "Simulation methods mc and gr, plus recalibrated bias"
+  },
+  {
+   "path": "engines/spatial/",
+   "category": "06_simulation_engines",
+   "kind": "code",
+   "purpose": "Simulation method sp"
+  },
+  {
+   "path": "engines/dooe/",
+   "category": "04_opportunity_intelligence",
+   "kind": "code",
+   "purpose": "Snap-by-snap opportunity engine",
+   "status": "EXPERIMENTAL"
+  },
+  {
+   "path": "engines/equations/",
+   "category": "04_opportunity_intelligence",
+   "kind": "code",
+   "purpose": "Opt-in volume and yardage candidates, off by default",
+   "status": "EXPERIMENTAL"
+  },
+  {
+   "path": "engines/prospective/",
+   "category": "06_simulation_engines",
+   "kind": "code",
+   "purpose": "Frozen pre-registered candidates",
+   "status": "EXPERIMENTAL"
+  },
+  {
+   "path": "engines/coverage_map/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Defensive zone coverage map"
+  },
+  {
+   "path": "engines/sim_v6_recovered/",
+   "category": "11_archive",
+   "kind": "code",
+   "purpose": "Recovered sim_v6, kept for replay",
+   "status": "LEGACY"
+  },
+  {
+   "path": "engines/tests/",
+   "category": "09_quality_assurance",
+   "kind": "test",
+   "purpose": "Engine tests",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "analytics/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Point-in-time learning blueprint"
+  },
+  {
+   "path": "reasoning/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Reasoning layer over point-in-time data",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "personnel/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Point-in-time roster and injury ledger"
+  },
+  {
+   "path": "analysis/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Dated one-off analyses",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "dashboard/",
+   "category": "05_dashboards",
+   "kind": "code",
+   "purpose": "Game board builder and its data"
+  },
+  {
+   "path": "dashboard/data/",
+   "category": "05_dashboards",
+   "kind": "data",
+   "purpose": "Pregame boards, one JSON per game",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "dashboards/",
+   "category": "05_dashboards",
+   "kind": "config",
+   "purpose": "Permanent board registry and specs",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "data/",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Source data",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "data/historical/",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Dated source pulls and derived tables",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "data/historical/original_forecasts/",
+   "category": "07_learning_memory",
+   "kind": "data",
+   "purpose": "Proven original pregame packets",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "data/historical/postgame_lessons/",
+   "category": "07_learning_memory",
+   "kind": "data",
+   "purpose": "Postgame lesson records",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "data/historical/postmortems/",
+   "category": "07_learning_memory",
+   "kind": "data",
+   "purpose": "Postgame reviews",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "data_ingest/",
+   "category": "02_data_intelligence",
+   "kind": "code",
+   "purpose": "Odds history and snapshot ingestion"
+  },
+  {
+   "path": "data_packages/",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Delivered source package",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "source_adapters/",
+   "category": "02_data_intelligence",
+   "kind": "code",
+   "purpose": "Source adapters and parsers"
+  },
+  {
+   "path": "source_gap_ledger.py",
+   "category": "02_data_intelligence",
+   "kind": "code",
+   "purpose": "Source gap ledger"
+  },
+  {
+   "path": "inventory/",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "November source and security inventory",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "betmath/",
+   "category": "02_data_intelligence",
+   "kind": "code",
+   "purpose": "Odds, de-vig, EV, Kelly, CLV and key numbers"
+  },
+  {
+   "path": "market_scanner/",
+   "category": "02_data_intelligence",
+   "kind": "code",
+   "purpose": "Market scanner and CLV tracker"
+  },
+  {
+   "path": "market_calibration/",
+   "category": "06_simulation_engines",
+   "kind": "code",
+   "purpose": "Quote matching and calibration research",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "model_v1/",
+   "category": "06_simulation_engines",
+   "kind": "code",
+   "purpose": "Sides, totals and moneyline model scored against the close",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "wf_backtest/",
+   "category": "09_quality_assurance",
+   "kind": "code",
+   "purpose": "Walk-forward backtest harness"
+  },
+  {
+   "path": "backtests/",
+   "category": "09_quality_assurance",
+   "kind": "code",
+   "purpose": "Backtest outputs and early scripts",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "calibration/",
+   "category": "06_simulation_engines",
+   "kind": "code",
+   "purpose": "Calibration studies and outputs",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "evaluation/",
+   "category": "09_quality_assurance",
+   "kind": "code",
+   "purpose": "Market evidence protocol and readiness"
+  },
+  {
+   "path": "diagnostics/",
+   "category": "09_quality_assurance",
+   "kind": "code",
+   "purpose": "Diagnostic scripts",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "known_flags/",
+   "category": "09_quality_assurance",
+   "kind": "data",
+   "purpose": "Known limitation records",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "core/",
+   "category": "04_opportunity_intelligence",
+   "kind": "code",
+   "purpose": "Possession and period engines v0",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "sim/",
+   "category": "06_simulation_engines",
+   "kind": "code",
+   "purpose": "Early simulation scripts and thesis grading",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "phase15/",
+   "category": "10_production_operations",
+   "kind": "code",
+   "purpose": "Official inactives and phase status"
+  },
+  {
+   "path": "pipeline/",
+   "category": "10_production_operations",
+   "kind": "code",
+   "purpose": "Game-day phase pipeline"
+  },
+  {
+   "path": "sunday/",
+   "category": "10_production_operations",
+   "kind": "code",
+   "purpose": "Sunday orchestration and lock ledger"
+  },
+  {
+   "path": "snapshots/",
+   "category": "08_game_research",
+   "kind": "data",
+   "purpose": "Locked game snapshots"
+  },
+  {
+   "path": "pregame/",
+   "category": "08_game_research",
+   "kind": "code",
+   "purpose": "Pregame packet builder, books, weather and boards policy"
+  },
+  {
+   "path": "pregame/packets/",
+   "category": "08_game_research",
+   "kind": "data",
+   "purpose": "Pregame packets by game",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "pregame/price_freezes/",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Frozen prices",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "pregame/direct_lines/",
+   "category": "02_data_intelligence",
+   "kind": "data",
+   "purpose": "Direct book quotes",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "pregame/qb_evidence/",
+   "category": "08_game_research",
+   "kind": "data",
+   "purpose": "Dated starting-QB evidence",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "game_artifacts/",
+   "category": "08_game_research",
+   "kind": "data",
+   "purpose": "Write-once game bundles from tools/ghost6_game_bundle.py",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "runs/",
+   "category": "08_game_research",
+   "kind": "data",
+   "purpose": "Saved simulation and audit runs",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "outputs/",
+   "category": "08_game_research",
+   "kind": "data",
+   "purpose": "Generated readiness outputs",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "research/",
+   "category": "08_game_research",
+   "kind": "data",
+   "purpose": "Dated research, by topic",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "research/learning_memory/",
+   "category": "07_learning_memory",
+   "kind": "data",
+   "purpose": "Lesson ledger snapshot (current copy: data/learning-state)",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "research/learning_state/",
+   "category": "07_learning_memory",
+   "kind": "data",
+   "purpose": "Continuity, watch and receipt state",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "research/ghost6_state/",
+   "category": "07_learning_memory",
+   "kind": "data",
+   "purpose": "Append-only Ghost6 journal and health",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "research/week14_p2_native_grading/",
+   "category": "07_learning_memory",
+   "kind": "code",
+   "purpose": "Original forecast grading",
+   "status": "ACTIVE"
+  },
+  {
+   "path": "learning/",
+   "category": "07_learning_memory",
+   "kind": "code",
+   "purpose": "Shadow lesson store and its loader"
+  },
+  {
+   "path": "postgame_review/",
+   "category": "07_learning_memory",
+   "kind": "code",
+   "purpose": "Postgame loop, gates and grading inventories"
+  },
+  {
+   "path": "grading/",
+   "category": "07_learning_memory",
+   "kind": "code",
+   "purpose": "Pick and forecast grading"
+  },
+  {
+   "path": "slips/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Slip probability from joint draws",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "rico_slips/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Slip style learning and grading",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "sweetspot/",
+   "category": "03_football_intelligence",
+   "kind": "code",
+   "purpose": "Slip price range research",
+   "status": "RESEARCH_ONLY"
+  },
+  {
+   "path": "linear/",
+   "category": "11_archive",
+   "kind": "docs",
+   "purpose": "Old Linear index",
+   "status": "LEGACY"
+  },
+  {
+   "path": "unfinished_legacy/",
+   "category": "11_archive",
+   "kind": "docs",
+   "purpose": "Notes on unfinished November work",
+   "status": "LEGACY"
+  },
+  {
+   "path": "workflows/",
+   "category": "11_archive",
+   "kind": "docs",
+   "purpose": "November prompts, specs and a skills snapshot",
+   "status": "LEGACY"
+  }
+ ],
+ "exceptions": []
+}

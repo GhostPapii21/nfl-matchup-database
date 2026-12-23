@@ -1,0 +1,134 @@
+{
+ "actual_sources": {
+  "games": {
+   "retrieved_utc": "2026-12-23T21:50:44+00:00",
+   "sha256": "4882f9a1328d6cf037caf05f45aa618a5802cd7d30368281362c3cb59a79c104",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet"
+  },
+  "pbp": {
+   "retrieved_utc": "2026-12-23T21:50:44+00:00",
+   "sha256": "8dd37f851f689206dc0d4c615ad84fbba634a1311982381fa1aafe20b897d8f1",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.parquet"
+  },
+  "rosters": {
+   "retrieved_utc": "2026-12-23T21:50:44+00:00",
+   "sha256": "69ab3e1d9e4dbde261d16916fde5b96124a2a0fe7bafeac213b6c79bfa5fde8a",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.parquet"
+  },
+  "snap_counts": {
+   "retrieved_utc": "2026-12-23T21:50:44+00:00",
+   "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
+   "status": "OK",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.parquet"
+  }
+ },
+ "counts": {
+  "flagged_prop": {
+   "actual_known": 180,
+   "closing_known": 182,
+   "edges": 0,
+   "rows": 182
+  },
+  "player_projection": {
+   "actual_known": 26,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 37
+  },
+  "team_market": {
+   "actual_known": 6,
+   "closing_known": 2,
+   "edges": 0,
+   "rows": 6
+  },
+  "team_projection": {
+   "actual_known": 8,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 8
+  }
+ },
+ "final_score": {
+  "DAL": 38,
+  "PHI": 39,
+  "pulled_utc": "2026-12-23T21:50:44+00:00",
+  "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.parquet sha256=4882f9a1328d6cf037caf05f45aa618a5802cd7d30368281362c3cb59a79c104"
+ },
+ "freeze_ref": "working tree",
+ "game_id": "2026_12_PHI_DAL",
+ "graded_utc": "2026-12-23T21:50:45+00:00",
+ "holdout_by_market_type": {
+  "moneyline": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "receiving_yards": {
+   "beat_close": 3,
+   "did_not_beat": 16,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 19,
+   "positive": false
+  },
+  "receptions": {
+   "beat_close": 5,
+   "did_not_beat": 12,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 17,
+   "positive": false
+  },
+  "rushing_yards": {
+   "beat_close": 5,
+   "did_not_beat": 4,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 9,
+   "positive": false
+  },
+  "spread": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "total": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  }
+ },
+ "kickoff_utc": "2026-11-26T21:30:00+00:00",
+ "packet_source": "git:2b82b5c395a2a5ad3651864ff939c03edc31d294:pregame/packets/2026_12_PHI_DAL/packet.json",
+ "projection_ready": false,
+ "research_artifacts": {
+  "research_team_probability": {
+   "loss": 0,
+   "push": 0,
+   "rows": 1,
+   "unknown": 0,
+   "win": 0
+  },
+  "research_team_projection": {
+   "loss": 0,
+   "push": 0,
+   "rows": 4,
+   "unknown": 0,
+   "win": 0
+  }
+ },
+ "schema": "grading.summary.v1",
+ "validation": "research only, not validated"
+}

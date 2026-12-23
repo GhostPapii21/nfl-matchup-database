@@ -11,6 +11,8 @@ was silently skipped (continue-on-error). This adds:
   through the data/learning-state branch, tools/persist_learning_state.sh):
     GAME_SCHEDULED -> GAME_FINAL_DETECTED -> OFFICIAL_RESULTS_INGESTED -> PROJECTIONS_GRADED
     -> BREAKDOWN_WRITTEN -> MEMORY_UPDATED -> RECEIPT_WRITTEN -> STATS_LEARNING_COMPLETE
+    A game whose results are in but whose published pregame forecasts are not graded stops at
+    RESULTS_COMPLETE_FORECASTS_UNGRADED instead; the thirteen gates in postgame_review/learning_gates.py say why.
   Film is its own sub-state (FILM_PENDING_* / WATCHED_*): stats learning never waits for film,
   and LEARNING_CYCLE_COMPLETE needs verified film too.
 - Each step is idempotent, retried with exponential backoff (10 min x 2^n, capped at 12 h) and
@@ -47,6 +49,8 @@ RECEIPTS = STATE_DIR / "receipts"
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype={st}&week={week}&dates={season}"
 ESPN_ABBR = {"WSH": "WAS", "LAR": "LA"}
 STEPS = ("OFFICIAL_RESULTS_INGESTED", "PROJECTIONS_GRADED", "BREAKDOWN_WRITTEN", "MEMORY_UPDATED", "RECEIPT_WRITTEN")
+UNGRADED = "RESULTS_COMPLETE_FORECASTS_UNGRADED"
+STATS_DONE = ("STATS_LEARNING_COMPLETE", UNGRADED)   # results learned; film (and any missing grade) still open
 MAX_ATTEMPTS = 8
 LEASE_MINUTES = 45
 
@@ -152,8 +156,8 @@ def due_games(doc, at=None):
     at = at or now()
     out = []
     for gid, g in doc["games"].items():
-        if g["state"] in ("GAME_SCHEDULED", "GAME_IN_PROGRESS", "STATS_LEARNING_COMPLETE", "LEARNING_CYCLE_COMPLETE", "DEAD_LETTER"):
-            film_due = g["state"] == "STATS_LEARNING_COMPLETE" and not g["film"].get("complete") and (
+        if g["state"] in ("GAME_SCHEDULED", "GAME_IN_PROGRESS", *STATS_DONE, "LEARNING_CYCLE_COMPLETE", "DEAD_LETTER"):
+            film_due = g["state"] in STATS_DONE and not g["film"].get("complete") and (
                 g["film"].get("next_retry_at", "") <= iso(at) or _new_intake(gid, g))
             if film_due:
                 out.append(gid)
@@ -213,6 +217,14 @@ def _projection_grade_manifest(gid, season, week):
         return doc
     except (OSError, ValueError, TypeError):
         return None
+
+
+def _learning_gates(gid, g, continuity):
+    from ghost6.schedule import catalog
+    from postgame_review import learning_gates as LG
+    from postgame_review import original_forecasts as OF
+    return LG.evaluate(gid, g, LG.cached_index(ROOT), OF.load_inventory(int(gid.split("_")[0]), ROOT / OF.STORE.relative_to(OF.ROOT)),
+                       catalog(), continuity, ROOT)
 
 
 def _persist_ghost6_experience(gid, g, receipt_doc):
@@ -322,10 +334,17 @@ def receipt(gid, g):
     r["production_ready"] = False
     r["production_readiness_gate"] = {"status": "NOT_CERTIFIED",
         "reasons": ["projection acceptance, calibration, deployment, and holdout gates are separate"]}
-    stats_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projection_review_complete", "breakdown_written"))
+    from postgame_review import learning_gates as LG
+    gates = _learning_gates(gid, g, r["durable_store_continuity"])
+    r["learning_gates"] = gates["gates"]
+    r["open_learning_gates"] = gates["open_gates"]
+    r["original_forecasts_settled"] = LG.forecasts_settled(gates)
+    results_ok = all(r[k] for k in ("official_final_verified", "play_by_play_ingested", "projection_review_complete", "breakdown_written"))
+    # Ingesting results is not grading forecasts: an empty review says nothing about the published pregame packet.
+    stats_ok = results_ok and r["original_forecasts_settled"]
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     # learning_status depends on the memory write below, so the episode records the statistical status
-    r["statistical_learning_status"] = "STATS_COMPLETE" if stats_ok else "PARTIAL"
+    r["statistical_learning_status"] = "STATS_COMPLETE" if stats_ok else UNGRADED if results_ok else "PARTIAL"
     try:
         r["ghost6_memory"] = _persist_ghost6_experience(gid, g, r)
         r["ghost6_memory_persisted"] = True
@@ -341,7 +360,8 @@ def receipt(gid, g):
         "STATS_COMPLETE_MEMORY_PERSIST_FAILED_FILM_PENDING" if stats_ok and not r["ghost6_memory_persisted"] else
         "STATS_AND_FILM_COMPLETE_CONTINUITY_UNPROVEN" if stats_ok and r["film_comprehension_verified"] else
         "STATS_COMPLETE_FILM_VIA_EXTERNAL_ANALYST" if stats_ok and r["external_analyst_film_verified"] else
-        "STATS_COMPLETE_FILM_PENDING" if stats_ok else "PARTIAL")
+        "STATS_COMPLETE_FILM_PENDING" if stats_ok else
+        UNGRADED if results_ok else "PARTIAL")
     r["outstanding_evidence_gaps"] = [k for k, v in r.items() if v is False]
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     (RECEIPTS / f"{gid}.json").write_text(json.dumps(r, indent=1) + "\n")
@@ -492,7 +512,7 @@ def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, s
             if games[gid]["state"] == "GAME_SCHEDULED" and only:
                 _transition(games[gid], "GAME_FINAL_DETECTED", "manual replay of a final event")
                 games[gid]["final_source"] = games[gid].get("final_source") or "replay"
-        stats_todo = [gid for gid in mine if games[gid]["state"] not in ("STATS_LEARNING_COMPLETE", "LEARNING_CYCLE_COMPLETE")]
+        stats_todo = [gid for gid in mine if games[gid]["state"] not in (*STATS_DONE, "LEARNING_CYCLE_COMPLETE")]
         by_week = {}
         for gid in stats_todo:
             by_week.setdefault(int(gid.split("_")[1]), []).append(gid)
@@ -502,11 +522,12 @@ def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, s
             refreshed = True
         for gid in mine:
             g = games[gid]
-            if gid in ready or g["state"] == "STATS_LEARNING_COMPLETE":
+            if gid in ready or g["state"] in STATS_DONE:
                 film_step(gid, g, plays_loader)
                 r = receipt(gid, g)
                 g["steps"]["RECEIPT_WRITTEN"] = {"ok": True, "last_at": iso(now()), "learning_status": r["learning_status"]}
-                _transition(g, "LEARNING_CYCLE_COMPLETE" if r["learning_status"] == "LEARNING_CYCLE_COMPLETE" else "STATS_LEARNING_COMPLETE", r["learning_status"])
+                _transition(g, r["learning_status"] if r["learning_status"] in ("LEARNING_CYCLE_COMPLETE", UNGRADED)
+                            else "STATS_LEARNING_COMPLETE", r["learning_status"])
                 if g["state"] != "DEAD_LETTER":
                     g.pop("next_retry_at", None)
                     # A prior failed attempt is no longer the current status once the

@@ -1,0 +1,53 @@
+{
+ "blockers": [
+  "INJURY_REPORT_NOT_YET_PUBLISHED:LAC",
+  "QB_CONFLICT:MIA",
+  "INJURY_REPORT_NOT_YET_PUBLISHED:MIA"
+ ],
+ "board_sha256": "8d2fc8880aaa31946107ddc2e27d9a2a78f909a360627526d397bce9ce48984e",
+ "bundle_sha256": "7bd35579d370bb44e95411b7f9920961de4321586c105654afcada3f1981eefb",
+ "cutoff_utc": "2026-12-23T21:28:20+00:00",
+ "expires_utc": "2026-12-24T21:28:20+00:00",
+ "game_id": "2026_16_LAC_MIA",
+ "inactives_file": null,
+ "kickoff_utc": "2026-12-27T18:00:00+00:00",
+ "not_final_because": [],
+ "projection_ready": false,
+ "schema": "ghost6-free-evidence-certificate/1",
+ "scope": "Data completeness only. This does not certify a prediction, a price or a bet.",
+ "stage": "BLOCKED",
+ "strict_gate_unchanged": true,
+ "unavailable": [
+  "conditioned_opportunity",
+  "defender_assignment",
+  "play_level_pressure",
+  "routes_run"
+ ],
+ "verifier": {
+  "checks": {
+   "before_kickoff": true,
+   "calibration": true,
+   "content_hash": true,
+   "depth_receipt": true,
+   "gaps_marked_unavailable": true,
+   "identity": true,
+   "injury_receipts": true,
+   "league_pass": true,
+   "league_rush": true,
+   "maps_recomputed": true,
+   "no_fabricated_fields": true,
+   "official_totals": true,
+   "prior_weeks_only": true,
+   "quarterback_receipts": true,
+   "ranges": true,
+   "research_only": true,
+   "roster_is_pregame": true,
+   "samples": true,
+   "source_hashes_and_clocks": true
+  },
+  "failures": [],
+  "inactives_failures": null,
+  "ok": true
+ },
+ "warnings": []
+}

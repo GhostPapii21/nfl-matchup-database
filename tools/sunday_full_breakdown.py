@@ -2,7 +2,7 @@
 """Sunday full-game breakdown (SHADOW / RESEARCH ONLY, refs NFL-107).
 
 One entry point that, for a date:
-  1. finds the slate (dashboard/data/2026_*.json boards with game.date == date),
+  1. finds the slate (dashboard/data/<season>_*.json boards with game.date == date),
   2. inventories every data layer (LIVE / STALE / UNKNOWN, never zero),
   3. loads learned lessons walk-forward (only evidence dated before the slate),
      in two separate lanes: projection lessons and slip-construction lessons,
@@ -30,6 +30,8 @@ import argparse, csv, glob, gzip, importlib.util, json, math, os, re, subprocess
 from datetime import datetime, timezone, timedelta
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
 BOX = os.environ.get("SBD_BOX_ROOT", "/workspace")
 CL = os.path.join(BOX, "rcv-layer", "closed_loop")
 SCHEMA = "sunday-full-breakdown/1"
@@ -79,7 +81,7 @@ def rel(path: str) -> str:
 # ----------------------------------------------------------------- slate
 def find_slate(date: str, repo: str = REPO) -> list:
     out = []
-    for p in sorted(glob.glob(os.path.join(repo, "dashboard", "data", "2026_*.json"))):
+    for p in sorted(glob.glob(os.path.join(repo, "dashboard", "data", f"{date[:4]}_*.json"))):
         try:
             b = jload(p)
         except (OSError, ValueError):
@@ -101,13 +103,11 @@ def _latest(pattern: str):
 
 
 def _sim_pin(repo: str):
-    """Read sim_v7's 2026 pbp input from engines/sim_v7/data.py without importing the engine."""
+    """Read sim_v7's 2026 pbp input from engines/current_inputs.json without importing the engine."""
     try:
-        txt = open(os.path.join(repo, "engines", "sim_v7", "data.py")).read()
-    except OSError:
+        return jload(os.path.join(repo, "engines", "current_inputs.json"))["inputs"]["pbp_2026"]["path"]
+    except (OSError, KeyError, ValueError):
         return None
-    m = re.search(r'2026:\s*"([^"]+)"', txt)
-    return m.group(1) if m else None
 
 
 def inventory_layers(date: str, slate: list, repo: str = REPO) -> dict:
@@ -128,7 +128,7 @@ def inventory_layers(date: str, slate: list, repo: str = REPO) -> dict:
     pin_pulled = sim_pin.split("pulled_")[-1].replace(".parquet", "") if sim_pin else "unknown"
     put("sim_v7_pbp_pin", "UNKNOWN" if not sim_pin else ("STALE" if pbp and os.path.basename(sim_pin) not in pbp else "LIVE"),
         os.path.join(repo, sim_pin) if sim_pin else None, pin_pulled,
-        "sim_v7 data.py PBP_FILES[2026] = %s (W1-13 input approved by Rico Dec 11 2026 4:41 PM ET)" % (os.path.basename(sim_pin) if sim_pin else "unknown"))
+        "sim_v7 pbp_2026 in engines/current_inputs.json = %s" % (os.path.basename(sim_pin) if sim_pin else "unknown"))
     sharp = sorted(glob.glob(os.path.join(BOX, "rcv-layer", "data", "sharp_weekly", "20*")))
     sharp_pub = os.path.join(repo, "data", "coverage", "sharp_public_team_scouting_2026.json")
     cov_src = None
@@ -320,9 +320,18 @@ def run_baseline(slate, date, mode, baseline_dir, out_dir, n, as_of):
     docs, log = {}, []
     if mode == "run":
         sim_out = os.path.join(out_dir, "sim_v7")
+        manifests = os.path.join(out_dir, "input_manifests")
         for g in slate:
+            roster = ["--roster-snapshot", g["native_roster_snapshot"]] if g.get("native_roster_snapshot") else []
+            made = subprocess.run([sys.executable, "-m", "tools.build_input_manifest", "game", "--game", g["game_id"], "--as-of",
+                                   as_of or datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+                                   "--cutoff", date, "--out", manifests] + roster, cwd=REPO, capture_output=True, text=True)
+            if made.returncode:
+                log.append({"game_id": g["game_id"], "rc": made.returncode, "secs": 0.0,
+                            "tail": (made.stdout + made.stderr).strip().splitlines()[-1:]})
+                continue
             cmd = [sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", g["game_id"], "--n", str(n),
-                   "--cutoff", date, "--out", sim_out] + (["--as-of", as_of] if as_of else [])
+                   "--cutoff", date, "--out", sim_out, "--input-manifest", manifests] + (["--as-of", as_of] if as_of else []) + roster
             t0 = time.time()
             p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
             log.append({"game_id": g["game_id"], "rc": p.returncode, "secs": round(time.time() - t0, 1),
@@ -644,6 +653,15 @@ def render_md(doc: dict) -> str:
         L.append("Market: home spread %s, total %s, implied %s (%s; board built %s)." % (fmt(m["home_spread"]), fmt(m["total"]), m["implied_points"], m["source"], m["pulled"]))
         if not a.get("baseline_available"):
             L.append("**Baseline sim: unknown (no sim_v7 output for this game).**")
+        receipt = a.get("dual_board_receipt", {})
+        L.append("### Mandatory canonical intelligence boards")
+        L.append("Renderer ready: %s; required data complete: %s; research complete: %s." %
+                 (receipt.get("renderer_ready", False), receipt.get("data_complete", False),
+                  receipt.get("research_complete", False)))
+        for artifact in receipt.get("artifacts", {}).values():
+            L.append("- %s/%s" % (receipt["artifact_dir"], artifact["path"]))
+        for issue in receipt.get("issues", []):
+            L.append("- " + issue)
         L.append("### Expected script")
         L += ["- " + x for x in a["script_by_quarter"]] or ["- unknown"]
         L.append("### Where the edge comes from (board matchup ranks; not a pick)")
@@ -698,7 +716,7 @@ def slip_guardrails(slip: dict) -> list:
 
 # ----------------------------------------------------------------- main
 def build(date, mode="run", baseline_dir=None, out_root="/workspace/nfl-runs", n=100_000, as_of=None,
-          dry_run=False, loader_roots=None, repo_copy=True):
+          dry_run=False, loader_roots=None, repo_copy=True, spatial_index=None, spatial_index_sha=None, opportunity_index=None, opportunity_index_sha=None):
     t0 = time.time()
     slate = find_slate(date)
     if not slate:
@@ -712,17 +730,43 @@ def build(date, mode="run", baseline_dir=None, out_root="/workspace/nfl-runs", n
     layers = inventory_layers(date, slate)
     lp = load_projection_lessons(date, season, week, loader_roots)
     sl = load_slip_lessons(date, loader_roots)
-    docs, blog = run_baseline(slate, date, mode, baseline_dir, out_dir, n, as_of)
+    from tools.dual_board_gate import prepare, native_acceptance
+    try:
+        from tools.spatial_v4_gate import load_index
+        reviewed, index_errors = load_index(spatial_index, spatial_index_sha)
+    except ImportError:
+        reviewed, index_errors = {}, ["INDEPENDENT_SPATIAL_VALIDATOR_UNAVAILABLE"]
+    forecast = as_of or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    board_receipts = {g["game_id"]: prepare(g, os.path.join(out_dir, "dual_boards"),
+                       as_of=forecast, repo=REPO, spatial_entry=reviewed.get(g["game_id"]),
+                       index_errors=index_errors, review_kwargs={"spatial_index":spatial_index,"spatial_index_sha256":spatial_index_sha,"opportunity_index":opportunity_index,"opportunity_index_sha256":opportunity_index_sha,"repo":REPO}) for g in slate}
+    eligible = [g for g in slate if board_receipts[g["game_id"]]["simulation_ready"]]
+    # Archives may be displayed for diagnosis, but never certify the rerun.
+    for g in eligible:
+        g['native_roster_snapshot']=board_receipts[g['game_id']]['native_inputs']['roster_snapshot']
+    baseline_slate = eligible if mode == "run" else slate
+    docs, blog = run_baseline(baseline_slate, date, mode, baseline_dir, out_dir, n, forecast)
+    if mode == "run":
+        blog += [{"game_id": g["game_id"], "rc": 4, "tail": ["Blocked by dual-board evidence gate"]}
+                 for g in slate if g not in eligible]
     games = []
     for g in slate:
         sim = summarize_sim(docs[g["game_id"]]) if g["game_id"] in docs else None
         a = assess_game(g, sim, lp, sl, layers)
         a["baseline_available"] = sim is not None
         a["baseline_source"] = "%s (file %s)" % (sim["source"], sim["pulled"]) if sim else "unknown"
+        a["dual_board_receipt"] = board_receipts[g["game_id"]]
+        a["native_acceptance"] = native_acceptance(g, docs.get(g["game_id"]), a["dual_board_receipt"])
+        a["simulation_acceptance"] = a["native_acceptance"]
+        a["spatial_intelligence"] = a["dual_board_receipt"].get("spatial_review", {"complete":False,"evidence_verified":False,"missing":a["dual_board_receipt"].get("issues",[])})
+        a["breakdown_complete"] = bool(a["dual_board_receipt"]["research_complete"]
+                                       and a["native_acceptance"]["accepted"])
         games.append(a)
     doc = {"schema": SCHEMA, "status": STATUS, "date": date, "season": season, "week": week, "dry_run": dry_run,
            "generated_et": now_et(), "baseline_mode": mode, "baseline_dir": rel(baseline_dir) if baseline_dir else None,
            "layers": layers, "baseline_log": blog,
+           "breakdown_complete": all(g["breakdown_complete"] for g in games),
+           "full_breakdown_complete": all(g["breakdown_complete"] for g in games), "projection_ready":False,
            "lessons": {"projection": {"notes": lp["notes"], "loader": lp["loader"], "groups_ord": lp.get("groups_ord"),
                                       "groups": lp["groups"], "player_count": len(lp["player"]), "defense_count": len(lp["defense"]),
                                       "registry_count": lp["registry_count"], "film_count": sum(len(v) for v in lp["film"].values()),
@@ -751,7 +795,7 @@ def build(date, mode="run", baseline_dir=None, out_root="/workspace/nfl-runs", n
 
 def readiness(date: str) -> dict:
     slate = find_slate(date)
-    return {"date": date, "games": [g["game_id"] for g in slate], "layers": inventory_layers(date, slate) if slate else {}}
+    return {"date": date, "games": [g["game_id"] for g in slate], "layers": inventory_layers(date, slate) if slate else {}, "projection_ready":False,"spatial_intelligence":{g["game_id"]:{"complete":False,"evidence_verified":False,"missing":["READINESS_INVENTORY_ONLY_NOT_VALIDATED"]} for g in slate}}
 
 
 def main(argv=None):
@@ -765,15 +809,20 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--readiness", action="store_true", help="only print layer readiness for --date")
     ap.add_argument("--no-repo-copy", action="store_true")
+    ap.add_argument("--spatial-index")
+    ap.add_argument("--spatial-index-sha")
+    ap.add_argument("--opportunity-index")
+    ap.add_argument("--opportunity-index-sha")
     a = ap.parse_args(argv)
     if a.readiness:
         print(json.dumps(readiness(a.date), indent=1))
         return 0
-    doc, out = build(a.date, a.baseline, a.baseline_dir, a.out_root, a.n, a.as_of, a.dry_run, repo_copy=not a.no_repo_copy)
+    doc, out = build(a.date, a.baseline, a.baseline_dir, a.out_root, a.n, a.as_of, a.dry_run, repo_copy=not a.no_repo_copy, spatial_index=a.spatial_index, spatial_index_sha=a.spatial_index_sha, opportunity_index=a.opportunity_index, opportunity_index_sha=a.opportunity_index_sha)
     ok = sum(1 for g in doc["games"] if g["baseline_available"])
-    print("DONE %s games=%d baseline=%d runtime=%ss" % (out, len(doc["games"]), ok, doc["runtime_seconds"]))
-    return 0 if ok == len(doc["games"]) or a.baseline == "skip" else 3
+    print("%s %s games=%d baseline=%d runtime=%ss" % ("DONE" if doc["breakdown_complete"] else "INCOMPLETE_RESEARCH_ONLY", out, len(doc["games"]), ok, doc["runtime_seconds"]))
+    return 0 if doc["breakdown_complete"] else 4
 
 
 if __name__ == "__main__":
     sys.exit(main())
+

@@ -252,7 +252,7 @@ def main(argv=None):
     b.add_argument("--out", required=True)
     f = sp.add_parser("fit")
     f.add_argument("--rows", nargs="+", required=True)
-    f.add_argument("--cutoff", default="2026-11-24")
+    f.add_argument("--cutoff", required=True, help="first date not used by the fit")
     f.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "backtest":

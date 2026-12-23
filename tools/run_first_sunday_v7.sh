@@ -2,14 +2,16 @@
 # First-game SIM V7 independent test and full acceptance gate (no GitHub Actions).
 set -Eeuo pipefail
 cd "$(dirname "$0")/.."
-GAME="${GAME:-2026_12_NO_CIN}"
-AS_OF="${AS_OF:-2026-11-28T18:00:00+00:00}"
+# No default game: the run needs a current board and a forecast time before its kickoff.
+GAME="${GAME:?set GAME, for example 2026_16_BUF_DEN}"
+AS_OF="${AS_OF:?set AS_OF, a pregame time with an offset}"
 OUT="${OUT:-runs/sim_v7_first_game_acceptance}"
 mkdir -p "$OUT"
 echo "REPO=$(pwd) GAME=$GAME AS_OF=$AS_OF OUT=$OUT"
 echo "HEAD=$(git rev-parse HEAD)"
 python -m pytest -q engines/sim_v7/tests sunday/tests 2>&1 | tee "$OUT/pytest.log"
-python -m engines.sim_v7.cli smoke --game "$GAME" 2>&1 | tee "$OUT/smoke.log"
+python -m tools.build_input_manifest game --game "$GAME" --as-of "$AS_OF" --out "$OUT/input_manifests"
+python -m engines.sim_v7.cli smoke 2>&1 | tee "$OUT/smoke.log"
 SUNDAY_SIM_V7_N=2000 python -m sunday game --game "$GAME" --as-of "$AS_OF" --out "$OUT/stack_2000" 2>&1 | tee "$OUT/stack_2000.log"
 python - "$OUT/stack_2000/manifest.json" <<'PY'
 import json, sys
@@ -26,7 +28,7 @@ r=next((x for x in d.get("components",[]) if x.get("id")=="sim_v7"), None)
 assert r and r.get("status") == "EXECUTED" and r.get("trials") == 18000, "nine 2000-trial V7 cells did not execute"
 assert d.get("result") == "PASS", f"Sunday acceptance still {d.get('result')}; review component reasons above"
 PY
-python -m engines.sim_v7.cli run --game "$GAME" --n 100000 --out "$OUT/full_100k" 2>&1 | tee "$OUT/full_100k.log"
+python -m engines.sim_v7.cli run --game "$GAME" --n 100000 --as-of "$AS_OF" --input-manifest "$OUT/input_manifests" --out "$OUT/full_100k" 2>&1 | tee "$OUT/full_100k.log"
 python - "$OUT/full_100k/$GAME.sim_v7.json" <<'PY'
 import json,sys
 from pathlib import Path

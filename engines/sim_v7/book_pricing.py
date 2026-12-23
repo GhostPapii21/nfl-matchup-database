@@ -140,11 +140,13 @@ def evaluate(board,game_id,records,*,calibrated=False,now_utc=None):
     out=[]
     for q in quotes["quotes"]+quotes["ineligible_quotes"]:
         matched=[]
-        for meth in ("mc","bias","gr"):
+        family_filter=None
+        for meth in ("mc","bias","gr","ensemble"):
             row=model.get((q["player"],q["market"],meth))
             lp=next((x for x in (row or {}).get("line_probabilities",[])
                      if x.get("book")==q["book"] and _num(x.get("line"))==q["line"]),None)
             if lp:
+                family_filter=lp.get("decision") or family_filter
                 matched.append({"method":meth,**compare(lp.get("p_over"),lp.get("p_under"),
                         lp.get("p_push"),q["prices"].get("Over"),q["prices"].get("Under"))})
         if not matched:
@@ -156,10 +158,12 @@ def evaluate(board,game_id,records,*,calibrated=False,now_utc=None):
         else:
             q_status="MODEL_VALIDATED_REQUIRES_PER_MARKET_HOLDOUT_AND_SETTLEMENT"
         out.append({**q,"comparisons":matched,"decision_status":q_status,
+                    "mc_gr_filter":family_filter,
                     "actionable_edge":False})
     return {"schema":"sim-v73-price-aware-research/1","game_id":game_id,
             "quotes":out,"calibrated":calibrated,
             "actionable_bets":0,"notes":[
+              "PASS_MC_GR_DISAGREE means Monte Carlo and Game Randomness are on opposite sides of the line. Agreement is not an edge.",
               "Use actual FanDuel/DraftKings Over/Under prices, line and same-book timestamps.",
               "No-vig line probability is market baseline, not model calibration.",
               "EV uses p(win)*net-profit minus p(loss), push returns stake.",

@@ -159,6 +159,7 @@ RECONCILED_INTAKES = [
     "research/learning_memory/research_intake/week15_saturday_research_20261219.json",
     "research/learning_memory/research_intake/week15_saturday_graded_20261220.json",
     "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json",
+    "research/learning_memory/research_intake/coverage_map_recent_games.json",
 ]
 # Optional note fields carried into the stored record when present (lesson metadata; never weights).
 OPTIONAL_NOTE_FIELDS = ("lesson_id", "observed_at", "applicable_situations", "confidence", "held_out_result",
@@ -278,7 +279,7 @@ def external_lessons_for(store, teams, as_of) -> list[dict]:
         rec = store.latest("external_lesson", key, as_of=as_of)
         if rec is None:
             continue
-        if rec["body"].get("source_type") == "reconciled_research_intake_v1":
+        if rec["body"].get("source_type") in {"reconciled_research_intake_v1", "dual_board_postgame_v1"}:
             known = store.query("external_lesson", key=key, as_of=as_of, known_by=as_of)
             if not known:
                 continue

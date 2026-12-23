@@ -1,0 +1,53 @@
+{
+ "schema": "current-inputs/1",
+ "_comment": "The one list of archived files the current-week engines read. Bump it with python3 -m tools.build_input_manifest pin after a new week is archived and reviewed. Older pins are never used as a fallback.",
+ "inputs": {
+  "pbp_2024": {
+   "path": "data/historical/nflverse/play_by_play_2024.parquet",
+   "sha256": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+   "season": 2024,
+   "latest_week": 22
+  },
+  "pbp_2025": {
+   "path": "fixtures/week8/phase_walk/src/pbp25.parquet",
+   "sha256": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+   "season": 2025,
+   "latest_week": 22
+  },
+  "pbp_2025_full": {
+   "path": "data/historical/nflverse/pbp_2025.parquet",
+   "sha256": "4137176d4fd558c95a9d857509452ac22c1b3d043a963471aff5fb66c666c7ce",
+   "season": 2025,
+   "latest_week": 22,
+   "pulled_utc": "2026-12-06T21:01:41+00:00"
+  },
+  "pbp_2026": {
+   "path": "data/historical/nflverse/pbp_2026_w1_15_pulled_20261222T1406ET.parquet",
+   "sha256": "29e7e73953cf86a4b6566ca5145c01c244dbfb4acef5721154ba55bc30305c9a",
+   "season": 2026,
+   "latest_week": 15,
+   "pulled_utc": "2026-12-22T19:06:15+00:00"
+  },
+  "snaps_2026": {
+   "path": "data/historical/nflverse/snaps_2026_pulled_20261222T1258Z.parquet",
+   "sha256": "5f8ae7e45f107184b0da2b4f44e5d563ce18952c92f19f3286bbc7fce6c0daff",
+   "season": 2026,
+   "latest_week": 15,
+   "pulled_utc": "2026-12-22T12:58:55+00:00"
+  },
+  "ftn_2026": {
+   "path": "data/historical/nflverse/ftn_charting_2026_pulled_20261222T1759Z.parquet",
+   "sha256": "b3fa91a879cd81726203e76bef4089e30bbc8739f105748b93d848a75ca9d9f5",
+   "season": 2026,
+   "latest_week": 15,
+   "pulled_utc": "2026-12-22T17:59:40+00:00"
+  },
+  "roster_2026": {
+   "path": "data/historical/nflverse/roster_weekly_2026_pulled_20261222T1759Z.parquet",
+   "sha256": "5dbd56fd7cf73b4bee3224ba04729f634dfe4acd7e8f0aef690cf50601a91b08",
+   "season": 2026,
+   "latest_week": 16,
+   "pulled_utc": "2026-12-22T17:59:40+00:00"
+  }
+ }
+}

@@ -79,13 +79,21 @@ def _git(root: Path, *args) -> str:
 
 
 def packet_before_kickoff(game_id: str, kickoff: datetime, root: Path = ROOT, max_commits: int = 300):
-    """Return (packet, source, generated_utc) for the newest packet generated before kickoff, or (None, reason, None)."""
+    """Return (packet, source, generated_utc) for the newest packet generated AND committed before kickoff, or (None, reason, None).
+
+    Needs full git history. A shallow clone holds only the newest version, usually refreshed after kickoff: until
+    2026-12-23 that silently left 39 finished games with a published pregame packet ungraded. It now refuses by name."""
     rel = f"pregame/packets/{game_id}/packet.json"
     try:
-        shas = _git(root, "log", f"-{max_commits}", "--format=%H", "--", rel).split()
+        if _git(root, "rev-parse", "--is-shallow-repository").strip() == "true":
+            return None, "shallow clone: pregame packet versions are in git history (git fetch --unshallow --filter=blob:none origin)", None
+        log = [ln.split() for ln in _git(root, "log", f"-{max_commits}", "--format=%H %cI", "--", rel).splitlines() if ln.strip()]
     except (subprocess.CalledProcessError, FileNotFoundError):
-        shas = []
-    for sha in shas:
+        log = []
+    shas = [sha for sha, _ in log]
+    for sha, committed in log:
+        if parse_utc(committed) >= kickoff:
+            continue
         try:
             pk = json.loads(_git(root, "show", f"{sha}:{rel}"))
         except (subprocess.CalledProcessError, json.JSONDecodeError):
@@ -99,7 +107,7 @@ def packet_before_kickoff(game_id: str, kickoff: datetime, root: Path = ROOT, ma
         t = parse_utc(pk.get("generated_utc"))
         if t is not None and t < kickoff:
             return pk, f"file:{rel}", pk.get("generated_utc")
-    return None, f"no {rel} generated before kickoff {kickoff.isoformat()}", None
+    return None, f"no {rel} generated and committed before kickoff {kickoff.isoformat()}", None
 
 
 # ---------------------------------------------------------------- pre-kickoff price snapshots

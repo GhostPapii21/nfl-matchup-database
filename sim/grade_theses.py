@@ -237,11 +237,19 @@ def domain_grades(ledger: str = LEDGER_FILE, out: str = DOMAIN_FILE) -> dict:
     return res
 
 
+def thesis_weeks(root: str = THESES) -> list[int]:
+    return sorted(int(os.path.basename(d).split("_wk")[1]) for d in glob.glob(os.path.join(root, "2026_wk*")) if os.path.isdir(d))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--week", type=int, required=True)
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--week", type=int)
+    g.add_argument("--all-weeks", action="store_true",
+                   help="every week that has theses; already-graded keys are skipped, so a late final is never stranded "
+                        "when the next week's theses appear")
     a = ap.parse_args(argv)
-    new = grade_week(a.week)
+    new = [r for wk in (thesis_weeks() if a.all_weeks else [a.week]) for r in grade_week(wk)]
     res = domain_grades()
     print(f"{len(new)} new grades")
     print(json.dumps(res["domains"], indent=1))

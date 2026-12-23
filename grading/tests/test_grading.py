@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -195,11 +196,38 @@ def test_packet_before_kickoff_skips_post_kickoff_refresh(tmp_path):
     p.parent.mkdir(parents=True)
     for gen, tag in (("2026-11-12T23:00:00+00:00", "pre"), ("2026-11-13T04:00:00+00:00", "post")):
         p.write_text(json.dumps({"generated_utc": gen, "tag": tag}))
-        run("add", "-A"); run("commit", "-qm", tag)
+        run("add", "-A")
+        subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", tag], check=True, capture_output=True,
+                       env={**os.environ, "GIT_COMMITTER_DATE": gen})
     pk, src, pulled = S.packet_before_kickoff("G", KO, root=tmp_path)
     assert pk["tag"] == "pre" and src.startswith("git:") and pulled == "2026-11-12T23:00:00+00:00"
     pk, reason, _ = S.packet_before_kickoff("G", KO - timedelta(days=1), root=tmp_path)
     assert pk is None and "before kickoff" in reason
+    # a file stamped before kickoff but committed afterwards cannot be proven to be an original forecast
+    p.write_text(json.dumps({"generated_utc": "2026-11-13T00:00:00+00:00", "tag": "late"}))
+    run("add", "-A")
+    subprocess.run(["git", "-C", str(tmp_path), "commit", "-qm", "late"], check=True, capture_output=True,
+                   env={**os.environ, "GIT_COMMITTER_DATE": "2026-11-14T00:00:00+00:00"})
+    assert S.packet_before_kickoff("G", KO, root=tmp_path)[0]["tag"] == "pre"
+    # a shallow clone is refused by name instead of reporting that no pregame packet exists
+    shallow = tmp_path.parent / (tmp_path.name + "_shallow")
+    subprocess.run(["git", "clone", "-q", "--depth", "1", f"file://{tmp_path}", str(shallow)], check=True, capture_output=True)
+    pk, reason, _ = S.packet_before_kickoff("G", KO, root=shallow)
+    assert pk is None and reason.startswith("shallow clone")
+
+
+def test_frozen_results_are_intact_and_never_regraded(capsys):
+    """The reviewed Week 14 originals: files match their recorded hashes, and --write leaves them alone."""
+    import hashlib
+    from grading import grade as GR
+    doc = json.loads(GR.FROZEN.read_text())
+    assert len(doc["games"]) == 15
+    for files in doc["games"].values():
+        for name, digest in files.items():
+            assert hashlib.sha256((GR.RESULTS / name).read_bytes()).hexdigest() == digest, name
+    assert GR.main(["--game", "2026_14_BUF_GB", "--write"]) == 0
+    assert "FROZEN" in capsys.readouterr().out
+    assert not GR.is_frozen("2026_15_NE_KC")
 
 
 # ---------------------------------------------------------------- full game grading with fake actuals

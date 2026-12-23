@@ -1,5 +1,7 @@
 # NFL Betting Model — Upgrade Brief
 
+For any full NFL game breakdown, read `pregame/ANALYST_PROMPT.md` from current `main` of `GhostPapii21/nfl-matchup-database`. Follow its Output section, the master execution safeguards, and the exact game's coverage map and rushing intelligence board. Resolve main once per run and cite that revision. If the repository or either board is inaccessible, identify the missing source and mark the report incomplete.
+
 ## Your role
 You are upgrading the existing NFL betting model in this folder into a
 market-aware, self-evaluating system. Before writing any new code, audit
@@ -76,6 +78,11 @@ leaking future data. Build on the existing code wherever possible.
   testable hypotheses into HYPOTHESES.md (one line each: idea, how to test,
   expected effect). Test them in backtests. Record results, including
   failures. Only proven ideas move into the model.
+
+## Full game breakdowns
+When asked for a full breakdown of any game, follow MASTER_PROMPT.md. The coverage map
+(`engines/coverage_map/`) is a required part of it: read it for both defenses before kickoff, and
+use the finished-game map with Next Gen Stats and charting when reviewing a game that was played.
 
 ## Guardrails
 - The system recommends bets; it never places real-money bets on its own.

@@ -41,11 +41,7 @@ python -m tools.capture_market_books --slate "$SLATE" --out "$OUT/market_snapsho
 if ! python -m tools.persist_market_quotes --input "$OUT/market_snapshot.json" --out "$OUT/market_storage.json" --sport NFL; then
   echo "WARNING: MARKET_HISTORY_DB_WRITE_FAILED; market_storage.json records the gap"
 fi
-python -m engines.sim_v7.cli smoke --game 2026_12_NO_CIN
-# The sole research trigger invokes the full SIM V7.3 engine for every game.
-# Engine internally invokes all sources: defense, offense, line/personnel,
-# NGS routes, QB contact, FTN true blitz/checkdowns, weather, odds and
-# calibration. Continue to receipts even when one game's execution fails.
+# Preserve legacy verification but delegate all native runs to the mandatory board gate.
 ENGINE_EXIT=0
 mapfile -t GAMES < <(python - <<'PY'
 import glob,json,os
@@ -63,17 +59,15 @@ if [[ "${#GAMES[@]}" -ne 10 ]]; then
   echo "REFUSED: expected ten Sunday game boards, found ${#GAMES[@]}" >&2
   exit 3
 fi
-# Run each game in a fresh process so allocator and cached data are released.
-for gid in "${GAMES[@]}"; do
-  echo "ISOLATED_GAME_START=$gid"
-  if python -m engines.sim_v7.cli run --game "$gid" --n "$N" --out "$OUT/out"; then
-    echo "ISOLATED_GAME_END=$gid status=0"
-  else
-    rc=$?
-    ENGINE_EXIT=$rc
-    echo "ISOLATED_GAME_END=$gid status=$rc"
-  fi
-done
+GHOST6_DUAL_BOARD_RUN_ID=$(date -u +%Y%m%dT%H%M%SZ)
+export GHOST6_DUAL_BOARD_RUN_ID
+bash tools/run_dual_board_slate.sh "$SLATE" "$OUT/dual_boards" || ENGINE_EXIT=$?
+SIMDIR="$OUT/dual_boards/$GHOST6_DUAL_BOARD_RUN_ID/$SLATE-SUNDAY/sim_v7"
+if [[ -d "$SIMDIR" ]]; then
+  for gid in "${GAMES[@]}"; do
+    if [[ -f "$SIMDIR/$gid.sim_v7.json" ]]; then cp "$SIMDIR/$gid.sim_v7.json" "$OUT/out/"; fi
+  done
+fi
 echo "ENGINE_EXIT=$ENGINE_EXIT"
 # Fail if any of the required 14 modules was omitted from ANY game.
 # Distinguish source unavailable (visible gap) from not attempted (failure).

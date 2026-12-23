@@ -1,0 +1,1847 @@
+{
+ "game_id": "2026_16_NYG_DET",
+ "week": 16,
+ "sides": [
+  {
+   "offense": "NYG",
+   "defense": "DET",
+   "defense_role_recall": {
+    "defense": "DET",
+    "offense": "NYG",
+    "week": 16,
+    "card_as_of_week": 15,
+    "recalled": [],
+    "rejected": [],
+    "tertiary_option": {
+     "rule": "best of WR3/TE1/TE2 vs own norm per game (the third read, whoever it was)",
+     "weeks": [
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "best_vs_norm": [
+      35.0,
+      16.0,
+      17.7,
+      42.8,
+      3.8
+     ],
+     "games_over_norm": 5,
+     "leak": true
+    },
+    "rb_room_last5": {
+     "games": 5,
+     "rush_yards_pg": 60.4,
+     "rec_yards_pg": 60.8,
+     "combined_pg": 121.2,
+     "note": "RB1+RB2 by pregame role only; other backs are not counted"
+    },
+    "use": "recall only; no projection weight"
+   },
+   "defense_top2_vs_rest": {
+    "games_share_shifted_to_rest": 3,
+    "games_top2_squeezed_40": 0,
+    "share_shift_pattern": true,
+    "of": 5
+   },
+   "offense_role_holders": [
+    {
+     "role": "WR1",
+     "name": "Malik Nabers",
+     "prior_target_share": 0.289,
+     "prior_rec_avg": 72.2,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR2",
+     "name": "Malachi Fields",
+     "prior_target_share": 0.149,
+     "prior_rec_avg": 38.9,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR3",
+     "name": "Darnell Mooney",
+     "prior_target_share": 0.099,
+     "prior_rec_avg": 21.5,
+     "prior_rush_avg": 2.5,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR4",
+     "name": "Jalin Hyatt",
+     "prior_target_share": 0.009,
+     "prior_rec_avg": 1.3,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR5",
+     "name": "Xavier Gipson",
+     "prior_target_share": 0.007,
+     "prior_rec_avg": 7.8,
+     "prior_rush_avg": 14.2,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "TE1",
+     "name": "Isaiah Likely",
+     "prior_target_share": 0.259,
+     "prior_rec_avg": 55.9,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "TE2",
+     "name": "Theo Johnson",
+     "prior_target_share": 0.03,
+     "prior_rec_avg": 13.0,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "TE3",
+     "name": "Thomas Fidone II",
+     "prior_target_share": 0.009,
+     "prior_rec_avg": 12.3,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "TE4",
+     "name": "Chris Manhertz",
+     "prior_target_share": 0.002,
+     "prior_rec_avg": 14.0,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "RB1",
+     "name": "Cam Skattebo",
+     "prior_target_share": 0.062,
+     "prior_rec_avg": 14.2,
+     "prior_rush_avg": 67.7,
+     "new": false,
+     "roster_week": 16
+    }
+   ],
+   "offense_reliance": {
+    "q4_targets": [
+     {
+      "player": "I.Likely",
+      "n": 8,
+      "share": 0.267,
+      "caught": 5,
+      "yards": 61
+     },
+     {
+      "player": "M.Nabers",
+      "n": 7,
+      "share": 0.233,
+      "caught": 5,
+      "yards": 56
+     },
+     {
+      "player": "M.Fields",
+      "n": 5,
+      "share": 0.167,
+      "caught": 2,
+      "yards": 46
+     },
+     {
+      "player": "D.Mooney",
+      "n": 4,
+      "share": 0.133,
+      "caught": 1,
+      "yards": 57
+     },
+     {
+      "player": "C.Skattebo",
+      "n": 3,
+      "share": 0.1,
+      "caught": 1,
+      "yards": 7
+     }
+    ],
+    "q4_carries": [
+     {
+      "player": "C.Skattebo",
+      "n": 13,
+      "share": 0.351,
+      "caught": 0,
+      "yards": 111
+     },
+     {
+      "player": "D.Singletary",
+      "n": 11,
+      "share": 0.297,
+      "caught": 0,
+      "yards": 29
+     },
+     {
+      "player": "T.Tracy",
+      "n": 6,
+      "share": 0.162,
+      "caught": 0,
+      "yards": 16
+     },
+     {
+      "player": "J.Winston",
+      "n": 3,
+      "share": 0.081,
+      "caught": 0,
+      "yards": 4
+     },
+     {
+      "player": "J.McCarthy",
+      "n": 2,
+      "share": 0.054,
+      "caught": 0,
+      "yards": 13
+     }
+    ],
+    "q4_by_score_state": {
+     "trail_9plus": [
+      {
+       "player": "I.Likely",
+       "kind": "target",
+       "n": 16,
+       "share": 0.31
+      },
+      {
+       "player": "M.Fields",
+       "kind": "target",
+       "n": 12,
+       "share": 0.23
+      },
+      {
+       "player": "M.Nabers",
+       "kind": "target",
+       "n": 10,
+       "share": 0.19
+      },
+      {
+       "player": "D.Singletary",
+       "kind": "carry",
+       "n": 8,
+       "share": 0.38
+      }
+     ],
+     "trail_1_8": [
+      {
+       "player": "M.Nabers",
+       "kind": "target",
+       "n": 9,
+       "share": 0.47
+      },
+      {
+       "player": "I.Likely",
+       "kind": "target",
+       "n": 4,
+       "share": 0.21
+      },
+      {
+       "player": "M.Fields",
+       "kind": "target",
+       "n": 3,
+       "share": 0.16
+      },
+      {
+       "player": "C.Skattebo",
+       "kind": "carry",
+       "n": 3,
+       "share": 0.38
+      }
+     ],
+     "tied": [
+      {
+       "player": "M.Nabers",
+       "kind": "target",
+       "n": 8,
+       "share": 0.47
+      },
+      {
+       "player": "C.Skattebo",
+       "kind": "carry",
+       "n": 7,
+       "share": 0.5
+      },
+      {
+       "player": "D.Singletary",
+       "kind": "carry",
+       "n": 4,
+       "share": 0.29
+      },
+      {
+       "player": "I.Likely",
+       "kind": "target",
+       "n": 3,
+       "share": 0.18
+      }
+     ],
+     "lead_1_8": [
+      {
+       "player": "C.Skattebo",
+       "kind": "carry",
+       "n": 32,
+       "share": 0.54
+      },
+      {
+       "player": "D.Singletary",
+       "kind": "carry",
+       "n": 13,
+       "share": 0.22
+      },
+      {
+       "player": "M.Nabers",
+       "kind": "target",
+       "n": 11,
+       "share": 0.37
+      },
+      {
+       "player": "I.Likely",
+       "kind": "target",
+       "n": 7,
+       "share": 0.23
+      }
+     ],
+     "lead_9plus": [
+      {
+       "player": "C.Skattebo",
+       "kind": "target",
+       "n": 2,
+       "share": 0.4
+      },
+      {
+       "player": "C.Skattebo",
+       "kind": "carry",
+       "n": 1,
+       "share": 0.5
+      },
+      {
+       "player": "D.Mooney",
+       "kind": "target",
+       "n": 1,
+       "share": 0.2
+      },
+      {
+       "player": "I.Likely",
+       "kind": "target",
+       "n": 1,
+       "share": 0.2
+      }
+     ]
+    },
+    "red_zone_targets": [
+     {
+      "player": "I.Likely",
+      "rz": 17,
+      "inside5": 5,
+      "tds": 7
+     },
+     {
+      "player": "M.Nabers",
+      "rz": 14,
+      "inside5": 2,
+      "tds": 3
+     },
+     {
+      "player": "M.Fields",
+      "rz": 6,
+      "inside5": 0,
+      "tds": 1
+     },
+     {
+      "player": "D.Singletary",
+      "rz": 4,
+      "inside5": 1,
+      "tds": 2
+     },
+     {
+      "player": "P.Ricard",
+      "rz": 2,
+      "inside5": 0,
+      "tds": 0
+     }
+    ],
+    "red_zone_carries": [
+     {
+      "player": "C.Skattebo",
+      "rz": 25,
+      "inside5": 6,
+      "tds": 5
+     },
+     {
+      "player": "T.Tracy",
+      "rz": 8,
+      "inside5": 2,
+      "tds": 3
+     },
+     {
+      "player": "J.Winston",
+      "rz": 7,
+      "inside5": 6,
+      "tds": 4
+     },
+     {
+      "player": "N.Harris",
+      "rz": 7,
+      "inside5": 2,
+      "tds": 0
+     },
+     {
+      "player": "D.Singletary",
+      "rz": 7,
+      "inside5": 3,
+      "tds": 0
+     }
+    ],
+    "touchdowns": [
+     {
+      "player": "I.Likely",
+      "tds": 9,
+      "games_with_td": 7,
+      "td_rate_per_game": 0.5,
+      "multi_td_games": 2,
+      "from_inside5": 3
+     },
+     {
+      "player": "C.Skattebo",
+      "tds": 5,
+      "games_with_td": 4,
+      "td_rate_per_game": 0.29,
+      "multi_td_games": 1,
+      "from_inside5": 3
+     },
+     {
+      "player": "J.Winston",
+      "tds": 4,
+      "games_with_td": 4,
+      "td_rate_per_game": 0.29,
+      "multi_td_games": 0,
+      "from_inside5": 4
+     },
+     {
+      "player": "T.Tracy",
+      "tds": 4,
+      "games_with_td": 3,
+      "td_rate_per_game": 0.21,
+      "multi_td_games": 1,
+      "from_inside5": 2
+     },
+     {
+      "player": "M.Nabers",
+      "tds": 4,
+      "games_with_td": 4,
+      "td_rate_per_game": 0.29,
+      "multi_td_games": 0,
+      "from_inside5": 0
+     },
+     {
+      "player": "D.Singletary",
+      "tds": 3,
+      "games_with_td": 3,
+      "td_rate_per_game": 0.21,
+      "multi_td_games": 0,
+      "from_inside5": 1
+     }
+    ]
+   },
+   "defense_late_and_end_zone": {
+    "defense": "DET",
+    "weeks": [
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tds_allowed": 15,
+    "rush_tds": 5,
+    "rec_tds": 10,
+    "multi_td_players": [
+     "wk11 TB T.Hurst 2",
+     "wk12 CHI R.Odunze 2",
+     "wk12 CHI K.Monangai 2",
+     "wk14 TEN T.Pollard 2"
+    ],
+    "q4_yards_allowed_per_game": 118.2
+   },
+   "qb_continuity": {
+    "recent_starters": [
+     "J.McCarthy",
+     "J.McCarthy",
+     "J.McCarthy"
+    ],
+    "changed_in_last_3": false,
+    "note": "starter for this week comes from inactives / the pregame packet; this is the recent history"
+   }
+  },
+  {
+   "offense": "DET",
+   "defense": "NYG",
+   "defense_role_recall": {
+    "defense": "NYG",
+    "offense": "DET",
+    "week": 16,
+    "card_as_of_week": 15,
+    "recalled": [
+     {
+      "role": "RB1",
+      "leak": true,
+      "mean_vs_norm": 19.0,
+      "games_over_norm": "4/5",
+      "counterexamples": [
+       "wk11 JAX Bhayshul Tuten -38 vs own norm"
+      ],
+      "longest_play_share": null,
+      "top_opponent_share": {
+       "team": "IND",
+       "share": 0.36
+      },
+      "this_week_player": "Jahmyr Gibbs",
+      "this_week_player_new": false,
+      "this_week_prior_rec_avg": 42.1
+     }
+    ],
+    "rejected": [],
+    "tertiary_option": {
+     "rule": "best of WR3/TE1/TE2 vs own norm per game (the third read, whoever it was)",
+     "weeks": [
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "best_vs_norm": [
+      -0.2,
+      29.9,
+      61.7,
+      6.0,
+      60.0
+     ],
+     "games_over_norm": 4,
+     "leak": true
+    },
+    "rb_room_last5": {
+     "games": 5,
+     "rush_yards_pg": 105.8,
+     "rec_yards_pg": 36.0,
+     "combined_pg": 141.8,
+     "note": "RB1+RB2 by pregame role only; other backs are not counted"
+    },
+    "use": "recall only; no projection weight"
+   },
+   "defense_top2_vs_rest": {
+    "games_share_shifted_to_rest": 1,
+    "games_top2_squeezed_40": 1,
+    "share_shift_pattern": false,
+    "of": 5
+   },
+   "offense_role_holders": [
+    {
+     "role": "WR1",
+     "name": "Amon-Ra St. Brown",
+     "prior_target_share": 0.293,
+     "prior_rec_avg": 80.4,
+     "prior_rush_avg": 0.6,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR2",
+     "name": "Jameson Williams",
+     "prior_target_share": 0.191,
+     "prior_rec_avg": 64.9,
+     "prior_rush_avg": 1.4,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR3",
+     "name": "Isaac TeSlaa",
+     "prior_target_share": 0.08,
+     "prior_rec_avg": 21.0,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR4",
+     "name": "Tay Martin",
+     "prior_target_share": 0.004,
+     "prior_rec_avg": 10.5,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "TE1",
+     "name": "Sam LaPorta",
+     "prior_target_share": 0.184,
+     "prior_rec_avg": 41.8,
+     "prior_rush_avg": 0.1,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "TE2",
+     "name": "Brock Wright",
+     "prior_target_share": 0.027,
+     "prior_rec_avg": 10.8,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "TE3",
+     "name": "Tyler Conklin",
+     "prior_target_share": 0.016,
+     "prior_rec_avg": 9.1,
+     "prior_rush_avg": 0.0,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "RB1",
+     "name": "Jahmyr Gibbs",
+     "prior_target_share": 0.16,
+     "prior_rec_avg": 42.1,
+     "prior_rush_avg": 113.1,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "RB2",
+     "name": "Sione Vaki",
+     "prior_target_share": 0.035,
+     "prior_rec_avg": 7.4,
+     "prior_rush_avg": 20.5,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "RB3",
+     "name": "Isiah Pacheco",
+     "prior_target_share": 0.002,
+     "prior_rec_avg": 20.0,
+     "prior_rush_avg": 57.0,
+     "new": false,
+     "roster_week": 16
+    }
+   ],
+   "offense_reliance": {
+    "q4_targets": [
+     {
+      "player": "A.St. Brown",
+      "n": 9,
+      "share": 0.321,
+      "caught": 5,
+      "yards": 54
+     },
+     {
+      "player": "J.Williams",
+      "n": 6,
+      "share": 0.214,
+      "caught": 5,
+      "yards": 104
+     },
+     {
+      "player": "S.LaPorta",
+      "n": 4,
+      "share": 0.143,
+      "caught": 2,
+      "yards": 3
+     },
+     {
+      "player": "J.Gibbs",
+      "n": 3,
+      "share": 0.107,
+      "caught": 3,
+      "yards": 17
+     },
+     {
+      "player": "B.Wright",
+      "n": 2,
+      "share": 0.071,
+      "caught": 1,
+      "yards": 2
+     }
+    ],
+    "q4_carries": [
+     {
+      "player": "J.Gibbs",
+      "n": 25,
+      "share": 0.595,
+      "caught": 0,
+      "yards": 179
+     },
+     {
+      "player": "S.Vaki",
+      "n": 8,
+      "share": 0.19,
+      "caught": 0,
+      "yards": 28
+     },
+     {
+      "player": "I.Pacheco",
+      "n": 4,
+      "share": 0.095,
+      "caught": 0,
+      "yards": 21
+     },
+     {
+      "player": "J.Goff",
+      "n": 3,
+      "share": 0.071,
+      "caught": 0,
+      "yards": 6
+     },
+     {
+      "player": "J.Saylors",
+      "n": 1,
+      "share": 0.024,
+      "caught": 0,
+      "yards": 1
+     }
+    ],
+    "q4_by_score_state": {
+     "trail_9plus": [
+      {
+       "player": "A.St. Brown",
+       "kind": "target",
+       "n": 11,
+       "share": 0.32
+      },
+      {
+       "player": "S.LaPorta",
+       "kind": "target",
+       "n": 8,
+       "share": 0.24
+      },
+      {
+       "player": "I.TeSlaa",
+       "kind": "target",
+       "n": 6,
+       "share": 0.18
+      },
+      {
+       "player": "J.Gibbs",
+       "kind": "target",
+       "n": 5,
+       "share": 0.15
+      }
+     ],
+     "trail_1_8": [
+      {
+       "player": "J.Gibbs",
+       "kind": "carry",
+       "n": 3,
+       "share": 0.6
+      },
+      {
+       "player": "A.St. Brown",
+       "kind": "target",
+       "n": 2,
+       "share": 0.33
+      },
+      {
+       "player": "S.Vaki",
+       "kind": "carry",
+       "n": 2,
+       "share": 0.4
+      },
+      {
+       "player": "I.TeSlaa",
+       "kind": "target",
+       "n": 1,
+       "share": 0.17
+      }
+     ],
+     "tied": [
+      {
+       "player": "J.Gibbs",
+       "kind": "carry",
+       "n": 15,
+       "share": 0.94
+      },
+      {
+       "player": "J.Gibbs",
+       "kind": "target",
+       "n": 5,
+       "share": 0.38
+      },
+      {
+       "player": "J.Williams",
+       "kind": "target",
+       "n": 3,
+       "share": 0.23
+      },
+      {
+       "player": "S.LaPorta",
+       "kind": "target",
+       "n": 2,
+       "share": 0.15
+      }
+     ],
+     "lead_1_8": [
+      {
+       "player": "J.Gibbs",
+       "kind": "carry",
+       "n": 30,
+       "share": 0.6
+      },
+      {
+       "player": "S.Vaki",
+       "kind": "carry",
+       "n": 13,
+       "share": 0.26
+      },
+      {
+       "player": "A.St. Brown",
+       "kind": "target",
+       "n": 10,
+       "share": 0.32
+      },
+      {
+       "player": "S.LaPorta",
+       "kind": "target",
+       "n": 6,
+       "share": 0.19
+      }
+     ],
+     "lead_9plus": [
+      {
+       "player": "J.Gibbs",
+       "kind": "carry",
+       "n": 21,
+       "share": 0.55
+      },
+      {
+       "player": "S.Vaki",
+       "kind": "carry",
+       "n": 9,
+       "share": 0.24
+      },
+      {
+       "player": "A.St. Brown",
+       "kind": "target",
+       "n": 7,
+       "share": 0.35
+      },
+      {
+       "player": "J.Williams",
+       "kind": "target",
+       "n": 5,
+       "share": 0.25
+      }
+     ]
+    },
+    "red_zone_targets": [
+     {
+      "player": "A.St. Brown",
+      "rz": 25,
+      "inside5": 7,
+      "tds": 6
+     },
+     {
+      "player": "S.LaPorta",
+      "rz": 15,
+      "inside5": 3,
+      "tds": 3
+     },
+     {
+      "player": "J.Williams",
+      "rz": 13,
+      "inside5": 1,
+      "tds": 5
+     },
+     {
+      "player": "I.TeSlaa",
+      "rz": 10,
+      "inside5": 1,
+      "tds": 1
+     },
+     {
+      "player": "J.Gibbs",
+      "rz": 10,
+      "inside5": 0,
+      "tds": 2
+     }
+    ],
+    "red_zone_carries": [
+     {
+      "player": "J.Gibbs",
+      "rz": 65,
+      "inside5": 23,
+      "tds": 15
+     },
+     {
+      "player": "J.Goff",
+      "rz": 5,
+      "inside5": 2,
+      "tds": 2
+     },
+     {
+      "player": "I.Pacheco",
+      "rz": 5,
+      "inside5": 0,
+      "tds": 0
+     },
+     {
+      "player": "S.Vaki",
+      "rz": 4,
+      "inside5": 1,
+      "tds": 0
+     },
+     {
+      "player": "J.Williams",
+      "rz": 2,
+      "inside5": 1,
+      "tds": 1
+     }
+    ],
+    "touchdowns": [
+     {
+      "player": "J.Gibbs",
+      "tds": 21,
+      "games_with_td": 12,
+      "td_rate_per_game": 0.86,
+      "multi_td_games": 7,
+      "from_inside5": 12
+     },
+     {
+      "player": "A.St. Brown",
+      "tds": 9,
+      "games_with_td": 6,
+      "td_rate_per_game": 0.43,
+      "multi_td_games": 3,
+      "from_inside5": 4
+     },
+     {
+      "player": "J.Williams",
+      "tds": 8,
+      "games_with_td": 5,
+      "td_rate_per_game": 0.36,
+      "multi_td_games": 3,
+      "from_inside5": 1
+     },
+     {
+      "player": "S.LaPorta",
+      "tds": 4,
+      "games_with_td": 4,
+      "td_rate_per_game": 0.29,
+      "multi_td_games": 0,
+      "from_inside5": 1
+     },
+     {
+      "player": "J.Goff",
+      "tds": 2,
+      "games_with_td": 2,
+      "td_rate_per_game": 0.14,
+      "multi_td_games": 0,
+      "from_inside5": 2
+     },
+     {
+      "player": "I.TeSlaa",
+      "tds": 2,
+      "games_with_td": 2,
+      "td_rate_per_game": 0.14,
+      "multi_td_games": 0,
+      "from_inside5": 0
+     }
+    ]
+   },
+   "defense_late_and_end_zone": {
+    "defense": "NYG",
+    "weeks": [
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "tds_allowed": 14,
+    "rush_tds": 4,
+    "rec_tds": 10,
+    "multi_td_players": [
+     "wk12 IND J.Taylor 2",
+     "wk14 SEA J.Smith-Njigba 3"
+    ],
+    "q4_yards_allowed_per_game": 132.8
+   },
+   "qb_continuity": {
+    "recent_starters": [
+     "J.Goff",
+     "J.Goff",
+     "J.Goff"
+    ],
+    "changed_in_last_3": false,
+    "note": "starter for this week comes from inactives / the pregame packet; this is the recent history"
+   }
+  }
+ ],
+ "research_intake": [
+  {
+   "id": "cov-map-det-wk15",
+   "lesson_id": "CM-DET-wk15",
+   "teams": [
+    "DET"
+   ],
+   "status": "research_only",
+   "claim": "Coverage map of the DET defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "verified_finding": "wk15 vs MIN: MIN went at Roger McCreary: 8 of 9 for 90 yards. wk15 vs MIN: +0.12 points a dropback for MIN with MIN motion before the snap (23 plays), -0.36 without it (27). wk15 vs MIN: Kirk Cousins completed 12 points more than the throws called for, holding the ball 2.88 seconds. wk14 vs TEN: Xavier Restrepo got open but was not paid: 4.9 yards of separation on 5 targets, only 19 yards against a 23 average.",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "available_at": "2026-12-23T19:41:48Z",
+   "observed_at": "2026-12-23T19:41:48Z",
+   "evidence_class": "descriptive_postgame_map",
+   "source_file": "research/learning_memory/research_intake/coverage_map_recent_games.json"
+  },
+  {
+   "id": "cov-map-nyg-wk15",
+   "lesson_id": "CM-NYG-wk15",
+   "teams": [
+    "NYG"
+   ],
+   "status": "research_only",
+   "claim": "Coverage map of the NYG defense, weeks 13, 14, 15: no zone leaked more than once.",
+   "verified_finding": "wk15 vs CLE: 42 air yards of catchable balls to Denzel Boston hit the ground. wk15 vs CLE: +0.80 points a dropback for CLE when NYG blitzed (8 plays), -0.49 when they did not (24). wk14 vs SEA: +0.55 points a dropback for SEA when NYG blitzed (13 plays), +1.04 when they did not (8). wk14 vs SEA: +0.46 points a dropback for SEA with SEA motion before the snap (12 plays), +1.10 without it (9).",
+   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
+   "available_at": "2026-12-22T19:58:56Z",
+   "observed_at": "2026-12-22T19:58:56Z",
+   "evidence_class": "descriptive_postgame_map",
+   "source_file": "research/learning_memory/research_intake/coverage_map_recent_games.json"
+  },
+  {
+   "id": "w14-postgame-nyg-sea",
+   "teams": [
+    "NYG",
+    "SEA"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_NYG_SEA: NYG 10, SEA 38. NYG M.Nabers caught 7 of 9 targets for 66 receiving yards; NYG C.Skattebo rushed for 45 on 11 carries (long 12); NYG third down 4-13-30.8%; SEA J.Smith-Njigba caught 7 of 9 targets for 171 receiving yards; SEA E.Wilson rushed for 72 on 10 carries (long 47); SEA third down 7-11-63.6%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_NYG_SEA",
+    "scores": {
+     "SEA": 38,
+     "NYG": 10
+    },
+    "teams": {
+     "NYG": {
+      "receiving": {
+       "tar": 9,
+       "rec": 7,
+       "yds": 66,
+       "lg": 32,
+       "player": "M.Nabers"
+      },
+      "rushing": {
+       "att": 11,
+       "yds": 45,
+       "lg": 12,
+       "player": "C.Skattebo"
+      },
+      "passing": {
+       "att": 30,
+       "cmp": 17,
+       "yds": 166,
+       "int": 1,
+       "player": "J.McCarthy"
+      },
+      "third_down": "4-13-30.8%",
+      "net_yards": "219",
+      "offensive_plays": "61"
+     },
+     "SEA": {
+      "receiving": {
+       "tar": 9,
+       "rec": 7,
+       "yds": 171,
+       "lg": 89,
+       "player": "J.Smith-Njigba"
+      },
+      "rushing": {
+       "att": 10,
+       "yds": 72,
+       "lg": 47,
+       "player": "E.Wilson"
+      },
+      "passing": {
+       "att": 18,
+       "cmp": 14,
+       "yds": 234,
+       "int": 0,
+       "player": "S.Darnold"
+      },
+      "third_down": "7-11-63.6%",
+      "net_yards": "358",
+      "offensive_plays": "51"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_NYG_SEA.espn.json.gz",
+      "sha256": "dbd4b708c26395f8d559485e544d3de25e60f59449daa2290dd196e52ea11a29",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/game_meta.csv",
+      "sha256": "952ee14ada8eaa2c5dbfe6aea735c65333b3738c5b6dc5a907e6cd4176404a89",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/team_stats.csv",
+      "sha256": "4bce51e46cf63567957c367bf7ba39b10ea34ae00d69d9386889166b0e561e76",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/receiving.csv",
+      "sha256": "92ba88b1673be6c64866a4ae38b50b390b3f5f948bfec9164c1f3f0f0f5d1ccd",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/rushing.csv",
+      "sha256": "64668245169c78a271ff7297f67002d9c65a804f0ec9185cad5acfa502317761",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_NYG_SEA/parsed/passing.csv",
+      "sha256": "3903416634bb4006da47e0570b59d2fbe9dec36c05f57aa299a33720a6f31060",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "w14-postgame-ten-det",
+   "teams": [
+    "TEN",
+    "DET"
+   ],
+   "status": "research_only",
+   "available_at": "2026-12-16T11:03:00Z",
+   "claim": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme.",
+   "verified_finding": "2026_14_TEN_DET: TEN 24, DET 31. TEN C.Tate caught 6 of 11 targets for 112 receiving yards; TEN T.Pollard rushed for 62 on 18 carries (long 11); TEN third down 9-16-56.3%; DET J.Williams caught 6 of 10 targets for 132 receiving yards; DET I.Pacheco rushed for 57 on 15 carries (long 10); DET third down 6-12-50.0%.",
+   "caveats": "One game. Receiving and rushing leaders are selected by observed yards. This is not an original forecast, film observation, validated repeatable mechanism, or market settlement. For a comparable future matchup, check prior target/carry share, third-down efficiency, and yards excluding longest gain before assigning a matchup explanation.",
+   "evidence": {
+    "game_id": "2026_14_TEN_DET",
+    "scores": {
+     "DET": 31,
+     "TEN": 24
+    },
+    "teams": {
+     "TEN": {
+      "receiving": {
+       "tar": 11,
+       "rec": 6,
+       "yds": 112,
+       "lg": 58,
+       "player": "C.Tate"
+      },
+      "rushing": {
+       "att": 18,
+       "yds": 62,
+       "lg": 11,
+       "player": "T.Pollard"
+      },
+      "passing": {
+       "att": 40,
+       "cmp": 29,
+       "yds": 256,
+       "int": 0,
+       "player": "C.Ward"
+      },
+      "third_down": "9-16-56.3%",
+      "net_yards": "323",
+      "offensive_plays": "68"
+     },
+     "DET": {
+      "receiving": {
+       "tar": 10,
+       "rec": 6,
+       "yds": 132,
+       "lg": 50,
+       "player": "J.Williams"
+      },
+      "rushing": {
+       "att": 15,
+       "yds": 57,
+       "lg": 10,
+       "player": "I.Pacheco"
+      },
+      "passing": {
+       "att": 33,
+       "cmp": 24,
+       "yds": 286,
+       "int": 0,
+       "player": "J.Goff"
+      },
+      "third_down": "6-12-50.0%",
+      "net_yards": "388",
+      "offensive_plays": "65"
+     }
+    },
+    "sources": [
+     {
+      "path": "data/historical/pbp_log/2026/wk14/2026_14_TEN_DET.espn.json.gz",
+      "sha256": "e39ff27417ab2eab6115ace2296c770e20e0823b5f51633001157784438a30c9",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/game_meta.csv",
+      "sha256": "43ccfcfcacede49561253c0436727e487e160ac03293fc8f73ba2f53391d083c",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/team_stats.csv",
+      "sha256": "70ec468345e4a591161df40dbe8b80f73275e4f44e6568a4090bb8fc7e73b145",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/receiving.csv",
+      "sha256": "4849c8dfa8836084a2fec1bb9d4d880432772c17006db00971458712cd88d480",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/rushing.csv",
+      "sha256": "f1b4c6d5265f074a1ac717880d905c40a52c536edddbaf1ca065ffa600f57667",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     },
+     {
+      "path": "data/gamebooks/2026/wk14/2026_14_TEN_DET/parsed/passing.csv",
+      "sha256": "a30f7cbadbe5e43eff0848db52027155eb67fdddd6c1e4e272d3725ff2d43d50",
+      "ref": "4d35912755aa17120dbea18e4cd7358423204ce1"
+     }
+    ]
+   },
+   "source_file": "research/learning_memory/research_intake/week14_verified_game_context_20261216.json"
+  },
+  {
+   "id": "wi-ats-last5-streak-null",
+   "lesson_id": "WI-ats-last5-streak-null-16099924e8",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "A team's last-5 ATS record does not predict its next ATS result.",
+   "verified_finding": "Teams 4-1+ ATS covered next 0.489 (n=186) held-out vs 0.5 base; 1-4 or worse covered 0.449 (n=196). Cold-team sign flipped between dev (0.544) and held-out, so it is noise.",
+   "caveats": "Closing lines are nflverse reported closes. Team-game rows count each game twice (both sides).",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "confirmed_null_finding",
+   "applicable_situations": [
+    "any game",
+    "ATS record shown in week intel"
+   ],
+   "confidence": "medium",
+   "held_out_result": {
+    "dev": {
+     "hot_z_vs_all": 0.05,
+     "cold_z_vs_all": 1.66,
+     "hot_n": 341,
+     "hot_rate": 0.501,
+     "cold_n": 349,
+     "cold_rate": 0.544,
+     "all_rate": 0.5
+    },
+    "held": {
+     "hot_z_vs_all": -0.29,
+     "cold_z_vs_all": -1.43,
+     "hot_n": 186,
+     "hot_rate": 0.489,
+     "cold_n": 196,
+     "cold_rate": 0.449,
+     "all_rate": 0.5
+    }
+   },
+   "contradictory_evidence": "dev cold teams covered 54.4% (z 1.66) but held-out 44.9% (z -1.43): opposite signs.",
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as a caution: do not read ATS streaks as a lean",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  },
+  {
+   "id": "wi-over-rate-hot-teams-regress",
+   "lesson_id": "WI-over-rate-hot-teams-regress-2ba15891ea",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "Teams whose games went over 60%+ of the time so far this season go over LESS than the base rate next game.",
+   "verified_finding": "Dev: hot over-rate teams went over 0.425 vs base 0.473 (z -2.12, n=496). Held-out: 0.506 vs 0.55 (z -1.65, n=346).",
+   "caveats": "Same direction in both splits but held-out is not significant at 95% (|z| < 1.96). Research hypothesis only; a mechanism (market over-adjusts totals to recent overs) is NOT confirmed.",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "research_hypothesis",
+   "applicable_situations": [
+    "game totals",
+    "team over/under record shown in week intel"
+   ],
+   "confidence": "low",
+   "held_out_result": {
+    "dev": {
+     "hot_z_vs_all": -2.12,
+     "cold_z_vs_all": 1.13,
+     "hot_n": 496,
+     "hot_rate": 0.425,
+     "cold_n": 874,
+     "cold_rate": 0.492,
+     "all_rate": 0.473
+    },
+    "held": {
+     "hot_z_vs_all": -1.65,
+     "cold_z_vs_all": 0.11,
+     "hot_n": 346,
+     "hot_rate": 0.506,
+     "cold_n": 253,
+     "cold_rate": 0.553,
+     "all_rate": 0.55
+    }
+   },
+   "contradictory_evidence": "held-out cold teams (<=40% overs) went over at the base rate (z 0.11), so the effect is one-sided.",
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as hypothesis; never as a lean or weight",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  },
+  {
+   "id": "wi-q2-margin-persistence-null",
+   "lesson_id": "WI-q2-margin-persistence-null-bbbb0e7152",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "Season-to-date second-quarter scoring margin does not predict the next game's Q2 margin beyond the closing spread.",
+   "verified_finding": "Held-out MAE 6.2116 without vs 6.211 with the trend (gain 0.0007, 95% CI [-0.0003, 0.0017], n=1126); fit on 2398 dev rows.",
+   "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "confirmed_null_finding",
+   "applicable_situations": [
+    "quarter/half markets",
+    "team scoring trends in week intel"
+   ],
+   "confidence": "medium",
+   "held_out_result": {
+    "n_dev": 2398,
+    "n_held": 1126,
+    "held_mae_base": 6.2116,
+    "held_mae_with": 6.211,
+    "mae_gain": 0.0007,
+    "gain_ci95": [
+     -0.0003,
+     0.0017
+    ],
+    "dev_coef_extra": 0.0053,
+    "holds": false
+   },
+   "contradictory_evidence": null,
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as a caution: display only, no lean",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  },
+  {
+   "id": "wi-h2-adjustment-persistence-null",
+   "lesson_id": "WI-h2-adjustment-persistence-null-a9bc58c953",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "A team's 'second-half adjustment' (2H margin minus 1H margin) does not persist to the next game.",
+   "verified_finding": "Held-out MAE 11.0797 without vs 11.0832 with the trend (gain -0.0035, 95% CI [-0.009, 0.002], n=1126); fit on 2398 dev rows.",
+   "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "confirmed_null_finding",
+   "applicable_situations": [
+    "quarter/half markets",
+    "team scoring trends in week intel"
+   ],
+   "confidence": "medium",
+   "held_out_result": {
+    "n_dev": 2398,
+    "n_held": 1126,
+    "held_mae_base": 11.0797,
+    "held_mae_with": 11.0832,
+    "mae_gain": -0.0035,
+    "gain_ci95": [
+     -0.009,
+     0.002
+    ],
+    "dev_coef_extra": -0.0172,
+    "holds": false
+   },
+   "contradictory_evidence": null,
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as a caution: display only, no lean",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  },
+  {
+   "id": "wi-opp-adjusted-offense-null",
+   "lesson_id": "WI-opp-adjusted-offense-null-9e7abe505e",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "Last-5 opponent-adjusted scoring does not predict points vs the market-implied team total.",
+   "verified_finding": "Held-out MAE 7.179 without vs 7.1748 with the trend (gain 0.0042, 95% CI [-0.0039, 0.0122], n=1126); fit on 2398 dev rows.",
+   "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "confirmed_null_finding",
+   "applicable_situations": [
+    "quarter/half markets",
+    "team scoring trends in week intel"
+   ],
+   "confidence": "medium",
+   "held_out_result": {
+    "n_dev": 2398,
+    "n_held": 1126,
+    "held_mae_base": 7.179,
+    "held_mae_with": 7.1748,
+    "mae_gain": 0.0042,
+    "gain_ci95": [
+     -0.0039,
+     0.0122
+    ],
+    "dev_coef_extra": 0.03,
+    "holds": false
+   },
+   "contradictory_evidence": null,
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as a caution: display only, no lean",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  },
+  {
+   "id": "wi-implied-total-streak-null",
+   "lesson_id": "WI-implied-total-streak-null-a140a30b87",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "Beating the implied team total over the last 5 does not carry to the next game.",
+   "verified_finding": "Held-out MAE 7.179 without vs 7.1779 with the trend (gain 0.0011, 95% CI [-0.0031, 0.0055], n=1126); fit on 2398 dev rows.",
+   "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "confirmed_null_finding",
+   "applicable_situations": [
+    "quarter/half markets",
+    "team scoring trends in week intel"
+   ],
+   "confidence": "medium",
+   "held_out_result": {
+    "n_dev": 2398,
+    "n_held": 1126,
+    "held_mae_base": 7.179,
+    "held_mae_with": 7.1779,
+    "mae_gain": 0.0011,
+    "gain_ci95": [
+     -0.0031,
+     0.0055
+    ],
+    "dev_coef_extra": -0.0187,
+    "holds": false
+   },
+   "contradictory_evidence": null,
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as a caution: display only, no lean",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  },
+  {
+   "id": "wi-q1-scoring-persistence-null",
+   "lesson_id": "WI-q1-scoring-persistence-null-1ffbe3172a",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "Season-to-date first-quarter points do not predict next-game Q1 points beyond the implied team total.",
+   "verified_finding": "Held-out MAE 3.4403 without vs 3.4402 with the trend (gain 0.0, 95% CI [-0.0004, 0.0004], n=1126); fit on 2398 dev rows.",
+   "caveats": "Linear test on team-game rows; a non-linear or matchup-specific effect is not ruled out.",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "confirmed_null_finding",
+   "applicable_situations": [
+    "quarter/half markets",
+    "team scoring trends in week intel"
+   ],
+   "confidence": "medium",
+   "held_out_result": {
+    "n_dev": 2398,
+    "n_held": 1126,
+    "held_mae_base": 3.4403,
+    "held_mae_with": 3.4402,
+    "mae_gain": 0.0,
+    "gain_ci95": [
+     -0.0004,
+     0.0004
+    ],
+    "dev_coef_extra": 0.0044,
+    "holds": false
+   },
+   "contradictory_evidence": null,
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as a caution: display only, no lean",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  },
+  {
+   "id": "wi-first-half-half-close-unbiased",
+   "lesson_id": "WI-first-half-half-close-unbiased-626033ea02",
+   "teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+   ],
+   "status": "research_only",
+   "claim": "Half of the full-game closing total (rounded to 0.5) has been an unbiased first-half total reference.",
+   "verified_finding": "1765 games 2018-2026: 1H went under it 876 times, over 846, push 43 (under share 0.509, z 0.72); median 1H total minus half-close = 0.0.",
+   "caveats": "This is a derived threshold, not a book price; real 1H markets carry vig and their own shading. No 1H odds are stored.",
+   "available_at": "2026-12-20T13:03:52Z",
+   "observed_at": "2026-12-20T13:03:52Z",
+   "evidence_class": "confirmed_structural_fact",
+   "applicable_situations": [
+    "first-half totals",
+    "derived 1H thresholds in week intel"
+   ],
+   "confidence": "medium",
+   "held_out_result": {
+    "games": 1765,
+    "over": 846,
+    "under": 876,
+    "push": 43,
+    "under_share_of_decided": 0.509,
+    "z_vs_50": 0.72,
+    "seasons_under_gt_over": 6,
+    "h1_median_minus_half_close": 0.0
+   },
+   "contradictory_evidence": "under beat over in 6 of 9 seasons; 2023-24 leaned over.",
+   "source_evidence": {
+    "script": "analytics/week_intel/validate.py",
+    "dev_seasons": "2018-2023",
+    "held_seasons": "2024-2026 (through week 15 Saturday)",
+    "line_source": "nflverse reported closing lines (book/time unverified)",
+    "period_source": "official gamebooks 2026, nflverse pbp cumulative scores 2018-2025"
+   },
+   "recall_eligibility": "recall as context for 1H reads",
+   "source_file": "research/learning_memory/research_intake/week15_team_quarter_intel_20261220.json"
+  }
+ ],
+ "receipt": {
+  "status": "RECALLED",
+  "recalled_at": "2026-12-23T20:39:19Z",
+  "memory_snapshot_id": "3099118f0c956a39",
+  "kickoff_utc": "2026-12-29T01:15:00+00:00",
+  "intake_cutoff_utc": "2026-12-23T20:39:19.068806+00:00",
+  "cards_as_of_week": 15,
+  "reliance_as_of_week": 15,
+  "evidence_cutoff": "games before week 16",
+  "lessons_recalled": 1,
+  "lessons_rejected": 0,
+  "intake_notes": 12,
+  "numeric_adjustments_applied": 0
+ }
+}

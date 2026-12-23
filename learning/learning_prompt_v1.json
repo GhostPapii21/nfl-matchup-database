@@ -6,6 +6,8 @@
  "status": "shadow_only",
  "projection_ready": false,
  "consumes": {
+  "full_breakdown_instructions": "pregame/ANALYST_PROMPT.md",
+  "postgame_instruction_revision": "Use the commit in the original forecast source receipt.",
   "store": "/workspace/nfl-learning/lessons_store/lessons_shadow.json (box) | learning/lessons_store/lessons_shadow.json (repo)",
   "loader": "learning.lessons_loader.load_lessons(as_of_date, lane)",
   "overlay": "learning.lessons_loader.shadow_overlay(baseline, as_of_date, features=...)",

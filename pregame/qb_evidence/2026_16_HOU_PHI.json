@@ -1,0 +1,59 @@
+{
+ "schema": "ghost6-qb-evidence/1",
+ "game_id": "2026_16_HOU_PHI",
+ "collected_at": "2026-12-23T20:06:26Z",
+ "note": "Dated evidence only. tools/ghost6_game_bundle.py stamps the forecast time and binds the roster snapshot named by the current board; the engine still rejects evidence later than the forecast.",
+ "team_qbs": {
+  "PHI": {
+   "player_id": "00-0038400",
+   "mode": "expected"
+  },
+  "HOU": {
+   "player_id": "00-0039163",
+   "mode": "expected"
+  }
+ },
+ "team_evidence": {
+  "PHI": [
+   {
+    "player_id": "00-0038400",
+    "team_id": "PHI",
+    "position": "QB",
+    "source_kind": "credible_beat_report",
+    "status": "expected_starter",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+    "published_at": "2026-12-22T14:19:00Z",
+    "retrieved_at": "2026-12-23T20:06:26Z",
+    "effective_at": "2026-12-22T14:19:00Z",
+    "detail": "ESPN feed relays Sirianni (SportsRadio 94WIP, Tuesday): McKee will start Thursday. Relayed report, not an official team announcement."
+   }
+  ],
+  "HOU": [
+   {
+    "player_id": "00-0039163",
+    "team_id": "HOU",
+    "position": "QB",
+    "source_kind": "espn_depth_chart",
+    "status": "depth_one",
+    "source_url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/hou/depthcharts",
+    "published_at": null,
+    "retrieved_at": "2026-12-23T20:06:26Z",
+    "effective_at": "2026-12-23T20:06:26Z",
+    "detail": "ESPN depth chart lists C.J. Stroud first at QB; chart publication time not exposed.",
+    "depth_rank": 1
+   }
+  ]
+ },
+ "injury_uncertainty": {
+  "PHI": {
+   "player_id": "00-0039398",
+   "name": "Joe Milton III",
+   "injury": "high-ankle sprain",
+   "note": "ESPN feed 2026-12-23T16:29Z: Doubtful, expected to miss the remainder of the season."
+  }
+ },
+ "notes": [
+  "Expected starters, not confirmed: official game-day inactives do not exist at this cutoff.",
+  "No probabilities are assigned."
+ ]
+}

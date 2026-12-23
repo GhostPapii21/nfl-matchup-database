@@ -1,0 +1,509 @@
+{
+ "schema": "ghost6-free-evidence-backtest/1",
+ "tuned_on": "2025 weeks 5-18",
+ "tested_on": "2026 weeks 5-15",
+ "projection_ready": false,
+ "production_weight": 0,
+ "pass": {
+  "team_games": 319,
+  "games": 160,
+  "shrink_k": {
+   "qb_pass": 400,
+   "defense_pass": 1600,
+   "pass_efficiency": 100
+  },
+  "average_k": 200,
+  "where_plays_go": {
+   "plays": 10074,
+   "log_loss_per_play": {
+    "league": 2.29419,
+    "raw_offense": 2.324,
+    "offense": 2.29078,
+    "defense": 2.29369,
+    "offense_x_defense": 2.29012
+   },
+   "vs_league": {
+    "raw_offense": {
+     "delta": 0.02981,
+     "ci95": [
+      0.0212,
+      0.03903
+     ],
+     "better_than_baseline": false,
+     "games": 160
+    },
+    "offense": {
+     "delta": -0.00341,
+     "ci95": [
+      -0.00549,
+      -0.00131
+     ],
+     "better_than_baseline": true,
+     "games": 160
+    },
+    "defense": {
+     "delta": -0.0005,
+     "ci95": [
+      -0.00129,
+      0.00027
+     ],
+     "better_than_baseline": false,
+     "games": 160
+    },
+    "offense_x_defense": {
+     "delta": -0.00407,
+     "ci95": [
+      -0.00618,
+      -0.00192
+     ],
+     "better_than_baseline": true,
+     "games": 160
+    }
+   }
+  },
+  "yards_per_play": {
+   "rmse": {
+    "league": 1.9228,
+    "offense_average": 1.8791,
+    "offense_plus_defense": 1.8733,
+    "zone_matchup": 1.8883
+   },
+   "zone_matchup_vs_offense_average": {
+    "delta": 0.03477,
+    "ci95": [
+     -0.08912,
+     0.15558
+    ],
+    "better_than_baseline": false,
+    "games": 160
+   },
+   "zone_matchup_vs_offense_plus_defense": {
+    "delta": 0.05642,
+    "ci95": [
+     -0.07386,
+     0.20056
+    ],
+    "better_than_baseline": false,
+    "games": 160
+   },
+   "zone_matchup_vs_league": {
+    "delta": -0.13134,
+    "ci95": [
+     -0.22413,
+     -0.04543
+    ],
+    "better_than_baseline": true,
+    "games": 160
+   },
+   "offense_average_vs_league": {
+    "delta": -0.16611,
+    "ci95": [
+     -0.33565,
+     -0.00207
+    ],
+    "better_than_baseline": true,
+    "games": 160
+   }
+  },
+  "ranges_80pct": {
+   "efficiency": {
+    "all": {
+     "checks": 6254,
+     "naive_coverage": 0.7958,
+     "widened_coverage": 0.807,
+     "mean_half_width_naive": 8.7247,
+     "mean_half_width_widened": 8.953
+    },
+    "by_prior_sample": {
+     "0": {
+      "checks": 57,
+      "naive_coverage": 0.8421,
+      "widened_coverage": 0.8772,
+      "mean_half_width_naive": 8.3568,
+      "mean_half_width_widened": 8.6367
+     },
+     "1-49": {
+      "checks": 327,
+      "naive_coverage": 0.7676,
+      "widened_coverage": 0.792,
+      "mean_half_width_naive": 8.8763,
+      "mean_half_width_widened": 9.1852
+     },
+     "150+": {
+      "checks": 4824,
+      "naive_coverage": 0.8006,
+      "widened_coverage": 0.8105,
+      "mean_half_width_naive": 8.7725,
+      "mean_half_width_widened": 8.9861
+     },
+     "50-149": {
+      "checks": 1046,
+      "naive_coverage": 0.7801,
+      "widened_coverage": 0.7916,
+      "mean_half_width_naive": 8.4767,
+      "mean_half_width_widened": 8.7455
+     }
+    }
+   },
+   "share": {
+    "all": {
+     "checks": 7656,
+     "naive_coverage": 0.7867,
+     "widened_coverage": 0.8102,
+     "mean_half_width_naive": 0.0591,
+     "mean_half_width_widened": 0.0622
+    },
+    "by_prior_sample": {
+     "0": {
+      "checks": 72,
+      "naive_coverage": 0.7917,
+      "widened_coverage": 0.7917,
+      "mean_half_width_naive": 0.0602,
+      "mean_half_width_widened": 0.0647
+     },
+     "1-49": {
+      "checks": 420,
+      "naive_coverage": 0.7643,
+      "widened_coverage": 0.7881,
+      "mean_half_width_naive": 0.0603,
+      "mean_half_width_widened": 0.0649
+     },
+     "150+": {
+      "checks": 5880,
+      "naive_coverage": 0.7835,
+      "widened_coverage": 0.8068,
+      "mean_half_width_naive": 0.0589,
+      "mean_half_width_widened": 0.0618
+     },
+     "50-149": {
+      "checks": 1284,
+      "naive_coverage": 0.8084,
+      "widened_coverage": 0.8341,
+      "mean_half_width_naive": 0.0594,
+      "mean_half_width_widened": 0.0628
+     }
+    }
+   }
+  }
+ },
+ "rush": {
+  "team_games": 320,
+  "games": 160,
+  "shrink_k": {
+   "offense_rush": 200,
+   "defense_rush": 800,
+   "rush_efficiency": 400
+  },
+  "average_k": 800,
+  "where_plays_go": {
+   "plays": 8423,
+   "log_loss_per_play": {
+    "league": 1.85626,
+    "raw_offense": 1.84902,
+    "offense": 1.84158,
+    "defense": 1.85298,
+    "offense_x_defense": 1.83798
+   },
+   "vs_league": {
+    "raw_offense": {
+     "delta": -0.00724,
+     "ci95": [
+      -0.0149,
+      0.00069
+     ],
+     "better_than_baseline": false,
+     "games": 160
+    },
+    "offense": {
+     "delta": -0.01468,
+     "ci95": [
+      -0.01884,
+      -0.01046
+     ],
+     "better_than_baseline": true,
+     "games": 160
+    },
+    "defense": {
+     "delta": -0.00328,
+     "ci95": [
+      -0.00508,
+      -0.00163
+     ],
+     "better_than_baseline": true,
+     "games": 160
+    },
+    "offense_x_defense": {
+     "delta": -0.01828,
+     "ci95": [
+      -0.02304,
+      -0.01334
+     ],
+     "better_than_baseline": true,
+     "games": 160
+    }
+   }
+  },
+  "yards_per_play": {
+   "rmse": {
+    "league": 1.1834,
+    "offense_average": 1.1778,
+    "offense_plus_defense": 1.1647,
+    "zone_matchup": 1.1753
+   },
+   "zone_matchup_vs_offense_average": {
+    "delta": -0.00605,
+    "ci95": [
+     -0.02584,
+     0.01526
+    ],
+    "better_than_baseline": false,
+    "games": 160
+   },
+   "zone_matchup_vs_offense_plus_defense": {
+    "delta": 0.02466,
+    "ci95": [
+     0.00141,
+     0.04819
+    ],
+    "better_than_baseline": false,
+    "games": 160
+   },
+   "zone_matchup_vs_league": {
+    "delta": -0.01919,
+    "ci95": [
+     -0.03754,
+     -0.00069
+    ],
+    "better_than_baseline": true,
+    "games": 160
+   },
+   "offense_average_vs_league": {
+    "delta": -0.01314,
+    "ci95": [
+     -0.0423,
+     0.01639
+    ],
+    "better_than_baseline": false,
+    "games": 160
+   }
+  },
+  "ranges_80pct": {
+   "efficiency": {
+    "all": {
+     "checks": 4100,
+     "naive_coverage": 0.838,
+     "widened_coverage": 0.838,
+     "mean_half_width_naive": 4.077,
+     "mean_half_width_widened": 4.077
+    },
+    "by_prior_sample": {
+     "150+": {
+      "checks": 3141,
+      "naive_coverage": 0.8408,
+      "widened_coverage": 0.8408,
+      "mean_half_width_naive": 4.0954,
+      "mean_half_width_widened": 4.0954
+     },
+     "50-149": {
+      "checks": 959,
+      "naive_coverage": 0.829,
+      "widened_coverage": 0.829,
+      "mean_half_width_naive": 4.0167,
+      "mean_half_width_widened": 4.0167
+     }
+    }
+   },
+   "share": {
+    "all": {
+     "checks": 4480,
+     "naive_coverage": 0.7132,
+     "widened_coverage": 0.8,
+     "mean_half_width_naive": 0.0876,
+     "mean_half_width_widened": 0.1078
+    },
+    "by_prior_sample": {
+     "150+": {
+      "checks": 3423,
+      "naive_coverage": 0.7117,
+      "widened_coverage": 0.7929,
+      "mean_half_width_naive": 0.0873,
+      "mean_half_width_widened": 0.1051
+     },
+     "50-149": {
+      "checks": 1057,
+      "naive_coverage": 0.7181,
+      "widened_coverage": 0.8231,
+      "mean_half_width_naive": 0.0885,
+      "mean_half_width_widened": 0.1165
+     }
+    }
+   }
+  }
+ },
+ "data_revisions": {
+  "pbp_2026_w1_10_pulled_20261122T0719ET.parquet": {
+   "through_week": 10,
+   "defense_cells": 672,
+   "cells_changed": 2,
+   "plays_moved": 2
+  },
+  "pbp_2026_w1_11_pulled_20261124T1717ET.parquet": {
+   "through_week": 11,
+   "defense_cells": 672,
+   "cells_changed": 2,
+   "plays_moved": 2
+  },
+  "pbp_2026_w1_12_pulled_20261130T0230Z.parquet": {
+   "through_week": 12,
+   "defense_cells": 672,
+   "cells_changed": 74,
+   "plays_moved": 228
+  },
+  "pbp_2026_w1_12_pulled_20261201T1507Z.parquet": {
+   "through_week": 12,
+   "defense_cells": 672,
+   "cells_changed": 2,
+   "plays_moved": 2
+  },
+  "pbp_2026_w1_13_pulled_20261208T1827ET.parquet": {
+   "through_week": 13,
+   "defense_cells": 672,
+   "cells_changed": 0,
+   "plays_moved": 0
+  },
+  "pbp_2026_w1_14_pulled_20261216T0051ET.parquet": {
+   "through_week": 14,
+   "defense_cells": 672,
+   "cells_changed": 0,
+   "plays_moved": 0
+  }
+ },
+ "depth_chart_qb1": {
+  "team_games": 274,
+  "wrong": 20,
+  "accuracy": 0.927,
+  "misses": [
+   [
+    "2026_01_ATL_PIT",
+    "ATL",
+    "Tua Tagovailoa",
+    "C.Rush"
+   ],
+   [
+    "2026_02_CAR_ATL",
+    "ATL",
+    "Michael Penix Jr.",
+    "C.Rush"
+   ],
+   [
+    "2026_02_MIN_CHI",
+    "MIN",
+    "Kyler Murray",
+    "C.Wentz"
+   ],
+   [
+    "2026_02_SEA_ARI",
+    "SEA",
+    "Sam Darnold",
+    "D.Lock"
+   ],
+   [
+    "2026_03_PHI_CHI",
+    "CHI",
+    "Caleb Williams",
+    "C.Keenum"
+   ],
+   [
+    "2026_03_SEA_WAS",
+    "WAS",
+    "Jayden Daniels",
+    "M.Mariota"
+   ],
+   [
+    "2026_04_GB_TB",
+    "TB",
+    "Baker Mayfield",
+    "J.Daniels"
+   ],
+   [
+    "2026_04_IND_WAS",
+    "WAS",
+    "Jayden Daniels",
+    "M.Mariota"
+   ],
+   [
+    "2026_04_NYJ_CHI",
+    "CHI",
+    "Caleb Williams",
+    "T.Bagent"
+   ],
+   [
+    "2026_05_BAL_ATL",
+    "BAL",
+    "Lamar Jackson",
+    "T.Huntley"
+   ],
+   [
+    "2026_05_CHI_GB",
+    "CHI",
+    "Caleb Williams",
+    "T.Bagent"
+   ],
+   [
+    "2026_05_TB_DAL",
+    "TB",
+    "Baker Mayfield",
+    "J.Daniels"
+   ],
+   [
+    "2026_06_BAL_CLE",
+    "BAL",
+    "Lamar Jackson",
+    "T.Huntley"
+   ],
+   [
+    "2026_06_PIT_TB",
+    "TB",
+    "Baker Mayfield",
+    "J.Daniels"
+   ],
+   [
+    "2026_07_CIN_BAL",
+    "BAL",
+    "Lamar Jackson",
+    "T.Huntley"
+   ],
+   [
+    "2026_08_CLE_PIT",
+    "CLE",
+    "Deshaun Watson",
+    "S.Sanders"
+   ],
+   [
+    "2026_09_ARI_SEA",
+    "SEA",
+    "Sam Darnold",
+    "D.Lock"
+   ],
+   [
+    "2026_09_BUF_MIN",
+    "MIN",
+    "Kyler Murray",
+    "C.Wentz"
+   ],
+   [
+    "2026_09_CLE_NO",
+    "CLE",
+    "Deshaun Watson",
+    "S.Sanders"
+   ],
+   [
+    "2026_09_JAX_BAL",
+    "BAL",
+    "Joe Fagnano",
+    "D.Henry"
+   ]
+  ],
+  "note": "Label is the first official passer, which can differ from the starter on trick plays or early injury."
+ }
+}

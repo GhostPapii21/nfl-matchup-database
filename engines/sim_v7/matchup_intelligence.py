@@ -193,11 +193,11 @@ def _role_opportunity(side, kind):
     return out
 
 
-def build(board: dict) -> dict:
+def build(board: dict, *, cutoff: str | None = None) -> dict:
     game = board.get("game") or {}
     weather = _weather(board)
     report = {"schema": SCHEMA, "game_id": game.get("game_id"), "weather": weather,
-              "source_cutoff": "2026-11-24", "sides": {}, "projection_ready": False}
+              "source_cutoff": cutoff, "sides": {}, "projection_ready": False}
     for team in (game.get("away"), game.get("home")):
         if not team:
             continue

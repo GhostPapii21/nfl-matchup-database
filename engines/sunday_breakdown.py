@@ -12,6 +12,7 @@ from pathlib import Path
 
 from engines.learning_memory import MAX_SHIFT, authorized_shift, current_lessons, load, recall
 from engines.learning_quarantine import isolate, load_prompt, promote_eligible
+from engines.lesson_ledger_union import is_disabled as lesson_is_disabled
 from engines.miss_correction import correct_misses
 
 FORECAST_AT = "2026-12-13T15:00:00Z"
@@ -104,7 +105,8 @@ def card_features(card, signal_ids):
 
 
 def _active_ids(doc):
-    return {lesson["signal_id"] for lesson in current_lessons(doc) if lesson["status"] == "active"}
+    return {lesson["signal_id"] for lesson in current_lessons(doc)
+            if lesson["status"] == "active" and not lesson_is_disabled(lesson)}
 
 
 def assess_defense(doc, team, card, forecast_at, kickoff):
