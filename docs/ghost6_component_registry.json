@@ -1,0 +1,150 @@
+{
+  "schema": "ghost6_navigation_v1",
+  "scope": "initial verified navigation, not exhaustive",
+  "categories": [
+    {
+      "id": "01",
+      "name": "Command center",
+      "entries": [
+        {
+          "path": "README.md",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "MASTER_PROMPT.md",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "pregame/ANALYST_PROMPT.md",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "name": "Data intelligence",
+      "entries": [
+        {
+          "path": "tools/run_learning_cycle.py",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "name": "Football intelligence",
+      "entries": [
+        {
+          "path": "pregame/ANALYST_PROMPT.md",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "name": "Opportunity intelligence",
+      "entries": [
+        {
+          "path": "tools/spatial_opportunity.py",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "name": "Dashboards",
+      "entries": [
+        {
+          "path": "pregame/GHOST6_DUAL_BOARD_STANDARD.md",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "tools/ghost6_dual_board_render.py",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "name": "Simulation engines",
+      "entries": [
+        {
+          "path": "engines/sim_v7/cli.py",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "tools/run_autonomous_research.sh",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "name": "Learning memory",
+      "entries": [
+        {
+          "path": "tools/run_learning_cycle.py",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "tools/verify_durable_store.py",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "ghost6/dual_board_learning.py",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "research/learning_memory/ledger.json",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "name": "Game research",
+      "entries": [
+        {
+          "path": "tools/sunday_full_breakdown.py",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "name": "Quality assurance",
+      "entries": [
+        {
+          "path": "scripts/test_offline.sh",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "Production operations",
+      "entries": [
+        {
+          "path": "tools/run_autonomous_research.sh",
+          "status": "located_not_runtime_certified"
+        },
+        {
+          "path": "tools/run_sunday_v72_scheduled.sh",
+          "status": "located_not_runtime_certified"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "Archive",
+      "entries": []
+    }
+  ],
+  "durable_state": {
+    "ref": "data/learning-state",
+    "paths": [
+      "research/learning_state/continuity.json",
+      "research/learning_state/game_states.json"
+    ]
+  }
+}
