@@ -1,11 +1,11 @@
 {
  "schema": "ghost6-inventory/1",
- "commit": "18b1b96d66ef1b48874d928992e2c788917e18e1",
- "files": 18976,
+ "commit": "87e37961d2a6f9fbeff46ca5caddf2c465ae6714",
+ "files": 19052,
  "unmapped": [],
  "by_status": {
-  "ACTIVE": 11914,
-  "RESEARCH_ONLY": 6953,
+  "ACTIVE": 11989,
+  "RESEARCH_ONLY": 6954,
   "LEGACY": 49,
   "UNKNOWN": 33,
   "ARCHIVED": 1,
@@ -14,18 +14,18 @@
  },
  "by_category": {
   "01_command_center": 45,
-  "02_data_intelligence": 10643,
+  "02_data_intelligence": 10660,
   "03_football_intelligence": 184,
   "04_opportunity_intelligence": 612,
   "05_dashboards": 184,
   "06_simulation_engines": 437,
-  "07_learning_memory": 693,
-  "08_game_research": 5429,
+  "07_learning_memory": 694,
+  "08_game_research": 5487,
   "09_quality_assurance": 185,
   "10_production_operations": 509,
   "11_archive": 55
  },
- "code_files_reachable_from_production": 358,
+ "code_files_reachable_from_production": 360,
  "code_with_no_static_consumer": [
   "dashboard/breakdown.py",
   "dashboard/breakdown_render.py",
@@ -172,6 +172,7 @@
   "snapshots/make_configs.py",
   "snapshots/score.py",
   "sunday/kickoff.py",
+  "tests/test_dashboard_portability.py",
   "tools/autonomous_engine_adapters.py",
   "tools/dual_board_gate.py",
   "tools/dual_board_pbp.py",
@@ -607,7 +608,7 @@
    "engines/film_providers.py"
   ]
  },
- "identical_file_groups": 360,
+ "identical_file_groups": 364,
  "identical_code_groups": [
   {
    "git_blob": "638f65aa06189ff79706fc96747f42f1ea2ca484",
@@ -676,8 +677,8 @@
   }
  ],
  "sha256": {
-  "files.csv.gz": "9f32fbbefc08e523b95132e286cbdee3d6d7f16271d56f67aa71f22da95328db",
-  "dependency_graph.json.gz": "e60a048197585f356d85ebf92cbf0c9867785ca9eae41a9ebc7d1d4793d338b3",
-  "identical_files.json.gz": "8e574e6aa1d987bab50932f805da256ce114cdc7833e8e86ade8d06fd8351615"
+  "files.csv.gz": "52a9743711cf38cfc0a8fa3339d0158123bbcfc356c733520caef3e8bc772ace",
+  "dependency_graph.json.gz": "0aa298a44ec1e3e25f0a3b65c6bb98710a7d8ab613338ca63ae261cbc73a7db7",
+  "identical_files.json.gz": "5a17aedbd8e3d0bc6c44d3facefa5d1ae768015f3fb26e247361b505df54c40d"
  }
 }
