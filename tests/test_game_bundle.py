@@ -120,3 +120,12 @@ def test_next_slate_looks_ahead_but_not_back():
 def test_failure_reason_is_the_real_error_not_the_last_line():
     p = subprocess.CompletedProcess([], 1, "G: FAILED ValueError('no roster')\n", "GHOST6_RECALL state=RESEARCH_ONLY\n")
     assert "no roster" in B._tail(p) and B._tail(subprocess.CompletedProcess([], 3, "", "")) == "exit 3"
+
+
+def test_a_scenario_the_engine_could_not_fill_is_named(tmp_path):
+    def rare(*a, **k):
+        return {"independent_methods": {"mc": {"met_trials": True}, "sp": {"met_trials": True},
+                "gr": {"met_trials": False, "engine_status": {"underdog_chases": "PARTIAL_SCENARIO_RARE"}}}, "derived_methods": {}, "failures": []}
+    _, m = make(tmp_path, sims="run", simulator=rare)
+    c = m["components"]["three_simulation_methods"]
+    assert c["status"] == "PARTIAL" and c["missing"] == ["100,000 trials for gr (underdog_chases: PARTIAL_SCENARIO_RARE)"]

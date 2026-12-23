@@ -20,3 +20,4 @@
 10. No engine for coaching tendencies, and no blocker-level line grades.
 11. No lessons on game script, coaching, quarterback decisions, opportunity redistribution, personnel changes, breakouts, successful projections, simulation calibration or slip construction.
 12. Reviewed spatial and game-state opportunity evidence does not exist, so no breakdown can be certified.
+13. **Game Randomness cannot always fill a rare script.** For BUF at DEN on December 23 the "underdog chases" script came up too rarely to accept 100,000 games. The engine leaves that cell empty and the bundle says `PARTIAL_SCENARIO_RARE`.

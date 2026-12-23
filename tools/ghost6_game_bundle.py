@@ -183,9 +183,11 @@ def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200):
     doc = json.loads(frozen.read_text())
     cells = {(r["method"], r["scenario"]): r["trial_count"] for r in doc["records"]
              if r.get("execution_status") == "OK" and r.get("trial_count")}
+    refused = {(r["method"], r["scenario"]): r["execution_status"] for r in doc["records"] if r.get("execution_status") not in (None, "OK")}
     for m in ("mc", "gr", "bias"):
         row = {"engine": "engines.sim_v7", "accepted_trials_by_scenario": {s: cells.get((m, s), 0) for s in SCENARIOS}}
         row["met_trials"] = all(v >= N_REQUIRED for v in row["accepted_trials_by_scenario"].values())
+        row["engine_status"] = {x: refused[(m, x)] for x in SCENARIOS if (m, x) in refused and not cells.get((m, x))}
         if m == "bias":
             row["note"] = "monotone recalibration of the mc draws; not an independent method"
         result["derived_methods" if m == "bias" else "independent_methods"][m] = row
@@ -274,7 +276,8 @@ def assess(game_id, stage, board, receipt, sims, market, gates, root=ROOT):
     elif len(ok) == 3:
         c["three_simulation_methods"] = part("COMPLETE", evidence="simulations/summary.json", note="mc, gr and sp each reached 100,000; outputs are uncalibrated")
     else:
-        c["three_simulation_methods"] = part("PARTIAL" if ok else "BLOCKED", evidence="simulations/summary.json", missing=fail or [f"100,000 trials for {m}" for m in ("mc", "gr", "sp") if m not in ok])
+        c["three_simulation_methods"] = part("PARTIAL" if ok else "BLOCKED", evidence="simulations/summary.json", missing=fail or [f"100,000 trials for {m}" + "".join(f" ({x}: {why})" for x, why in (sims["independent_methods"].get(m, {}).get("engine_status") or {}).items())
+                                                                          for m in ("mc", "gr", "sp") if m not in ok])
     books = (board.get("books") or {}).get("status")
     c["market_comparison"] = part("NOT_REQUESTED") if not market else part("COMPLETE", evidence="evidence/board.json.gz#books") if str(books).startswith("OK") else part("BLOCKED", missing=[f"book prices status {books}"])
     if stage == "pregame":
