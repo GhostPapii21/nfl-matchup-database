@@ -14,6 +14,8 @@ Three independent methods, 100,000 games each:
 
 `python -m tools.ghost6_game_bundle --game-id ID --stage pregame --validate` runs all three, one at a time (each needs about 1.8 GB). They refuse to run without lesson recall, a proven starting quarterback and the roster the board used.
 
+`sp` draws the final margin around the market spread with one shared seed, so two games with the same spread get the same script frequencies. Its game script is the market's view, not a separate forecast. Player results differ.
+
 **Open.** The saved calibration belongs to an earlier engine version, so it is refused and probabilities are uncalibrated. Inputs stop at week 13 by an owner decision. Scores per version: [MODEL_LOG.md](../../../MODEL_LOG.md).
 
 <!-- generated: python -m tools.ghost6_inventory docs -->

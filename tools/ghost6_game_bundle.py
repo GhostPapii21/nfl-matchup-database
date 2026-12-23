@@ -190,10 +190,10 @@ def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200):
         else:
             rec = json.loads(sp.read_text())
             conserved = all(v is True for t in rec["invariants"].values() for k, v in t.items() if isinstance(v, bool))
-            freq = [t["script_frequency"] for t in rec["invariants"].values()]
+            freq = {team: t["script_frequency"] for team, t in rec["invariants"].items()}
             result["independent_methods"]["sp"] = {"engine": "engines.spatial", "trials": rec["trials"],
-                "met_trials": rec["trials"] >= N_REQUIRED and conserved, "invariants_hold": conserved, "script_frequency": freq[0],
-                "note": "one unconditional 100,000-game run split into three scripts by simulated margin"}
+                "met_trials": rec["trials"] >= N_REQUIRED and conserved, "invariants_hold": conserved, "script_frequency": freq,
+                "note": "one unconditional 100,000-game run split into three scripts by simulated margin; the margin is drawn around the market spread"}
     except subprocess.TimeoutExpired:
         result["failures"].append(f"spatial: no result within {timeout} s")
     return result
