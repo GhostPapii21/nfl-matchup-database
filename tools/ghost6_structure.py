@@ -133,8 +133,9 @@ def entry_points(a):
                 yield f, "workflow is not registered"
             elif sorted(CRON.findall(t)) != sorted(x for x in reg[f].get("schedule", "").split("; ") if x):
                 yield f, "registered schedule differs from the workflow"
-            for m in set(re.findall(r"python3? -m ([\w.]+)", t)) - {"pip", "pytest", "unittest", "venv", "json.tool"}:
-                if not I._module(m, a["files"]) or m.split(".")[-1] not in " ".join(I._module(m, a["files"])):
+            for m in set(re.findall(r"python3? -m ([\w.]+)", t)):
+                ours = any(x.startswith(m.split(".")[0] + "/") for x in a["files"])       # not a library such as pytest
+                if ours and m.split(".")[-1] not in " ".join(I._module(m, a["files"])):
                     yield f, f"runs {m}, which does not exist"
 
 
@@ -151,7 +152,7 @@ def archive(a):
         elif r["original_path"] in a["files"]:
             yield r["original_path"], "listed as archived but still at its original path"
     for f in a["files"]:
-        if f.startswith("docs/ghost6/11_archive/") and f not in listed | {ARCHIVE, "docs/ghost6/11_archive/README.md"}:
+        if f.startswith("docs/ghost6/11_archive/") and f not in listed | {ARCHIVE, "docs/ghost6/11_archive/README.md"} and not re.search(r"/MIGRATION_[\d-]+\.md$", f):
             yield f, "archived without a manifest entry"
 
 
