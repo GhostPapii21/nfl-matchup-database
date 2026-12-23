@@ -48,7 +48,7 @@ def totals_valid(cells, terms):
         if sum(c[key] for c in cells)!=total:return False
     return True
 
-def build_payload(board_path, cutoff=None, *, spatial_index=None, spatial_index_sha256=None, opportunity_index=None, opportunity_index_sha256=None, repo=None):
+def build_payload(board_path, cutoff=None, *, spatial_index=None, spatial_index_sha256=None, opportunity_index=None, opportunity_index_sha256=None, repo=None, evidence_dir=None):
     path=Path(board_path)
     raw=path.read_bytes()
     board=json.loads(raw, parse_constant=lambda v: (_ for _ in ()).throw(ValueError("nonfinite JSON")))
@@ -135,6 +135,11 @@ def build_payload(board_path, cutoff=None, *, spatial_index=None, spatial_index_
     if repo is not None:
         from tools.dual_board_pbp import add_research
         payload=add_research(payload,repo)
+    if evidence_dir is not None:
+        # Disclosure only: required gaps and data_completeness stay exactly as they were.
+        from tools.dual_board_certify import load_certificate
+        try:payload["free_evidence"]=load_certificate(evidence_dir,game_id=gid,board_sha256=payload["source"]["sha256"],at=end)
+        except (OSError,KeyError,TypeError,ValueError) as e:payload["free_evidence"]={"stage":"NOT_CERTIFIED","reason":str(e) if isinstance(e,ValueError) else type(e).__name__}
     if spatial_index and spatial_index_sha256:
         from tools.dual_board_attestation import overlay_reviewed
         return overlay_reviewed(payload,board,raw,spatial_index=spatial_index,spatial_index_sha256=spatial_index_sha256,opportunity_index=opportunity_index,opportunity_index_sha256=opportunity_index_sha256,repo=repo)

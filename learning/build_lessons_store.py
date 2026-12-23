@@ -82,8 +82,9 @@ def _date(s: str | None) -> str | None:
 
 
 def from_ledger(path, created):
-    from engines.learning_memory import current_lessons, MAX_SHIFT
-    doc = json.loads(Path(path).read_text())
+    from engines.learning_memory import current_lessons, MAX_SHIFT, load
+    from engines.lesson_ledger_union import is_disabled as lesson_is_disabled
+    doc = load(path)  # canonical ledger: merged with the learning-state lessons
     out = []
     for x in current_lessons(doc):
         topic = "weather" if "weather" in x["signal_id"] else x["engine"]
@@ -102,7 +103,8 @@ def from_ledger(path, created):
                       "holdout_brier": [x["holdout_brier_baseline"], x["holdout_brier_candidate"]],
                       "holdout_improved": x["holdout_improved"], "weeks": x["week_span"], "as_of_week": "unknown",
                       "as_of_date": _date(x["evidence_as_of"])},
-            status="shadow_eligible" if x["status"] == "active" else "quarantined",
+            status=("disabled_sign_flipped" if lesson_is_disabled(x)
+                    else "shadow_eligible" if x["status"] == "active" else "quarantined"),
             gate="engines.learning_memory sample+holdout gate (MIN_SUPPORT=8, MIN_WEEKS=3, holdout_improved)",
             source=f"research/learning_memory/ledger.json#{x['lesson_id']}", created_at=created,
             source_kind="ledger", shrink_k=x["shrink_k"]))

@@ -1,0 +1,21 @@
+{
+ "schema": "ghost6-board-spec/1", "board": "GHOST6_TACTICAL_V5",
+ "hierarchy": ["header (brand, week)", "title", "match (away, home, kickoff)", "team selector", "tabs", "active panel", "quick view (3 cards)", "Opportunity Intelligence (collapsed)", "Full Intelligence & Evidence (collapsed)"],
+ "initial_state": {"team": "home", "tab": "Field"},
+ "interactions": [
+  {"control": "team selector", "selector": "[data-team]", "event": "click", "effect": "redraws every panel for that team's defense against the other offense"},
+  {"control": "tabs", "selector": "[data-tab]", "values": ["Field", "Zones", "QB", "Routes", "Packages"], "event": "click", "effect": "replaces #active-panel"},
+  {"control": "evidence sections", "selector": "details > summary", "event": "click", "effect": "opens or closes the section"},
+  {"control": "full player name", "selector": ".person b[title]", "event": "hover", "effect": "native tooltip"}
+ ],
+ "panels": {
+  "Field": "nickel shell with named FS, SS, CB, NB, LB and front; recent yards per game by defender",
+  "Zones": "12 passing zones: deep, intermediate, short, behind by left, middle, right",
+  "QB": "listed quarterback, start decision, 12 passing zones, situational evidence",
+  "Routes": "receivers: targets, share, catch rate, depth, target zones, charted routes",
+  "Packages": "personnel packages when the source supplies them"
+ },
+ "layout": {"max_width_px": 480, "zone_grid": "3 columns x 4 rows", "quick_view": "3 equal cards", "breakpoint_px": 360},
+ "not_implemented": ["clicking a single zone to filter other panels (no such control exists in the renderer)", "script-conditioned usage controls: shown as unavailable until reviewed evidence exists"],
+ "missing_data_rule": "a value with no evidence is shown as a dash or 'Unavailable', never as zero"
+}

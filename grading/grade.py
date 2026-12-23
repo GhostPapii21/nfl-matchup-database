@@ -34,7 +34,14 @@ from . import sources as S
 ROOT = S.ROOT
 RESULTS = ROOT / "grading" / "results"
 CONFIG = json.loads((ROOT / "grading" / "config.json").read_text())
+FROZEN = ROOT / "grading" / "frozen_results.json"
 EXIT_REFUSED = 2
+
+
+def is_frozen(game_id: str, path: Path | None = None) -> bool:
+    """Reviewed original-grade inputs are immutable: a re-grade would rewrite their provenance."""
+    path = path or FROZEN
+    return path.exists() and game_id in json.loads(path.read_text())["games"]
 
 
 def load_graded_rows(results_dir: Path) -> list[dict]:
@@ -244,6 +251,9 @@ def main(argv=None) -> int:
                          "else ESPN). ESPN is final minutes after the game; nflverse the next morning.")
     ap.add_argument("--espn-event", default=None, help="ESPN event id (default: looked up on ESPN's weekly scoreboard)")
     a = ap.parse_args(argv)
+    if a.write and is_frozen(a.game):
+        print(f"grading: FROZEN {a.game}: reviewed original grades are immutable (grading/frozen_results.json); nothing written")
+        return 0
     season = int(a.game.split("_")[0])
     actuals, kickoff = None, None
     if a.actuals in ("auto", "nflverse"):

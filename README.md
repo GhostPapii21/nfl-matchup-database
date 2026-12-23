@@ -1,5 +1,7 @@
 # NFL matchup database
 
+**GHOST6 navigation:** [Command Center](docs/GHOST6_COMMAND_CENTER.md) · [Component registry](docs/ghost6_component_registry.json) · [Learning repair acceptance plan](docs/GHOST6_LEARNING_REPAIR.md). Historical status statements below are not live production certification.
+
 Public research snapshots; `manifest.json` records the current build time, coverage and table counts. Download the database and query it locally with Python or SQLite. The maintainer’s local automation checks for changed data daily at 9:00 AM Eastern. See [SYNC.md](SYNC.md) for operation and availability limits.
 
 ## Get the data

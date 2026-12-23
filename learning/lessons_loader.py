@@ -99,6 +99,15 @@ def _matches(lesson, base) -> bool:
     return sid in (None, "LEAGUE", base.get("subject_id"), base.get("team"), base.get("opponent"))
 
 
+def _sign_flipped(x) -> bool:
+    """Lessons reversed by engines.miss_correction (*_comes_back) are disabled (Dec 23 2026 overhaul)."""
+    from engines.lesson_ledger_union import disabled_lesson_ids
+    sig = str((x.get("condition") or {}).get("signal_id", ""))
+    source_id = str(x.get("source", "")).rsplit("#", 1)[-1]
+    return (x.get("status") == "disabled_sign_flipped" or sig.endswith("_comes_back")
+            or source_id in disabled_lesson_ids())
+
+
 def _ledger_shift(lesson, feat) -> float:
     from engines.learning_memory import authorized_shift  # existing, unchanged formula
     row = {"signal_id": lesson["condition"]["signal_id"], "engine": lesson["scope"]["engine"],
@@ -121,6 +130,9 @@ def shadow_overlay(baseline: dict, as_of_date, *, features=None, store_path=None
         unit = str(x["effect"].get("unit", ""))
         if x["status"] not in USABLE:
             flags.append(dict(why, kind="watch_only", reason="quarantined: not past the pre-registered gate"))
+            continue
+        if _sign_flipped(x):
+            flags.append(dict(why, kind="watch_only", reason="sign_flipped_disabled: reversed on the holdout that failed it"))
             continue
         if x["topic"] == "weather" or unit.startswith("flag_only"):
             flags.append(dict(why, kind="flag", reason="weather/film lessons are flags only; numbers unchanged"))

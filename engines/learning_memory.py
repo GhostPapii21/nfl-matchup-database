@@ -15,6 +15,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from engines.autonomous_learning import digest, grade, stamp
+from engines.lesson_ledger_union import (
+    is_canonical as is_canonical_ledger,
+    is_disabled as lesson_is_disabled,
+    merge_snapshot as merge_learning_state_lessons,
+)
 
 SCHEMA = "learning-memory/1"
 ENGINES = (
@@ -313,6 +318,9 @@ def load(path):
     if doc.get("schema") != SCHEMA or doc.get("projection_ready") is not False:
         raise ValueError("refusing unfamiliar or production-flagged lesson ledger")
     _reject_duplicates(doc)
+    if is_canonical_ledger(path):
+        # One ledger for recall: add the lessons that live only on data/learning-state.
+        merge_learning_state_lessons(doc)
     return doc
 
 
@@ -601,6 +609,8 @@ def recall(doc, *, engine, subject_role, subject_id, situation, forecast_at, kic
         )
         if stamp(evidence_at) > stamp(forecast_at):
             disposition, reason = "rejected", "evidence_after_lock"
+        elif lesson_is_disabled(lesson):
+            disposition, reason = "rejected", "sign_flipped_disabled"
         elif lesson["status"] != "active":
             disposition, reason = "rejected", "not_active"
         elif chronology_refusal:

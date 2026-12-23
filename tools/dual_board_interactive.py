@@ -87,13 +87,32 @@ def run_sim(game: dict, out_dir: Path, n: int, repo: Path = REPO) -> dict:
     snap = roster_snapshot_for(game["board"], repo)
     sim_out = out_dir / "sim_v7" / game["game_id"]
     sim_out.mkdir(parents=True, exist_ok=True)
+    # PR #376 contract: sim_v7 run needs a current-week input manifest. Build it first; if the
+    # manifest refuses, record that refusal and do not run the sim (no fallback to older inputs).
+    manifests = out_dir / "input_manifests"
+    manifests.mkdir(parents=True, exist_ok=True)
+    as_of = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    build = [sys.executable, "-m", "tools.build_input_manifest", "game", "--game", game["game_id"],
+             "--as-of", as_of, "--cutoff", game["date"], "--out", str(manifests)]
+    if snap:
+        build += ["--roster-snapshot", snap]
+    b = subprocess.run(build, cwd=repo, capture_output=True, text=True)
+    manifest_file = manifests / f"{game['game_id']}.input_manifest.json"
+    if b.returncode != 0 or not manifest_file.is_file():
+        tail = (b.stdout + b.stderr).strip().splitlines()
+        return {"game_id": game["game_id"], "rc": b.returncode or 1, "roster_snapshot": snap,
+                "n_requested": n, "methods": {}, "three_methods_100k": False,
+                "input_manifest": None,
+                "error": "input manifest refused: " + (tail[-1] if tail else "no output")}
     cmd = [sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", game["game_id"],
-           "--n", str(n), "--cutoff", game["date"], "--out", str(sim_out)]
+           "--n", str(n), "--cutoff", game["date"], "--out", str(sim_out),
+           "--input-manifest", str(manifests)]
     if snap:
         cmd += ["--roster-snapshot", snap]
     p = subprocess.run(cmd, cwd=repo, capture_output=True, text=True)
     res = {"game_id": game["game_id"], "rc": p.returncode, "roster_snapshot": snap,
-           "n_requested": n, "methods": {}, "three_methods_100k": False}
+           "n_requested": n, "methods": {}, "three_methods_100k": False,
+           "input_manifest": str(manifest_file)}
     f = sim_out / f"{game['game_id']}.sim_v7.json"
     if p.returncode != 0 or not f.is_file():
         tail = (p.stdout + p.stderr).strip().splitlines()

@@ -1,0 +1,18 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ghost6-dual-board-data/1",
+ "description": "Matchup data for both boards. Written only by tools/dual_board_data.py. No team is special: codes come from the game.",
+ "type": "object",
+ "required": ["schema", "game_id", "season", "week", "home", "away", "kickoff_utc", "evidence_cutoff_utc", "source", "teams", "qb_decisions", "missing_data"],
+ "properties": {
+  "schema": {"const": "ghost6-dual-board-data/1"},
+  "game_id": {"type": "string", "pattern": "^[0-9]{4}_[0-9]{2}_[A-Z]{2,3}_[A-Z]{2,3}$"},
+  "season": {"type": "integer"}, "week": {"type": "integer", "minimum": 1, "maximum": 22},
+  "home": {"type": "string"}, "away": {"type": "string"},
+  "kickoff_utc": {"type": "string"}, "evidence_cutoff_utc": {"type": "string"},
+  "source": {"type": "object", "required": ["sha256", "clock"]},
+  "teams": {"type": "object", "minProperties": 2, "maxProperties": 2, "additionalProperties": {"type": "object"}},
+  "qb_decisions": {"type": "object", "minProperties": 2, "maxProperties": 2},
+  "missing_data": {"type": "array", "items": {"type": "object", "required": ["field", "reason", "required"], "properties": {"required": {"type": "boolean"}}}}
+ }
+}

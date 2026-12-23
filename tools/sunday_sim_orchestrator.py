@@ -1,1 +1,128 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiIKU3VuZGF5IFdlZWsgMTMgb3JjaGVzdHJhdG9yLgoKVHJhY2sgQSAob3BlcmF0aW9uYWwgYmFzZWxpbmUpIGFsd2F5cyBydW5zIGZpcnN0IHZpYSBlbmdpbmVzLnNpbV92Ny5jbGkuClRyYWNrIEIgKHNwYXRpYWwgZGVmZW5zaXZlIHJlc2lkdWFscykgaXMgb3B0aW9uYWwgYW5kIG5ldmVyIGdhdGVzIHRoZSBiYXNlbGluZS4KClVzYWdlIChmcm9tIHJlcG8gcm9vdCk6CiAgICBweXRob24gdG9vbHMvc3VuZGF5X3NpbV9vcmNoZXN0cmF0b3IucHkgLS1zbGF0ZSAyMDI2LTEyLTA2IC0tbiAxMDAwMDAKICAgIHB5dGhvbiB0b29scy9zdW5kYXlfc2ltX29yY2hlc3RyYXRvci5weSAtLXNsYXRlIDIwMjYtMTItMDYgLS1uIDEwMDAwMCAtLXdpdGgtc3BhdGlhbAoiIiIKCmZyb20gX19mdXR1cmVfXyBpbXBvcnQgYW5ub3RhdGlvbnMKCmltcG9ydCBhcmdwYXJzZQppbXBvcnQganNvbgppbXBvcnQgc3VicHJvY2VzcwppbXBvcnQgc3lzCmZyb20gcGF0aGxpYiBpbXBvcnQgUGF0aAoKU1VOREFZX1NMQVRFX0RBVEUgPSAiMjAyNi0xMi0wNiIKCgpkZWYgcnVuX2Jhc2VsaW5lKHNsYXRlOiBzdHIsIG46IGludCwgb3V0OiBQYXRoKSAtPiBpbnQ6CiAgICAiIiJUcmFjayBBIOKAlCBvcGVyYXRpb25hbCBzaW1fdjcgYmFzZWxpbmUuIEluZGVwZW5kZW50IG9mIHNwYXRpYWwuIiIiCiAgICBjbWQgPSBbCiAgICAgICAgc3lzLmV4ZWN1dGFibGUsICItbSIsICJlbmdpbmVzLnNpbV92Ny5jbGkiLCAicnVuIiwKICAgICAgICAiLS1zbGF0ZSIsIHNsYXRlLAogICAgICAgICItLW4iLCBzdHIobiksCiAgICAgICAgIi0tb3V0Iiwgc3RyKG91dCAvICJiYXNlbGluZSIpLAogICAgXQogICAgcHJpbnQoIj09PSBUcmFjayBBOiBzaW1fdjcgYmFzZWxpbmUgPT09IikKICAgIHByaW50KCIgIi5qb2luKGNtZCkpCiAgICByZXR1cm4gc3VicHJvY2Vzcy5jYWxsKGNtZCkKCgpkZWYgcnVuX3NwYXRpYWwoZnJvemVuOiBQYXRoIHwgTm9uZSwgbjogaW50LCBvdXQ6IFBhdGgpIC0+IGludDoKICAgICIiIlRyYWNrIEIg4oCUIHNwYXRpYWwgcmVzaWR1YWxzIChvcHRpb25hbCkuIHByb2plY3Rpb25fcmVhZHkgc3RheXMgZmFsc2UuIiIiCiAgICBpZiBub3QgZnJvemVuIG9yIG5vdCBmcm96ZW4uZXhpc3RzKCk6CiAgICAgICAgcHJpbnQoIlNwYXRpYWwgc2tpcHBlZDogbm8gZnJvemVuIHNpbV92NyBzbGF0ZSBwYXRoIHN1cHBsaWVkIG9yIGZvdW5kLiIpCiAgICAgICAgcmV0dXJuIDAKICAgIGNtZCA9IFsKICAgICAgICBzeXMuZXhlY3V0YWJsZSwgIi1tIiwgImVuZ2luZXMuc3BhdGlhbC5zbGF0ZSIsCiAgICAgICAgIi0tZnJvemVuIiwgc3RyKGZyb3plbiksCiAgICAgICAgIi0tbiIsIHN0cihuKSwKICAgICAgICAiLS1vdXQiLCBzdHIob3V0IC8gInNwYXRpYWwiKSwKICAgIF0KICAgIHByaW50KCJcbj09PSBUcmFjayBCOiBzcGF0aWFsIGRlZmVuc2l2ZSByZXNpZHVhbHMgKG9wdGlvbmFsKSA9PT0iKQogICAgcHJpbnQoIiAiLmpvaW4oY21kKSkKICAgIHJldHVybiBzdWJwcm9jZXNzLmNhbGwoY21kKQoKCmRlZiBtYWluKCk6CiAgICBhcCA9IGFyZ3BhcnNlLkFyZ3VtZW50UGFyc2VyKCkKICAgIGFwLmFkZF9hcmd1bWVudCgiLS1zbGF0ZSIsIGRlZmF1bHQ9U1VOREFZX1NMQVRFX0RBVEUsIGhlbHA9IlNsYXRlIGRhdGUgb3IgaWQgZm9yIHNpbV92NyIpCiAgICBhcC5hZGRfYXJndW1lbnQoIi0tbiIsIHR5cGU9aW50LCBkZWZhdWx0PTEwMF8wMDApCiAgICBhcC5hZGRfYXJndW1lbnQoIi0tb3V0IiwgZGVmYXVsdD0icnVucy9zdW5kYXlfMjAyNl8xMyIpCiAgICBhcC5hZGRfYXJndW1lbnQoIi0td2l0aC1zcGF0aWFsIiwgYWN0aW9uPSJzdG9yZV90cnVlIiwKICAgICAgICAgICAgICAgICAgICBoZWxwPSJBbHNvIHJ1biBzcGF0aWFsIHJlc2lkdWFsIHBhdGggYWZ0ZXIgYmFzZWxpbmUiKQogICAgYXAuYWRkX2FyZ3VtZW50KCItLWZyb3plbiIsIHR5cGU9UGF0aCwgZGVmYXVsdD1Ob25lLAogICAgICAgICAgICAgICAgICAgIGhlbHA9IlBhdGggdG8gZnJvemVuIHNpbV92NyBzbGF0ZSBkaXJlY3RvcnkgKHJlcXVpcmVkIGZvciBzcGF0aWFsKSIpCiAgICBhID0gYXAucGFyc2VfYXJncygpCgogICAgb3V0ID0gUGF0aChhLm91dCkKICAgIG91dC5ta2RpcihwYXJlbnRzPVRydWUsIGV4aXN0X29rPVRydWUpCgogICAgIyBBbHdheXMgcnVuIG9wZXJhdGlvbmFsIGJhc2VsaW5lIGZpcnN0CiAgICByYyA9IHJ1bl9iYXNlbGluZShhLnNsYXRlLCBhLm4sIG91dCkKICAgIGlmIHJjICE9IDA6CiAgICAgICAgcHJpbnQoZiJCYXNlbGluZSBmYWlsZWQgd2l0aCBleGl0IHtyY30uIFNwYXRpYWwgbm90IHN0YXJ0ZWQuIikKICAgICAgICBzeXMuZXhpdChyYykKCiAgICAjIE9wdGlvbmFsIHNwYXRpYWwgY2hhaW4KICAgIGlmIGEud2l0aF9zcGF0aWFsOgogICAgICAgIHJ1bl9zcGF0aWFsKGEuZnJvemVuLCBhLm4sIG91dCkKCiAgICBzdW1tYXJ5ID0gewogICAgICAgICJzbGF0ZSI6IGEuc2xhdGUsCiAgICAgICAgInRyaWFscyI6IGEubiwKICAgICAgICAib3V0Ijogc3RyKG91dCksCiAgICAgICAgImJhc2VsaW5lIjogImVuZ2luZXMuc2ltX3Y3LmNsaSIsCiAgICAgICAgInNwYXRpYWxfcnVuIjogYm9vbChhLndpdGhfc3BhdGlhbCksCiAgICAgICAgIm5vdGUiOiAiQmFzZWxpbmUgaXMgaW5kZXBlbmRlbnQuIFNwYXRpYWwgcmVtYWlucyBleHBlcmltZW50YWwgKHByb2plY3Rpb25fcmVhZHk9ZmFsc2UpLiIsCiAgICB9CiAgICAob3V0IC8gInN1bmRheV9ydW5fc3VtbWFyeS5qc29uIikud3JpdGVfdGV4dChqc29uLmR1bXBzKHN1bW1hcnksIGluZGVudD0yKSkKICAgIHByaW50KGYiXG5Eb25lLiBTdW1tYXJ5IHdyaXR0ZW4gdG8ge291dCAvICdzdW5kYXlfcnVuX3N1bW1hcnkuanNvbid9IikKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgbWFpbigpCg==
+#!/usr/bin/env python3
+"""
+Sunday Week 13 orchestrator.
+
+Track A (operational baseline) always runs first via engines.sim_v7.cli.
+Track B (spatial defensive residuals) is optional and never gates the baseline.
+
+Usage (from repo root):
+    python tools/sunday_sim_orchestrator.py --slate 2026-12-06 --n 100000
+    python tools/sunday_sim_orchestrator.py --slate 2026-12-06 --n 100000 --with-spatial
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+SUNDAY_SLATE_DATE = "2026-12-06"
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def build_manifests(slate, as_of, manifests):
+    """Build one current-week input manifest per game on the slate (PR #376 contract).
+
+    A game whose inputs fail the manifest checks is refused here and never simulated.
+    Nothing falls back to an older pin or an archived replay.
+    """
+    cmd = [
+        sys.executable, "-m", "tools.build_input_manifest", "slate",
+        "--slate", slate,
+        "--as-of", as_of,
+        "--out", str(manifests),
+    ]
+    print("=== Input manifests ===")
+    print(" ".join(cmd))
+    return subprocess.call(cmd, cwd=ROOT)
+
+
+def run_baseline(slate: str, n: int, out: Path, manifests, as_of=None) -> int:
+    """Track A — operational sim_v7 baseline. Independent of spatial."""
+    cmd = [
+        sys.executable, "-m", "engines.sim_v7.cli", "run",
+        "--slate", slate,
+        "--n", str(n),
+        "--input-manifest", str(manifests),
+        "--out", str(out / "baseline"),
+    ]
+    if as_of:
+        cmd += ["--as-of", as_of]
+    print("=== Track A: sim_v7 baseline ===")
+    print(" ".join(cmd))
+    return subprocess.call(cmd)
+
+
+def run_spatial(frozen: Path | None, n: int, out: Path) -> int:
+    """Track B — spatial residuals (optional). projection_ready stays false."""
+    if not frozen or not frozen.exists():
+        print("Spatial skipped: no frozen sim_v7 slate path supplied or found.")
+        return 0
+    cmd = [
+        sys.executable, "-m", "engines.spatial.slate",
+        "--frozen", str(frozen),
+        "--n", str(n),
+        "--out", str(out / "spatial"),
+    ]
+    print("\n=== Track B: spatial defensive residuals (optional) ===")
+    print(" ".join(cmd))
+    return subprocess.call(cmd)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slate", default=SUNDAY_SLATE_DATE, help="Slate date or id for sim_v7")
+    ap.add_argument("--n", type=int, default=100_000)
+    ap.add_argument("--out", default="runs/sunday_2026_13")
+    ap.add_argument("--with-spatial", action="store_true",
+                    help="Also run spatial residual path after baseline")
+    ap.add_argument("--frozen", type=Path, default=None,
+                    help="Path to frozen sim_v7 slate directory (required for spatial)")
+    ap.add_argument("--as-of", default=None,
+                    help="Forecast time with offset for the input manifests (default: now, UTC)")
+    ap.add_argument("--input-manifest", type=Path, default=None,
+                    help="Existing manifest file or directory (default: build <out>/input_manifests)")
+    a = ap.parse_args()
+
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    as_of = a.as_of or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    manifests = a.input_manifest
+    if manifests is None:
+        manifests = out / "input_manifests"
+        mrc = build_manifests(a.slate, as_of, manifests)
+        if mrc != 0:
+            # sim_v7 refuses the whole slate when any selected game has no manifest, so stop here.
+            print(f"Input manifests refused (exit {mrc}). Baseline not started.")
+            sys.exit(mrc)
+
+    # Always run operational baseline first
+    rc = run_baseline(a.slate, a.n, out, manifests, a.as_of)
+    if rc != 0:
+        print(f"Baseline failed with exit {rc}. Spatial not started.")
+        sys.exit(rc)
+
+    # Optional spatial chain
+    if a.with_spatial:
+        run_spatial(a.frozen, a.n, out)
+
+    summary = {
+        "slate": a.slate,
+        "trials": a.n,
+        "out": str(out),
+        "baseline": "engines.sim_v7.cli",
+        "input_manifest": str(manifests),
+        "as_of": as_of,
+        "spatial_run": bool(a.with_spatial),
+        "note": "Baseline is independent. Spatial remains experimental (projection_ready=false).",
+    }
+    (out / "sunday_run_summary.json").write_text(json.dumps(summary, indent=2))
+    print(f"\nDone. Summary written to {out / 'sunday_run_summary.json'}")
+
+
+if __name__ == "__main__":
+    main()

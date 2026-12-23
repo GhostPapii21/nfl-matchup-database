@@ -53,11 +53,14 @@ class MemoryStore:
         self.root.mkdir(parents=True, exist_ok=True)
         self.journal = Journal(self.root, writer)
         self.index_path = self.root / "index.sqlite"
-        self.conn = sqlite3.connect(self.index_path, timeout=30, isolation_level=None)
-        self.conn.row_factory = sqlite3.Row
-        self.conn.execute("PRAGMA journal_mode=WAL")
-        self.conn.execute("PRAGMA busy_timeout=30000")
-        self.migrate()
+        # One process at a time creates the index. SQLite does not wait on a switch to WAL mode, and two first-time
+        # openers both tried to record the same migration, so recall refused a game for no football reason.
+        with self.journal._locked():
+            self.conn = sqlite3.connect(self.index_path, timeout=30, isolation_level=None)
+            self.conn.row_factory = sqlite3.Row
+            self.conn.execute("PRAGMA busy_timeout=30000")
+            self.conn.execute("PRAGMA journal_mode=WAL")
+            self.migrate()
         self.sync()
 
     # -- schema -----------------------------------------------------------------
