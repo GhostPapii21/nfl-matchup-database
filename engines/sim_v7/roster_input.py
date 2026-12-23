@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from engines.asof import kickoff_utc
+
 
 def _utc(raw: str | None) -> datetime:
     try:
@@ -18,6 +20,14 @@ def _utc(raw: str | None) -> datetime:
         return value.astimezone(timezone.utc)
     except ValueError as exc:
         raise ValueError("roster evidence requires a timezone-aware timestamp") from exc
+
+
+def board_kickoff(board: dict) -> datetime:
+    """The weather block carries the kickoff, and indoor games have none: use the game's own Eastern date and time."""
+    game, clock = board.get("game") or {}, (board.get("weather") or {}).get("kickoff_utc")
+    if clock is None and game.get("date") and game.get("kickoff_et"):
+        clock = kickoff_utc(game["date"], game["kickoff_et"])
+    return _utc(clock)
 
 
 def load_snapshot(path: str, *, repo: str, board: dict, as_of: str | None,
@@ -37,7 +47,7 @@ def load_snapshot(path: str, *, repo: str, board: dict, as_of: str | None,
     published = _utc(side.get("pulled_utc"))
     board_retrieval = _utc(source.get("retrieved_utc"))
     forecast = _utc(as_of)
-    kickoff = _utc((board.get("weather") or {}).get("kickoff_utc"))
+    kickoff = board_kickoff(board)
     if not (published <= board_retrieval <= forecast < kickoff):
         raise ValueError("roster evidence violates the pregame evidence cutoff")
     rel = local.relative_to(root).as_posix()

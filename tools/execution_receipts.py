@@ -115,13 +115,13 @@ def record(component, status, *, reason=None, certifies=False, attempts=1, max_a
 
 
 def run(component, command, *, certifies=False, retries=0, timeout=None, output=None, input_path=None,
-        wait=5, root=None):
+        wait=5, root=None, meanings=None):
     before = digest(input_path, root)
     t0, code, status, reason = time.time(), None, "FAILED", None
     for attempt in range(1, retries + 2):
         try:
             code = subprocess.run(command, timeout=timeout).returncode
-            status, reason = ("COMPLETE", None) if code == 0 else ("FAILED", f"exit code {code}")
+            status, reason = ("COMPLETE", None) if code == 0 else ("FAILED", (meanings or {}).get(str(code)) or f"exit code {code}")
         except subprocess.TimeoutExpired:
             code, status, reason = 124, "TIMED_OUT", f"no result within {timeout} s"
         except OSError as exc:
@@ -169,6 +169,7 @@ def main(argv=None):
     r.add_argument("--timeout", type=int)
     r.add_argument("--input")
     r.add_argument("--output")
+    r.add_argument("--exit-meaning", action="append", default=[], metavar="CODE=TEXT", help="what a known exit code means")
     r.add_argument("command", nargs=argparse.REMAINDER)
     s = sub.add_parser("skip")
     s.add_argument("--component", required=True)
@@ -182,7 +183,7 @@ def main(argv=None):
         if not command:
             ap.error("run needs a command after --")
         return run(a.component, command, certifies=a.certifies, retries=a.retries, timeout=a.timeout,
-                   output=a.output, input_path=a.input)
+                   output=a.output, input_path=a.input, meanings=dict(m.split("=", 1) for m in a.exit_meaning))
     if a.cmd == "skip":
         record(a.component, "SKIPPED", reason=a.reason)
         return 0

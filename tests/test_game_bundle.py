@@ -113,3 +113,8 @@ def test_next_slate_looks_ahead_but_not_back():
     assert B.next_slate("2026-12-23", 2, at=B.utc("2026-12-23T12:00:00Z")) == "2026-12-24"
     assert B.next_slate("2026-12-23", 0, at=B.utc("2026-12-23T12:00:00Z")) == ""
     assert B.next_slate("2026-12-24", 0, at=B.utc("2026-12-25T02:00:00Z")) == ""      # already kicked off
+
+
+def test_failure_reason_is_the_real_error_not_the_last_line():
+    p = subprocess.CompletedProcess([], 1, "G: FAILED ValueError('no roster')\n", "GHOST6_RECALL state=RESEARCH_ONLY\n")
+    assert "no roster" in B._tail(p) and B._tail(subprocess.CompletedProcess([], 3, "", "")) == "exit 3"

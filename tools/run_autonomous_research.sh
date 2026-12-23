@@ -96,7 +96,8 @@ if [ -z "$BUNDLE_SLATE" ]; then
 else
   stage --component game_boards --output game_artifacts -- python -m tools.ghost6_game_bundle build --date "$BUNDLE_SLATE" --sims skip
   publish game_boards || OPERATIONAL_FAILURE=1
-  stage --component game_bundles --certifies --output game_artifacts -- python -m tools.ghost6_game_bundle build --date "$BUNDLE_SLATE" --sims "${GHOST6_BUNDLE_SIMS:-run}" --validate
+  stage --component game_bundles --certifies --output game_artifacts \
+    --exit-meaning "4=saved, but the breakdown is incomplete; each manifest lists what is missing" -- python -m tools.ghost6_game_bundle build --date "$BUNDLE_SLATE" --sims "${GHOST6_BUNDLE_SIMS:-run}" --validate
   bundle_exit=$?
   if [ "$bundle_exit" -ne 0 ] && [ "$bundle_exit" -ne 4 ]; then OPERATIONAL_FAILURE=1; fi
 fi

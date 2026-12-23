@@ -190,3 +190,10 @@ def test_integrity_error_in_the_learning_cycle_is_a_named_failure(monkeypatch, c
         raise ValueError("hash changed")
     monkeypatch.setattr(C, "run", broken)
     assert C.main(["--ledger", "x"]) == 6 and "LEARNING_CYCLE_FAILED ValueError: hash changed" in capsys.readouterr().err
+
+
+def test_a_known_exit_code_is_explained_in_the_receipt(tmp_path, monkeypatch):
+    from tools import execution_receipts as X
+    monkeypatch.setenv("GHOST6_RUN_ID", "meaning")
+    assert X.run("bundles", ["bash", "-c", "exit 4"], certifies=True, root=tmp_path, meanings={"4": "incomplete"}) == 4
+    assert X.finish(root=tmp_path)["blockers"] == ["bundles: FAILED (incomplete)"]

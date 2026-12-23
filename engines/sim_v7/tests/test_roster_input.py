@@ -126,3 +126,13 @@ def test_fail_closed_for_unusable_roster(snapshot_fixture, tmp_path, mutator, er
     with pytest.raises(ValueError, match=error):
         load_snapshot(rel, repo=str(tmp_path), board=board, as_of=forecast,
                       teams=teams, team_aliases={})
+
+
+def test_indoor_board_without_a_weather_clock_uses_its_own_kickoff():
+    """Four domed Week 16 games were refused because only the weather block held the kickoff."""
+    from engines.sim_v7.roster_input import board_kickoff
+    game = {"date": "2026-12-27", "kickoff_et": "13:00"}
+    assert board_kickoff({"game": game, "weather": {"status": "INDOOR"}}).isoformat() == "2026-12-27T18:00:00+00:00"
+    assert board_kickoff({"game": game, "weather": {"kickoff_utc": "2026-12-27T21:25:00Z"}}).hour == 21
+    with pytest.raises(ValueError, match="timezone-aware"):
+        board_kickoff({"game": {}, "weather": {}})

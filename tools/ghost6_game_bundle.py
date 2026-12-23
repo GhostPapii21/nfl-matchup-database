@@ -142,8 +142,10 @@ def original_board(game_id, root=ROOT):
 # --- simulations ------------------------------------------------------------------------------------------------
 
 def _tail(p):
+    """The line that says why: an explicit failure if there is one, else the last line."""
     lines = (p.stdout + "\n" + p.stderr).strip().splitlines()
-    return lines[-1][:300] if lines else f"exit {p.returncode}"
+    why = [x for x in lines if "FAILED" in x or "Error" in x or "BLOCKED by" in x]
+    return (why or lines or [f"exit {p.returncode}"])[-1][:300]
 
 
 def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200):
