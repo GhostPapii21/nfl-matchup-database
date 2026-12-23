@@ -25,6 +25,8 @@ from functools import lru_cache
 import numpy as np
 import pandas as pd
 
+from engines.input_manifest import input_week
+
 from . import data as D
 
 try:
@@ -43,7 +45,6 @@ except Exception:  # research-only fallback if dashboard import path shifts
 
 SHARP_FILE = "data/coverage/sharp_coverage_2026.csv"
 NGS_RECV = "data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz"
-SOURCE_CUTOFF_DEFAULT = "2026-11-24"
 
 
 def _clip(x, lo=0.70, hi=1.35):
@@ -89,13 +90,15 @@ def sharp_for(team: str) -> dict:
     }
 
 
-def ngs_for_player(gsis: str, cutoff_week: int = 11, season: int = 2026) -> dict:
+def ngs_for_player(gsis: str, cutoff_week: int, season: int = 2026) -> dict:
     df = load_ngs_receiving()
     if df.empty or "player_gsis_id" not in df.columns:
         return {"status": "MISSING", "kind": "measured"}
     x = df[(df.player_gsis_id == gsis) & (df.season == season) & (df.week <= cutoff_week)]
+    freshness = "CURRENT_SEASON"
     if x.empty:
         x = df[(df.player_gsis_id == gsis) & (df.season == season - 1)]
+        freshness = "PRIOR_SEASON_FALLBACK"
     if x.empty:
         return {"status": "MISSING", "kind": "measured", "player_id": gsis}
     w = x.targets.fillna(0).clip(lower=0)
@@ -110,6 +113,9 @@ def ngs_for_player(gsis: str, cutoff_week: int = 11, season: int = 2026) -> dict
         "kind": "measured",
         "source": NGS_RECV,
         "player_id": gsis,
+        "freshness": freshness,
+        "latest_week": int(x.week.max()),
+        "required_week": cutoff_week,
         "games": int(len(x)),
         "targets": float(w.sum()),
         "avg_cushion": wavg("avg_cushion"),
@@ -237,7 +243,7 @@ def _defender_context(side: dict) -> dict:
 
 
 def allocate_for_side(board: dict, offense: str, receiver_ids: list[str],
-                      positions: dict[str, str], cutoff: str = SOURCE_CUTOFF_DEFAULT) -> dict:
+                      positions: dict[str, str], cutoff: str) -> dict:
     """Return per-receiver target-share multipliers and full provenance."""
     side = _board_side(board, offense)
     defense = _opp_defense_team(board, offense)
@@ -256,9 +262,10 @@ def allocate_for_side(board: dict, offense: str, receiver_ids: list[str],
     defenders = _defender_context(side)
     receivers = {}
     weights = []
+    last_week = input_week(board) if receiver_ids else None
     for gs in receiver_ids:
         pos = positions.get(gs, "WR")
-        ngs = ngs_for_player(gs)
+        ngs = ngs_for_player(gs, last_week)
         shell_fac, shell_ev = _position_shell_share_factor(pos, man_rate, mofo_rate)
         ngs_fac, ngs_ev = _ngs_depth_factor(ngs)
         base = measured_shares.get(gs, {})
@@ -323,7 +330,7 @@ def allocate_for_side(board: dict, offense: str, receiver_ids: list[str],
     }
 
 
-def profiles_from_board(board: dict, cutoff: str = SOURCE_CUTOFF_DEFAULT) -> dict:
+def profiles_from_board(board: dict, cutoff: str) -> dict:
     """Team-keyed allocation profiles for both sides of a board."""
     out = {}
     for s in (board.get("sides") or {}).values():

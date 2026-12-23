@@ -4,7 +4,7 @@
 
 1. **Board look.** Not approved. The references are partly covered screenshots and the original source was never in this repository.
 2. **Film.** `GEMINI_API_KEY` and `YOUTUBE_API_KEY` are not set in GitHub Actions secrets, so no highlight is analyzed.
-3. **Simulation inputs stop at week 13.** Set on December 11 with the owner's approval. Weeks 14 and 15 are in the repository. Changing it needs a new decision and a new calibration.
+3. **Play data must be pinned every week.** Simulations read through week 15 since December 23 (pull request 376). Week 17 is refused until week 16 is archived and pinned: `python -m tools.build_input_manifest pin`. The saved calibration predates this engine, so probabilities stay uncalibrated.
 4. **Raw price captures.** Only the newest per source stay in the current tree (`RAW_KEEP` in `pregame/sportsbooks.py`); older ones exist only in git history.
 
 **Not proven**

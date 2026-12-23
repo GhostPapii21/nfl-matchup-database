@@ -255,7 +255,11 @@ def run(games, cutoff, n, work, out_dir, skip_dooe=False):
     for g in games:
         try:
             if not os.path.exists(os.path.join(sim, f"{g}.sim_v7.json")):
-                _sh([py, "-m", "engines.sim_v7.cli", "run", "--game", g, "--n", str(n), "--out", sim, "--cutoff", cutoff], log)
+                manifests = os.path.join(work, "input_manifests")
+                now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+                _sh([py, "-m", "tools.build_input_manifest", "game", "--game", g, "--as-of", now, "--cutoff", cutoff, "--out", manifests], log)
+                _sh([py, "-m", "engines.sim_v7.cli", "run", "--game", g, "--n", str(n), "--out", sim, "--cutoff", cutoff,
+                     "--input-manifest", manifests], log)
             # spatial and DOOE verify the frozen sim's lesson recall and require its forecast time
             fa = ["--forecast-at", _forecast_at(os.path.join(sim, f"{g}.sim_v7.json"))]
             if not os.path.exists(os.path.join(sp, f"{g}.sp.json")):

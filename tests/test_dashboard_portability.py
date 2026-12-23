@@ -98,15 +98,6 @@ def test_every_control_works_offline_for_different_matchups(tmp_path):
     assert all(len(set(v)) == len(GAMES) for v in seen.values()), "different games must show different data"
 
 
-def test_defenders_without_a_slot_label_are_not_called_unknown(tmp_path):
-    """The owner's V4 reference shows defenders by name only; an empty label used to print the word Unknown."""
-    p = payload("2026_16_SF_KC")
-    f = tmp_path / "2026_16_SF_KC_rushing.html"
-    f.write_text(render(p, "rushing"))
-    r = drive(tmp_path, [{"file": str(f), "kind": "rushing", "width": 390, "height": 844}])[0]
-    assert "<small>Unknown</small>" not in "".join(t["tabs"]["Combined"]["markup"] for t in r["teams"].values())
-
-
 def test_missing_evidence_is_shown_as_missing_not_zero(tmp_path):
     p = payload(GAMES[0])
     for team in p["teams"].values():

@@ -13,7 +13,7 @@ Four kinds of data stay apart:
 
 A corrected source is added as a new dated file. Game book revisions follow [the revision guard](../../gamebook-source-revision-guards.md). Freshness rules: [DATA_FRESHNESS.md](../../DATA_FRESHNESS.md). Current gaps: [DATA_GAPS.md](../../../DATA_GAPS.md).
 
-**Limits.** `pregame/direct_lines/raw/` keeps only the newest captures per source (`pregame/sportsbooks.py`); older ones exist only in git history. PFF captures stop at week 8. The simulations read play data through week 13 by an owner decision of Dec 11, although weeks 14 and 15 are in the repository.
+**Limits.** `pregame/direct_lines/raw/` keeps only the newest captures per source (`pregame/sportsbooks.py`); older ones exist only in git history. PFF captures stop at week 8. The files the simulations read are listed in `engines/current_inputs.json`.
 
 <!-- generated: python -m tools.ghost6_inventory docs -->
 ### Official results and play data

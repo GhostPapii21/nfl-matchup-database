@@ -158,9 +158,19 @@ def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200):
     if not snap:
         result["failures"].append("no archived roster matches the board's roster hash")
         return result
+    from engines.input_manifest import InputManifestError
+    from tools.build_input_manifest import write_game
+    try:
+        manifest = write_game(game_id, forecast_at, out, cutoff=et, roster_snapshot=snap, repo=root)
+    except InputManifestError as exc:
+        result["failures"].append(f"inputs refused: {exc}")
+        return result
+    inputs = json.loads(manifest.read_text())["inputs"]
+    result["play_by_play_input"] = {"path": inputs["pbp_2026"]["path"], "through_week": inputs["pbp_2026"]["latest_week"]}
+    result["stale_inputs"] = sorted(k for k, v in inputs.items() if v.get("freshness") == "STALE")
     qb = qb_scenario(game_id, board, forecast_at, et, out, root)
     cmd = [sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", game_id, "--n", str(n), "--cutoff", et,
-           "--as-of", forecast_at, "--roster-snapshot", snap, "--out", str(out)]
+           "--as-of", forecast_at, "--input-manifest", str(manifest), "--roster-snapshot", snap, "--out", str(out)]
     try:
         p = subprocess.run(cmd + (["--qb-scenario-file", str(qb)] if qb else []), cwd=root, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -179,9 +189,6 @@ def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200):
         if m == "bias":
             row["note"] = "monotone recalibration of the mc draws; not an independent method"
         result["derived_methods" if m == "bias" else "independent_methods"][m] = row
-    inputs = (doc["meta"].get("provenance") or {}).get("2026", {}).get("path", "")
-    seen = re.search(r"_w1_(\d+)_", inputs)
-    result["play_by_play_input"] = {"path": inputs, "through_week": int(seen[1]) if seen else None}
     result["lessons_applied"] = {t: d.get("applied", []) + d.get("memory_applied", []) for t, d in (doc["meta"].get("lesson_draw") or {}).items() if isinstance(d, dict)}
     try:
         p = subprocess.run([sys.executable, "-m", "engines.spatial.slate", "--frozen", str(out), "--cutoff", et, "--n", str(n),

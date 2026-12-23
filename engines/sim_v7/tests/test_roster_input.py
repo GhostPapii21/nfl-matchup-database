@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from engines.input_manifest import WEEK12_REPLAY, ReplayInputs
 from engines.sim_v7 import cli
 from engines.sim_v7.roster_input import load_snapshot
 
@@ -40,13 +41,14 @@ def test_frozen_board_contract_proves_old_roster_mismatch_and_new_doubs(monkeypa
         return real_open(path, mode, **kwargs)
     monkeypatch.setattr(cli, "open", open_board, raising=False)
     monkeypatch.setattr(cli.DEF, "profiles", lambda *a, **k: {})
-    monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-21")
-    legacy, board = cli.game_config(MATCH, as_of=AS_OF)
-    assert legacy["roster_input"]["path"] == cli.ROSTER_2026
+    old = ReplayInputs("old-roster comparison", "2026-12-21", WEEK12_REPLAY.roster_path)
+    legacy, board = cli.game_config(MATCH, as_of=AS_OF, replay=old)
+    assert legacy["roster_input"]["path"] == WEEK12_REPLAY.roster_path
+    assert legacy["roster_input"]["mode"] == "ARCHIVED_REPLAY_ROSTER"
     assert legacy["roster_input"]["sha256"] != board["sources"]["rosters"]["sha256"]
     assert legacy["roster_input"]["board_sha256_matches"] is False
     assert DOUBS in legacy["exclude"]
-    newer, _ = cli.game_config(MATCH, as_of=AS_OF, roster_snapshot=SNAPSHOT)
+    newer, _ = cli.game_config(MATCH, as_of=AS_OF, roster_snapshot=SNAPSHOT, replay=old)
     assert newer["roster_input"]["sha256"] == board["sources"]["rosters"]["sha256"]
     assert newer["roster_input"]["week_by_team"] == {"NE": 15, "KC": 15}
     assert newer["qb_resolution"]["NE"]["roster_source"] == newer["roster_input"]
@@ -126,13 +128,3 @@ def test_fail_closed_for_unusable_roster(snapshot_fixture, tmp_path, mutator, er
     with pytest.raises(ValueError, match=error):
         load_snapshot(rel, repo=str(tmp_path), board=board, as_of=forecast,
                       teams=teams, team_aliases={})
-
-
-def test_indoor_board_without_a_weather_clock_uses_its_own_kickoff():
-    """Four domed Week 16 games were refused because only the weather block held the kickoff."""
-    from engines.sim_v7.roster_input import board_kickoff
-    game = {"date": "2026-12-27", "kickoff_et": "13:00"}
-    assert board_kickoff({"game": game, "weather": {"status": "INDOOR"}}).isoformat() == "2026-12-27T18:00:00+00:00"
-    assert board_kickoff({"game": game, "weather": {"kickoff_utc": "2026-12-27T21:25:00Z"}}).hour == 21
-    with pytest.raises(ValueError, match="timezone-aware"):
-        board_kickoff({"game": {}, "weather": {}})

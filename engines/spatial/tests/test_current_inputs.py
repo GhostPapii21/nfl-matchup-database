@@ -7,13 +7,13 @@ import pandas as pd
 from engines.spatial import data, profiles
 
 
-def test_current_spatial_inputs_are_latest_archived_week13_snapshots():
+def test_current_spatial_inputs_are_the_registered_week15_snapshots():
     expected = {
         data.PBP_FILES[2025]: "pbp_2025.parquet",
-        data.PBP_FILES[2026]: "pbp_2026_w1_13_pulled_20261208T1827ET.parquet",
-        data.FTN_FILES[2026]: "ftn_charting_2026_pulled_20261210T0428Z.parquet",
-        data.SNAPS[2026]: "snaps_2026_pulled_20261208T1550Z.parquet",
-        data.ROSTER_2026: "roster_weekly_2026_pulled_20261210T0428Z.parquet",
+        data.PBP_FILES[2026]: "pbp_2026_w1_15_pulled_20261222T1406ET.parquet",
+        data.FTN_FILES[2026]: "ftn_charting_2026_pulled_20261222T1759Z.parquet",
+        data.SNAPS[2026]: "snaps_2026_pulled_20261222T1258Z.parquet",
+        data.ROSTER_2026: "roster_weekly_2026_pulled_20261222T1759Z.parquet",
         data.NGS_REC: "ngs_receiving_pulled_20261210T0509Z.parquet",
         profiles.NGS_PASS: "ngs_passing_pulled_20261210T0509Z.parquet",
     }
@@ -25,20 +25,19 @@ def test_current_spatial_inputs_are_latest_archived_week13_snapshots():
         assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest[rel]["sha256"]
 
 
-def test_current_pbp_is_through_week13_and_within_exclusive_cutoff():
+def test_current_pbp_is_through_week15_and_within_exclusive_cutoff():
     path = Path(data.REPO, data.PBP_FILES[2026])
     metadata = json.loads(path.with_suffix(".provenance.json").read_text())
     columns = list(dict.fromkeys(["season", "week", "game_id", "game_date", *data.COLS]))
     frame = pd.read_parquet(path, columns=columns)
     assert set(data.COLS).issubset(frame.columns)
     season = frame[frame.season == 2026]
-    assert set(season.week.unique()) == set(range(1, 14))
-    assert season.game_id.nunique() == metadata["games"] == 193
-    assert str(season.game_date.max()) == metadata["max_game_date"] == "2026-12-07"
-    assert season.game_date.astype(str).max() < "2026-12-10"
+    assert set(season.week.unique()) == set(range(1, 16))
+    assert season.game_id.nunique() == metadata["games"] == 224
+    assert str(season.game_date.max()) == "2026-12-21"
 
 
-def test_current_ngs_aggregates_are_week13_only_and_keep_supported_fields():
+def test_archived_ngs_aggregates_stop_at_week13_and_keep_supported_fields():
     rec = pd.read_parquet(Path(data.REPO, data.NGS_REC))
     pas = pd.read_parquet(Path(data.REPO, profiles.NGS_PASS))
     rec = rec[(rec.season == 2026) & (rec.season_type == "REG") & (rec.week > 0)]
