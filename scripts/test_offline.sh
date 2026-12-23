@@ -47,6 +47,11 @@ run .                                   engines/coverage_map/tests
 run .                                   engines/sim_v7/tests
 run . tools/tests/test_dual_board_data.py tools/tests/test_dual_board_gate.py tools/tests/test_dual_board_pbp.py tools/tests/test_ghost6_dual_board_render.py tools/tests/test_spatial_v4_gate.py ghost6/tests/test_dual_board_learning.py
 run .                                   tests --ignore=tests/test_postgame_learning_loop.py
-run .                                   ghost6/tests --ignore=ghost6/tests/test_dual_board_learning.py
+# Needs requirements-ghost6.txt. .github/workflows/ghost6-ci.yml installs it and always runs this suite.
+if python3 -c "import graphql" 2>/dev/null; then
+  run .                                 ghost6/tests --ignore=ghost6/tests/test_dual_board_learning.py
+else
+  echo "== ghost6/tests NOT RUN: pip install -r requirements-ghost6.txt"
+fi
 [ "$status" = 0 ] && echo "test_offline: all suites passed" || echo "test_offline: FAILURES above"
 exit "$status"
