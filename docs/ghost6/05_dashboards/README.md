@@ -8,7 +8,7 @@ Two permanent boards, one renderer. The IDs never change: `GHOST6_TACTICAL_V5` a
 - [Registry](../../../dashboards/registry.json), [V5](../../../dashboards/tactical_v5/README.md), [V4](../../../dashboards/rushing_v4/README.md)
 - Policy: [dual-board standard](../../../pregame/GHOST6_DUAL_BOARD_STANDARD.md), [Tactical V5](../../../pregame/GHOST6_TACTICAL_V5.md)
 
-**Visual approval is open.** No original V5 or V4 source file exists in this repository. The renderer was rebuilt from two phone screenshots that are partly covered by the chat app. Side by side for the same game: [V5](tactical_v5_reference_vs_render_UNAPPROVED.jpg), [V4](rushing_v4_reference_vs_render_UNAPPROVED.jpg) (owner's reference on the left). Only the owner can approve them.
+**Both rendered designs received owner visual approval on December 23, 2026.** Approval is limited to the reviewed visuals; data and production certification remain separate. No original V5 or V4 source file exists in this repository. The renderer was rebuilt from two phone screenshots that are partly covered by the chat app. Side by side for the same game: [V5](tactical_v5_reference_vs_render_UNAPPROVED.jpg), [V4](rushing_v4_reference_vs_render_UNAPPROVED.jpg) (owner's reference on the left). The owner has approved both comparisons; filenames retain their historical names.
 
 <!-- generated: python -m tools.ghost6_inventory docs -->
 ### Components
