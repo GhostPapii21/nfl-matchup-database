@@ -1,0 +1,53 @@
+{
+ "schema": "ghost6-free-evidence-calibration/1",
+ "shrink": {
+  "qb_pass": 400,
+  "defense_pass": 1600,
+  "pass_efficiency": 100,
+  "offense_rush": 200,
+  "defense_rush": 800,
+  "rush_efficiency": 400
+ },
+ "widening": {
+  "pass": {
+   "0": {
+    "share": 1.0708,
+    "efficiency": 1.0354
+   },
+   "1-49": {
+    "share": 1.0708,
+    "efficiency": 1.0354
+   },
+   "50-149": {
+    "share": 1.0477,
+    "efficiency": 1.0354
+   },
+   "150+": {
+    "share": 1.0477,
+    "efficiency": 1.0179
+   }
+  },
+  "rush": {
+   "0": {
+    "share": 1.2867,
+    "efficiency": 1.0
+   },
+   "1-49": {
+    "share": 1.2867,
+    "efficiency": 1.0
+   },
+   "50-149": {
+    "share": 1.2867,
+    "efficiency": 1.0
+   },
+   "150+": {
+    "share": 1.2049,
+    "efficiency": 1.0
+   }
+  }
+ },
+ "tuned_on": "shrinkage: 2025 weeks 5-18; widening: 2025 weeks 5-18 plus 2026 weeks 5-15",
+ "use_from_week": 16,
+ "target_coverage": 0.8,
+ "note": "Widening is measured on games scored without routes or pressure, so it includes their absence but does not isolate it."
+}

@@ -154,6 +154,8 @@ def prepare(game, output_root, *, as_of=None, repo=None, spatial_entry=None, ind
         payload = builder(game["path"], cutoff=cutoff, **(review_kwargs or {}))
         data_issues = validate_payload(payload, board, board_raw, cutoff)
         receipt["issues"] += data_issues
+        if payload.get("free_evidence"):  # reported beside the strict gate, never counted by it
+            receipt["free_evidence_certification"] = payload["free_evidence"]
         # Render partial evidence with its explicit missing labels, but do not
         # confuse renderability with evidence completeness.
         files = {"payload": ("payload.json", canonical(payload), None)}
