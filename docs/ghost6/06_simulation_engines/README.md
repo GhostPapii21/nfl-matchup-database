@@ -44,6 +44,7 @@ Three independent methods, 100,000 games each:
 | `MODEL_LOG.md` | ACTIVE | Every model version and its scores |
 | `engines/sim_v7/` | by use | Simulation methods mc and gr, plus recalibrated bias |
 | `engines/spatial/` | by use | Simulation method sp |
+| `engines/scenarios/` | RESEARCH_ONLY | V5.1 scenario layer: walk-forward trial store, environment weights, market tilt, conservation audit, validation |
 | `engines/prospective/` | EXPERIMENTAL | Frozen pre-registered candidates |
 | `market_calibration/` | RESEARCH_ONLY | Quote matching and calibration research |
 | `model_v1/` | RESEARCH_ONLY | Sides, totals and moneyline model scored against the close |
