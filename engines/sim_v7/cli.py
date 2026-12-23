@@ -36,6 +36,7 @@ from . import advanced_sources as AS
 from . import calibration_gate as CG
 from . import book_pricing as BP
 from . import personnel_receipts as PR
+from . import starter_evidence as SE
 from .roster_input import load_snapshot
 from .qb_resolver import QBResolutionError, resolve_starting_qb
 
@@ -244,6 +245,8 @@ def game_config(game_id: str, as_of: str | None = None,
     starter_qb_ids: dict[str, str] = {}
     starter_qb_names: dict[str, str] = {}
     qb_resolution: dict[str, dict] = {}
+    # A named scenario carries its own evidence, so the shared file applies only to normal runs.
+    filed_evidence, evidence_file = SE.load(D.REPO, game_id) if qb_scenario is None else ({}, None)
     for team in (away, home):
         name = starter_qbs.get(team)
         selected = (qb_scenario or {}).get("team_qbs", {}).get(team)
@@ -258,7 +261,10 @@ def game_config(game_id: str, as_of: str | None = None,
         # late-season return (for example a QB whose latest player-table team
         # remains the prior club). The team-filtered weekly roster is the
         # point-in-time identity source; retain its stable GSIS ID.
-        if qb_scenario is None and len(matches) == 1 and matches[0]["player_id"] not in excl:
+        filed = filed_evidence.get(team, [])
+        if (qb_scenario is None and len(matches) == 1 and matches[0]["player_id"] not in excl
+                and not SE.names_other_starter(filed, team=team, as_of=source_as_of,
+                                               listed_player_id=matches[0]["player_id"])):
             pid = matches[0]["player_id"]
             starter_qb_ids[team] = pid
             starter_qb_names[team] = matches[0]["player_name"] or str(name)
@@ -272,7 +278,7 @@ def game_config(game_id: str, as_of: str | None = None,
                 json.dumps(receipt, sort_keys=True).encode()).hexdigest()}
             continue
 
-        structured = list((g.get("qb_evidence") or {}).get(team, []))
+        structured = list((g.get("qb_evidence") or {}).get(team, [])) + list(filed)
         if qb_scenario is not None:
             structured += list((qb_scenario.get("team_evidence") or {}).get(team, []))
         # The weekly roster is candidate/roster-membership evidence only. It
@@ -363,6 +369,8 @@ def game_config(game_id: str, as_of: str | None = None,
             starter_qb_ids[team] = str(resolved.starter_player_id)
             starter_qb_names[team] = resolved.starter_name or str(name)
             qb_resolution[team] = resolved.to_dict() | {"roster_source": roster_input}
+            if filed:
+                qb_resolution[team]["evidence_file"] = evidence_file
 
     receipts = {"status": "NOT_EVALUATED_ARCHIVED_REPLAY"}
     if manifest is not None:
