@@ -12,7 +12,8 @@ Rules (docs/ghost6/repository_map.json holds the map and the exceptions):
   provenance       each data source folder says where it came from; QB evidence names dated sources
   entry_points     every workflow is registered with its real schedule, and the modules it runs exist
   archive          everything archived is in the archive manifest with a matching hash and a reason
-  docs             generated category tables are current
+
+Out-of-date generated tables are printed as STRUCTURE_NOTE and never fail the check.
 
 An exception is {"rule", "path", "reason", "added"}. One that no longer matches anything is itself a violation.
 """
@@ -156,12 +157,13 @@ def archive(a):
             yield f, "archived without a manifest entry"
 
 
-def docs(a):
-    for f in I.docs(write=False):
-        yield f, "generated table is out of date; run python -m tools.ghost6_inventory docs"
+def stale_tables():
+    """Reported, not a violation: two unrelated merges can age a count without anything being out of place.
+    nfl-season-data.yml refreshes the tables on every run."""
+    return I.docs(write=False)
 
 
-RULES = (placement, duplicate, registry, links, dashboards, game_artifacts, provenance, entry_points, archive, docs)
+RULES = (placement, duplicate, registry, links, dashboards, game_artifacts, provenance, entry_points, archive)
 
 
 def check() -> tuple:
@@ -185,6 +187,8 @@ def check() -> tuple:
 
 def main() -> int:
     bad, used = check()
+    for f in stale_tables():
+        print(f"STRUCTURE_NOTE {f}: generated table is out of date; run python -m tools.ghost6_inventory docs")
     print("\n".join("STRUCTURE_VIOLATION " + b for b in bad))
     print(f"GHOST6_STRUCTURE={'FAIL' if bad else 'PASS'} rules={len(RULES)} violations={len(bad)} exceptions_used={used}")
     return 1 if bad else 0

@@ -1,31 +1,31 @@
 {
  "schema": "ghost6-inventory/1",
- "commit": "723836b35031684e1f4a803b295f7b65bf755798",
- "files": 19086,
+ "commit": "71eafad3c2d76994ae11a45520268acc12840347",
+ "files": 19206,
  "unmapped": [],
  "by_status": {
-  "ACTIVE": 12006,
-  "RESEARCH_ONLY": 6971,
+  "ACTIVE": 12035,
+  "RESEARCH_ONLY": 7061,
   "LEGACY": 49,
-  "UNKNOWN": 33,
+  "UNKNOWN": 34,
   "ARCHIVED": 1,
   "EXPERIMENTAL": 25,
   "BLOCKED": 1
  },
  "by_category": {
-  "01_command_center": 46,
-  "02_data_intelligence": 10660,
-  "03_football_intelligence": 187,
+  "01_command_center": 47,
+  "02_data_intelligence": 10664,
+  "03_football_intelligence": 188,
   "04_opportunity_intelligence": 612,
   "05_dashboards": 185,
-  "06_simulation_engines": 444,
-  "07_learning_memory": 694,
-  "08_game_research": 5504,
-  "09_quality_assurance": 188,
-  "10_production_operations": 511,
+  "06_simulation_engines": 480,
+  "07_learning_memory": 718,
+  "08_game_research": 5546,
+  "09_quality_assurance": 193,
+  "10_production_operations": 518,
   "11_archive": 55
  },
- "code_files_reachable_from_production": 368,
+ "code_files_reachable_from_production": 377,
  "code_with_no_static_consumer": [
   "dashboard/breakdown.py",
   "dashboard/breakdown_render.py",
@@ -82,6 +82,7 @@
   "source_adapters/penalties/fetch.py",
   "tools/build_qb_scenario_profiles.py",
   "tools/build_week14_recall_intake.py",
+  "tools/dual_board_evidence_backtest.py",
   "tools/receiver_tier_scorer.py",
   "tools/verify_learning_persistence.py"
  ],
@@ -121,6 +122,7 @@
   "engines/sim_v7/data.py",
   "engines/sim_v7/engine.py",
   "engines/sim_v7/market_clv_archive.py",
+  "engines/sim_v7/opportunity_v6.py",
   "engines/sim_v7/personnel_receipts.py",
   "engines/spatial/case_study.py",
   "engines/spatial/qdre.py",
@@ -177,6 +179,8 @@
   "tests/test_dashboard_portability.py",
   "tools/autonomous_engine_adapters.py",
   "tools/build_input_manifest.py",
+  "tools/dual_board_certify.py",
+  "tools/dual_board_evidence.py",
   "tools/dual_board_gate.py",
   "tools/dual_board_interactive.py",
   "tools/dual_board_pbp.py",
@@ -444,6 +448,10 @@
   "ODDS_HISTORY_BRANCH": [
    "postgame_review/data.py"
   ],
+  "OMP_NUM_THREADS": [
+   "calibration/v732_build/repcheck.py",
+   "calibration/v732_build/replay.py"
+  ],
   "ONLY": [
    "research/game_logs_2026_w11/tools/build_logs.py"
   ],
@@ -559,12 +567,19 @@
    "engines/sim_v7/engine.py"
   ],
   "SIMV7_GR_BOARD_INPUTS": [
+   "calibration/v732_build/repcheck.py",
+   "engines/sim_v7/engine.py"
+  ],
+  "SIMV7_OPPORTUNITY_V6": [
    "engines/sim_v7/engine.py"
   ],
   "SIMV7_RB_V3": [
    "engines/sim_v7/engine.py"
   ],
   "SIMV7_RB_V3_KEEP_MASS": [
+   "engines/sim_v7/engine.py"
+  ],
+  "SIMV7_SCORING_DECOUPLED": [
    "engines/sim_v7/engine.py"
   ],
   "SIMV7_TARGET_FILL": [
@@ -601,6 +616,9 @@
   "V72_PRICE_FETCH_TIMEOUT": [
    "tools/run_sunday_v72_scheduled.sh"
   ],
+  "V732_DEV25": [
+   "calibration/v732_walkforward.py"
+  ],
   "WEEK": [
    "tools/run_autonomous_research.sh"
   ],
@@ -618,7 +636,7 @@
    "engines/film_providers.py"
   ]
  },
- "identical_file_groups": 364,
+ "identical_file_groups": 360,
  "identical_code_groups": [
   {
    "git_blob": "638f65aa06189ff79706fc96747f42f1ea2ca484",
@@ -687,8 +705,8 @@
   }
  ],
  "sha256": {
-  "files.csv.gz": "467967c756293cea67f126b037a9f4f670871613ddca05d39ced7107d5abaa6a",
-  "dependency_graph.json.gz": "cec7e924011ab6cade9cda135d85b6ab600fc513412366313abead4ae5349bdf",
-  "identical_files.json.gz": "f7608b67ad106652bdf2b74efb462d5041ba1fd7a96c2cea7fe5ecbe376a37d4"
+  "files.csv.gz": "5d8b4378fbac2af816277ec868e814c1f45b76a79944cb7154a1ca33965f0ae9",
+  "dependency_graph.json.gz": "a6f73301c77f005543b093b88bece08d43754f5ba869f2c80535a926c120c531",
+  "identical_files.json.gz": "70bc6c3f824dfed34a0cc30d88912d34ec760a5f58db7bbc70cff6e6278a3384"
  }
 }

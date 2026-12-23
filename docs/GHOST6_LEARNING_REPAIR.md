@@ -16,7 +16,7 @@ State on December 23, 2026. Numbers come from `data/learning-state` and can be r
 
 - **No game is fully learned.** 0 of 224 pass all thirteen gates. Film is the common gap: 44 blocked, 179 waiting, 1 partial.
 - **Lessons do not measurably help yet.** Brier change −0.0020, 95% interval −0.0046 to +0.0006. One lesson ever moved a graded forecast.
-- **No lesson changes a Week 16 simulation.** 107 lessons are stored (40 active, 67 quarantined). None has the approval and activation record a protected forecast requires, so all are held.
+- **No lesson changes a Week 16 simulation.** 107 lessons are stored: 40 marked active, of which pull request 378 disabled 35, and 67 quarantined. None has the approval and activation record a protected forecast requires, so all are held.
 - **Original forecast accuracy** (average miss): receiving yards 24.2, rushing yards 26.1, passing yards 65.2, receptions 1.66. Home margins run 2.8 points too high.
 
 ## Why lessons were not switched on
