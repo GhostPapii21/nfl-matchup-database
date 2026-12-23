@@ -10,7 +10,7 @@
 **Not proven**
 
 5. **Learning does not measurably help yet.** One lesson ever moved a graded forecast: Brier change −0.0020, 95% interval −0.0046 to +0.0006.
-6. **No lesson changes a Week 16 simulation.** None of the 107 lessons has an approval and activation record, so the protected run holds all of them. Even with that record, the simulator reads only one lesson signal.
+6. **No lesson changes a Week 16 simulation.** None of the 107 lessons has an approval and activation record, so the protected run holds all of them. Even with that record, the simulator reads only one lesson signal. Pull request 378 also disabled the 35 "comes back" lessons, so four active lessons remain, all on defense.
 7. **No calibration for the current engine version.** Its probabilities are research only.
 8. **ChatGPT rendering** has not been demonstrated.
 
