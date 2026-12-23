@@ -29,6 +29,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the grader reads the last packet version committed before kickoff from git history
+          filter: blob:none
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -61,11 +64,12 @@ jobs:
         run: |
           for d in pregame/packets/2026_*/; do python -m grading.grade --game "$(basename "$d")" --write >/dev/null 2>&1 || true; done
           python -m grading.scorecard | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m postgame_review.original_forecasts build --season 2026 --write | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/gamebooks research/season_context_2026 grading/results data/historical/nflverse core/possession_engine_v0/config snapshots evaluation/EVALUATION.json evaluation/READINESS_REPORT.json evaluation/READINESS_REPORT.md
+          git add data/gamebooks research/season_context_2026 grading/results data/historical/original_forecasts data/historical/nflverse core/possession_engine_v0/config snapshots evaluation/EVALUATION.json evaluation/READINESS_REPORT.json evaluation/READINESS_REPORT.md
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "season data: game books and context database $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 7; done

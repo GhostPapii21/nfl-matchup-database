@@ -215,8 +215,15 @@ def append_original_forecast_grades(doc):
                 (game["push_after_sha"], game["push_utc"], game["kickoff_utc"], game["packet_git_blob"])):
             raise ValueError("packet publication proof mismatch: " + game["game_id"])
         require_pregame(game["packet_generated_utc"], p["timestamp"], p["kickoff"])
-    rows = records()
     receipt = json.loads((folder / "independent_review_receipt.json").read_text())
+    stored = stored_inventory_status(doc.get(KEY, []), receipt)
+    if stored["verified"]:
+        # The durable copy is the reviewed inventory byte for byte. It is the authority: live result files may be
+        # re-graded later, and that can neither rewrite it nor stop the learning cycle.
+        return {"added": 0, "already_present": receipt["new_records"], "reviewed_records_hash": stored["hash"],
+                "live_source_comparison": compare_live(doc[KEY]),
+                "research_only": True, "production_weight": 0.0, "projection_ready": False}
+    rows = records()
     canonical_hash = h(sorted(rows, key=lambda row: row["grade_id"]))
     if len(rows) != receipt["new_records"] or canonical_hash != receipt["canonical_records_hash"]:
         raise ValueError("hosted original grades differ from independently reviewed canonical payload")
@@ -227,6 +234,32 @@ def append_original_forecast_grades(doc):
         doc[KEY] = [*doc.get(KEY, []), *new]
     return {"added": len(new), "already_present": already, "reviewed_records_hash": canonical_hash,
             "research_only": True, "production_weight": 0.0, "projection_ready": False}
+
+
+def stored_inventory_status(stored, receipt):
+    """Is the durable Week 14 inventory exactly the independently reviewed one?"""
+    week14 = [r for r in stored if str(r.get("game_id", "")).startswith("2026_14_")]
+    ids = {r.get("grade_id") for r in week14}
+    digest = h(sorted(week14, key=lambda row: row["grade_id"])) if week14 else None
+    return {"verified": len(week14) == len(ids) == receipt["new_records"] and digest == receipt["canonical_records_hash"],
+            "hash": digest, "records": len(week14)}
+
+
+def compare_live(stored):
+    """Report, never apply, differences between today's result files and the stored originals."""
+    try:
+        live = {r["grade_id"]: r for r in records()}
+    except (OSError, ValueError, KeyError) as exc:
+        return {"status": "LIVE_SOURCE_UNREADABLE", "reason": f"{type(exc).__name__}: {exc}"}
+    have = {r["grade_id"]: r for r in stored if str(r.get("game_id", "")).startswith("2026_14_")}
+    substance = ("forecast", "forecast_at", "kickoff_utc", "actual", "result", "content_hash")
+    changed = [k for k in have.keys() & live.keys() if h(have[k]) != h(live[k])]
+    revised = [k for k in changed if any(have[k].get(f) != live[k].get(f) for f in substance)]
+    missing = sorted(have.keys() ^ live.keys())
+    status = ("LIVE_SOURCE_REVISED_NOT_APPLIED" if revised or missing else
+              "PROVENANCE_ONLY_DRIFT_NOT_APPLIED" if changed else "IDENTICAL")
+    return {"status": status, "provenance_only": len(changed) - len(revised), "substantive": len(revised),
+            "ids_not_in_both": len(missing), "stored_rows_mutated": 0}
 
 
 def main(argv=None):

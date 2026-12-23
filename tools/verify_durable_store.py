@@ -135,7 +135,7 @@ def stalled(hours=3):
     cut = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return [{"game_id": gid, "state": g["state"], "final_detected_at": g.get("final_detected_at"), "last_error": g.get("last_error")}
             for gid, g in st.get("games", {}).items()
-            if g.get("final_detected_at") and g["final_detected_at"] < cut and g["state"] not in ("STATS_LEARNING_COMPLETE", "LEARNING_CYCLE_COMPLETE")]
+            if g.get("final_detected_at") and g["final_detected_at"] < cut and g["state"] not in ("STATS_LEARNING_COMPLETE", "LEARNING_CYCLE_COMPLETE", "RESULTS_COMPLETE_FORECASTS_UNGRADED")]
 
 
 def main(argv=None):

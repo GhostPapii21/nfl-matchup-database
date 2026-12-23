@@ -47,6 +47,8 @@ jobs:
       - name: Log play-by-play (nflverse + ESPN same-night) and coverage
         run: |
           python -m postgame_review.pbp_log refresh --season 2026 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Full commit history (original pregame packets are older versions in git; blobs load on demand)
+        run: git fetch -q --unshallow --filter=blob:none origin "$GITHUB_REF_NAME" || git fetch -q origin "$GITHUB_REF_NAME"
       - name: Grade every newly finished game
         continue-on-error: true
         run: |
@@ -62,8 +64,8 @@ jobs:
         continue-on-error: true
         run: |
           wk="${{ inputs.week }}"
-          if [ -z "$wk" ]; then wk=$(ls -d data/historical/blueprint_ledger/theses/2026_wk* 2>/dev/null | sort | tail -1 | sed 's/.*wk0*//'); fi
-          if [ -n "$wk" ]; then python -m sim.grade_theses --week "$wk" | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          if [ -n "$wk" ]; then python -m sim.grade_theses --week "$wk" | tee -a "$GITHUB_STEP_SUMMARY";
+          else python -m sim.grade_theses --all-weeks | tee -a "$GITHUB_STEP_SUMMARY"; fi
       - name: Coverage map learning loop - every finished game's map, findings and recall notes
         continue-on-error: true
         run: |
