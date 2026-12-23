@@ -131,6 +131,24 @@ def test_continuity_and_lesson_store_failures_are_not_swallowed():
     assert "trap on_exit EXIT" in SCRIPT
 
 
+@pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
+def test_the_last_receipt_wins_over_the_copy_saved_earlier(tmp_path):
+    """publish() restores before it saves. The restore must not bring back this run's older, unfinished receipt."""
+    bare, work = tmp_path / "remote.git", tmp_path / "work"
+    _git(tmp_path, "init", "-q", "--bare", str(bare))
+    rec = "research/learning_state/execution_receipts/r1.json"
+    (work / rec).parent.mkdir(parents=True)
+    (work / "tools").mkdir()
+    shutil.copy(PERSIST, work / "tools")
+    (work / rec).write_text("partial")
+    body = SCRIPT[SCRIPT.index('RECEIPT="research'):SCRIPT.index("on_exit() {")]
+    (work / "p.sh").write_text(f'GHOST6_RUN_ID=r1; OUT=$(mktemp -d)\n{body}\npublish one && echo -n final > {rec} && publish two\n')
+    env = dict(os.environ, LEARNING_STATE_TOKEN="dummy-not-a-token", LEARNING_STATE_URL=str(bare), LEARNING_STATE_BRANCH="data/learning-state")
+    r = subprocess.run(["bash", "p.sh"], cwd=work, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert _git(tmp_path, "--git-dir", str(bare), "show", "data/learning-state:" + rec) == "final"
+
+
 # --- durable game bundles ---------------------------------------------------------------------------------------
 
 def _git(cwd, *a):

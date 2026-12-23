@@ -12,12 +12,15 @@ OPERATIONAL_FAILURE=0
 stage() { python -m tools.execution_receipts run "$@"; }
 
 # Learning is saved once, right after the learning cycle. Receipts and game bundles are made later, so they need their
-# own restore + save. restore first: it takes whatever another environment saved meanwhile, and this run's receipts and
-# bundles are new files that no restore overwrites.
+# own restore + save. restore first: it takes whatever another environment saved meanwhile. It also brings back this
+# run's receipt as it was at the previous publish, so the current one is kept aside and put back before saving.
+RECEIPT="research/learning_state/execution_receipts/$GHOST6_RUN_ID.json"
 publish() {
   local n
+  if [ -f "$RECEIPT" ]; then cp "$RECEIPT" "$OUT/receipt.json"; fi
   for n in 1 2 3; do
-    if bash tools/persist_learning_state.sh restore && bash tools/persist_learning_state.sh save; then
+    if bash tools/persist_learning_state.sh restore && { [ ! -f "$OUT/receipt.json" ] || { mkdir -p "$(dirname "$RECEIPT")" && cp "$OUT/receipt.json" "$RECEIPT"; }; } \
+       && bash tools/persist_learning_state.sh save; then
       echo "DURABLE_PUBLISH=OK attempt=$n what=$1"; return 0
     fi
     echo "DURABLE_PUBLISH=RETRY attempt=$n what=$1"; sleep $((n * 10))
