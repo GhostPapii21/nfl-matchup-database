@@ -37,7 +37,7 @@ def _load(rel):
     return pd.read_csv(p,low_memory=False)
 
 
-def _ngs(rel, player_id, cutoff_week=11, season=2026):
+def _ngs(rel, player_id, cutoff_week, season=2026):
     df=_load(rel)
     if df.empty or not {'player_gsis_id','season','week'}.issubset(df.columns):
         return pd.DataFrame()
@@ -57,7 +57,7 @@ def _weighted(df, col, weight_col):
     return _n(float((d[col]*d[weight_col]).sum()/d[weight_col].sum()))
 
 
-def ngs_qb(player_id, cutoff_week=11):
+def ngs_qb(player_id, cutoff_week):
     x=_ngs(NGS_PASSING,player_id,cutoff_week)
     if x.empty: return {"status":"MISSING","reason":"no pregame NGS passing observations"}
     last=int(x.week.max())
@@ -73,7 +73,7 @@ def ngs_qb(player_id, cutoff_week=11):
             "note":"Aggregate NGS throw timing is not per-pressure or first-read timing."}
 
 
-def ngs_receiver(player_id, cutoff_week=11):
+def ngs_receiver(player_id, cutoff_week):
     x=_ngs(NGS_RECEIVING,player_id,cutoff_week)
     if x.empty:return {"status":"MISSING","reason":"no pregame NGS receiving observations"}
     last=int(x.week.max())
@@ -138,7 +138,7 @@ def sharp_2026(team):
         return {"status":"REJECTED_PUBLIC_CAPTURE"}
 
 
-def _licensed(rel, id_field, player_id=None, team=None, cutoff_week=11):
+def _licensed(rel, id_field, player_id=None, team=None, *, cutoff_week):
     f=Path(D.REPO)/rel
     if not f.is_file():
         return {"status":"MISSING_LICENSED_EXPORT","source":rel,"records":0}
@@ -161,19 +161,19 @@ def _licensed(rel, id_field, player_id=None, team=None, cutoff_week=11):
             "data":x.to_dict("records")}
 
 
-def pff_qb(player_id, cutoff_week=11):
+def pff_qb(player_id, cutoff_week):
     return _licensed(PFF_QB,"player_gsis_id",player_id=player_id,cutoff_week=cutoff_week)
 
 
-def pff_receiver(player_id, cutoff_week=11):
+def pff_receiver(player_id, cutoff_week):
     return _licensed(PFF_REC,"player_gsis_id",player_id=player_id,cutoff_week=cutoff_week)
 
 
-def pff_offensive_line(team, cutoff_week=11):
+def pff_offensive_line(team, cutoff_week):
     return _licensed(PFF_LINE,"team",team=team,cutoff_week=cutoff_week)
 
 
-def team_intelligence(board, offense, qb_id=None, receiver_ids=(), cutoff_week=11):
+def team_intelligence(board, offense, qb_id=None, receiver_ids=(), *, cutoff_week):
     game=board.get("game") or {}
     defense=game.get("away") if game.get("home")==offense else game.get("home")
     side=next((s for s in (board.get("sides") or {}).values() if s.get("offense")==offense),{})

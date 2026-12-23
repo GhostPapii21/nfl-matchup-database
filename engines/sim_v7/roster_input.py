@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from engines.input_manifest import board_kickoff
+
 
 def _utc(raw: str | None) -> datetime:
     try:
@@ -37,7 +39,7 @@ def load_snapshot(path: str, *, repo: str, board: dict, as_of: str | None,
     published = _utc(side.get("pulled_utc"))
     board_retrieval = _utc(source.get("retrieved_utc"))
     forecast = _utc(as_of)
-    kickoff = _utc((board.get("weather") or {}).get("kickoff_utc"))
+    kickoff, kickoff_source = board_kickoff(board)   # indoor boards carry no weather clock
     if not (published <= board_retrieval <= forecast < kickoff):
         raise ValueError("roster evidence violates the pregame evidence cutoff")
     rel = local.relative_to(root).as_posix()
@@ -69,6 +71,7 @@ def load_snapshot(path: str, *, repo: str, board: dict, as_of: str | None,
         "mode": "BOARD_HASH_VERIFIED_SNAPSHOT", "path": rel, "sha256": actual,
         "url": side["source_url"], "retrieved_utc": side["pulled_utc"],
         "board_retrieved_utc": source["retrieved_utc"],
+        "kickoff_utc": kickoff.isoformat(), "kickoff_source": kickoff_source,
         "provenance_sha256": sha256(prov_bytes).hexdigest(),
         "week_by_team": week_by_team, "membership_only": True,
     }

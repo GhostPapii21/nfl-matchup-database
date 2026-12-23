@@ -26,6 +26,8 @@ from dashboard import extras as X  # noqa: E402
 from dashboard import opportunity as OP  # noqa: E402
 from dashboard import visuals as V  # noqa: E402
 from dashboard import watch as WT  # noqa: E402
+from engines import input_manifest as IM  # noqa: E402
+from engines import market_contract as MC  # noqa: E402
 
 PACKETS = ROOT / "pregame" / "packets"
 OUT = ROOT / "dashboard"
@@ -75,16 +77,22 @@ def side(pk: dict, off: str, dfn: str, ex: dict) -> dict:
 
 
 def implied_points(pk: dict) -> dict | None:
-    """Implied team points from the sharp spread and total (Pinnacle when listed, else the schedule consensus)."""
-    g, m = pk["game"], pk.get("market", {})
-    mk = (pk.get("books") or {}).get("markets") or {}
-    sp = ((mk.get("spread") or {}).get("reference") or {}).get("line")
-    tot = ((mk.get("total") or {}).get("reference") or {}).get("line")
-    sp = sp if sp is not None else m.get("home_spread")
-    tot = tot if tot is not None else m.get("total")
-    if sp is None or tot is None:
+    """Implied team points from market_input(); that record says which book, or which fallback, they came from."""
+    m, g = market_input(pk), pk["game"]
+    if m["implied"] is None:
         return None
-    return {g["home"]: tot / 2 - sp / 2, g["away"]: tot / 2 + sp / 2}
+    return {g["home"]: (m["total"] - m["home_spread"]) / 2, g["away"]: (m["total"] + m["home_spread"]) / 2}
+
+
+def market_input(pk: dict) -> dict:
+    """The labelled spread and total behind the implied points (engines/market_contract.py)."""
+    stamps = [t for t in (pk.get("generated_utc"), (pk.get("books") or {}).get("retrieved_utc")) if t]
+    as_of = max((datetime.fromisoformat(t.replace("Z", "+00:00")) for t in stamps), default=datetime.now(timezone.utc))
+    try:
+        kickoff = IM.board_kickoff(pk)[0]
+    except IM.InputManifestError:
+        kickoff = None
+    return MC.resolve(pk, as_of=as_of, kickoff=kickoff)
 
 
 _POOLS: dict = {}
@@ -340,7 +348,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
     alerts = X.nws_alerts(home, g.get("roof"), offline=offline, fetch_json=_get_json)
     return _clean({
         "schema": "game-board/1",
-        "game": g, "result": result, "implied_points": imp, "generated_utc": pk["generated_utc"], "board_built_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "game": g, "result": result, "implied_points": imp, "market_input": market_input(pk), "generated_utc": pk["generated_utc"], "board_built_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "market": pk.get("market", {}), "books": pk.get("books", {}), "weather": pk.get("weather", {}),
         "weather_verdict": X.weather_verdict(pk.get("weather", {}), g.get("roof"), alerts), "weather_alerts": alerts,
         "context": X.schedule_context(games, grow, pk),

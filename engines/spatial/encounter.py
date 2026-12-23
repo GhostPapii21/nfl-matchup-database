@@ -23,11 +23,12 @@ import pandas as pd
 
 from .charting import ledger, positions
 from .data import REPO, ROSTER_2026
+from engines.input_manifest import registered
 from .zones import NZ, ZONES
 
 DEF_GROUP = {"CB": "CB", "DB": "CB", "S": "S", "FS": "S", "SS": "S", "LB": "LB", "ILB": "LB", "OLB": "LB", "MLB": "LB"}
 SNAPS = {2025: "data/historical/nflverse/snaps_2025.parquet",
-         2026: "data/historical/nflverse/snaps_2026_w1_12_pulled_20261201T1507Z.parquet"}
+         2026: registered("snaps_2026")}
 
 
 def def_groups() -> dict:

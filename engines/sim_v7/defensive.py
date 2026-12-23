@@ -95,7 +95,7 @@ def _defense_strength(side: dict) -> dict:
     }
 
 
-def profiles(board: dict, cutoff: str = "2026-11-24") -> dict:
+def profiles(board: dict, cutoff: str) -> dict:
     """Full defensive integration profiles keyed by offense team code (nflverse)."""
     out = {}
     alloc = CA.profiles_from_board(board, cutoff=cutoff)

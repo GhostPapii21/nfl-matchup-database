@@ -103,13 +103,11 @@ def _latest(pattern: str):
 
 
 def _sim_pin(repo: str):
-    """Read sim_v7's 2026 pbp input from engines/sim_v7/data.py without importing the engine."""
+    """Read sim_v7's 2026 pbp input from engines/current_inputs.json without importing the engine."""
     try:
-        txt = open(os.path.join(repo, "engines", "sim_v7", "data.py")).read()
-    except OSError:
+        return jload(os.path.join(repo, "engines", "current_inputs.json"))["inputs"]["pbp_2026"]["path"]
+    except (OSError, KeyError, ValueError):
         return None
-    m = re.search(r'2026:\s*"([^"]+)"', txt)
-    return m.group(1) if m else None
 
 
 def inventory_layers(date: str, slate: list, repo: str = REPO) -> dict:
@@ -130,7 +128,7 @@ def inventory_layers(date: str, slate: list, repo: str = REPO) -> dict:
     pin_pulled = sim_pin.split("pulled_")[-1].replace(".parquet", "") if sim_pin else "unknown"
     put("sim_v7_pbp_pin", "UNKNOWN" if not sim_pin else ("STALE" if pbp and os.path.basename(sim_pin) not in pbp else "LIVE"),
         os.path.join(repo, sim_pin) if sim_pin else None, pin_pulled,
-        "sim_v7 data.py PBP_FILES[2026] = %s (W1-13 input approved by Rico Dec 11 2026 4:41 PM ET)" % (os.path.basename(sim_pin) if sim_pin else "unknown"))
+        "sim_v7 pbp_2026 in engines/current_inputs.json = %s" % (os.path.basename(sim_pin) if sim_pin else "unknown"))
     sharp = sorted(glob.glob(os.path.join(BOX, "rcv-layer", "data", "sharp_weekly", "20*")))
     sharp_pub = os.path.join(repo, "data", "coverage", "sharp_public_team_scouting_2026.json")
     cov_src = None
@@ -322,9 +320,18 @@ def run_baseline(slate, date, mode, baseline_dir, out_dir, n, as_of):
     docs, log = {}, []
     if mode == "run":
         sim_out = os.path.join(out_dir, "sim_v7")
+        manifests = os.path.join(out_dir, "input_manifests")
         for g in slate:
+            roster = ["--roster-snapshot", g["native_roster_snapshot"]] if g.get("native_roster_snapshot") else []
+            made = subprocess.run([sys.executable, "-m", "tools.build_input_manifest", "game", "--game", g["game_id"], "--as-of",
+                                   as_of or datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+                                   "--cutoff", date, "--out", manifests] + roster, cwd=REPO, capture_output=True, text=True)
+            if made.returncode:
+                log.append({"game_id": g["game_id"], "rc": made.returncode, "secs": 0.0,
+                            "tail": (made.stdout + made.stderr).strip().splitlines()[-1:]})
+                continue
             cmd = [sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", g["game_id"], "--n", str(n),
-                   "--cutoff", date, "--out", sim_out] + (["--as-of", as_of] if as_of else []) + (["--roster-snapshot", g["native_roster_snapshot"]] if g.get("native_roster_snapshot") else [])
+                   "--cutoff", date, "--out", sim_out, "--input-manifest", manifests] + (["--as-of", as_of] if as_of else []) + roster
             t0 = time.time()
             p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
             log.append({"game_id": g["game_id"], "rc": p.returncode, "secs": round(time.time() - t0, 1),
