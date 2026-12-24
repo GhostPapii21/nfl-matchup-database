@@ -1,0 +1,789 @@
+{
+ "schema": "blueprint-thesis/1",
+ "game_id": "2026_16_HOU_PHI",
+ "kickoff_ts": "2026-12-25 01:15:00+00:00",
+ "created_at": "2026-12-24T19:57:45+00:00",
+ "as_of": "2026-12-24T19:57:30.067113+00:00",
+ "max_data_ts": "2026-12-24T01:15:00+00:00",
+ "teams": {
+  "PHI": {
+   "points": {
+    "p25": 14.0,
+    "p50": 20.0,
+    "p75": 26.0,
+    "mean": 20.14
+   },
+   "plays": {
+    "p25": 53.0,
+    "p50": 58.0,
+    "p75": 63.0,
+    "mean": 58.03
+   },
+   "implied_total_market": 14.5,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.3,
+     "mean": 0.27
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.2,
+     "p75": 0.2,
+     "mean": 0.16
+    },
+    "sacks": {
+     "p25": 2.0,
+     "p50": 3.0,
+     "p75": 4.0,
+     "mean": 2.85
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.62
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.4,
+     "p75": 0.4,
+     "mean": 0.35
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.28
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.196
+    ],
+    [
+     "L_SHORT",
+     0.17
+    ],
+    [
+     "M_SHORT",
+     0.112
+    ],
+    [
+     "R_INT",
+     0.089
+    ]
+   ]
+  },
+  "HOU": {
+   "points": {
+    "p25": 17.0,
+    "p50": 21.0,
+    "p75": 27.0,
+    "mean": 21.94
+   },
+   "plays": {
+    "p25": 55.0,
+    "p50": 60.0,
+    "p75": 64.0,
+    "mean": 59.62
+   },
+   "implied_total_market": 21.0,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.3,
+     "mean": 0.26
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.1,
+     "p75": 0.2,
+     "mean": 0.13
+    },
+    "sacks": {
+     "p25": 1.0,
+     "p50": 2.0,
+     "p75": 3.0,
+     "mean": 2.38
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.59
+    },
+    "third_down_conv": {
+     "p25": 0.3,
+     "p50": 0.4,
+     "p75": 0.5,
+     "mean": 0.36
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.27
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.203
+    ],
+    [
+     "L_SHORT",
+     0.158
+    ],
+    [
+     "M_SHORT",
+     0.124
+    ],
+    [
+     "R_INT",
+     0.1
+    ]
+   ]
+  }
+ },
+ "edges": [
+  {
+   "kind": "wind_cap",
+   "game_id": "2026_16_HOU_PHI",
+   "subject": "00-0039398",
+   "subject_name": "J.Milton",
+   "team": "PHI",
+   "cause": "forecast wind 15 mph",
+   "mechanism": "historical team-games in this wind: yards/attempt x0.932, deep share x0.947 (n=344)",
+   "effect_stat": "pass_yds",
+   "direction": -1,
+   "strength": 0.3,
+   "n": 344,
+   "p_hit": 0.667,
+   "rel_n": 46,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "WEATHER_CAPPED",
+   "status": "NOT_PROVEN",
+   "baseline": 183.333
+  },
+  {
+   "kind": "wind_cap",
+   "game_id": "2026_16_HOU_PHI",
+   "subject": "00-0039163",
+   "subject_name": "C.Stroud",
+   "team": "HOU",
+   "cause": "forecast wind 15 mph",
+   "mechanism": "historical team-games in this wind: yards/attempt x0.932, deep share x0.947 (n=344)",
+   "effect_stat": "pass_yds",
+   "direction": -1,
+   "strength": 0.3,
+   "n": 344,
+   "p_hit": 0.667,
+   "rel_n": 46,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "WEATHER_CAPPED",
+   "status": "NOT_PROVEN",
+   "baseline": 266.357
+  }
+ ],
+ "clash": {
+  "PHI": "PHI vs HOU: not enough charted dropbacks to describe the matchup.",
+  "HOU": "PHI is a 4-man front (5+ rushers 25%, 4-man sack/hit 12%, 73.8% zone / 42.1% two-high (Sharp snapshot)); C.Stroud (pocket, average, 2.867s to throw) is about the same vs 4 or 5+."
+ },
+ "weather": {
+  "retrieved_at": "2026-12-24T19:57:22+00:00",
+  "source": "US National Weather Service hourly forecast",
+  "source_url": null,
+  "forecast_status": "OK",
+  "point_in_time_validated": true,
+  "indoor": false,
+  "roof_status": "outdoors",
+  "surface": "grass",
+  "wind_mph_max": 15.0,
+  "gust_mph_max": 24.2,
+  "grid_sustained_wind_mph_max": 15.0,
+  "temperature_f_min": 48,
+  "precipitation_chance_pct_max": 99,
+  "qpf_mm_total": 10.92,
+  "humidity_pct_max": 100,
+  "empirical_wind_bucket": "wind_15_plus",
+  "empirical_wind_curves": {
+   "deep_share": {
+    "n": 344,
+    "ratio": 0.947,
+    "ci90": [
+     0.9,
+     1.0
+    ],
+    "holds": true
+   },
+   "checkdown_share": {
+    "n": 344,
+    "ratio": 0.992,
+    "ci90": [
+     0.962,
+     1.018
+    ],
+    "holds": false
+   },
+   "pass_rate": {
+    "n": 344,
+    "ratio": 0.976,
+    "ci90": [
+     0.957,
+     0.993
+    ],
+    "holds": true
+   },
+   "ypa": {
+    "n": 344,
+    "ratio": 0.932,
+    "ci90": [
+     0.911,
+     0.955
+    ],
+    "holds": true
+   }
+  },
+  "production_adjustment": "existing_validated_wind_rule",
+  "context_only_fields": [
+   "precipitation",
+   "temperature",
+   "gusts",
+   "surface",
+   "roof"
+  ],
+  "note": "NWS forecast"
+ },
+ "players": [
+  {
+   "gsis": "00-0034351",
+   "name": "D.Goedert",
+   "team": "PHI",
+   "pos": "TE",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 1.0
+   },
+   "rec_yds": {
+    "p25": 8.0,
+    "p50": 20.0,
+    "p75": 35.0,
+    "mean": 24.32
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.06
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.18
+   }
+  },
+  {
+   "gsis": "00-0036567",
+   "name": "E.Mitchell",
+   "team": "PHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 10.0,
+    "p50": 18.0,
+    "p75": 31.0,
+    "mean": 22.22
+   },
+   "rec_yds": {
+    "p25": 3.0,
+    "p50": 12.0,
+    "p75": 24.0,
+    "mean": 16.6
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.04
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.99
+   }
+  },
+  {
+   "gsis": "00-0036912",
+   "name": "D.Smith",
+   "team": "PHI",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 30.0,
+    "p50": 51.0,
+    "p75": 78.0,
+    "mean": 56.46
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 3.83
+   },
+   "targets": {
+    "p25": 5.0,
+    "p50": 7.0,
+    "p75": 8.0,
+    "mean": 6.71
+   }
+  },
+  {
+   "gsis": "00-0039746",
+   "name": "W.Shipley",
+   "team": "PHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 12.0,
+    "p50": 21.0,
+    "p75": 34.0,
+    "mean": 24.66
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 11.0,
+    "mean": 7.36
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.5,
+    "p75": 1.0,
+    "mean": 0.7
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.04
+   }
+  },
+  {
+   "gsis": "00-0040024",
+   "name": "D.Cooper",
+   "team": "PHI",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 5.0,
+    "p50": 18.0,
+    "p75": 37.0,
+    "mean": 23.71
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.62
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.86
+   }
+  },
+  {
+   "gsis": "00-0040867",
+   "name": "M.Lemon",
+   "team": "PHI",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 11.0,
+    "p50": 24.0,
+    "p75": 41.0,
+    "mean": 28.38
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.34
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 3.72
+   }
+  },
+  {
+   "gsis": "00-0036265",
+   "name": "A.Dillon",
+   "team": "PHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 4.0,
+    "p50": 8.0,
+    "p75": 17.0,
+    "mean": 11.83
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0038555",
+   "name": "T.Bigsby",
+   "team": "PHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 8.0,
+    "p50": 17.0,
+    "p75": 28.0,
+    "mean": 20.08
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0034383",
+   "name": "D.Schultz",
+   "team": "HOU",
+   "pos": "TE",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 12.0,
+    "p50": 25.0,
+    "p75": 41.0,
+    "mean": 29.03
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.77
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.31
+   }
+  },
+  {
+   "gsis": "00-0036554",
+   "name": "N.Collins",
+   "team": "HOU",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 24.0,
+    "p50": 42.0,
+    "p75": 64.0,
+    "mean": 46.58
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 5.0,
+    "mean": 3.52
+   },
+   "targets": {
+    "p25": 4.0,
+    "p50": 6.0,
+    "p75": 7.0,
+    "mean": 5.85
+   }
+  },
+  {
+   "gsis": "00-0038618",
+   "name": "X.Hutchinson",
+   "team": "HOU",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 14.0,
+    "p50": 29.0,
+    "p75": 46.2,
+    "mean": 33.45
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.82
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.61
+   }
+  },
+  {
+   "gsis": "00-0038977",
+   "name": "T.Dell",
+   "team": "HOU",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 1.22
+   },
+   "rec_yds": {
+    "p25": 8.0,
+    "p50": 21.0,
+    "p75": 39.0,
+    "mean": 26.48
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.97
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 5.0,
+    "mean": 3.32
+   }
+  },
+  {
+   "gsis": "00-0039849",
+   "name": "M.Harrison",
+   "team": "HOU",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 14.0,
+    "p50": 30.0,
+    "p75": 51.0,
+    "mean": 35.59
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.52
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 4.27
+   }
+  },
+  {
+   "gsis": "00-0040583",
+   "name": "W.Marks",
+   "team": "HOU",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 29.8,
+    "p50": 43.0,
+    "p75": 61.0,
+    "mean": 47.1
+   },
+   "rec_yds": {
+    "p25": 4.0,
+    "p50": 12.0,
+    "p75": 23.0,
+    "mean": 15.49
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.92
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.8
+   }
+  },
+  {
+   "gsis": "00-0038705",
+   "name": "E.Demercado",
+   "team": "HOU",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 15.0,
+    "p50": 26.0,
+    "p75": 39.0,
+    "mean": 28.93
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0039163",
+   "name": "C.Stroud",
+   "team": "HOU",
+   "pos": "QB",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "pass_yds": {
+    "p25": 226.0,
+    "p50": 269.0,
+    "p75": 313.0,
+    "mean": 270.16
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 1.84
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  }
+ ]
+}

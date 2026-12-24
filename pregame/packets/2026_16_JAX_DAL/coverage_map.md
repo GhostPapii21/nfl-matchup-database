@@ -1,8 +1,8 @@
 # 2026_16_JAX_DAL: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
-The map has Trevor Lawrence at quarterback for JAX, but Quinn Ewers threw the most passes in their last game. ESPN on 2026-12-23: Lawrence (concussion) was listed as a full participant in Wednesday's practice.
+The map has Trevor Lawrence at quarterback for JAX, but Quinn Ewers threw the most passes in their last game.
 
 ## Dallas Cowboys defense vs Jacksonville Jaguars offense
 
@@ -32,20 +32,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Rashan Gary | WLB | 7 | 4 | 0.6 | 3.9 | 6.8 | 0 | 0 | 94.8 | 0 | too few throws | 2.7 |  |
-| Shemar James | LILB | 7 | 19 | 2.3 | 17.0 | 6.3 | 1 | 1 | 88.4 | 5 | 19 of 66 | 18.7 |  |
-| Dee Winters | RILB | 7 | 24 | 2.1 | 24.1 | 7.0 | 1 | 1 | 80.0 | 2 | 43 of 66 | 25.1 |  |
+| Shemar James | LILB | 7 | 19 | 2.3 | 17.0 | 6.3 | 1 | 1 | 88.4 | 5 | 19 of 65 | 18.7 |  |
+| Dee Winters | RILB | 7 | 24 | 2.1 | 24.1 | 7.0 | 1 | 1 | 80.0 | 2 | 43 of 65 | 25.1 |  |
 | Donovan Ezeiruaku | SLB | 7 | 3 | 0.3 | 4.7 | 11.0 | 0 | 0 | 103.5 | 1 | too few throws | 3.6 |  |
-| Joey Porter Jr. | LCB | 7 | 17 | 0.7 | 4.3 | 1.8 | 0 | 0 | 39.6 | 1 | 1 of 95 | 4.3 |  |
+| Joey Porter Jr. | LCB | 7 | 17 | 0.7 | 4.3 | 1.8 | 0 | 0 | 39.6 | 1 | 1 of 94 | 4.3 |  |
 | Jalen Thompson | SS | 4 | 10 | 2.0 | 20.0 | 8.0 | 0 | 0 | 100.0 | 2 | 23 of 62 | 20.0 |  |
 | Malik Hooker | FS | 7 | 11 | 0.9 | 12.7 | 8.1 | 0 | 0 | 81.2 | 1 | 3 of 62 | 15.9 |  |
-| Cobie Durant | RCB | 7 | 27 | 2.9 | 36.0 | 9.3 | 1 | 0 | 115.0 | 8 | 55 of 95 | 33.8 | *** |
-| Caleb Downs | NB | 7 | 22 | 2.1 | 26.4 | 8.4 | 1 | 1 | 90.2 | 5 | 33 of 95 | 29.8 |  |
+| Cobie Durant | RCB | 7 | 27 | 2.9 | 36.0 | 9.3 | 1 | 0 | 115.0 | 8 | 54 of 94 | 33.8 | *** |
+| Caleb Downs | NB | 7 | 22 | 2.1 | 26.4 | 8.4 | 1 | 1 | 90.2 | 5 | 32 of 94 | 29.8 |  |
 
 - Cornerbacks: average 22.2 yards and 1.9 catches a man each game, 7.1 yards a target, rank 2 of 32 teams (3 men).
 - Linebackers: average 20.6 yards and 2.2 catches a man each game, 6.7 yards a target, rank 16 of 32 teams (2 men).
 - Safeties: average 16.4 yards and 1.4 catches a man each game, 8.0 yards a target, rank 1 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -89,7 +89,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 - DAL Malik Hooker (FS): smaller role, 28% of snaps last game against 70% before.
 - DAL Cobie Durant (RCB): smaller role, 42% of snaps last game against 87% before; questionable (ESPN 2026-12-20: Durant (concussion) has been ruled out for the remainder of Sunday's game against the Rams.).
 - JAX Bhayshul Tuten (RB1): questionable (ESPN 2026-12-23: Tuten (ankle/foot) was listed as a limited participant in Wednesday's practice.).
-- JAX Trevor Lawrence (QB): did not play a snap in the last game; questionable (ESPN 2026-12-23: Lawrence (concussion) was listed as a full participant in Wednesday's practice.).
+- JAX Trevor Lawrence (QB): did not play a snap in the last game.
 
 ### Trevor Lawrence, last 7 games (measured)
 
@@ -166,20 +166,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Foyesade Oluokun | WLB | 7 | 23 | 3.0 | 27.9 | 8.5 | 3 | 0 | 141.6 | 8 | 53 of 66 | 30.5 | weak |
-| Ventrell Miller | MLB | 7 | 25 | 3.1 | 17.1 | 4.8 | 0 | 0 | 86.7 | 10 | 20 of 66 | 16.5 |  |
+| Foyesade Oluokun | WLB | 7 | 23 | 3.0 | 27.9 | 8.5 | 3 | 0 | 141.6 | 8 | 53 of 65 | 30.5 | weak |
+| Ventrell Miller | MLB | 7 | 25 | 3.1 | 17.1 | 4.8 | 0 | 0 | 86.7 | 10 | 20 of 65 | 16.5 |  |
 | Dennis Gardeck | SLB | 7 | 8 | 0.9 | 3.3 | 2.9 | 0 | 0 | 77.1 | 1 | too few throws | 6.2 |  |
-| Travis Hunter | LCB | 7 | 43 | 3.7 | 51.7 | 8.4 | 1 | 3 | 66.2 | 5 | 87 of 95 | 45.9 | *** weak |
+| Travis Hunter | LCB | 7 | 43 | 3.7 | 51.7 | 8.4 | 1 | 3 | 66.2 | 5 | 86 of 94 | 45.9 | *** weak |
 | Jessie Bates III | SS | 7 | 25 | 2.1 | 20.1 | 5.6 | 1 | 1 | 72.2 | 2 | 24 of 62 | 24.5 |  |
-| Antonio Johnson | FS | 7 | 30 | 1.9 | 16.1 | 3.8 | 2 | 0 | 76.1 | 2 | 6 of 62 | 19.6 |  |
-| Montaric Brown | RCB | 7 | 38 | 3.1 | 29.9 | 5.5 | 1 | 2 | 60.1 | 5 | 44 of 95 | 38.8 |  |
-| Jourdan Lewis | NB | 7 | 25 | 2.4 | 22.6 | 6.3 | 1 | 1 | 81.8 | 2 | 20 of 95 | 21.3 |  |
+| Antonio Johnson | FS | 7 | 30 | 1.9 | 16.1 | 3.8 | 2 | 0 | 76.1 | 2 | 7 of 62 | 19.6 |  |
+| Montaric Brown | RCB | 7 | 38 | 3.1 | 29.9 | 5.5 | 1 | 2 | 60.1 | 5 | 43 of 94 | 38.8 |  |
+| Jourdan Lewis | NB | 7 | 25 | 2.4 | 22.6 | 6.3 | 1 | 1 | 81.8 | 2 | 19 of 94 | 21.3 |  |
 
 - Cornerbacks: average 34.7 yards and 3.1 catches a man each game, 6.9 yards a target, rank 19 of 32 teams (3 men).
 - Linebackers: average 22.5 yards and 3.1 catches a man each game, 6.6 yards a target, rank 20 of 32 teams (2 men).
 - Safeties: average 18.1 yards and 2.0 catches a man each game, 4.6 yards a target, rank 5 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -230,7 +230,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- JAX Travis Hunter (LCB): questionable (ESPN 2026-12-23: Hunter didn't practice Wednesday due to a thumb injury.).
+- JAX Travis Hunter (LCB): questionable (ESPN 2026-12-24: Hunter (thumb) did not participate during the media-viewing portion of practice Thursday, Juston Lewis of The Florida Times-Union reports.).
 - JAX Antonio Johnson (FS): questionable (ESPN 2026-12-23).
 - DAL Javonte Williams (RB1): bigger role, 91% of snaps last game against 70% before.
 

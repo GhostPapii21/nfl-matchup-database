@@ -1,6 +1,6 @@
 # 2026_16_TB_ATL: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Andy Dalton at quarterback for ATL, but the schedule file lists Daniel Jones. ESPN on 2026-12-22: Dalton will move into a backup role for Sunday's game against the Buccaneers, as the Falcons plan to promote Daniel Jones from the practice squad to serve as their starting quarterback in Week 16, Ada
 
@@ -32,20 +32,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Cameron Thomas | WLB | 7 | 0 | 0.0 | 0.0 |  | 0 | 0 |  | 0 | too few throws | 1.5 |  |
-| Kendal Daniels | LILB | 7 | 17 | 1.7 | 9.3 | 3.8 | 0 | 0 | 76.8 | 2 | 5 of 66 | 14.6 |  |
-| Harold Perkins Jr. | RILB | 7 | 18 | 1.9 | 19.9 | 7.7 | 1 | 0 | 113.0 | 4 | 30 of 66 | 18.4 |  |
+| Kendal Daniels | LILB | 7 | 17 | 1.7 | 9.3 | 3.8 | 0 | 0 | 76.8 | 2 | 5 of 65 | 14.6 |  |
+| Harold Perkins Jr. | RILB | 7 | 18 | 1.9 | 19.9 | 7.7 | 1 | 0 | 113.0 | 4 | 30 of 65 | 18.4 |  |
 | James Pearce Jr. | SLB | 5 | 1 | 0.2 | 1.4 | 7.0 | 0 | 0 | 95.8 | 2 | too few throws | 1.4 |  |
-| A.J. Terrell Jr. | LCB | 7 | 32 | 3.3 | 44.9 | 9.8 | 5 | 0 | 142.4 | 6 | 79 of 95 | 40.3 | *** weak |
+| A.J. Terrell Jr. | LCB | 7 | 32 | 3.3 | 44.9 | 9.8 | 5 | 0 | 142.4 | 6 | 78 of 94 | 40.3 | *** weak |
 | DeMarcco Hellams | SS | 7 | 17 | 1.4 | 13.1 | 5.4 | 1 | 2 | 53.7 | 1 | 4 of 62 | 13.1 |  |
 | Xavier Watts | FS | 7 | 19 | 2.1 | 26.0 | 9.6 | 0 | 0 | 106.6 | 5 | 37 of 62 | 27.7 |  |
-| C.J. Henderson | RCB | 7 | 21 | 1.9 | 27.7 | 9.2 | 4 | 0 | 131.7 | 3 | 37 of 95 | 34.3 |  |
-| Avieon Terrell | NB | 7 | 11 | 0.9 | 7.7 | 4.9 | 0 | 0 | 68.0 | 2 | 3 of 95 | 10.2 |  |
+| C.J. Henderson | RCB | 7 | 21 | 1.9 | 27.7 | 9.2 | 4 | 0 | 131.7 | 3 | 36 of 94 | 34.3 |  |
+| Avieon Terrell | NB | 7 | 11 | 0.9 | 7.7 | 4.9 | 0 | 0 | 68.0 | 2 | 3 of 94 | 10.2 |  |
 
-- Cornerbacks: average 26.8 yards and 2.0 catches a man each game, 8.8 yards a target, rank 7 of 32 teams (3 men).
+- Cornerbacks: average 26.8 yards and 2.0 catches a man each game, 8.8 yards a target, rank 6 of 32 teams (3 men).
 - Linebackers: average 14.6 yards and 1.8 catches a man each game, 5.8 yards a target, rank 2 of 32 teams (2 men).
 - Safeties: average 19.6 yards and 1.8 catches a man each game, 7.6 yards a target, rank 8 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -85,9 +85,10 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- ATL Gervon Dexter Sr. (NT): questionable (ESPN 2026-12-23).
-- ATL Kendal Daniels (LILB): questionable (ESPN 2026-12-23).
+- ATL Cameron Thomas (WLB): questionable (ESPN 2026-12-24).
+- ATL Kendal Daniels (LILB): questionable (ESPN 2026-12-24: Daniles (Achilles) was a limited practice participant Thursday, Tori McElhaney of the Falcons' official site reports.).
 - ATL DeMarcco Hellams (SS): questionable (ESPN 2026-12-23).
+- ATL C.J. Henderson (RCB): questionable (ESPN 2026-12-24).
 - TB Jalen McMillan (X): bigger role, 57% of snaps last game against 21% before.
 - TB Payne Durham (TE2): bigger role, 43% of snaps last game against 20% before.
 - TB Sean Tucker (RB1): bigger role, 59% of snaps last game against 11% before.
@@ -168,20 +169,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Rueben Bain Jr. | WLB | 7 | 2 | 0.3 | 3.6 | 12.5 | 0 | 0 | 118.8 | 3 | too few throws | 2.8 |  |
-| Alex Anzalone | LILB | 7 | 32 | 2.6 | 20.0 | 4.4 | 0 | 4 | 27.6 | 3 | 31 of 66 | 35.1 |  |
-| Josiah Trotter | RILB | 7 | 27 | 2.6 | 17.4 | 4.5 | 1 | 0 | 88.8 | 5 | 22 of 66 | 18.1 |  |
+| Alex Anzalone | LILB | 7 | 32 | 2.6 | 20.0 | 4.4 | 0 | 4 | 27.6 | 3 | 31 of 65 | 35.1 |  |
+| Josiah Trotter | RILB | 7 | 27 | 2.6 | 17.4 | 4.5 | 1 | 0 | 88.8 | 5 | 22 of 65 | 18.1 |  |
 | Yaya Diaby | SLB | 7 | 3 | 0.1 | 0.3 | 0.7 | 0 | 0 | 42.4 | 3 | too few throws | 4.6 |  |
-| Zyon McCollum | LCB | 7 | 42 | 2.6 | 36.6 | 6.1 | 2 | 4 | 39.5 | 1 | 58 of 95 | 38.5 |  |
+| Zyon McCollum | LCB | 7 | 42 | 2.6 | 36.6 | 6.1 | 2 | 4 | 39.5 | 1 | 57 of 94 | 38.5 |  |
 | Tykee Smith | SS | 7 | 28 | 2.1 | 33.6 | 8.4 | 0 | 2 | 51.9 | 4 | 53 of 62 | 33.4 | weak |
-| Ifeatu Melifonwu | FS | 7 | 17 | 1.4 | 18.1 | 7.5 | 1 | 0 | 101.8 | 1 | 16 of 62 | 15.8 |  |
-| Jacob Parrish | RCB | 7 | 36 | 2.7 | 68.6 | 13.3 | 2 | 2 | 93.5 | 3 | 95 of 95 | 58.7 | *** weak |
-| Keionte Scott | NB | 7 | 26 | 2.6 | 24.0 | 6.5 | 2 | 0 | 112.3 | 4 | 25 of 95 | 24.6 |  |
+| Antoine Winfield Jr. | FS | 6 | 12 | 1.0 | 13.2 | 6.6 | 0 | 0 | 71.2 | 1 | 5 of 62 | 13.2 |  |
+| Jacob Parrish | RCB | 7 | 36 | 2.7 | 68.6 | 13.3 | 2 | 2 | 93.5 | 3 | 94 of 94 | 58.7 | *** weak |
+| Keionte Scott | NB | 7 | 26 | 2.6 | 24.0 | 6.5 | 2 | 0 | 112.3 | 4 | 24 of 94 | 24.6 |  |
 
 - Cornerbacks: average 43.0 yards and 2.6 catches a man each game, 8.7 yards a target, rank 30 of 32 teams (3 men).
 - Linebackers: average 18.7 yards and 2.6 catches a man each game, 4.4 yards a target, rank 9 of 32 teams (2 men).
-- Safeties: average 25.9 yards and 1.8 catches a man each game, 8.0 yards a target, rank 21 of 32 teams (2 men).
+- Safeties: average 23.4 yards and 1.6 catches a man each game, 7.8 yards a target, rank 15 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -229,17 +230,18 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw TB's weak defenders (estimated coverage)
 
-- **Drake London (WR)**: 23% likely near Jacob Parrish (CB), who allows 68.6 yards a game against 33.1 for the average, 95 of 95. All his likely coverage gives up 23% more than average.
+- **Drake London (WR)**: 23% likely near Jacob Parrish (CB), who allows 68.6 yards a game against 33.2 for the average, 94 of 94. All his likely coverage gives up 22% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
+- TB Antoine Winfield Jr. (FS): did not play a snap in the last game; questionable (ESPN 2026-12-23: Winfield (ankle) returned to practice Wednesday as a limited participant, Brianna Dix of the Buccaneers' official site reports.).
 - TB Jacob Parrish (RCB): bigger role, 99% of snaps last game against 76% before.
 - TB Keionte Scott (NB): bigger role, 87% of snaps last game against 60% before.
-- ATL Drake London (Z): smaller role, 28% of snaps last game against 88% before; questionable (ESPN 2026-12-23: London (concussion) was listed as a limited participant in Wednesday's practice, Tori McElhaney of the Falcons' official site reports.).
-- ATL Kyle Pitts Sr. (TE1): questionable (ESPN 2026-12-23: Atlanta listed Pitts (foot) as a limited participant in Wednesday's practice, Josh Kendall of The Athletic reports.).
-- ATL Bijan Robinson (RB1): smaller role, 55% of snaps last game against 78% before; questionable (ESPN 2026-12-23: Robinson (knee) didn't practice Wednesday, Tori McElhaney of the Falcons' official site reports.).
+- ATL Drake London (Z): smaller role, 28% of snaps last game against 88% before; questionable (ESPN 2026-12-24: London (concussion) practiced in a limited capacity Thursday, Daniel Flick of The Atlanta Journal-Constitution reports.).
+- ATL Kyle Pitts Sr. (TE1): questionable (ESPN 2026-12-24: Pitts (foot) was listed as a limited participant on Thursday's injury report, Daniel Flick of The Atlanta Journal-Constitution reports.).
+- ATL Bijan Robinson (RB1): smaller role, 55% of snaps last game against 78% before; questionable (ESPN 2026-12-24: Robinson (knee) was a non-participant in Thursday's practice, per Daniel Flick of The Atlanta Journal-Constitution, but he is "improving" and could still play Sunday against Tampa Bay, Josh Kendall...).
 
 ### Andy Dalton, last 4 games (measured)
 
@@ -268,10 +270,10 @@ Splits (FTN): blitzed +0.10 EPA on 48; not blitzed -0.16 EPA on 104; play action
 | Jahan Dotson (X) | 2025 with PHI, 35 targets: deep out 17% (3 for 49 yards), go 17% (1 for 40 yards), quick out 14% (2 for 12 yards), post 11% (3 for 72 yards) | Jacob Parrish (RCB) 26%, Zyon McCollum (LCB) 22%, Keionte Scott (NB) 18% |
 | Drake London (Z) | 2025, 112 targets: hitch 26% (22 for 223 yards), slant 14% (9 for 138 yards), deep out 13% (9 for 134 yards), go 12% (6 for 175 yards) | Zyon McCollum (LCB) 23%, Jacob Parrish (RCB) 23%, Keionte Scott (NB) 18% |
 | Zachariah Branch (SLOT) | none charted | Jacob Parrish (RCB) 22%, Zyon McCollum (LCB) 20%, Keionte Scott (NB) 15% |
-| Kyle Pitts Sr. (TE1) | 2025, 116 targets: quick out 24% (24 for 165 yards), hitch 13% (13 for 93 yards), dig 10% (8 for 106 yards), screen 9% (8 for 26 yards) | Tykee Smith (SS) 21%, Alex Anzalone (LILB) 19%, Josiah Trotter (RILB) 16% |
-| Charlie Woerner (TE2) | 2025, 9 targets: quick out 33% (3 for 9 yards), hitch 22% (2 for 22 yards), drag 11% (1 for 14 yards), post 11% (1 for 8 yards) | Alex Anzalone (LILB) 20%, Tykee Smith (SS) 20%, Josiah Trotter (RILB) 17% |
-| Austin Hooper (TE3) | 2025 with NE, 26 targets: hitch 27% (6 for 51 yards), quick out 19% (4 for 32 yards), go 15% (3 for 78 yards), post 12% (3 for 36 yards) | Tykee Smith (SS) 20%, Alex Anzalone (LILB) 19%, Josiah Trotter (RILB) 16% |
-| Bijan Robinson (RB1) | 2025, 101 targets: swing 28% (22 for 288 yards), screen 25% (24 for 121 yards), quick out 17% (14 for 136 yards), hitch 13% (9 for 115 yards) | Alex Anzalone (LILB) 32%, Josiah Trotter (RILB) 27%, Tykee Smith (SS) 10% |
+| Kyle Pitts Sr. (TE1) | 2025, 116 targets: quick out 24% (24 for 165 yards), hitch 13% (13 for 93 yards), dig 10% (8 for 106 yards), screen 9% (8 for 26 yards) | Tykee Smith (SS) 22%, Alex Anzalone (LILB) 19%, Josiah Trotter (RILB) 16% |
+| Charlie Woerner (TE2) | 2025, 9 targets: quick out 33% (3 for 9 yards), hitch 22% (2 for 22 yards), drag 11% (1 for 14 yards), post 11% (1 for 8 yards) | Tykee Smith (SS) 21%, Alex Anzalone (LILB) 20%, Josiah Trotter (RILB) 17% |
+| Austin Hooper (TE3) | 2025 with NE, 26 targets: hitch 27% (6 for 51 yards), quick out 19% (4 for 32 yards), go 15% (3 for 78 yards), post 12% (3 for 36 yards) | Tykee Smith (SS) 21%, Alex Anzalone (LILB) 19%, Josiah Trotter (RILB) 16% |
+| Bijan Robinson (RB1) | 2025, 101 targets: swing 28% (22 for 288 yards), screen 25% (24 for 121 yards), quick out 17% (14 for 136 yards), hitch 13% (9 for 115 yards) | Alex Anzalone (LILB) 32%, Josiah Trotter (RILB) 27%, Tykee Smith (SS) 11% |
 | Brian Robinson Jr. (RB2) | 2025 with SF, 12 targets: swing 33% (3 for 7 yards), hitch 25% (2 for 8 yards), quick out 25% (1 for 4 yards), drag 17% (2 for 6 yards) | Alex Anzalone (LILB) 32%, Josiah Trotter (RILB) 26%, Tykee Smith (SS) 10% |
 
 ### What the TB defense's last 3 finished maps showed (weeks 13, 14, 15)

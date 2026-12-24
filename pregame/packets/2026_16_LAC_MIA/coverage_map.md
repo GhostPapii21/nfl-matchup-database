@@ -1,6 +1,6 @@
 # 2026_16_LAC_MIA: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Malik Willis at quarterback for MIA, but the schedule file lists Kyle McCord. ESPN on 2026-12-23: Coach Jeff Hafley confirmed Wednesday that Willis will start Sunday's game against the Chargers, Travis Wingfield of the Dolphins' official site reports.
 
@@ -31,20 +31,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Jordyn Brooks | WLB | 7 | 29 | 2.0 | 21.1 | 5.1 | 1 | 0 | 75.1 | 3 | 35 of 66 | 22.8 |  |
-| Jacob Rodriguez | MLB | 7 | 38 | 3.4 | 41.7 | 7.7 | 1 | 2 | 73.6 | 3 | 65 of 66 | 36.2 | *** weak |
-| Willie Gay Jr. | SLB | 7 | 12 | 1.4 | 21.7 | 12.7 | 2 | 0 | 158.3 | 3 | 38 of 66 | 20.8 |  |
-| Jason Marshall Jr. | LCB | 7 | 33 | 2.7 | 25.6 | 5.4 | 1 | 0 | 82.8 | 1 | 31 of 95 | 33.0 |  |
-| Dante Trader Jr. | SS | 7 | 18 | 1.6 | 17.4 | 6.8 | 1 | 0 | 99.8 | 5 | 10 of 62 | 16.2 |  |
-| Michael Taaffe | FS | 7 | 19 | 1.3 | 16.7 | 6.2 | 0 | 1 | 45.3 | 2 | 8 of 62 | 27.1 |  |
-| JuJu Brents | RCB | 7 | 30 | 2.7 | 38.1 | 8.9 | 2 | 0 | 114.2 | 4 | 61 of 95 | 30.4 |  |
+| Jordyn Brooks | WLB | 7 | 29 | 2.0 | 21.1 | 5.1 | 1 | 0 | 75.1 | 3 | 35 of 65 | 22.8 |  |
+| Jacob Rodriguez | MLB | 7 | 38 | 3.4 | 41.7 | 7.7 | 1 | 2 | 73.6 | 3 | 64 of 65 | 36.2 | *** weak |
+| Willie Gay Jr. | SLB | 7 | 12 | 1.4 | 21.7 | 12.7 | 2 | 0 | 158.3 | 3 | 38 of 65 | 20.8 |  |
+| Jason Marshall Jr. | LCB | 7 | 33 | 2.7 | 25.6 | 5.4 | 1 | 0 | 82.8 | 1 | 30 of 94 | 33.0 |  |
+| Dante Trader Jr. | SS | 7 | 18 | 1.6 | 17.4 | 6.8 | 1 | 0 | 99.8 | 5 | 11 of 62 | 16.2 |  |
+| Michael Taaffe | FS | 7 | 19 | 1.3 | 16.7 | 6.2 | 0 | 1 | 45.3 | 2 | 9 of 62 | 27.1 |  |
+| JuJu Brents | RCB | 7 | 30 | 2.7 | 38.1 | 8.9 | 2 | 0 | 114.2 | 4 | 60 of 94 | 30.4 |  |
 | Jaylin Simpson | NB | 3 | 7 | 2.0 | 33.3 | 14.3 | 2 | 0 | 158.3 | 2 | too few throws | 33.3 |  |
 
 - Cornerbacks: average 31.9 yards and 2.7 catches a man each game, 7.1 yards a target, rank 13 of 32 teams (2 men).
 - Linebackers: average 28.2 yards and 2.3 catches a man each game, 7.5 yards a target, rank 30 of 32 teams (3 men).
 - Safeties: average 17.1 yards and 1.4 catches a man each game, 6.5 yards a target, rank 4 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -168,20 +168,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Tuli Tuipulotu | WLB | 7 | 5 | 0.7 | 5.6 | 7.8 | 0 | 0 | 99.2 | 5 | too few throws | 4.2 |  |
-| Daiyan Henley | LILB | 7 | 28 | 3.3 | 28.9 | 7.2 | 0 | 1 | 81.8 | 2 | 56 of 66 | 25.9 | weak |
-| Del'Shawn Phillips | RILB | 7 | 20 | 2.3 | 16.3 | 5.7 | 1 | 1 | 86.2 | 1 | 17 of 66 | 14.6 |  |
+| Daiyan Henley | LILB | 7 | 28 | 3.3 | 28.9 | 7.2 | 0 | 1 | 81.8 | 2 | 56 of 65 | 25.9 | weak |
+| Del'Shawn Phillips | RILB | 7 | 20 | 2.3 | 16.3 | 5.7 | 1 | 1 | 86.2 | 1 | 17 of 65 | 14.6 |  |
 | Khalil Mack | SLB | 7 | 5 | 0.3 | 3.6 | 5.0 | 0 | 0 | 56.2 | 3 | too few throws | 2.3 |  |
-| Cam Hart | LCB | 7 | 32 | 3.0 | 43.3 | 9.5 | 0 | 2 | 70.2 | 2 | 74 of 95 | 37.4 | weak |
+| Cam Hart | LCB | 7 | 32 | 3.0 | 43.3 | 9.5 | 0 | 2 | 70.2 | 2 | 73 of 94 | 37.4 | weak |
 | Derwin James Jr. | SS | 4 | 12 | 1.8 | 10.8 | 3.6 | 1 | 0 | 93.4 | 3 | 2 of 62 | 10.8 |  |
 | Elijah Molden | FS | 7 | 20 | 2.4 | 40.0 | 14.0 | 2 | 0 | 152.1 | 1 | 58 of 62 | 30.3 | weak |
-| Donte Jackson | RCB | 7 | 19 | 2.0 | 40.6 | 14.9 | 5 | 0 | 155.2 | 3 | 68 of 95 | 32.1 |  |
-| Tarheeb Still | NB | 7 | 40 | 3.9 | 47.6 | 8.3 | 4 | 1 | 115.9 | 3 | 84 of 95 | 34.7 | *** weak |
+| Donte Jackson | RCB | 7 | 19 | 2.0 | 40.6 | 14.9 | 5 | 0 | 155.2 | 3 | 67 of 94 | 32.1 |  |
+| Tarheeb Still | NB | 7 | 40 | 3.9 | 47.6 | 8.3 | 4 | 1 | 115.9 | 3 | 83 of 94 | 34.7 | *** weak |
 
 - Cornerbacks: average 43.8 yards and 3.0 catches a man each game, 10.1 yards a target, rank 31 of 32 teams (3 men).
 - Linebackers: average 22.6 yards and 2.8 catches a man each game, 6.6 yards a target, rank 21 of 32 teams (2 men).
-- Safeties: average 25.4 yards and 2.1 catches a man each game, 10.1 yards a target, rank 19 of 32 teams (2 men).
+- Safeties: average 25.4 yards and 2.1 catches a man each game, 10.1 yards a target, rank 20 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -252,9 +252,9 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw LAC's weak defenders (estimated coverage)
 
-- **Caleb Douglas (WR)**: 27% likely near Tarheeb Still (CB), who allows 47.6 yards a game against 33.1 for the average, 84 of 95. All his likely coverage gives up 23% more than average.
-- **Greg Dulcich (TE)**: 22% likely near Daiyan Henley (LB), who allows 28.9 yards a game against 21.2 for the average, 56 of 66. All his likely coverage gives up 12% more than average.
-- **Ollie Gordon II (RB)**: 35% likely near Daiyan Henley (LB), who allows 28.9 yards a game against 21.2 for the average, 56 of 66. All his likely coverage gives up 13% more than average.
+- **Caleb Douglas (WR)**: 27% likely near Tarheeb Still (CB), who allows 47.6 yards a game against 33.2 for the average, 83 of 94. All his likely coverage gives up 23% more than average.
+- **Greg Dulcich (TE)**: 22% likely near Daiyan Henley (LB), who allows 28.9 yards a game against 21.1 for the average, 56 of 65. All his likely coverage gives up 12% more than average.
+- **Ollie Gordon II (RB)**: 35% likely near Daiyan Henley (LB), who allows 28.9 yards a game against 21.1 for the average, 56 of 65. All his likely coverage gives up 13% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
@@ -265,8 +265,8 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 - LAC Donte Jackson (RCB): smaller role, 51% of snaps last game against 75% before.
 - MIA Will Kacmarek (TE2): bigger role, 66% of snaps last game against 41% before.
 - MIA Justin Joly (TE3): no snaps for this team yet.
-- MIA Ollie Gordon II (RB1): did not play a snap in the last game; questionable (ESPN 2026-12-23: Gordon (ankle) will be limited at practice Wednesday, Travis Wingfield of the Dolphins' official site reports.).
-- MIA Jaylen Wright (RB2): questionable (ESPN 2026-12-23: Dolphins head coach Jeff Hafley said that Wright (shoulder) will be a limited participant in Wednesday's practice, C. Isaiah Smalls II of the Miami Herald reports.).
+- MIA Ollie Gordon II (RB1): did not play a snap in the last game; questionable (ESPN 2026-12-24: Head coach Jeff Hafley said that Gordon (ankle) will remain a limited participant in Thursday's practice, but the running back is "hopeful" to play Sunday versus the Chargers, Marcel Louis-Jacques of).
+- MIA Jaylen Wright (RB2): questionable (ESPN 2026-12-24: Dolphins head coach Jeff Hafley said that Wright (shoulder) will be a limited participant in Thursday's practice, Marcel Louis-Jacques of ESPN.com reports.).
 
 ### Malik Willis, last 7 games (measured)
 

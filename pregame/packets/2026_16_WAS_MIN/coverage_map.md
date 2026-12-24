@@ -1,6 +1,6 @@
 # 2026_16_WAS_MIN: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Minnesota Vikings defense vs Washington Commanders offense
 
@@ -30,20 +30,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Jake Golday | WLB | 6 | 2 | 0.0 | 0.0 | 0.0 | 0 | 0 | 39.6 | 0 | too few throws | 0.0 |  |
-| Eric Wilson | LILB | 7 | 14 | 1.4 | 9.4 | 4.7 | 1 | 0 | 105.1 | 2 | 6 of 66 | 12.4 |  |
-| Blake Cashman | RILB | 7 | 25 | 2.7 | 25.3 | 7.1 | 0 | 0 | 94.9 | 4 | 45 of 66 | 21.1 |  |
+| Eric Wilson | LILB | 7 | 14 | 1.4 | 9.4 | 4.7 | 1 | 0 | 105.1 | 2 | 6 of 65 | 12.4 |  |
+| Blake Cashman | RILB | 7 | 25 | 2.7 | 25.3 | 7.1 | 0 | 0 | 94.9 | 4 | 45 of 65 | 21.1 |  |
 | Dallas Turner | SLB | 7 | 8 | 0.9 | 4.0 | 3.5 | 0 | 0 | 79.2 | 6 | too few throws | 2.8 |  |
-| Isaiah Rodgers | LCB | 7 | 19 | 1.4 | 14.9 | 5.5 | 0 | 0 | 68.8 | 3 | 8 of 95 | 21.9 |  |
+| Isaiah Rodgers | LCB | 7 | 19 | 1.4 | 14.9 | 5.5 | 0 | 0 | 68.8 | 3 | 8 of 94 | 21.9 |  |
 | Joshua Metellus | SS | 7 | 31 | 2.6 | 28.7 | 6.5 | 0 | 0 | 77.5 | 4 | 45 of 62 | 34.7 |  |
-| Harrison Smith | FS | 7 | 13 | 1.1 | 16.6 | 8.9 | 2 | 1 | 98.1 | 7 | 7 of 62 | 12.7 |  |
-| James Pierre | RCB | 7 | 35 | 3.0 | 34.7 | 6.9 | 1 | 1 | 78.6 | 0 | 51 of 95 | 23.9 | *** |
-| Byron Murphy Jr. | NB | 7 | 31 | 2.4 | 20.9 | 4.7 | 1 | 2 | 51.3 | 2 | 15 of 95 | 32.6 |  |
+| Harrison Smith | FS | 7 | 13 | 1.1 | 16.6 | 8.9 | 2 | 1 | 98.1 | 7 | 8 of 62 | 12.7 |  |
+| James Pierre | RCB | 7 | 35 | 3.0 | 34.7 | 6.9 | 1 | 1 | 78.6 | 0 | 50 of 94 | 23.9 | *** |
+| Byron Murphy Jr. | NB | 7 | 31 | 2.4 | 20.9 | 4.7 | 1 | 2 | 51.3 | 2 | 15 of 94 | 32.6 |  |
 
 - Cornerbacks: average 23.5 yards and 2.3 catches a man each game, 5.8 yards a target, rank 3 of 32 teams (3 men).
 - Linebackers: average 17.4 yards and 2.1 catches a man each game, 6.2 yards a target, rank 8 of 32 teams (2 men).
 - Safeties: average 22.6 yards and 1.9 catches a man each game, 7.2 yards a target, rank 14 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -166,20 +166,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Odafe Oweh | WLB | 7 | 4 | 0.6 | 4.0 | 7.0 | 0 | 0 | 95.8 | 0 | too few throws | 2.5 |  |
-| Frankie Luvu | LILB | 7 | 27 | 2.1 | 19.3 | 5.0 | 0 | 0 | 69.2 | 3 | 28 of 66 | 17.7 |  |
-| Sonny Styles | RILB | 7 | 43 | 4.0 | 36.9 | 6.0 | 3 | 1 | 94.9 | 3 | 64 of 66 | 34.4 | weak |
+| Frankie Luvu | LILB | 7 | 27 | 2.1 | 19.3 | 5.0 | 0 | 0 | 69.2 | 3 | 28 of 65 | 17.7 |  |
+| Sonny Styles | RILB | 7 | 43 | 4.0 | 36.9 | 6.0 | 3 | 1 | 94.9 | 3 | 63 of 65 | 34.4 | weak |
 | Dorance Armstrong | SLB | 7 | 2 | 0.1 | 0.4 | 1.5 | 0 | 0 | 56.2 | 0 | too few throws | 1.6 |  |
-| Rasul Douglas | LCB | 7 | 29 | 2.0 | 17.4 | 4.2 | 2 | 2 | 54.1 | 1 | 10 of 95 | 27.4 |  |
+| Rasul Douglas | LCB | 7 | 29 | 2.0 | 17.4 | 4.2 | 2 | 2 | 54.1 | 1 | 10 of 94 | 27.4 |  |
 | Nick Cross | SS | 7 | 41 | 3.6 | 27.7 | 4.7 | 0 | 2 | 52.3 | 4 | 41 of 62 | 24.2 |  |
 | Jeremy Reaves | FS | 7 | 31 | 3.1 | 53.3 | 12.0 | 1 | 2 | 95.2 | 4 | 62 of 62 | 43.1 | *** weak |
-| Trey Amos | RCB | 7 | 41 | 3.6 | 44.9 | 7.7 | 3 | 0 | 109.2 | 2 | 79 of 95 | 38.4 | *** weak |
-| Amik Robertson | NB | 7 | 58 | 5.4 | 58.0 | 7.0 | 1 | 1 | 84.4 | 1 | 91 of 95 | 53.5 | *** weak |
+| Trey Amos | RCB | 7 | 41 | 3.6 | 44.9 | 7.7 | 3 | 0 | 109.2 | 2 | 78 of 94 | 38.4 | *** weak |
+| Amik Robertson | NB | 7 | 58 | 5.4 | 58.0 | 7.0 | 1 | 1 | 84.4 | 1 | 90 of 94 | 53.5 | *** weak |
 
 - Cornerbacks: average 40.1 yards and 3.7 catches a man each game, 6.6 yards a target, rank 26 of 32 teams (3 men).
 - Linebackers: average 28.1 yards and 3.1 catches a man each game, 5.6 yards a target, rank 29 of 32 teams (2 men).
 - Safeties: average 40.5 yards and 3.4 catches a man each game, 7.9 yards a target, rank 31 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -250,16 +250,15 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw WAS's weak defenders (estimated coverage)
 
-- **Justin Jefferson (WR)**: 25% likely near Amik Robertson (CB), who allows 58.0 yards a game against 33.1 for the average, 91 of 95. All his likely coverage gives up 37% more than average.
-- **T.J. Hockenson (TE)**: 16% likely near Jeremy Reaves (S), who allows 53.3 yards a game against 25.0 for the average, 62 of 62. All his likely coverage gives up 41% more than average.
-- **Aaron Jones Sr. (RB)**: 35% likely near Sonny Styles (LB), who allows 36.9 yards a game against 21.2 for the average, 64 of 66. All his likely coverage gives up 37% more than average.
+- **Justin Jefferson (WR)**: 25% likely near Amik Robertson (CB), who allows 58.0 yards a game against 33.2 for the average, 90 of 94. All his likely coverage gives up 37% more than average.
+- **T.J. Hockenson (TE)**: 16% likely near Jeremy Reaves (S), who allows 53.3 yards a game against 24.9 for the average, 62 of 62. All his likely coverage gives up 42% more than average.
+- **Aaron Jones Sr. (RB)**: 35% likely near Sonny Styles (LB), who allows 36.9 yards a game against 21.1 for the average, 63 of 65. All his likely coverage gives up 38% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
 - Aaron Jones Sr. is drawn ahead of Jordan Mason, who is higher on the depth chart: 61% of snaps last game against 25%, and a gap that wide over the last two.
-- WAS Charles Omenihu (LDE): did not play a snap in the last game; questionable (ESPN 2026-12-22).
 - WAS Frankie Luvu (LILB): questionable (ESPN 2026-12-22).
 - WAS Rasul Douglas (LCB): smaller role, 35% of snaps last game against 84% before.
 - WAS Amik Robertson (NB): questionable (ESPN 2026-12-22).
