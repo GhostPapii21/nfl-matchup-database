@@ -3,7 +3,7 @@
 ```bash
 python -m tools.ghost6_game_bundle fetch  --game-id 2026_16_HOU_PHI     # saved runs from data/learning-state
 python -m tools.ghost6_game_bundle latest --game-id 2026_16_HOU_PHI     # newest run and its file paths
-python -m tools.ghost6_game_bundle --game-id 2026_16_HOU_PHI --stage pregame --validate   # build a new run
+python -m tools.ghost6_game_bundle --game-id 2026_16_HOU_PHI --stage pregame --full-intelligence --validate   # build a new run
 python -m tools.ghost6_game_bundle verify --game-id 2026_16_HOU_PHI     # every file against its hash
 python -m tools.ghost6_dashboards show GHOST6_TACTICAL_V5               # source, schema, commands, status
 ```
@@ -16,6 +16,8 @@ A run is `game_artifacts/<season>/week_<NN>/<game>/runs/<time>-<stage>-<id>/` an
 | `matchup_data.json` | The exact data both boards show |
 | `tactical_v5/tactical_v5.html` | Tactical V5, interactive |
 | `rushing_v4/rushing_v4.html` | Rushing V4, interactive |
+| `intelligence/decision_board.html` | Decision board V1, interactive (supplementary) |
+| `intelligence/receipts.json` | Proof that each stage ran, in order |
 | `projections/`, `simulations/`, `evidence/`, `learning_recall/` | The other parts of the breakdown |
 
 Each board is one HTML file. It needs a browser and nothing else: no network, no install, no build step.

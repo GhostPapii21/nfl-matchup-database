@@ -19,6 +19,8 @@ Current memory is on the branch `data/learning-state`. The copy on `main` is old
 
 **Recovery.** Restore with `bash tools/persist_learning_state.sh restore`. To go back, use an earlier commit of `data/learning-state`; its history is never rewritten. A save is refused when the branch moved since the restore, so restore again first. If the lesson store cannot be rebuilt, the last good copy stays in use and its status says `DEGRADED_LAST_KNOWN_GOOD`.
 
+**Decision learning.** `python -m engines.intelligence.learn pending --season 2026 --write` grades each finished game's frozen pregame run by stage and by error type, in `research/learning_state/decision_learning/`. The production job runs it daily. Results are observations: they never edit the run, a lesson, a model or a weight. Only runs saved before kickoff count.
+
 <!-- generated: python -m tools.ghost6_inventory docs -->
 ### Components
 
@@ -38,6 +40,7 @@ Current memory is on the branch `data/learning-state`. The copy on `main` is old
 | `durable_store` | ACTIVE | [tools/persist_learning_state.sh](../../../tools/persist_learning_state.sh) | Restore and save on data/learning-state with a stale-base guard |  | branch data/learning-state | [tests/test_persist_learning_concurrency.py](../../../tests/test_persist_learning_concurrency.py), [tests/test_production_safety.py](../../../tests/test_production_safety.py), [tests/test_repository_structure.py](../../../tests/test_repository_structure.py) |
 | `continuity` | ACTIVE | [tools/verify_durable_store.py](../../../tools/verify_durable_store.py) | Proves state survived a restart and crossed environments | ledger, markers | continuity.json | [tests/test_durable_original_grade_telemetry.py](../../../tests/test_durable_original_grade_telemetry.py), [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
 | `film_learning` | BLOCKED | [engines/film_providers.py](../../../engines/film_providers.py) | Video model review of highlights. Needs GEMINI_API_KEY and YOUTUBE_API_KEY in Actions secrets | NFL.com, YouTube | film notes | [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
+| `decision_learning` | ACTIVE | [engines/intelligence/learn.py](../../../engines/intelligence/learn.py) | Grades each stage of a frozen pregame run. Observations only | finished games, saved runs | research/learning_state/decision_learning/ | [engines/intelligence/tests/test_learn.py](../../../engines/intelligence/tests/test_learn.py) |
 
 ### Entry points
 

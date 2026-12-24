@@ -1,0 +1,103 @@
+{
+  "file": "data/historical/nflverse/charting/ngs_receiving_pulled_20261224T0442Z.parquet",
+  "source_url": "https://github.com/nflverse/nflverse-data/releases/download/nextgen_stats/ngs_receiving.parquet",
+  "publisher": "nflverse (CC-BY 4.0), NFL Next Gen Stats",
+  "source_last_modified_http": "Wed, 23 Dec 2026 07:01:28 GMT",
+  "pulled_utc": "2026-12-24T04:42:23.250737+00:00",
+  "sha256": "43c2e0d8500573d79c3c80fa6745916b312a7da71a03eb1bdb3830570cc6d106",
+  "rows": 15887,
+  "seasons": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "2026_regular_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "2026_coverage": {
+    "rows_by_week": {
+      "1": 74,
+      "2": 69,
+      "3": 75,
+      "4": 75,
+      "5": 71,
+      "6": 76,
+      "7": 61,
+      "8": 65,
+      "9": 71,
+      "10": 51,
+      "11": 61,
+      "12": 71,
+      "13": 60,
+      "14": 75,
+      "15": 80
+    },
+    "rows_by_position": {
+      "WR": 765,
+      "TE": 270
+    },
+    "teams": 32,
+    "season_total_rows_week_0": 121
+  },
+  "checks": {
+    "player_weeks": 1035,
+    "targets_differ_from_pbp": 7,
+    "yards_differ_from_pbp": 3,
+    "smallest_published_targets": 5,
+    "null_cells_as_published": {
+      "avg_yac": 4,
+      "avg_expected_yac": 4,
+      "avg_yac_above_expectation": 4
+    }
+  },
+  "fields": [
+    "season",
+    "season_type",
+    "week",
+    "player_display_name",
+    "player_position",
+    "team_abbr",
+    "avg_cushion",
+    "avg_separation",
+    "avg_intended_air_yards",
+    "percent_share_of_intended_air_yards",
+    "receptions",
+    "targets",
+    "catch_percentage",
+    "yards",
+    "rec_touchdowns",
+    "avg_yac",
+    "avg_expected_yac",
+    "avg_yac_above_expectation",
+    "player_gsis_id",
+    "player_first_name",
+    "player_last_name",
+    "player_jersey_number",
+    "player_short_name"
+  ],
+  "data_through": "2026 regular season Week 15",
+  "scope": "weekly Next Gen Stats player aggregates; week 0 is season-to-date and not an independent game",
+  "note": "Only players who reach the publisher's volume threshold appear; an absent player is not a zero. No routes run, route types, alignment, or defender assignments."
+}

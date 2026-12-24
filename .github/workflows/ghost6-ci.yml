@@ -8,7 +8,10 @@ on:
       - "analytics/week_intel/**"
       - "engines/sim_v7/cli.py"
       - "sim/sunday_slate_engine.py"
-      - "rico_slips/generate.py"
+      - "engines/intelligence/**"
+      - "research/intelligence_pipeline/**"
+      - "tools/ghost6_game_bundle.py"
+      - "rico_slips/**"
       - "requirements-ghost6.txt"
       - ".github/workflows/ghost6-ci.yml"
 
@@ -39,4 +42,4 @@ jobs:
       - name: Ghost6 acceptance tests
         env:
           GHOST6_STATE_DIR: ${{ runner.temp }}/ghost6-state
-        run: python -m pytest -q -p no:cacheprovider -rs ghost6/tests sim/tests engines/sim_v7/tests rico_slips/tests analytics/week_intel/tests
+        run: python -m pytest -q -p no:cacheprovider -rs ghost6/tests sim/tests engines/sim_v7/tests engines/intelligence/tests rico_slips/tests analytics/week_intel/tests

@@ -25,9 +25,15 @@ Blocker-level line grades and coordinator tendencies are not available from any 
 | `personnel_packages` | RESEARCH_ONLY | [engines/spatial/census.py](../../../engines/spatial/census.py) | Offensive personnel census and emerging-role alerts | participation | census | none found |
 | `situational` | RESEARCH_ONLY | [engines/team_style_memory.py](../../../engines/team_style_memory.py) | Team style by down, score and quarter | pbp (nflverse) | JSON | [engines/tests/test_team_style_memory.py](../../../engines/tests/test_team_style_memory.py) |
 | `red_zone` | RESEARCH_ONLY | [engines/usage_reliance.py](../../../engines/usage_reliance.py) | Red zone and goal line usage (same engine as running_back) | pbp (nflverse) | research/usage_reliance/ | [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
-| `touchdown` | RESEARCH_ONLY | [engines/sim_v7/engine.py](../../../engines/sim_v7/engine.py) | Touchdown chances from the simulations. Not calibrated for this version | sim inputs | anytime TD probability | [engines/sim_v7/tests/test_acceptance_receipt.py](../../../engines/sim_v7/tests/test_acceptance_receipt.py), [engines/sim_v7/tests/test_bias_repair.py](../../../engines/sim_v7/tests/test_bias_repair.py), [engines/sim_v7/tests/test_calibration_gate_integrity.py](../../../engines/sim_v7/tests/test_calibration_gate_integrity.py) and 9 more |
+| `touchdown` | RESEARCH_ONLY | [engines/sim_v7/engine.py](../../../engines/sim_v7/engine.py) | Touchdown chances from the simulations. Not calibrated for this version | sim inputs | anytime TD probability | [engines/sim_v7/tests/test_acceptance_receipt.py](../../../engines/sim_v7/tests/test_acceptance_receipt.py), [engines/sim_v7/tests/test_bias_repair.py](../../../engines/sim_v7/tests/test_bias_repair.py), [engines/sim_v7/tests/test_calibration_gate_integrity.py](../../../engines/sim_v7/tests/test_calibration_gate_integrity.py) and 10 more |
 | `player_archetypes` | RESEARCH_ONLY | [engines/player_tier_study.py](../../../engines/player_tier_study.py) | Players grouped by what they had already done | game books | ledger study | [tests/test_player_tier_study.py](../../../tests/test_player_tier_study.py) |
 | `defense_rankings` | RESEARCH_ONLY | [engines/defense_rankings.py](../../../engines/defense_rankings.py) | 32 defenses by what they allow | game books | ledger study | [tests/test_defense_rankings.py](../../../tests/test_defense_rankings.py) |
+
+### Components
+
+| Component | Status | Authoritative file | What it does | Inputs | Output | Tests |
+|---|---|---|---|---|---|---|
+| `intelligence_stages` | ACTIVE | [engines/intelligence/stages.py](../../../engines/intelligence/stages.py) | The fourteen stages before a projection | pinned play data, frozen board | stage files | [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py) |
 
 ### Where files of this category live
 

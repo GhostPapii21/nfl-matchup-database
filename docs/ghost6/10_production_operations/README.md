@@ -23,6 +23,8 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 
 **Retries.** State restore 3 attempts, lesson store 3, publishing 3 with a fresh restore each time. Finals are retried by the watcher; games with no progress are listed by `python -m tools.verify_durable_store stalled`.
 
+**Full intelligence.** The daily job builds each game with `--full-intelligence`. The log line `INTELLIGENCE <game> stages=23/23` shows the chain finished; `certification=BLOCKED` is expected while evidence is missing or probabilities are uncalibrated.
+
 <!-- generated: python -m tools.ghost6_inventory docs -->
 ### Components
 

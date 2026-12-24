@@ -1,11 +1,11 @@
 {
  "schema": "ghost6-inventory/1",
- "commit": "21d9d0cbe5df98456f94207c1e5b95ba59ce7502",
- "files": 19206,
+ "commit": "a35b0c83a8a871115850d276d12e4721bd1dacee",
+ "files": 19371,
  "unmapped": [],
  "by_status": {
-  "ACTIVE": 12035,
-  "RESEARCH_ONLY": 7061,
+  "ACTIVE": 12195,
+  "RESEARCH_ONLY": 7066,
   "LEGACY": 49,
   "UNKNOWN": 34,
   "ARCHIVED": 1,
@@ -14,18 +14,18 @@
  },
  "by_category": {
   "01_command_center": 47,
-  "02_data_intelligence": 10664,
-  "03_football_intelligence": 188,
-  "04_opportunity_intelligence": 612,
-  "05_dashboards": 185,
+  "02_data_intelligence": 10668,
+  "03_football_intelligence": 190,
+  "04_opportunity_intelligence": 631,
+  "05_dashboards": 187,
   "06_simulation_engines": 480,
-  "07_learning_memory": 718,
-  "08_game_research": 5546,
-  "09_quality_assurance": 193,
+  "07_learning_memory": 725,
+  "08_game_research": 5676,
+  "09_quality_assurance": 194,
   "10_production_operations": 518,
   "11_archive": 55
  },
- "code_files_reachable_from_production": 377,
+ "code_files_reachable_from_production": 389,
  "code_with_no_static_consumer": [
   "dashboard/breakdown.py",
   "dashboard/breakdown_render.py",
@@ -112,6 +112,9 @@
   "engines/film_watch.py",
   "engines/gamebook_intelligence.py",
   "engines/input_manifest.py",
+  "engines/intelligence/backtest.py",
+  "engines/intelligence/decide.py",
+  "engines/intelligence/learn.py",
   "engines/matchup_recall.py",
   "engines/player_allowed.py",
   "engines/positional_memory.py",
@@ -257,6 +260,7 @@
    "engines/film_providers.py"
   ],
   "GHOST6_BUNDLE_SIMS": [
+   "engines/intelligence/tests/test_pipeline.py",
    "tools/run_autonomous_research.sh"
   ],
   "GHOST6_DUAL_BOARD_AS_OF": [
@@ -300,6 +304,7 @@
    "ghost6/recall.py"
   ],
   "GHOST6_REQUIRE_BROWSER": [
+   "engines/intelligence/tests/test_board.py",
    "tests/test_dashboard_portability.py"
   ],
   "GHOST6_RUN_ID": [
@@ -364,6 +369,9 @@
   "GITHUB_TOKEN": [
    ".github/workflows/nfl-final-watch.yml",
    "pipeline/source_asof.py"
+  ],
+  "IC": [
+   "engines/intelligence/board.py"
   ],
   "INV": [
    "backtests/selective_under_alt_2026-11-12/s1_build_alts.py"
@@ -592,6 +600,9 @@
    ".github/workflows/nfl-sgo-props.yml",
    "pregame/sgo_props.py"
   ],
+  "ST": [
+   "engines/intelligence/board.py"
+  ],
   "SUNDAY_SIM_V7_BATCH": [
    "sunday/stack.py"
   ],
@@ -636,7 +647,7 @@
    "engines/film_providers.py"
   ]
  },
- "identical_file_groups": 360,
+ "identical_file_groups": 364,
  "identical_code_groups": [
   {
    "git_blob": "638f65aa06189ff79706fc96747f42f1ea2ca484",
@@ -705,8 +716,8 @@
   }
  ],
  "sha256": {
-  "files.csv.gz": "2f18d8cbd76cd1aefbd299d499f6ed83e19390e9b2df482e7b530865ce1406c7",
-  "dependency_graph.json.gz": "2b64232857e6d692719eb9013c37158b0e9a269694e1e4833512a0fa993655fc",
-  "identical_files.json.gz": "70bc6c3f824dfed34a0cc30d88912d34ec760a5f58db7bbc70cff6e6278a3384"
+  "files.csv.gz": "6608427653bc723bf7baf0797f5a8ed1b52048ced00766351e594fa3afd59429",
+  "dependency_graph.json.gz": "bd55e9b6667a92fb82a96d093fb5644ec4c57a0d1ab9464e3094eea5b0adacd0",
+  "identical_files.json.gz": "5d234dae2a3f2eeb386ca19be3f25265c4263620ecfa5d40f52c0e2cf9cd7e19"
  }
 }

@@ -56,6 +56,8 @@ python -m tools.verify_durable_store mark --env render
 # Ghost6 continuity marker (writer "render" via RENDER_SERVICE_ID); saved to data/learning-state with the journal.
 stage --component ghost6_continuity_marker -- python -m ghost6 continuity-marker || echo "GHOST6_MARKER_FAILED"
 python -m ghost6 health >/dev/null 2>&1 || echo "GHOST6_HEALTH_FAILED"
+# What the finished games say about our saved pregame decisions. Observations only: nothing here changes a model.
+stage --component decision_learning --output research/learning_state/decision_learning -- python -m engines.intelligence.learn pending --season "${WEEK% *}" --write || echo "DECISION_LEARNING_FAILED"
 stage --component learning_state_save --certifies -- bash tools/persist_learning_state.sh save || exit 7
 stage --component sim_engine_tests --certifies -- python -m pytest -q engines/sim_v7/tests || exit 2
 stage --component calibration_replay --certifies -- python -m tools.recalibrate_archived research/book_test_2026-12-02/scored_props.csv || exit 4
@@ -97,7 +99,7 @@ else
   stage --component game_boards --output game_artifacts -- python -m tools.ghost6_game_bundle build --date "$BUNDLE_SLATE" --sims skip
   publish game_boards || OPERATIONAL_FAILURE=1
   stage --component game_bundles --certifies --output game_artifacts \
-    --exit-meaning "4=saved, but the breakdown is incomplete; each manifest lists what is missing" -- python -m tools.ghost6_game_bundle build --date "$BUNDLE_SLATE" --sims "${GHOST6_BUNDLE_SIMS:-run}" --validate
+    --exit-meaning "4=saved, but the breakdown is incomplete; each manifest lists what is missing" -- python -m tools.ghost6_game_bundle build --date "$BUNDLE_SLATE" --sims "${GHOST6_BUNDLE_SIMS:-run}" --full-intelligence --validate
   bundle_exit=$?
   if [ "$bundle_exit" -ne 0 ] && [ "$bundle_exit" -ne 4 ]; then OPERATIONAL_FAILURE=1; fi
 fi

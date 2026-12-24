@@ -1,4 +1,4 @@
-"""Score saved walk-forward forecasts: MAE of the median, CRPS, threshold Brier and approved-book Brier.
+"""Score saved walk-forward forecasts: MAE and RMSE of the median, CRPS, 80%/90% coverage, threshold Brier and approved-book Brier.
 
   python engines/sim_v7/walkforward_score.py --runs before=DIR,after=DIR --lines lines.csv --out report.json
 
@@ -22,11 +22,12 @@ from engines.sim_v7 import ensemble as ENS  # noqa: E402
 
 APPROVED = ("fanduel", "draftkings", "pinnacle", "betmgm")
 FLOOR = {"rec_yds": 10, "rush_yds": 10, "pass_yds": 50, "receptions": 1, "targets": 1.5, "rush_att": 3, "pass_att": 10,
-         "pass_cmp": 5, "any_td": 0.03}
+         "pass_cmp": 5, "any_td": 0.03, "rush_rec_yds": 15}
 EVENTS = {"rec_yds": (24.5, 49.5, 74.5), "rush_yds": (24.5, 49.5, 74.5), "pass_yds": (199.5, 249.5, 299.5),
           "receptions": (2.5, 4.5, 6.5), "targets": (4.5, 7.5), "rush_att": (9.5, 14.5), "pass_att": (29.5, 34.5, 39.5),
-          "pass_cmp": (19.5, 24.5), "points": (17.5, 23.5, 29.5), "margin": (-7.5, -0.5, 7.5), "any_td": (0.5,)}
-METRICS = ("ae", "crps", "brier")
+          "pass_cmp": (19.5, 24.5), "points": (17.5, 23.5, 29.5), "margin": (-7.5, -0.5, 7.5), "any_td": (0.5,),
+          "rush_rec_yds": (24.5, 49.5, 74.5), "total": (37.5, 44.5, 51.5)}
+METRICS = ("ae", "crps", "brier", "in80", "in90")
 
 
 def median(q) -> float:
@@ -47,7 +48,7 @@ def over(q, line: float) -> tuple:
 
 
 def load(folder: str) -> dict:
-    """{(game, player, market): row}. Each row holds one quantile grid per method; "ens" is the published one."""
+    """{(game, player, market): row}. Each row holds one quantile grid per method; "ens" is the published one, "old_ens" what sim_v7.4 published."""
     out, status = {}, {}
     for f in sorted(glob.glob(os.path.join(folder, "*.pkl"))):
         with open(f, "rb") as fh:
@@ -67,6 +68,8 @@ def load(folder: str) -> dict:
             row["last"] = rec["last_ten"].get((pid, market)) or []
             x, row["recipe"] = ENS.publish(market, row["role"], row["grid"], row["last"])
             row["grid"]["ens"] = np.sort(x)
+            row["grid"]["old_ens"] = np.sort(ENS.quantile_average(row["grid"]["mc"], row["last"])
+                                             if row["recipe"] == "MC50_LAST10_50" else x)      # sim_v7.4's published blend
         out.update(game)
     print(folder, status, file=sys.stderr)
     return out
@@ -78,9 +81,10 @@ def score_rows(rows: dict, keys: list, method: str) -> pd.DataFrame:
         row = rows[k]
         q, a, ev = row["grid"].get(method, row["grid"]["mc"]), row["actual"], EVENTS.get(k[2], ())
         told = row["told"].get(method)
-        out.append(dict(gid=k[0], pid=k[1], market=k[2], ae=abs(median(q) - a), bias=median(q) - a, crps=crps(q, a), sd=float(np.std(q)),
+        out.append(dict(gid=k[0], pid=k[1], market=k[2], ae=abs(median(q) - a), se=(median(q) - a) ** 2, bias=median(q) - a, crps=crps(q, a), sd=float(np.std(q)),
                         brier=np.mean([(over(q, e)[0] - (a > e)) ** 2 for e in ev]) if ev else np.nan,
-                        in80=float(np.quantile(q, .1) <= a <= np.quantile(q, .9)), told=np.nan if told is None else abs(told - a)))
+                        in80=float(np.quantile(q, .1) <= a <= np.quantile(q, .9)),
+                        in90=float(np.quantile(q, .05) <= a <= np.quantile(q, .95)), told=np.nan if told is None else abs(told - a)))
     return pd.DataFrame(out)
 
 
@@ -93,6 +97,17 @@ def paired(a: pd.DataFrame, b: pd.DataFrame, col: str, draws: int = 2000) -> dic
     pick = np.random.default_rng(7).integers(0, len(g), (draws, len(g)))
     boot = g[pick, 0].sum(1) / g[pick, 1].sum(1)
     return {"diff": round(float(d.d.mean()), 4), "lo": round(float(np.quantile(boot, .025)), 4), "hi": round(float(np.quantile(boot, .975)), 4)}
+
+
+def paired_rmse(a: pd.DataFrame, b: pd.DataFrame, draws: int = 2000) -> dict:
+    """RMSE of b minus RMSE of a on the same rows, resampling games."""
+    d = pd.DataFrame({"gid": a.gid.to_numpy(), "a": a.se.to_numpy(), "b": b.se.to_numpy(), "n": 1.0}).groupby("gid")[["a", "b", "n"]].sum()
+    g = d.to_numpy(float)
+    pick = np.random.default_rng(7).integers(0, len(g), (draws, len(g)))
+    t = g[pick].sum(1)
+    boot = np.sqrt(t[:, 1] / t[:, 2]) - np.sqrt(t[:, 0] / t[:, 2])
+    return {"diff": round(float(np.sqrt(b.se.mean()) - np.sqrt(a.se.mean())), 4), "lo": round(float(np.quantile(boot, .025)), 4),
+            "hi": round(float(np.quantile(boot, .975)), 4)}
 
 
 def book_rows(rows: dict, lines: pd.DataFrame, method: str) -> pd.DataFrame:
@@ -162,9 +177,9 @@ def main() -> None:
         b = scored[names[0]][scored[names[0]].market == market].reset_index(drop=True)
         for n in names if len(b) else []:
             s = scored[n][scored[n].market == market].reset_index(drop=True)
-            block[n] = {"n": len(s), **{c: round(float(s[c].mean()), 4) for c in METRICS + ("bias", "in80", "sd")},
+            block[n] = {"n": len(s), **{c: round(float(s[c].mean()), 4) for c in METRICS + ("bias", "sd")}, "rmse": round(float(np.sqrt(s.se.mean())), 4),
                         "told": None if s.told.isna().all() else round(float(s.told.mean()), 3),
-                        **({f"d_{c}": paired(b, s, c) for c in METRICS} if n != names[0] else {})}
+                        **({f"d_{c}": paired(b, s, c) for c in METRICS} | {"d_rmse": paired_rmse(b, s)} if n != names[0] else {})}
     if a.lines:
         report["books"] = books(data, pd.read_csv(a.lines))
     with open(a.out, "w") as f:

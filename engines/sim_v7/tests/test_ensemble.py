@@ -18,6 +18,20 @@ def test_blend_median_is_exactly_half_and_half():
     assert np.all(np.diff(x[np.argsort(MC, kind="stable")]) >= -1e-9)      # each draw keeps its place
 
 
+def test_blend_keeps_monte_carlo_tails_around_the_blended_middle():
+    x = ENS.blend_last_ten(MC, [30, 31, 32, 33, 34])                     # recent games all alike must not shrink the range
+    assert np.median(x) == pytest.approx((np.median(MC) + 32) / 2, abs=0.05)
+    ratio = np.median(x) / np.median(MC)
+    for level in (.05, .1, .9, .95):
+        assert np.quantile(x, level) == pytest.approx(ratio * np.quantile(MC, level))
+
+
+def test_blend_falls_back_to_quantile_average_when_scaling_would_explode():
+    for x in (np.zeros(1000), np.r_[np.zeros(400), np.full(600, 1.0)]):
+        got = ENS.blend_last_ten(x, [40, 50, 60])
+        assert got.max() <= 31 and np.median(got) == pytest.approx((np.median(x) + 50) / 2, abs=0.1)
+
+
 def test_short_history_stays_pure_monte_carlo():
     x, recipe = ENS.publish("rec_yds", "SKILL", {"mc": MC}, [50, 60])
     assert np.array_equal(x, MC) and recipe == "MC_ONLY_FEWER_THAN_3_GAMES"
