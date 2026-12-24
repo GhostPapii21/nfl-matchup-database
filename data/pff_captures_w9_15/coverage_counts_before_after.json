@@ -1,0 +1,73 @@
+{
+ "before_w1_8": {
+  "games": 121,
+  "rows": 2833,
+  "CB": {
+   "rows": 836,
+   "unique_players": 167
+  },
+  "S": {
+   "rows": 720,
+   "unique_players": 153
+  },
+  "LB": {
+   "rows": 645,
+   "unique_players": 134
+  },
+  "other_pos_rows": {
+   "ED": 545,
+   "DI": 86,
+   "WR": 1
+  }
+ },
+ "added_w9_15": {
+  "games": 103,
+  "rows": 2411,
+  "CB": {
+   "rows": 691,
+   "unique_players": 166
+  },
+  "S": {
+   "rows": 647,
+   "unique_players": 148
+  },
+  "LB": {
+   "rows": 571,
+   "unique_players": 141
+  },
+  "other_pos_rows": {
+   "ED": 426,
+   "DI": 75,
+   "<e2><80><94>": 1
+  }
+ },
+ "after_w1_15": {
+  "games": 224,
+  "rows": 5244,
+  "CB": {
+   "rows": 1527,
+   "unique_players": 197
+  },
+  "S": {
+   "rows": 1367,
+   "unique_players": 171
+  },
+  "LB": {
+   "rows": 1216,
+   "unique_players": 166
+  },
+  "other_pos_rows": {
+   "ED": 971,
+   "DI": 161,
+   "WR": 1,
+   "<e2><80><94>": 1
+  }
+ },
+ "notes": [
+  "Rows are defender-game rows from the PFF recap Box Score Breakdown \"Coverage\" tables (both defenses, every listed defender incl. ED/DI).",
+  "unique_players counts distinct player names as displayed; a player traded mid-season counts once.",
+  "W1-8 defense_team is the PFF nickname label from the transcript (e.g. \"Patriots\"); W9-15 defense_team is the full team name from recap-data.",
+  "W1-8 includes one row listed as WR (Travis Hunter, game 30614) kept as displayed.",
+  "W9-15 includes one row (Shaq Thompson, Week 11 MIA@BUF) whose position is the literal string \"<e2><80><94>\" in the source; kept as displayed."
+ ]
+}
