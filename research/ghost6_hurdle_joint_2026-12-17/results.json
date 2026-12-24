@@ -1,0 +1,577 @@
+{
+  "research_only": true,
+  "projection_ready": false,
+  "production_weight": 0.0,
+  "status": "research_challenger_definitions",
+  "frozen_champion": {
+    "definition": "BASE + VOL + EFF + DIB (31/60 on 2026 W9-14)",
+    "feats_used": [
+      "tgt_share_l7",
+      "air_share_l7",
+      "carry_share_l7",
+      "rz_tgt_share_l7",
+      "rz_carry_share_l7",
+      "ez_tgt_share_l7",
+      "snap_pct_l3",
+      "ppr_l7",
+      "ppr_szn",
+      "ppr_max_l7",
+      "tgt_pg_l7",
+      "car_pg_l7",
+      "expl_rate_l7",
+      "is_rb",
+      "is_te",
+      "exp_opps",
+      "exp_targets",
+      "exp_carries",
+      "team_plays_pred",
+      "implied_tt",
+      "wp_pre",
+      "inherit_tgt",
+      "inherit_car",
+      "exp_eff",
+      "damp_eff",
+      "def_fit",
+      "opp_pos_ppr_rel",
+      "opp_press_x_deep"
+    ],
+    "dib": {
+      "dib_attached": false,
+      "files": {},
+      "note": "DIB caches absent; champion scored as BASE+VOL+EFF with zero DIB (not exact 31/60 parity)"
+    },
+    "note": "Champion coefficients are walk-forward refit on weeks < w only; challenger simulation priors are fixed and not tuned on W9-14."
+  },
+  "input_sha256": {
+    "features_2026.parquet": "05b2dd8dd44b431c5c05197615cce6b03e17e6b7813e8339c8aa905200c16d07",
+    "volume_efficiency_2026.parquet": "0c2869d00619ad2f8ac6f95b56d8b7368e2aeeb14d525992bf28fa5911ac5894"
+  },
+  "n_sims": 800,
+  "prospective_protocol": {
+    "weeks": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "selections_per_week": 10,
+    "rule": "Score each final week once with pre-kick features only; do not retune Model A/C priors on retrospective W9-14 hits."
+  },
+  "limitations": [
+    "W9-14 already examined; retrospective metrics are diagnostics, not promotion evidence",
+    "historical eligibility uses same-game offensive snaps",
+    "charting/route/pressure features gated; missing never imputed as observed 0",
+    "RB combined exceedance is joint-sim only (no independent marginal product)",
+    "challenger top-10 ranks by raw Model A/C breakout probability (position-normalized merge removed; it forced TE share)",
+    "projection_ready remains false; production_weight remains 0.0"
+  ],
+  "retrospective_wk9_14": {
+    "label": "retrospective_diagnostic",
+    "weeks": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "champion_feats": [
+      "tgt_share_l7",
+      "air_share_l7",
+      "carry_share_l7",
+      "rz_tgt_share_l7",
+      "rz_carry_share_l7",
+      "ez_tgt_share_l7",
+      "snap_pct_l3",
+      "ppr_l7",
+      "ppr_szn",
+      "ppr_max_l7",
+      "tgt_pg_l7",
+      "car_pg_l7",
+      "expl_rate_l7",
+      "is_rb",
+      "is_te",
+      "exp_opps",
+      "exp_targets",
+      "exp_carries",
+      "team_plays_pred",
+      "implied_tt",
+      "wp_pre",
+      "inherit_tgt",
+      "inherit_car",
+      "exp_eff",
+      "damp_eff",
+      "def_fit",
+      "opp_pos_ppr_rel",
+      "opp_press_x_deep"
+    ],
+    "champion_topk": {
+      "hits": 29,
+      "calls": 60,
+      "precision_at_k": 0.48333333333333334,
+      "position_mix": {
+        "RB": 31,
+        "WR": 29
+      },
+      "by_pos": {
+        "RB": {
+          "hits": 16,
+          "calls": 31
+        },
+        "WR": {
+          "hits": 13,
+          "calls": 29
+        }
+      }
+    },
+    "challenger_topk": {
+      "hits": 22,
+      "calls": 60,
+      "precision_at_k": 0.36666666666666664,
+      "position_mix": {
+        "RB": 58,
+        "WR": 2
+      },
+      "by_pos": {
+        "RB": {
+          "hits": 21,
+          "calls": 58
+        },
+        "WR": {
+          "hits": 1,
+          "calls": 2
+        }
+      }
+    },
+    "mean_weekly": {
+      "champion": {
+        "brier": 0.03920581667087907,
+        "logloss": 0.14478726397630062,
+        "calibration_error_ece": 0.024418549210039126,
+        "mae": 3.922489665198435,
+        "rmse": 5.568233314475236,
+        "precision_at_k": 0.4833333333333334
+      },
+      "challenger_hurdle_joint": {
+        "brier": 0.042621705580617515,
+        "logloss": 0.16907535578030652,
+        "calibration_error_ece": 0.022590948224216863,
+        "mae": 19.119817978622745,
+        "rmse": 28.707893290311006,
+        "precision_at_k": 0.36666666666666664
+      }
+    },
+    "weekly": [
+      {
+        "week": 9,
+        "champion": {
+          "hits": 3,
+          "calls": 10,
+          "precision_at_k": 0.3,
+          "brier": 0.032927836310455066,
+          "logloss": 0.1255515935741137,
+          "calibration_error_ece": 0.03419466838273407,
+          "mae": 3.8039990716537,
+          "rmse": 5.303272233937013,
+          "n": 305,
+          "breakouts": 13
+        },
+        "challenger_hurdle_joint": {
+          "hits": 4,
+          "calls": 10,
+          "precision_at_k": 0.4,
+          "brier": 0.035557766393855744,
+          "logloss": 0.13570848595704615,
+          "calibration_error_ece": 0.00992581639344262,
+          "mae": 17.95753704960441,
+          "rmse": 27.728791229257972,
+          "n": 305,
+          "breakouts": 13,
+          "models_used": [
+            "A_hurdle_receiving",
+            "C_joint_rb"
+          ]
+        }
+      },
+      {
+        "week": 10,
+        "champion": {
+          "hits": 6,
+          "calls": 10,
+          "precision_at_k": 0.6,
+          "brier": 0.03780454436596703,
+          "logloss": 0.13274432409310818,
+          "calibration_error_ece": 0.019983389138726926,
+          "mae": 4.282018406068969,
+          "rmse": 6.161309921526697,
+          "n": 298,
+          "breakouts": 16
+        },
+        "challenger_hurdle_joint": {
+          "hits": 5,
+          "calls": 10,
+          "precision_at_k": 0.5,
+          "brier": 0.041457387793996645,
+          "logloss": 0.1388800147988046,
+          "calibration_error_ece": 0.027042412751677854,
+          "mae": 20.566901345124545,
+          "rmse": 31.426446426200958,
+          "n": 298,
+          "breakouts": 16,
+          "models_used": [
+            "A_hurdle_receiving",
+            "C_joint_rb"
+          ]
+        }
+      },
+      {
+        "week": 11,
+        "champion": {
+          "hits": 5,
+          "calls": 10,
+          "precision_at_k": 0.5,
+          "brier": 0.041187024218730085,
+          "logloss": 0.16033757262078482,
+          "calibration_error_ece": 0.024607847190780803,
+          "mae": 3.992805375256353,
+          "rmse": 5.399673397791813,
+          "n": 268,
+          "breakouts": 14
+        },
+        "challenger_hurdle_joint": {
+          "hits": 3,
+          "calls": 10,
+          "precision_at_k": 0.3,
+          "brier": 0.044569937733578355,
+          "logloss": 0.21057201875742432,
+          "calibration_error_ece": 0.021039742537313437,
+          "mae": 18.762403322012158,
+          "rmse": 26.360278451176427,
+          "n": 268,
+          "breakouts": 14,
+          "models_used": [
+            "A_hurdle_receiving",
+            "C_joint_rb"
+          ]
+        }
+      },
+      {
+        "week": 12,
+        "champion": {
+          "hits": 8,
+          "calls": 10,
+          "precision_at_k": 0.8,
+          "brier": 0.03639386687426671,
+          "logloss": 0.1304824796341372,
+          "calibration_error_ece": 0.014440456637151438,
+          "mae": 3.8984175766785953,
+          "rmse": 5.704594960003488,
+          "n": 340,
+          "breakouts": 18
+        },
+        "challenger_hurdle_joint": {
+          "hits": 5,
+          "calls": 10,
+          "precision_at_k": 0.5,
+          "brier": 0.03995520680184118,
+          "logloss": 0.13781824811101134,
+          "calibration_error_ece": 0.018349635294117646,
+          "mae": 20.005471463189444,
+          "rmse": 30.44160035607575,
+          "n": 340,
+          "breakouts": 18,
+          "models_used": [
+            "A_hurdle_receiving",
+            "C_joint_rb"
+          ]
+        }
+      },
+      {
+        "week": 13,
+        "champion": {
+          "hits": 2,
+          "calls": 10,
+          "precision_at_k": 0.2,
+          "brier": 0.04773130985293331,
+          "logloss": 0.1761568190909416,
+          "calibration_error_ece": 0.030757860617754137,
+          "mae": 3.6916488132740333,
+          "rmse": 5.43277986358063,
+          "n": 301,
+          "breakouts": 16
+        },
+        "challenger_hurdle_joint": {
+          "hits": 2,
+          "calls": 10,
+          "precision_at_k": 0.2,
+          "brier": 0.047585645349232555,
+          "logloss": 0.21269985462087793,
+          "calibration_error_ece": 0.02656106644518273,
+          "mae": 18.481478289877412,
+          "rmse": 29.075157702071984,
+          "n": 301,
+          "breakouts": 16,
+          "models_used": [
+            "A_hurdle_receiving",
+            "C_joint_rb"
+          ]
+        }
+      },
+      {
+        "week": 14,
+        "champion": {
+          "hits": 5,
+          "calls": 10,
+          "precision_at_k": 0.5,
+          "brier": 0.03919031840292221,
+          "logloss": 0.14345079484471823,
+          "calibration_error_ece": 0.02252707329308737,
+          "mae": 3.8660487482589585,
+          "rmse": 5.4077695100117795,
+          "n": 314,
+          "breakouts": 17
+        },
+        "challenger_hurdle_joint": {
+          "hits": 3,
+          "calls": 10,
+          "precision_at_k": 0.3,
+          "brier": 0.04660428941120063,
+          "logloss": 0.17877351243667478,
+          "calibration_error_ece": 0.032627015923566885,
+          "mae": 18.945116401928484,
+          "rmse": 27.215085577082938,
+          "n": 314,
+          "breakouts": 17,
+          "models_used": [
+            "A_hurdle_receiving",
+            "C_joint_rb"
+          ]
+        }
+      }
+    ],
+    "feature_coverage_logs": [
+      {
+        "week": 9,
+        "coverage": {
+          "route_participation": 1.0,
+          "targets_per_route_shrunk": 0.980327868852459,
+          "exp_catch_rate_prior": 0.9344262295081968,
+          "air_yard_share": 1.0,
+          "opp_20plus_rec_rate_allowed": 0.0,
+          "pressure_deep_interaction": 1.0,
+          "ox_p20_per_target": 0.0,
+          "ox_p30_per_target": 0.0,
+          "ox_expected_20": 0.0,
+          "ox_expected_30": 0.0,
+          "ox_blitz_target_share": 0.0,
+          "ox_qb_sack_rate": 0.0,
+          "ox_def_blitz_rate": 0.0,
+          "dib_secondary": 1.0,
+          "dib_front": 1.0,
+          "dib_lb_checkdown": 1.0,
+          "exp_targets": 1.0,
+          "exp_carries": 1.0,
+          "catch_prob": 0.9344262295081968
+        },
+        "gate_ok": true,
+        "note": "Charting/route/pressure columns gated when coverage < 0.85; aliases from matchup12 usage (expl_rate_l7, air_share_l7, snap_pct_l3) are mapped first."
+      },
+      {
+        "week": 10,
+        "coverage": {
+          "route_participation": 1.0,
+          "targets_per_route_shrunk": 0.9765100671140939,
+          "exp_catch_rate_prior": 0.9328859060402684,
+          "air_yard_share": 1.0,
+          "opp_20plus_rec_rate_allowed": 0.0,
+          "pressure_deep_interaction": 1.0,
+          "ox_p20_per_target": 0.0,
+          "ox_p30_per_target": 0.0,
+          "ox_expected_20": 0.0,
+          "ox_expected_30": 0.0,
+          "ox_blitz_target_share": 0.0,
+          "ox_qb_sack_rate": 0.0,
+          "ox_def_blitz_rate": 0.0,
+          "dib_secondary": 1.0,
+          "dib_front": 1.0,
+          "dib_lb_checkdown": 1.0,
+          "exp_targets": 1.0,
+          "exp_carries": 1.0,
+          "catch_prob": 0.9328859060402684
+        },
+        "gate_ok": true,
+        "note": "Charting/route/pressure columns gated when coverage < 0.85; aliases from matchup12 usage (expl_rate_l7, air_share_l7, snap_pct_l3) are mapped first."
+      },
+      {
+        "week": 11,
+        "coverage": {
+          "route_participation": 1.0,
+          "targets_per_route_shrunk": 0.9813432835820896,
+          "exp_catch_rate_prior": 0.9440298507462687,
+          "air_yard_share": 1.0,
+          "opp_20plus_rec_rate_allowed": 0.0,
+          "pressure_deep_interaction": 1.0,
+          "ox_p20_per_target": 0.0,
+          "ox_p30_per_target": 0.0,
+          "ox_expected_20": 0.0,
+          "ox_expected_30": 0.0,
+          "ox_blitz_target_share": 0.0,
+          "ox_qb_sack_rate": 0.0,
+          "ox_def_blitz_rate": 0.0,
+          "dib_secondary": 1.0,
+          "dib_front": 1.0,
+          "dib_lb_checkdown": 1.0,
+          "exp_targets": 1.0,
+          "exp_carries": 1.0,
+          "catch_prob": 0.9440298507462687
+        },
+        "gate_ok": true,
+        "note": "Charting/route/pressure columns gated when coverage < 0.85; aliases from matchup12 usage (expl_rate_l7, air_share_l7, snap_pct_l3) are mapped first."
+      },
+      {
+        "week": 12,
+        "coverage": {
+          "route_participation": 1.0,
+          "targets_per_route_shrunk": 0.9764705882352941,
+          "exp_catch_rate_prior": 0.9323529411764706,
+          "air_yard_share": 1.0,
+          "opp_20plus_rec_rate_allowed": 0.0,
+          "pressure_deep_interaction": 1.0,
+          "ox_p20_per_target": 0.0,
+          "ox_p30_per_target": 0.0,
+          "ox_expected_20": 0.0,
+          "ox_expected_30": 0.0,
+          "ox_blitz_target_share": 0.0,
+          "ox_qb_sack_rate": 0.0,
+          "ox_def_blitz_rate": 0.0,
+          "dib_secondary": 1.0,
+          "dib_front": 1.0,
+          "dib_lb_checkdown": 1.0,
+          "exp_targets": 1.0,
+          "exp_carries": 1.0,
+          "catch_prob": 0.9323529411764706
+        },
+        "gate_ok": true,
+        "note": "Charting/route/pressure columns gated when coverage < 0.85; aliases from matchup12 usage (expl_rate_l7, air_share_l7, snap_pct_l3) are mapped first."
+      },
+      {
+        "week": 13,
+        "coverage": {
+          "route_participation": 1.0,
+          "targets_per_route_shrunk": 0.9700996677740864,
+          "exp_catch_rate_prior": 0.9501661129568106,
+          "air_yard_share": 1.0,
+          "opp_20plus_rec_rate_allowed": 0.0,
+          "pressure_deep_interaction": 1.0,
+          "ox_p20_per_target": 0.0,
+          "ox_p30_per_target": 0.0,
+          "ox_expected_20": 0.0,
+          "ox_expected_30": 0.0,
+          "ox_blitz_target_share": 0.0,
+          "ox_qb_sack_rate": 0.0,
+          "ox_def_blitz_rate": 0.0,
+          "dib_secondary": 1.0,
+          "dib_front": 1.0,
+          "dib_lb_checkdown": 1.0,
+          "exp_targets": 1.0,
+          "exp_carries": 1.0,
+          "catch_prob": 0.9501661129568106
+        },
+        "gate_ok": true,
+        "note": "Charting/route/pressure columns gated when coverage < 0.85; aliases from matchup12 usage (expl_rate_l7, air_share_l7, snap_pct_l3) are mapped first."
+      },
+      {
+        "week": 14,
+        "coverage": {
+          "route_participation": 1.0,
+          "targets_per_route_shrunk": 0.9745222929936306,
+          "exp_catch_rate_prior": 0.9394904458598726,
+          "air_yard_share": 1.0,
+          "opp_20plus_rec_rate_allowed": 0.0,
+          "pressure_deep_interaction": 1.0,
+          "ox_p20_per_target": 0.0,
+          "ox_p30_per_target": 0.0,
+          "ox_expected_20": 0.0,
+          "ox_expected_30": 0.0,
+          "ox_blitz_target_share": 0.0,
+          "ox_qb_sack_rate": 0.0,
+          "ox_def_blitz_rate": 0.0,
+          "dib_secondary": 1.0,
+          "dib_front": 1.0,
+          "dib_lb_checkdown": 1.0,
+          "exp_targets": 1.0,
+          "exp_carries": 1.0,
+          "catch_prob": 0.9394904458598726
+        },
+        "gate_ok": true,
+        "note": "Charting/route/pressure columns gated when coverage < 0.85; aliases from matchup12 usage (expl_rate_l7, air_share_l7, snap_pct_l3) are mapped first."
+      }
+    ]
+  },
+  "prospective_wk15_18": {
+    "label": "prospective_holdout",
+    "weeks": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "status": "not_yet_scored",
+    "selections_per_week": 10
+  },
+  "frozen_scoreboard_reference": {
+    "frozen_hash": "bb040af4b846949f117cacba852af846a8f06f49927690ab303848712ed6f737",
+    "scored_utc": "2026-12-16T13:22:32+00:00",
+    "flags": {
+      "projection_ready": false,
+      "production_weight": 0.0
+    },
+    "weekly": {
+      "9": {
+        "A_champion_31of60": 4,
+        "C_candidate_plus_props_pooled": 7,
+        "E_avg_champion_market_pooled": 5
+      },
+      "10": {
+        "A_champion_31of60": 6,
+        "C_candidate_plus_props_pooled": 4,
+        "E_avg_champion_market_pooled": 5
+      },
+      "11": {
+        "A_champion_31of60": 5,
+        "C_candidate_plus_props_pooled": 6,
+        "E_avg_champion_market_pooled": 5
+      },
+      "12": {
+        "A_champion_31of60": 8,
+        "C_candidate_plus_props_pooled": 4,
+        "E_avg_champion_market_pooled": 6
+      },
+      "13": {
+        "A_champion_31of60": 2,
+        "C_candidate_plus_props_pooled": 5,
+        "E_avg_champion_market_pooled": 4
+      },
+      "14": {
+        "A_champion_31of60": 6,
+        "C_candidate_plus_props_pooled": 4,
+        "E_avg_champion_market_pooled": 4
+      }
+    },
+    "retrospective_wk9_14": {
+      "A_champion_31of60": 31,
+      "C_candidate_plus_props_pooled": 30,
+      "E_avg_champion_market_pooled": 29
+    },
+    "prospective_wk15_18": {},
+    "prospective_picks": 0,
+    "has_prop_share": {
+      "9": 0.521,
+      "10": 0.054,
+      "11": 0.657,
+      "12": 0.662,
+      "13": 0.638,
+      "14": 0.659
+    }
+  }
+}

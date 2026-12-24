@@ -1,0 +1,187 @@
+{
+  "flags": {
+    "research_only": true,
+    "projection_ready": false,
+    "production_weight": 0.0,
+    "equations_changed": false,
+    "dib_attached": false,
+    "champion_feats": "BASE+VOL+EFF",
+    "n_sims": 800
+  },
+  "1_within_WR_Precision_at_10": {
+    "Model_A": {
+      "hits": 20,
+      "calls": 60,
+      "precision": 0.3333
+    },
+    "Champion": {
+      "hits": 21,
+      "calls": 60,
+      "precision": 0.35
+    },
+    "delta_hits_A_minus_champ": -1,
+    "note": "Top-10 each week among WR-only pool (6\u00d710=60 calls)"
+  },
+  "1b_within_WR_TE_Precision_at_10": {
+    "Model_A": {
+      "hits": 20,
+      "calls": 60,
+      "precision": 0.3333
+    },
+    "Champion": {
+      "hits": 21,
+      "calls": 60,
+      "precision": 0.35
+    },
+    "delta_hits_A_minus_champ": -1,
+    "note": "Top-10 among WR+TE (full Model A pool)"
+  },
+  "2_within_RB_Precision_at_10": {
+    "Model_C": {
+      "hits": 22,
+      "calls": 60,
+      "precision": 0.3667
+    },
+    "Champion": {
+      "hits": 24,
+      "calls": 60,
+      "precision": 0.4
+    },
+    "delta_hits_C_minus_champ": -2,
+    "note": "Top-10 each week among RB-only pool (6\u00d710=60 calls)"
+  },
+  "3_merged_top10_position_mix": {
+    "Hurdle_Joint_position_normalized": {
+      "WR": 25,
+      "RB": 17,
+      "TE": 18
+    },
+    "Champion_this_run": {
+      "WR": 29,
+      "RB": 31,
+      "TE": 0
+    },
+    "frozen_31of60_ranked60_mix": {
+      "RB": 32,
+      "WR": 28
+    },
+    "user_stated_champion_mix": {
+      "WR": 28,
+      "RB": 32,
+      "TE": 0
+    },
+    "note": "Counts of positions across 60 merged top-10 picks (W9-14)"
+  },
+  "weekly": [
+    {
+      "week": 9,
+      "wr_A_hits": 3,
+      "wr_champ_hits": 4,
+      "rb_C_hits": 4,
+      "rb_champ_hits": 4,
+      "merged_chall_hits": 4,
+      "merged_champ_hits": 3,
+      "chall_mix": {
+        "TE": 3,
+        "RB": 3,
+        "WR": 4
+      },
+      "champ_mix": {
+        "WR": 6,
+        "RB": 4
+      }
+    },
+    {
+      "week": 10,
+      "wr_A_hits": 3,
+      "wr_champ_hits": 3,
+      "rb_C_hits": 5,
+      "rb_champ_hits": 5,
+      "merged_chall_hits": 4,
+      "merged_champ_hits": 6,
+      "chall_mix": {
+        "RB": 3,
+        "TE": 3,
+        "WR": 4
+      },
+      "champ_mix": {
+        "RB": 6,
+        "WR": 4
+      }
+    },
+    {
+      "week": 11,
+      "wr_A_hits": 1,
+      "wr_champ_hits": 2,
+      "rb_C_hits": 3,
+      "rb_champ_hits": 3,
+      "merged_chall_hits": 2,
+      "merged_champ_hits": 5,
+      "chall_mix": {
+        "TE": 3,
+        "RB": 3,
+        "WR": 4
+      },
+      "champ_mix": {
+        "WR": 4,
+        "RB": 6
+      }
+    },
+    {
+      "week": 12,
+      "wr_A_hits": 6,
+      "wr_champ_hits": 5,
+      "rb_C_hits": 5,
+      "rb_champ_hits": 5,
+      "merged_chall_hits": 5,
+      "merged_champ_hits": 8,
+      "chall_mix": {
+        "RB": 2,
+        "WR": 5,
+        "TE": 3
+      },
+      "champ_mix": {
+        "RB": 5,
+        "WR": 5
+      }
+    },
+    {
+      "week": 13,
+      "wr_A_hits": 4,
+      "wr_champ_hits": 3,
+      "rb_C_hits": 2,
+      "rb_champ_hits": 3,
+      "merged_chall_hits": 1,
+      "merged_champ_hits": 2,
+      "chall_mix": {
+        "WR": 4,
+        "RB": 3,
+        "TE": 3
+      },
+      "champ_mix": {
+        "WR": 5,
+        "RB": 5
+      }
+    },
+    {
+      "week": 14,
+      "wr_A_hits": 3,
+      "wr_champ_hits": 4,
+      "rb_C_hits": 3,
+      "rb_champ_hits": 4,
+      "merged_chall_hits": 4,
+      "merged_champ_hits": 5,
+      "chall_mix": {
+        "TE": 3,
+        "RB": 3,
+        "WR": 4
+      },
+      "champ_mix": {
+        "WR": 5,
+        "RB": 5
+      }
+    }
+  ],
+  "verdict": "MERGE: within-position models are OK; position-normalized merge is the miss",
+  "read": "Model A WR-only: roughly matches (-1); Model C RB-only: roughly matches (-2); merged mix HJ={'WR': 25, 'RB': 17, 'TE': 18} vs champ={'WR': 29, 'RB': 31, 'TE': 0}; merge is shifting TE/WR share vs champion"
+}
