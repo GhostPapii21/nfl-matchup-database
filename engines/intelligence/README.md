@@ -80,4 +80,4 @@ The field list is `StageReceipt` in [contract.py](contract.py). The branch `data
 
 ## Code
 
-`contract.py` order, receipts, gate. `facts.py`, `history.py` numbers from past games. `model.py` forecast. `stages.py` steps 1 to 14. `decide.py` steps 15 to 23. `pipeline.py` runs and checks. `learn.py` postgame. `line_results.py` lines against results. `learner.py` the learned forecast. `brain.py` the daily loop. `board.py` the board. Exposure and eligibility are in [rico_slips](../../rico_slips/README.md).
+`contract.py` order, receipts, gate. `facts.py`, `history.py` numbers from past games. `model.py` forecast. `stages.py` steps 1 to 14. `decide.py` steps 15 to 23. `pipeline.py` runs and checks. `learn.py` postgame. `line_results.py` lines against results. `learner.py` the learned forecast. `brain.py` the daily loop. `availability.py` who can play, from six live sources. `board.py` the board. Exposure and eligibility are in [rico_slips](../../rico_slips/README.md).

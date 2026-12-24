@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-24T13:43:43+00:00 by `python -m engines.intelligence.brain run`. Champion: **first**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-24T15:31:22+00:00 by `python -m engines.intelligence.brain run`. Champion: **first**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -20,6 +20,8 @@ Past weeks, each forecast from earlier weeks only. The 80% range held 81.5% of t
 Breakouts (half again his usual and 60 yards or more) happen 13.6% of the time. Our top tenth broke out 30.5%; we said 28.5%.
 
 ## Is it profitable?
+
+Goal: a return of 2% to 3%, then higher.
 
 **Not proven yet.**
 
@@ -57,63 +59,104 @@ EXHAUSTED: every idea in the list has been tested. New ones are needed.
 
 ## Coming games
 
+Player status read 2026-12-24T15:30:58+00:00 from ESPN, NFL.com, CBS and Sleeper for 32 teams.
+
+- 2026_16_ARI_NO: ARI: Kedon Slovis is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
 - 2026_16_ARI_NO: ARI: no line yet for Bam Knight, Tyler Allgeier. This team's picks wait until that is settled
-- 2026_16_BUF_DEN: DEN: left out Tyler Badie (a regular with no line anywhere while teammates have lines)
+- 2026_16_ARI_NO: ARI: the schedule feed lists Kedon Slovis. We use Carson Beck
+- 2026_16_BUF_DEN: DEN: no line yet for Tyler Badie. This team's picks wait until that is settled
+- 2026_16_CAR_PIT: PIT: out: Mason Rudolph (espn_injuries: Out; cbs: Out for Week 16 vs; sleeper: Out)
+- 2026_16_CAR_PIT: PIT: Pat Freiermuth is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
 - 2026_16_CAR_PIT: CAR: no line yet for Tommy Tremble. This team's picks wait until that is settled
-- 2026_16_CIN_IND: CIN: left out Chase Brown (a regular with no line anywhere while teammates have lines)
+- 2026_16_CIN_IND: CIN: Joe Burrow is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_CIN_IND: CIN: Chase Brown is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_CIN_IND: CIN: left out Chase Brown (questionable, and no line anywhere while teammates have lines)
 - 2026_16_CLE_BAL: BAL: no line yet for Ja'Kobi Lane. This team's picks wait until that is settled
+- 2026_16_CLE_BAL: CLE: Quinshon Judkins is questionable (espn_injuries: Questionable; cbs: Full Practice on Wednesday; sleeper: Questionable), players like this suit up 87% of the time
+- 2026_16_CLE_BAL: CLE: KC Concepcion is questionable (espn_injuries: Questionable; cbs: Questionable for Week 16 at Baltimore; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_CLE_BAL: CLE: no line yet for Dylan Sampson. This team's picks wait until that is settled
-- 2026_16_HOU_PHI: PHI: left out Saquon Barkley (a regular with no line anywhere while teammates have lines)
-- 2026_16_HOU_PHI: PHI schedule feed lists Joe Milton III; a dated report names Tanner McKee, and we use the report
+- 2026_16_GB_CHI: GB: Josh Jacobs is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_GB_CHI: GB: Christian Watson is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_HOU_PHI: PHI: out: Saquon Barkley (espn_roster: injured reserve; espn_injuries: Injured Reserve; nfl_com: Out; cbs: IR; sleeper: IR); Joe Milton III (espn_roster: injured reserve; espn_injuries: Injured Reserve; nfl_com: Out; cbs: IR; sleeper: IR)
+- 2026_16_HOU_PHI: PHI: the schedule feed lists Joe Milton III. We use Tanner McKee
+- 2026_16_HOU_PHI: HOU: out: David Montgomery (espn_roster: injured reserve; cbs: IR; sleeper: IR)
+- 2026_16_HOU_PHI: HOU: Jawhar Jordan is on the practice squad but has a betting line, so he may be called up. This team's picks wait until that is settled
+- 2026_16_HOU_PHI: HOU: Tank Dell is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_JAX_DAL: DAL: no line yet for Kendre Miller. This team's picks wait until that is settled
+- 2026_16_JAX_DAL: JAX: Trevor Lawrence is questionable (espn_injuries: Questionable; cbs: Full Practice on Wednesday; sleeper: Questionable), players like this suit up 87% of the time
+- 2026_16_JAX_DAL: JAX: Quinn Ewers is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_JAX_DAL: JAX: Bhayshul Tuten is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_JAX_DAL: JAX: no line yet for Ameer Abdullah. This team's picks wait until that is settled
-- 2026_16_LAC_MIA: MIA: left out Jaylen Wright, Ollie Gordon II (a regular with no line anywhere while teammates have lines)
+- 2026_16_LAC_MIA: MIA: Jaylen Wright is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_LAC_MIA: MIA: Ollie Gordon II is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_LAC_MIA: MIA: left out Jaylen Wright, Ollie Gordon II (questionable, and no line anywhere while teammates have lines)
 - 2026_16_LAC_MIA: MIA: no line yet for Kaytron Allen. This team's picks wait until that is settled
-- 2026_16_LA_SEA: SEA: left out Emanuel Wilson, Zach Charbonnet (a regular with no line anywhere while teammates have lines)
-- 2026_16_NE_NYJ: NE: no line yet for Rhamondre Stevenson. This team's picks wait until that is settled
-- 2026_16_SF_KC: SF: left out Deebo Samuel Sr. (a regular with no line anywhere while teammates have lines)
+- 2026_16_LAC_MIA: MIA: the schedule feed lists Kyle McCord. We use Malik Willis
+- 2026_16_LA_SEA: SEA: Zach Charbonnet is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
+- 2026_16_LA_SEA: SEA: left out Zach Charbonnet (questionable, and no line anywhere while teammates have lines)
+- 2026_16_LA_SEA: SEA: no line yet for Emanuel Wilson. This team's picks wait until that is settled
+- 2026_16_NE_NYJ: NE: Rhamondre Stevenson is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_NE_NYJ: NE: Tommy DeVito is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_NE_NYJ: NE: left out Rhamondre Stevenson (questionable, and no line anywhere while teammates have lines)
+- 2026_16_NYG_DET: DET: Amon-Ra St. Brown is questionable (espn_injuries: Questionable; cbs: Questionable for Week 16 vs; sleeper: Questionable), players like this suit up 69% of the time
+- 2026_16_NYG_DET: DET: Isiah Pacheco is questionable (espn_injuries: Questionable; cbs: Questionable for Week 16 vs; sleeper: Questionable), players like this suit up 69% of the time
+- 2026_16_SF_KC: SF: Mike Evans is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
+- 2026_16_SF_KC: SF: Deebo Samuel Sr. is questionable (espn_injuries: Questionable; cbs: Questionable for Week 16 at Kansas City; sleeper: Questionable), players like this suit up 50% of the time
+- 2026_16_SF_KC: SF: left out Deebo Samuel Sr. (questionable, and no line anywhere while teammates have lines)
+- 2026_16_TB_ATL: ATL: Daniel Jones is on the practice squad but has a betting line, so he may be called up. This team's picks wait until that is settled
+- 2026_16_TB_ATL: ATL: Kyle Pitts is questionable (espn_injuries: Questionable; cbs: Questionable for Week 16 vs; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_TB_ATL: ATL: Drake London is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_TB_ATL: ATL: Bijan Robinson is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
+- 2026_16_TB_ATL: ATL: the schedule feed lists Daniel Jones. We use Andy Dalton
+- 2026_16_TB_ATL: TB: out: Bucky Irving (espn_injuries: Doubtful; cbs: Did Not Practice on Wednesday; sleeper: Doubtful)
+- 2026_16_TEN_LV: LV: Michael Mayer is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
+- 2026_16_TEN_LV: LV: Brock Bowers is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_TEN_LV: TEN: Carnell Tate is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
+- 2026_16_WAS_MIN: MIN: Aaron Jones is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_WAS_MIN: WAS: Stefon Diggs is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
+- 2026_16_WAS_MIN: WAS: Antonio Williams is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
 
 ### Where our number and the price disagree most
 
 | Player | Pick | Projection (80% range) | Chance | Price | Needs | Why |
 |---|---|---|---|---|---|---|
-| Makai Lemon (PHI) | under 3.5 receptions | 2.9 (1 to 5.1) | 61.7% | -115 draftkings | 53.5% | usual 5.6 targets, lately 5.3; team is an underdog by 7, expected to score 14; different starting quarterback than last game |
-| Woody Marks (HOU) | under 2.5 receptions | 1.9 (0 to 4) | 63.1% | -126 draftkings | 55.8% | usual 3.1 targets, lately 4.2; team is favored by 7, expected to score 21 |
-| Kenyon Sadiq (NYJ) | under 2.5 receptions | 1.9 (0 to 4) | 61.1% | -118 draftkings | 54.1% | usual 3.0 targets, lately 2.9; team is favored by 2.5, expected to score 22 |
-| Dallas Goedert (PHI) | under 3.5 receptions | 2 (0.9 to 5) | 62.1% | -126 draftkings | 55.8% | usual 5.0 targets, lately 3.7; snap share down 59 points last game; team is an underdog by 7, expected to score 14; different starting quarterback than last game |
-| Adonai Mitchell (NYJ) | under 2.5 receptions | 2 (0 to 4.9) | 62.7% | -129 draftkings | 56.3% | usual 5.2 targets, lately 4.5; snap share down 9 points last game; team is favored by 2.5, expected to score 22 |
-| Jaylen Warren (PIT) | under 2.5 receptions | 2 (0 to 4.1) | 52.5% | +111 draftkings | 47.4% | usual 3.5 targets, lately 3.3; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
-| Jalen McMillan (TB) | under 2.5 receptions | 2 (0 to 4.8) | 53.8% | +105 draftkings | 48.8% | usual 3.9 targets, lately 4.0; team is favored by 3, expected to score 23 |
-| Savion Williams (GB) | under 43.5 rush + rec yards | 20 (0 to 55.7) | 58.0% | -114 fanduel | 53.3% | usual 2.5 targets, lately 3.9; snap share up 23 points last game; team is an underdog by 3.5, expected to score 22 |
-| Omar Cooper Jr. (NYJ) | under 2.5 receptions | 2 (0 to 4) | 60.4% | -125 betmgm | 55.6% | usual 3.7 targets, lately 3.2; team is favored by 2.5, expected to score 22 |
-| Germie Bernard (PIT) | under 3.5 receptions | 3 (1 to 5.1) | 62.8% | -138 draftkings | 58.0% | usual 5.3 targets, lately 5.6; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
-| Tyrone Tracy (NYG) | under 23.5 rushing yards | 7.7 (0 to 38.6) | 57.4% | -114 fanduel | 53.3% | usual 8.2 carries, lately 6.9; team is an underdog by 6, expected to score 22 |
-| Tyrone Tracy (NYG) | under 36.5 rush + rec yards | 15.1 (0 to 56.6) | 58.1% | -118 fanduel | 54.1% | usual 2.1 targets, lately 1.4; team is an underdog by 6, expected to score 22 |
-| Pat Bryant (DEN) | under 4.5 receptions | 4 (1 to 7) | 50.1% | +114 draftkings | 46.7% | usual 4.8 targets, lately 6.7; snap share up 14 points last game; team is an underdog by 3, expected to score 25 |
-| Colston Loveland (CHI) | under 3.5 receptions | 3 (1 to 5.1) | 57.8% | -117 draftkings | 53.9% | usual 6.1 targets, lately 4.7; snap share down 65 points last game; team is favored by 3.5, expected to score 26 |
+| Dallas Goedert (PHI) | under 3.5 receptions | 2.9 (0 to 5) | 67.2% | -147 draftkings | 59.5% | usual 5.0 targets, lately 3.7; snap share down 59 points last game; team is an underdog by 7, expected to score 14; different starting quarterback than last game |
+| Kenyon Sadiq (NYJ) | under 2.5 receptions | 1.9 (0 to 4) | 60.6% | -124 draftkings | 55.4% | usual 3.0 targets, lately 2.9; team is favored by 3, expected to score 22 |
+| Omar Cooper Jr. (NYJ) | under 2.5 receptions | 1.9 (0 to 4) | 60.7% | -125 betmgm | 55.6% | usual 3.7 targets, lately 3.2; team is favored by 3, expected to score 22 |
+| Jahmyr Gibbs (DET) | under 4.5 receptions | 3.9 (1 to 7) | 59.0% | -120 draftkings | 54.5% | usual 5.4 targets, lately 4.8; snap share up 14 points last game; team is favored by 6, expected to score 28 |
+| Tyrone Tracy (NYG) | under 36.5 rush + rec yards | 16.3 (0 to 58.7) | 58.3% | -118 fanduel | 54.1% | usual 2.1 targets, lately 1.4; team is an underdog by 6, expected to score 22 |
+| Savion Williams (GB) | under 43.5 rush + rec yards | 21.6 (0 to 59.2) | 57.2% | -114 fanduel | 53.3% | usual 2.5 targets, lately 3.9; snap share up 23 points last game; team is an underdog by 3.5, expected to score 22 |
+| Ladd McConkey (LAC) | under 4.5 receptions | 4 (1.9 to 7.1) | 49.4% | +117 draftkings | 46.1% | usual 5.8 targets, lately 5.8; snap share up 14 points last game; team is favored by 4.5, expected to score 23 |
 | Malik Nabers (NYG) | under 5.5 receptions | 5 (2 to 8.7) | 56.1% | -110 betmgm | 52.4% | usual 9.2 targets, lately 8.2; team is an underdog by 6, expected to score 22 |
-| Jaylen Warren (PIT) | under 17.5 receiving yards | 4.7 (0 to 34) | 56.9% | -114 fanduel | 53.3% | usual 3.5 targets, lately 3.3; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
-| Jahmyr Gibbs (DET) | under 4.5 receptions | 3.9 (1 to 7) | 59.4% | -128 draftkings | 56.1% | usual 5.4 targets, lately 4.8; snap share up 14 points last game; team is favored by 6, expected to score 28 |
-| Xavier Worthy (KC) | under 1.5 receptions | 1 (0 to 3.9) | 65.0% | -159 draftkings | 61.4% | usual 4.5 targets, lately 3.1; snap share down 20 points last game; team is an underdog by 3, expected to score 22 |
-| Kyle Pitts (ATL) | under 4.5 receptions | 3.1 (1 to 6.9) | 58.8% | -125 betmgm | 55.6% | usual 5.7 targets, lately 6.4; snap share down 12 points last game; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
-| Tank Bigsby (PHI) | under 54.5 rushing yards | 33.5 (8.7 to 74.8) | 56.4% | -114 fanduel | 53.3% | usual 6.4 carries, lately 5.5; teammates who had 30% of the carries are out or new; team is an underdog by 7, expected to score 14; different starting quarterback than last game |
+| Travis Etienne (NO) | under 2.5 receptions | 1.9 (0 to 4) | 60.6% | -133 draftkings | 57.1% | usual 3.3 targets, lately 3.2; snap share down 8 points last game; team is favored by 6.5, expected to score 26 |
+| Adonai Mitchell (NYJ) | under 2.5 receptions | 2 (0 to 4.9) | 62.9% | -147 draftkings | 59.5% | usual 5.2 targets, lately 4.5; snap share down 9 points last game; team is favored by 3, expected to score 22 |
+| Luther Burden (CHI) | under 4.5 receptions | 4 (1 to 7) | 54.6% | -107 draftkings | 51.7% | usual 6.3 targets, lately 6.6; team is favored by 3.5, expected to score 26 |
+| Xavier Worthy (KC) | under 1.5 receptions | 1 (0 to 3.9) | 64.9% | -159 draftkings | 61.4% | usual 4.5 targets, lately 3.1; snap share down 20 points last game; team is an underdog by 3, expected to score 22 |
+| Colby Parkinson (LA) | under 4.5 receptions | 3.1 (1 to 6.2) | 66.9% | -174 fanduel | 63.5% | usual 4.3 targets, lately 5.9; snap share up 18 points last game; teammates who had 26% of the targets are out or new; team is an underdog by 3.5, expected to score 18 |
+| Tyrone Tracy (NYG) | under 23.5 rushing yards | 10.1 (0 to 41.9) | 56.1% | -114 fanduel | 53.3% | usual 8.2 carries, lately 6.9; team is an underdog by 6, expected to score 22 |
+| Sean Tucker (TB) | under 75.5 rushing yards | 58.8 (25.5 to 108.6) | 55.2% | -110 draftkings | 52.4% | usual 5.9 carries, lately 8.6; snap share up 42 points last game; teammates who had 61% of the carries are out or new; team is favored by 3, expected to score 23 |
+| Jalen McMillan (TB) | under 2.5 receptions | 2 (0 to 4.8) | 53.8% | -105 betmgm | 51.2% | usual 3.9 targets, lately 4.0; team is favored by 3, expected to score 23 |
+| Jahmyr Gibbs (DET) | under 151.5 rush + rec yards | 121.4 (63.1 to 195.8) | 56.2% | -115 fanduel | 53.5% | usual 5.4 targets, lately 4.8; snap share up 14 points last game; team is favored by 6, expected to score 28 |
+| Breece Hall (NYJ) | under 2.5 receptions | 2 (0 to 4) | 62.9% | -150 betmgm | 60.0% | usual 3.4 targets, lately 3.5; snap share down 17 points last game; team is favored by 3, expected to score 22 |
+| Jordyn Tyson (NO) | under 3.5 receptions | 3 (1 to 6.1) | 51.8% | +102 draftkings | 49.5% | usual 5.4 targets, lately 5.0; team is favored by 6.5, expected to score 26 |
+| Tank Bigsby (PHI) | under 55.5 rushing yards | 38.5 (12.5 to 86.4) | 55.4% | -113 fanduel | 53.1% | usual 6.4 carries, lately 5.5; teammates who had 47% of the carries are out or new; team is an underdog by 7, expected to score 14; different starting quarterback than last game |
 
 ### Most likely breakouts
 
 | Player | Breakout means | Chance | Projection | Why |
 |---|---|---|---|---|
 | Sean Tucker (TB) | 60+ rushing yards | 47.0% | 58.8 | usual 5.9 carries, lately 8.6; snap share up 42 points last game; teammates who had 61% of the carries are out or new; team is favored by 3, expected to score 23 |
-| Tyler Warren (IND) | 61+ receiving yards | 35.0% | 44.5 | usual 7.1 targets, lately 7.6; team is an underdog by 7, expected to score 23 |
+| Tyler Warren (IND) | 61+ receiving yards | 36.0% | 48.3 | usual 7.1 targets, lately 7.6; team is an underdog by 7.5, expected to score 23 |
+| Omarion Hampton (LAC) | 86+ rushing yards | 32.0% | 68.1 | usual 14.3 carries, lately 15.0; snap share up 24 points last game; team is favored by 4.5, expected to score 23 |
+| Emanuel Wilson (SEA) | 74+ rushing yards | 30.0% | 58.1 | usual 11.4 carries, lately 12.9; snap share up 9 points last game; teammates who had 47% of the carries are out or new; team is favored by 3.5, expected to score 22 |
 | Jordan Addison (MIN) | 68+ receiving yards | 29.0% | 47.8 | usual 5.6 targets, lately 6.1; team is favored by 7, expected to score 25 |
-| Omarion Hampton (LAC) | 86+ rushing yards | 28.0% | 65.4 | usual 14.3 carries, lately 15.0; snap share up 24 points last game; team is favored by 4.5, expected to score 23 |
-| Tyler Allgeier (ARI) | 72+ rushing yards | 27.0% | 49 | usual 11.7 carries, lately 16.4; snap share up 11 points last game; team is an underdog by 6, expected to score 19; different starting quarterback than last game |
-| Rhamondre Stevenson (NE) | 81+ rushing yards | 27.0% | 58.7 | usual 13.0 carries, lately 16.2; snap share up 21 points last game; team is an underdog by 2.5, expected to score 19 |
+| Tyler Allgeier (ARI) | 72+ rushing yards | 29.0% | 48.9 | usual 11.7 carries, lately 16.4; snap share up 11 points last game; team is an underdog by 6.5, expected to score 19 |
 | Tony Pollard (TEN) | 121+ rushing yards | 27.0% | 94.4 | usual 18.7 carries, lately 23.0; snap share up 20 points last game; team is an underdog by 3, expected to score 24 |
 | Ashton Jeanty (LV) | 68+ rushing yards | 27.0% | 45.7 | usual 13.2 carries, lately 12.9; team is favored by 3, expected to score 27 |
-| Dalton Kincaid (BUF) | 61+ receiving yards | 25.0% | 35.9 | usual 4.5 targets, lately 4.5; team is favored by 3, expected to score 28 |
-| Konata Mumpfield (LA) | 60+ receiving yards | 24.0% | 37 | usual 3.4 targets, lately 5.0; snap share up 28 points last game; teammates who had 26% of the targets are out or new; team is an underdog by 3.5, expected to score 18 |
-| Malachi Fields (NYG) | 60+ receiving yards | 24.0% | 37.3 | usual 4.7 targets, lately 4.4; team is an underdog by 6, expected to score 22 |
-| Emeka Egbuka (TB) | 63+ receiving yards | 24.0% | 39.8 | usual 6.9 targets, lately 5.9; team is favored by 3, expected to score 23 |
-| Bhayshul Tuten (JAX) | 80+ rushing yards | 24.0% | 55.6 | usual 13.6 carries, lately 18.0; team is favored by 3.5, expected to score 29; different starting quarterback than last game |
-| Jordyn Tyson (NO) | 60+ receiving yards | 23.0% | 36.3 | usual 5.4 targets, lately 5.0; team is favored by 6, expected to score 25 |
-| Jaylen Waddle (DEN) | 66+ receiving yards | 23.0% | 42 | usual 5.9 targets, lately 6.0; team is an underdog by 3, expected to score 25 |
+| Kyle Pitts (ATL) | 60+ receiving yards | 26.0% | 35.8 | usual 5.7 targets, lately 6.4; snap share down 12 points last game; team is an underdog by 3, expected to score 20 |
+| Harrison Wallace III (ARI) | 81+ receiving yards | 25.0% | 51.1 | usual 6.0 targets, lately 7.5; snap share up 32 points last game; team is an underdog by 6.5, expected to score 19 |
+| Dalton Kincaid (BUF) | 61+ receiving yards | 25.0% | 36 | usual 4.5 targets, lately 4.5; team is favored by 3, expected to score 28 |
+| Tank Bigsby (PHI) | 60+ rushing yards | 25.0% | 38.5 | usual 6.4 carries, lately 5.5; teammates who had 47% of the carries are out or new; team is an underdog by 7, expected to score 14; different starting quarterback than last game |
+| Bhayshul Tuten (JAX) | 80+ rushing yards | 25.0% | 55.7 | usual 13.6 carries, lately 18.0; team is favored by 3.5, expected to score 29; different starting quarterback than last game |
+| Jordyn Tyson (NO) | 60+ receiving yards | 24.0% | 37.7 | usual 5.4 targets, lately 5.0; team is favored by 6.5, expected to score 26 |
+| Jaylen Waddle (DEN) | 66+ receiving yards | 24.0% | 41.6 | usual 5.9 targets, lately 6.0; team is an underdog by 3, expected to score 25 |

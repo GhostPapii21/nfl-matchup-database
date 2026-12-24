@@ -25,12 +25,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from engines.intelligence import history as H, learner as M, line_results as L
+from engines.intelligence import availability as V, history as H, learner as M, line_results as L
 
 ROOT = H.ROOT
 STORE = "research/learning_state/brain"
 IDEAS = Path(__file__).with_name("ideas.json")
 DEV, CHECK = 2025, 2026
+GOAL = 0.02                     # the owner's first target: 2 to 3 cents back on each dollar staked, then higher
 CONTRACT = {"beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)", "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
             "profit": "95% interval of the return above zero, on frozen forecasts, over at least 1,000 picks"}
 MIN_EDGE = 0.02                 # the +2% starting point in CLAUDE.md, not tuned
@@ -226,7 +227,14 @@ def no_line(hist, lines, game, team, who, season):
     return (set(p.index[(p.carries >= 7) | (p.targets >= 5)]) & set(who)) - lined
 
 
-def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7):
+def regulars(hist, team, season):
+    """Averaged 7 carries or 5 targets in the team's last three games he played, or threw 10 passes."""
+    p = hist.players[(hist.players.season == season) & (hist.players.team == team)]
+    p = p[p.week.isin(sorted(p.week.unique())[-3:])].groupby("player_id")[["carries", "targets", "pass_att"]].mean()
+    return set(p.index[(p.carries >= 7) | (p.targets >= 5) | (p.pass_att >= 10)])
+
+
+def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7, avail=None):
     """Teams, likely players and quarterbacks for games that have not kicked off. A game without a board or line is named, not guessed."""
     now = now or datetime.now(timezone.utc)
     teams, players, qbs, skipped, notes, wait = [], [], {}, {}, {}, set()
@@ -246,30 +254,63 @@ def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7):
         ev = (json.loads(ev.read_text()).get("team_qbs") or {}) if ev.is_file() else {}
         for tm, opp, s in ((home, away, 1), (away, home, -1)):
             side = next((v for k, v in b["sides"].items() if k.startswith(f"{tm}_vs_")), {})
-            out = {L._norm(i["player"]) for i in side.get("offense_injuries") or [] if (i.get("status_level") or 0) >= 3}
-            gone = {ids.get((season, tm, n)) for n in out}
+            say = lambda text: notes.setdefault(g, []).append(f"{tm}: {text}")
             lined = set(lines[(lines.game_id == g) & (lines.team == tm)].player_id.dropna())
             mine = snap[(snap.team == tm) & (snap.season == season)]
             recent = set(mine[mine.week.isin(sorted(mine.week.unique())[-3:])].player_id) & {i for (y, q, _), i in ids.items() if y == season and q == tm}
+            live, soon = (avail or {}).get(tm), t - now <= timedelta(hours=36)
+            if live:
+                who_is, st = live["players"], {i: p["status"] for i, p in live["players"].items()}
+                gone = {i for i in recent | lined if st.get(i) == "OUT" or i not in st or (st[i] == "SQUAD" and i not in lined)}
+                hurt = {i for i, v in st.items() if v in ("QUESTIONABLE", "CHECK")}
+                recent |= {v[0] for k, v in live["order"].items() if v and k != "qb"} & set(hist.players.player_id)          # a starter back from injury
+                lost = sorted(i for i in regulars(hist, tm, season) & gone)
+                if lost:
+                    say("out: " + "; ".join(f"{name.get(i, i)} ({who_is[i]['why'] if i in who_is else 'no longer on the roster'})" for i in lost))
+                for i in sorted(gone & lined):
+                    say(f"{name.get(i, i)} still has a betting line but is out")
+                for i in sorted((lined - gone) & {i for i, v in st.items() if v == "SQUAD"}):
+                    say(f"{name.get(i, i)} is on the practice squad but has a betting line, so he may be called up. This team's picks wait until that is settled")
+                    wait.add((g, tm))
+                for i in sorted(regulars(hist, tm, season) & hurt - gone):
+                    p = who_is[i]
+                    say(f"{name.get(i, i)} is {'questionable' if p['status'] == 'QUESTIONABLE' else 'unclear'} ({p['why']})" + (f", players like this suit up {p['plays']:.0%} of the time" if "plays" in p else ""))
+                    if p["status"] == "CHECK" or p.get("plays", 1) < .6:
+                        wait.add((g, tm))
+            else:
+                out = {L._norm(i["player"]) for i in side.get("offense_injuries") or [] if (i.get("status_level") or 0) >= 3}
+                gone = {ids.get((season, tm, n)) for n in out}
+                hurt = {ids.get((season, tm, L._norm(i["player"]))) for i in side.get("offense_injuries") or [] if (i.get("status_level") or 0) >= 2}
+                say("live roster and injury sources could not be read, so this rests on the board. Its picks wait")
+                wait.add((g, tm))
             absent = no_line(hist, lines, g, tm, recent - gone, season)
-            hurt = {ids.get((season, tm, L._norm(i["player"]))) for i in side.get("offense_injuries") or [] if (i.get("status_level") or 0) >= 2}
-            soon = t - now <= timedelta(hours=36)
-            sit = absent if soon else absent & hurt
+            sit = absent & hurt
             gone |= sit
             if sit:
-                notes.setdefault(g, []).append(f"{tm}: left out {', '.join(sorted(name.get(i, i) for i in sit))} (a regular with no line anywhere while teammates have lines)")
-            if absent and not soon:                          # a line can still appear
+                say(f"left out {', '.join(sorted(name.get(i, i) for i in sit))} (questionable, and no line anywhere while teammates have lines)")
+            if absent and not soon or absent - sit:                          # a line can still appear
                 wait.add((g, tm))
             if absent - sit:
-                notes.setdefault(g, []).append(f"{tm}: no line yet for {', '.join(sorted(name.get(i, i) for i in absent - sit))}. This team's picks wait until that is settled")
-            qb = (ev.get(tm) or {}).get("player_id") or (ids.get((season, tm, L._norm(listed.get(tm)))) if L._norm(listed.get(tm)) not in out else None)
+                say(f"no line yet for {', '.join(sorted(name.get(i, i) for i in absent - sit))}. This team's picks wait until that is settled")
+            qb, listed_id = (ev.get(tm) or {}).get("player_id"), ids.get((season, tm, L._norm(listed.get(tm))))
+            if live:
+                can = [i for i in (qb, live["qb"], listed_id) if i and st.get(i) in ("ACTIVE", "QUESTIONABLE", "CHECK")]
+                pick = live["qb"] if live["agree"] and live["qb"] else next(iter(can), None)
+                if not live["agree"]:
+                    say("the depth charts name different quarterbacks. This team's picks wait")
+                    wait.add((g, tm))
+                if qb and pick != qb:
+                    say(f"our dated report named {name.get(qb, qb)} at quarterback, the current depth charts name {name.get(pick, pick)}")
+                qb = pick
+            else:
+                qb = qb or (listed_id if listed_id not in gone else None)
             passers = [i for i in recent | lined if hist.pos.get(i) == "QB"]
-            who = ((recent - gone) | lined) - set(passers) | ({qb} if qb else set())
+            who = ((recent - gone) | (lined - gone)) - set(passers) | ({qb} if qb else set())
             if not qb:
-                notes.setdefault(g, []).append(f"{tm} quarterback unknown")
+                say("quarterback unknown")
                 wait.add((g, tm))
-            elif listed.get(tm) and ids.get((season, tm, L._norm(listed[tm]))) != qb:
-                notes.setdefault(g, []).append(f"{tm} schedule feed lists {listed[tm]}; a dated report names {name.get(qb, 'someone else')}, and we use the report")
+            elif listed.get(tm) and listed_id != qb:
+                say(f"the schedule feed lists {listed[tm]}. We use {name.get(qb, qb)}")
             qbs[g, tm] = qb
             teams.append(dict(game_id=g, season=season, week=week, team=tm, opp=opp, home=tm == home, spread=s * margin, total=float(b["market"]["total"]), indoor=(b["game"].get("roof") in ("dome", "closed")), tgt=0, car=0))
             players += [dict(game_id=g, team=tm, player_id=i) for i in who]
@@ -386,7 +427,7 @@ def report(state, rows):
          "## Is it accurate?", "", f"Past weeks, each forecast from earlier weeks only. The 80% range held {_pct(a['seasons'][str(CHECK)]['range_holds'])} of the time in {CHECK}.", ""]
     o += L._table(["2026", "Average miss", "Using his usual game", "Forecasts"], [(NAMES[m], v["average_miss"], v["last_8_games_average_miss"], f"{v['forecasts']:,}") for m, v in a["markets"].items()])
     b = a["breakouts"]
-    o += [f"Breakouts (half again his usual and 60 yards or more) happen {_pct(b['how_often'])} of the time. Our top tenth broke out {_pct(b['our_top_tenth'])}; we said {_pct(b['we_said'])}.", "", "## Is it profitable?", "",
+    o += [f"Breakouts (half again his usual and 60 yards or more) happen {_pct(b['how_often'])} of the time. Our top tenth broke out {_pct(b['our_top_tenth'])}; we said {_pct(b['we_said'])}.", "", "## Is it profitable?", "", f"Goal: a return of {GOAL:.0%} to 3%, then higher.", "",
           "**Proven on frozen forecasts.**" if proven else "**Not proven yet.**", "", f"Rule: {p['rule']}.", ""]
     o += L._table(["", "Picks", "We said", "Hit", "Price needs", "Return (95% interval)"], [(n, f"{r['picks']:,}", _pct(r.get("said")), _pct(r.get("hit")), _pct(r.get("price_needs")), f"{_pct(r['return'][0])} ({_pct(r['return'][1])} to {_pct(r['return'][2])})" if r.get("return") else "too few")
                                                                                              for n, r in ((s, p[s]) for s in (str(DEV), str(CHECK), "together") if s in p)])
@@ -394,7 +435,7 @@ def report(state, rows):
     o += [f"- {q['question']} (leans {abs(q['lean']):.2f} of a typical miss, {q['forecasts']:,} forecasts)" for q in state["questions"]] or ["- Nothing leans the same way in both seasons."]
     o += ["", "## Ideas tested", ""]
     o += L._table(["Idea", "Question", "2025", "2026", "Verdict"], [(q["name"], q["question"], _pct(q["gain_2025"][0]) if "gain_2025" in q else "", _pct(q["gain_2026_99"][0]) if "gain_2026_99" in q else "", f"{q['verdict']}: {'; '.join(q['why'])}") for q in state["tests"][-20:]]) if state["tests"] else ["None yet.", ""]
-    o += [f"Left to test: {state['ideas_left']}." if state["ideas_left"] else "EXHAUSTED: every idea in the list has been tested. New ones are needed.", "", "## Coming games", ""]
+    o += [f"Left to test: {state['ideas_left']}." if state["ideas_left"] else "EXHAUSTED: every idea in the list has been tested. New ones are needed.", "", "## Coming games", "", f"Player status read {state['news']['at']} from ESPN, NFL.com, CBS and Sleeper for {state['news']['teams']} teams." + (f" Could not read: {', '.join(state['news']['problems'])}." if state["news"]["problems"] else "") if state.get("news") else "Player status comes from the boards.", ""]
     o += [f"- {g}: {n}" for g, v in sorted({**state["notes"], **{g: [n] for g, n in state["skipped"].items()}}.items()) for n in v]
     v = sorted((r for r in rows if r.get("read") == "VALUE" and r["player"]), key=lambda r: -r["edge"])[:20]
     o += ["", "### Where our number and the price disagree most", ""]
@@ -407,7 +448,7 @@ def report(state, rows):
 
 # -- the loop ---------------------------------------------------------------------------------------------------------
 
-def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None):
+def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None, live=True):
     root = Path(root)
     f = root / STORE / "state.json"
     state = json.loads(f.read_text()) if f.is_file() else {"schema": "ghost6-brain/1", "champion": {"name": "first", "settings": M.DEFAULT, "since": _now(), "replaced": None}, "tests": []}
@@ -419,7 +460,15 @@ def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None):
     lines = L.match(L.closing(quotes), slate, ids) if len(quotes) else pd.DataFrame(columns=[*L.LINE_COLS, "player_id", "team"])
     a, b = L.prob(lines.over), L.prob(lines.under)
     lines = lines.assign(fair=a / (a + b))
-    coming, skipped, notes = coming_games(hist, kicks, ids, lines, snap, root, now)
+    avail, news = {}, None
+    if live:
+        clock = now or datetime.now(timezone.utc)
+        nxt = {g: k for g, k in kicks.items() if timedelta(0) < datetime.fromisoformat(k.replace("Z", "+00:00")) - clock < timedelta(days=7)}
+        if nxt:
+            news = V.fetch({t for g in nxt for t in g.split("_")[2:]}, int(min(nxt, key=nxt.get)[5:7]), nxt, now=clock)
+            avail = V.resolve(news, root)
+            state["news"] = {"at": news["at"], "teams": len(avail), "problems": news["problems"], "changed": len(V.record(news, avail, root)) if write else None}
+    coming, skipped, notes = coming_games(hist, kicks, ids, lines, snap, root, now, avail=avail)
     known = pd.concat([results[[*M.KEY, "line", "fair_over"]], lines.rename(columns={"fair": "fair_over"}).dropna(subset=["player_id"])[[*M.KEY, "line", "fair_over"]]]).drop_duplicates(M.KEY)
     x = M.frame(hist, snap, known, coming)
     past = x if coming is None else x[~x.game_id.isin(coming["teams"].game_id)]
@@ -452,7 +501,7 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, help="processes; use 1 on a small machine")
     a = ap.parse_args(argv)
     s, _ = run(write=a.write, ideas=a.ideas, jobs=a.jobs)
-    print(json.dumps({k: s[k] for k in ("at", "champion", "through", "accuracy", "profit", "questions", "forward", "ideas_left", "skipped", "notes", "projected")}, indent=1))
+    print(json.dumps({k: s[k] for k in ("at", "champion", "through", "accuracy", "profit", "questions", "news", "forward", "ideas_left", "skipped", "notes", "projected")}, indent=1))
     return 0
 
 

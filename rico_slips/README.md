@@ -22,6 +22,7 @@ and applies rules that were tested elsewhere in this repo.
 | `boxscore.py` | ESPN public summary JSON -> actual stats + first-half TD scorers (cached raw in `data/boxscores/`). |
 | `prices.py` | Last FanDuel/Pinnacle snapshot before kickoff from `pregame/direct_lines` git history; FanDuel ladders and main lines. |
 | `td_model.py` | Usage-based anytime / 2+ / 1st-half TD model, fit on 2024, scored on 2025 (`data/td_validation.json`). |
+| `boost.py` | What a profit boost does to a ticket, and which game, half and quarter legs cost least against Pinnacle. |
 | `analyze.py` | Grades the log -> `out/legs_graded.csv`, `out/summary.json`. |
 | `generate.py` | Slip generator in Rico's style -> `out/SLIPS.md`, `out/candidate_legs.csv`. |
 | `data/reads_w13/` | Copies of the week-13 engine reads used (parlay reads Sat/1 PM/late; post-game-loop live reads). |
