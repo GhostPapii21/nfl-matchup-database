@@ -42,7 +42,15 @@ def test_legacy_artifact_never_reaches_simulation_from_protected_cli(tmp_path, m
     (tmp_path / f"{game_id}.input_manifest.json").write_text(json.dumps({"as_of": when}))
     assert cli.main(["run", "--game", game_id, "--n", "20", "--as-of", when, "--input-manifest", str(tmp_path),
                      "--out", str(tmp_path)]) == 1
-    assert used == [(None, False)]
+    # The legacy sim_v7.0.0 map still never reaches the protected simulation. Since the Phase A fix the
+    # protected route runs Bias through an explicit identity (no-op) map instead of dropping the cells,
+    # and it is still never treated as calibrated.
+    assert len(used) == 1
+    calib_used, eligible_used = used[0]
+    assert eligible_used is False
+    assert calib_used is not None and calib_used.get("identity") is True
+    assert calib_used["engine"] != "sim_v7.0.0"
+    assert calib_used["markets"]["pass_yds"]["ginv"] == [i / 100 for i in range(101)]
 
 
 def artifact():

@@ -35,6 +35,7 @@ from . import defensive as DEF
 from . import matchup_intelligence as MI
 from . import advanced_sources as AS
 from . import calibration_gate as CG
+from . import calibration_compat as CC
 from . import book_pricing as BP
 from . import personnel_receipts as PR
 from . import starter_evidence as SE
@@ -636,8 +637,14 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     if require_lesson_recall:
         calib_gate = CG.operational_bias_eligibility(calib, calib_gate, forecast_at=forecast_at)
     bias_refused = require_lesson_recall and not calib_gate["eligible"]
+    # Protected route with no eligible artifact: run Bias as an explicit identity (no-op) map instead of
+    # dropping every Bias cell. The legacy map is never applied; eligibility and acceptance are unchanged.
+    bias_resolution = (CC.resolve_protected_bias(calib, calib_gate, E.ENGINE_VERSION)
+                       if require_lesson_recall else None)
+    bias_identity = bool(bias_refused and bias_resolution and bias_resolution["identity_fallback"])
+    run_calib = bias_resolution["run_artifact"] if bias_identity else (None if bias_refused else calib)
     run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch,
-                      calib=None if bias_refused else calib, log=log,
+                      calib=run_calib, log=log,
                       calibration_eligible=calib_gate["eligible"],
                       include_residual=include_residual)
     ctxs = run["ctxs"]
@@ -660,7 +667,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                                     seed=None, distribution=None, line_probabilities=[], calibration_status="MISSING",
                                     input_hash=input_hash, source_cutoff=cfg["cutoff"],
                                     execution_status=("REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
-                                                      if method == "bias" and bias_refused and calib
+                                                      if method == "bias" and bias_refused and calib and not bias_identity
                                                       else R["execution_status"])))
             continue
         exact_scores = "OK"
@@ -774,8 +781,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 probability_calibration_gate=calib_gate,
                 sportsbook_price_comparison=price_comparison,
                 bias_reweighting_mode=("MATCHING_ENGINE_JOINT_PIT" if calib_gate["eligible"]
+                                       else CC.IDENTITY_MODE if bias_identity
                                        else "REFUSED_UNVALIDATED_ARTIFACT" if bias_refused
                                        else "LEGACY_EXPERIMENTAL_JOINT_SENSITIVITY"),
+                bias_calibration_compatibility=(bias_resolution["provenance"] if bias_resolution else None),
                 calibration_artifact=dict(file=os.path.relpath(CALIB_FILE, D.REPO), as_of=(calib or {}).get("as_of"),
                                           K=(calib or {}).get("K_selected"),
                                           status_after_defense="EXPERIMENTAL_UNVALIDATED_VERSION_AND_FEATURE_MISMATCH",
@@ -853,6 +862,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             source_cutoff=cfg["cutoff"], input_hash=input_hash, code_sha=code_sha, cells=archive_cells,
         )
     meta["projection_ready"] = False
+    if bias_identity:
+        for rec in records + residual_records + unconditional_records:
+            if rec.get("method") == "bias":
+                rec["calibration_status"] = CC.IDENTITY_STATUS
     return dict(meta=meta, records=records, residual_records=residual_records,
                 unconditional_records=unconditional_records, ensemble_records=ensemble_records)
 
