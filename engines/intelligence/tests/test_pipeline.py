@@ -209,6 +209,18 @@ def test_the_slate_has_the_same_stages_for_every_team():
         assert not re.search(r"""["'](%s)["']""" % "|".join(teams), code), f.name
 
 
+def test_a_team_without_a_play_type_gets_no_rank_instead_of_a_crash():
+    """San Francisco had no such play in its last five games in week 16, which stopped the whole build."""
+    from engines.intelligence import history
+    from engines.intelligence.facts import Facts
+    h = history.load()
+    f, empty = Facts(h, 2026, 16), []
+    for team in set(h.teams[h.teams.season == 2026].team):
+        f.defense(team)
+        empty += [(team, r["metric"]) for side in ("offense", "defense") for r in f.situational(team, side) if r["recent_rank"] is None]
+    assert empty and all(r["league_rank"] for r in f.situational(empty[0][0], "offense"))
+
+
 def test_canonical_boards_are_untouched(full_run):
     from engines.intelligence.tests.conftest import stored
     for k in ("tactical_v5", "rushing_v4"):

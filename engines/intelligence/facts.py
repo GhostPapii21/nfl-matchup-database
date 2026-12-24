@@ -43,6 +43,11 @@ def boot(a, b, n=1500, seed=11):
     return [round(float(x), 3) for x in (a.mean() - b.mean(), *np.quantile(d, [.025, .975]))]
 
 
+def _rank(v):
+    """None when a team had no such play in the window: no attempts is not a rank."""
+    return int(v) if np.isfinite(v) else None
+
+
 def _r(x, k=3):
     return None if x is None or not np.isfinite(x) else round(float(x), k)
 
@@ -111,8 +116,8 @@ class Facts:
                     v, _, _ = a[w, p]
                     row[w] = _r(v.at[team, m]) if team in v.index else None
                 s, l5 = a["season", p][1], a["last5", p][1]
-                row["league_rank"], row["recent_rank"] = int(s.at[team, m]), int(l5.at[team, m]) if np.isfinite(l5.at[team, m]) else None
-                row["rank_movement"] = None if row["recent_rank"] is None else row["league_rank"] - row["recent_rank"]
+                row["league_rank"], row["recent_rank"] = _rank(s.at[team, m]), _rank(l5.at[team, m])
+                row["rank_movement"] = None if None in (row["league_rank"], row["recent_rank"]) else row["league_rank"] - row["recent_rank"]
                 rows.append(row)
             out[p] = {"rows": rows, "games": {w: int(a[w, p][2].get(team, 0)) for w in WINDOWS}}
         return out
@@ -161,7 +166,7 @@ class Facts:
         t, out = self.situation(), []
         for m in SITUATION:
             v = {w: _r(t[side, w][0].at[team, m]) for w in ("season", "last5", "last10")}
-            out.append({"metric": m, **v, "league_rank": int(t[side, "season"][1].at[team, m]), "recent_rank": int(t[side, "last5"][1].at[team, m])})
+            out.append({"metric": m, **v, "league_rank": _rank(t[side, "season"][1].at[team, m]), "recent_rank": _rank(t[side, "last5"][1].at[team, m])})
         return out
 
     @lru_cache(None)
