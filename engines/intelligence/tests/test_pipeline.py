@@ -70,7 +70,7 @@ def test_simulations_refuse_to_start_when_a_stage_is_missing(stage, before_run, 
 
 
 def test_the_simulator_command_line_enforces_the_gate(tmp_path):
-    p = subprocess.run([sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", GAME, "--n", "100", "--intelligence-run", str(tmp_path), "--out", str(tmp_path)], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", GAME, "--n", "100", "--input-manifest", str(tmp_path / "none.json"), "--intelligence-run", str(tmp_path), "--out", str(tmp_path)], cwd=ROOT, capture_output=True, text=True)
     assert p.returncode == 2 and "INTELLIGENCE_GATE_BLOCKED" in p.stderr
 
 
