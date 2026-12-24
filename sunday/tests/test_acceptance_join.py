@@ -137,7 +137,7 @@ def test_sources_locks_and_the_replacement_are_not_sim_v6():
     assert possession["committed_benchmark"]["runtime_sec"] == 819.2
 
 
-def test_ngs_file_read_stops_before_week_12_and_scheduler_runs():
+def test_ngs_file_covers_weeks_1_to_15_and_scheduler_runs():
     from sunday.jobs import research_handler
     from sunday.ngs_verify import verify
     from sunday.td_outputs import collect
@@ -145,8 +145,8 @@ def test_ngs_file_read_stops_before_week_12_and_scheduler_runs():
     ngs = verify(repo)
     assert ngs["projection_ready"] is False
     assert ngs["certification"] is False
-    assert ngs["feeds"]["passing"]["max_week_2026"] == 9
-    assert ngs["feeds"]["passing"]["week_12_rows"] == 0
+    assert ngs["feeds"]["passing"]["weeks_2026"] == list(range(1, 16))
+    assert ngs["feeds"]["passing"]["week_12_rows"] == 32
     assert "route" in ngs["feeds"]["passing"]["fields_absent"]
     script = Path(repo / "sunday" / "tests" / "_td_fixture")
     branch = script / "branches" / "possession_engine_v0"
@@ -179,7 +179,7 @@ def test_ngs_file_read_stops_before_week_12_and_scheduler_runs():
         Path(repo / "sunday" / "tests" / "_jobs.sqlite").unlink(missing_ok=True)
     assert outcomes[0]["status"] == "done"
     assert "projection_ready=false" in outcomes[0]["result"]
-    assert "ngs_2026_max_week=9" in outcomes[0]["result"]
+    assert "ngs_2026_max_week=15" in outcomes[0]["result"]
     assert "certification=false" in outcomes[0]["result"]
 
 
