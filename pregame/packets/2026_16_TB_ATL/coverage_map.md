@@ -1,6 +1,6 @@
 # 2026_16_TB_ATL: coverage map
 
-Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Andy Dalton at quarterback for ATL, but the schedule file lists Daniel Jones. ESPN on 2026-12-22: Dalton will move into a backup role for Sunday's game against the Buccaneers, as the Falcons plan to promote Daniel Jones from the practice squad to serve as their starting quarterback in Week 16, Ada
 
@@ -32,20 +32,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Cameron Thomas | WLB | 7 | 0 | 0.0 | 0.0 |  | 0 | 0 |  | 0 | too few throws | 1.5 |  |
-| Kendal Daniels | LILB | 7 | 17 | 1.7 | 9.3 | 3.8 | 0 | 0 | 76.8 | 2 | 6 of 66 | 14.6 |  |
+| Kendal Daniels | LILB | 7 | 17 | 1.7 | 9.3 | 3.8 | 0 | 0 | 76.8 | 2 | 5 of 66 | 14.6 |  |
 | Harold Perkins Jr. | RILB | 7 | 18 | 1.9 | 19.9 | 7.7 | 1 | 0 | 113.0 | 4 | 30 of 66 | 18.4 |  |
 | James Pearce Jr. | SLB | 5 | 1 | 0.2 | 1.4 | 7.0 | 0 | 0 | 95.8 | 2 | too few throws | 1.4 |  |
-| A.J. Terrell Jr. | LCB | 7 | 32 | 3.3 | 44.9 | 9.8 | 5 | 0 | 142.4 | 6 | 78 of 94 | 40.3 | *** weak |
-| DeMarcco Hellams | SS | 7 | 17 | 1.4 | 13.1 | 5.4 | 1 | 2 | 53.7 | 1 | 6 of 62 | 13.1 |  |
-| Xavier Watts | FS | 7 | 19 | 2.1 | 26.0 | 9.6 | 0 | 0 | 106.6 | 5 | 36 of 62 | 27.7 |  |
-| C.J. Henderson | RCB | 7 | 21 | 1.9 | 27.7 | 9.2 | 4 | 0 | 131.7 | 3 | 39 of 94 | 34.3 |  |
-| Avieon Terrell | NB | 7 | 11 | 0.9 | 7.7 | 4.9 | 0 | 0 | 68.0 | 2 | 3 of 94 | 10.2 |  |
+| A.J. Terrell Jr. | LCB | 7 | 32 | 3.3 | 44.9 | 9.8 | 5 | 0 | 142.4 | 6 | 79 of 95 | 40.3 | *** weak |
+| DeMarcco Hellams | SS | 7 | 17 | 1.4 | 13.1 | 5.4 | 1 | 2 | 53.7 | 1 | 4 of 62 | 13.1 |  |
+| Xavier Watts | FS | 7 | 19 | 2.1 | 26.0 | 9.6 | 0 | 0 | 106.6 | 5 | 37 of 62 | 27.7 |  |
+| C.J. Henderson | RCB | 7 | 21 | 1.9 | 27.7 | 9.2 | 4 | 0 | 131.7 | 3 | 37 of 95 | 34.3 |  |
+| Avieon Terrell | NB | 7 | 11 | 0.9 | 7.7 | 4.9 | 0 | 0 | 68.0 | 2 | 3 of 95 | 10.2 |  |
 
 - Cornerbacks: average 26.8 yards and 2.0 catches a man each game, 8.8 yards a target, rank 7 of 32 teams (3 men).
 - Linebackers: average 14.6 yards and 1.8 catches a man each game, 5.8 yards a target, rank 2 of 32 teams (2 men).
 - Safeties: average 19.6 yards and 1.8 catches a man each game, 7.6 yards a target, rank 8 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -85,6 +85,9 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
+- ATL Gervon Dexter Sr. (NT): questionable (ESPN 2026-12-23).
+- ATL Kendal Daniels (LILB): questionable (ESPN 2026-12-23).
+- ATL DeMarcco Hellams (SS): questionable (ESPN 2026-12-23).
 - TB Jalen McMillan (X): bigger role, 57% of snaps last game against 21% before.
 - TB Payne Durham (TE2): bigger role, 43% of snaps last game against 20% before.
 - TB Sean Tucker (RB1): bigger role, 59% of snaps last game against 11% before.
@@ -168,17 +171,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Alex Anzalone | LILB | 7 | 32 | 2.6 | 20.0 | 4.4 | 0 | 4 | 27.6 | 3 | 31 of 66 | 35.1 |  |
 | Josiah Trotter | RILB | 7 | 27 | 2.6 | 17.4 | 4.5 | 1 | 0 | 88.8 | 5 | 22 of 66 | 18.1 |  |
 | Yaya Diaby | SLB | 7 | 3 | 0.1 | 0.3 | 0.7 | 0 | 0 | 42.4 | 3 | too few throws | 4.6 |  |
-| Zyon McCollum | LCB | 7 | 42 | 2.6 | 36.6 | 6.1 | 2 | 4 | 39.5 | 1 | 58 of 94 | 38.5 |  |
+| Zyon McCollum | LCB | 7 | 42 | 2.6 | 36.6 | 6.1 | 2 | 4 | 39.5 | 1 | 58 of 95 | 38.5 |  |
 | Tykee Smith | SS | 7 | 28 | 2.1 | 33.6 | 8.4 | 0 | 2 | 51.9 | 4 | 53 of 62 | 33.4 | weak |
 | Ifeatu Melifonwu | FS | 7 | 17 | 1.4 | 18.1 | 7.5 | 1 | 0 | 101.8 | 1 | 16 of 62 | 15.8 |  |
-| Jacob Parrish | RCB | 7 | 36 | 2.7 | 68.6 | 13.3 | 2 | 2 | 93.5 | 3 | 93 of 94 | 58.7 | *** weak |
-| Keionte Scott | NB | 7 | 26 | 2.6 | 24.0 | 6.5 | 2 | 0 | 112.3 | 4 | 27 of 94 | 24.6 |  |
+| Jacob Parrish | RCB | 7 | 36 | 2.7 | 68.6 | 13.3 | 2 | 2 | 93.5 | 3 | 95 of 95 | 58.7 | *** weak |
+| Keionte Scott | NB | 7 | 26 | 2.6 | 24.0 | 6.5 | 2 | 0 | 112.3 | 4 | 25 of 95 | 24.6 |  |
 
-- Cornerbacks: average 43.0 yards and 2.6 catches a man each game, 8.7 yards a target, rank 29 of 32 teams (3 men).
-- Linebackers: average 18.7 yards and 2.6 catches a man each game, 4.4 yards a target, rank 10 of 32 teams (2 men).
+- Cornerbacks: average 43.0 yards and 2.6 catches a man each game, 8.7 yards a target, rank 30 of 32 teams (3 men).
+- Linebackers: average 18.7 yards and 2.6 catches a man each game, 4.4 yards a target, rank 9 of 32 teams (2 men).
 - Safeties: average 25.9 yards and 1.8 catches a man each game, 8.0 yards a target, rank 21 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -226,7 +229,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw TB's weak defenders (estimated coverage)
 
-- **Drake London (WR)**: 23% likely near Jacob Parrish (CB), who allows 68.6 yards a game against 33.2 for the average, 93 of 94. All his likely coverage gives up 23% more than average.
+- **Drake London (WR)**: 23% likely near Jacob Parrish (CB), who allows 68.6 yards a game against 33.1 for the average, 95 of 95. All his likely coverage gives up 23% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
@@ -292,7 +295,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

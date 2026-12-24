@@ -30,7 +30,7 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | SEA | 27.4-14.0 | 23.4-15.9 | 6-6-2 | 6-8-0 | 6.2-6.0 | 9.2-2.6 | 7-6-1 | 6-7-1 | 15.4-8.6 | 3.29 |
 | LA | 22.4-17.2 | 24.1-18.4 | 8-6-0 | 6-8-0 | 2.4-3.2 | 7.6-8.4 | 5-6-3 | 5-7-2 | 10.0-11.6 | 1.71 |
 
-## 2026_16_CIN_IND  (kickoff 2026-12-26T21:30Z, home line 7.0, total 53.5, recall RESEARCH_ONLY)
+## 2026_16_CIN_IND  (kickoff 2026-12-26T21:30Z, home line 7.5, total 53.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -51,7 +51,7 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | ATL | 14.8-26.2 | 16.6-26.2 | 4-10-0 | 7-7-0 | 0.4-7.0 | 3.2-4.8 | 5-7-2 | 3-11-0 | 3.6-11.8 | 4.07 |
 | TB | 22.8-29.0 | 24.0-22.7 | 6-7-1 | 9-5-0 | 0.6-3.6 | 9.6-6.2 | 8-5-1 | 6-8-0 | 10.2-9.8 | -1.86 |
 
-## 2026_16_CLE_BAL  (kickoff 2026-12-27T18:00Z, home line -3.0, total 40.5, recall RESEARCH_ONLY)
+## 2026_16_CLE_BAL  (kickoff 2026-12-27T18:00Z, home line -3.0, total 41.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -65,14 +65,14 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | MIA | 12.2-29.4 | 16.3-27.0 | 5-8-1 | 7-7-0 | 1.2-5.0 | 5.2-13.0 | 3-11-0 | 2-12-0 | 6.4-18.0 | 1.71 |
 | LAC | 21.6-26.2 | 18.5-26.4 | 2-11-1 | 7-7-0 | 6.8-4.6 | 2.8-11.0 | 1-12-1 | 2-11-1 | 9.6-15.6 | 3.71 |
 
-## 2026_16_ARI_NO  (kickoff 2026-12-27T18:00Z, home line -6.0, total 44.5, recall RESEARCH_ONLY)
+## 2026_16_ARI_NO  (kickoff 2026-12-27T18:00Z, home line -6.5, total 44.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
 | NO | 21.8-29.0 | 20.6-25.3 | 5-9-0 | 8-6-0 | 3.4-6.0 | 5.4-8.6 | 2-8-4 | 1-10-3 | 8.8-14.6 | 5.43 |
 | ARI | 16.6-33.6 | 17.4-30.6 | 5-9-0 | 10-4-0 | 4.0-6.2 | 3.4-13.0 | 2-10-2 | 1-10-3 | 7.4-19.2 | 4.21 |
 
-## 2026_16_NE_NYJ  (kickoff 2026-12-27T18:00Z, home line -1.5, total 40.5, recall RESEARCH_ONLY)
+## 2026_16_NE_NYJ  (kickoff 2026-12-27T18:00Z, home line -3.0, total 41.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -93,7 +93,7 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | LV | 20.2-28.8 | 22.4-32.8 | 8-6-0 | 10-4-0 | 2.6-5.4 | 7.2-9.0 | 7-7-0 | 6-7-1 | 9.8-14.4 | 3.21 |
 | TEN | 24.2-30.6 | 23.3-30.9 | 7-7-0 | 9-5-0 | 6.8-5.4 | 5.6-11.0 | 0-12-2 | 2-12-0 | 12.4-16.4 | 5.79 |
 
-## 2026_16_SF_KC  (kickoff 2026-12-27T21:25Z, home line 3.0, total 46.5, recall RESEARCH_ONLY)
+## 2026_16_SF_KC  (kickoff 2026-12-27T21:25Z, home line 3.0, total 47.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|

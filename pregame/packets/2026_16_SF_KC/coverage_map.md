@@ -1,6 +1,6 @@
 # 2026_16_SF_KC: coverage map
 
-Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Kansas City Chiefs defense vs San Francisco 49ers offense
 
@@ -29,20 +29,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Drue Tranquill | WLB | 7 | 28 | 2.9 | 25.9 | 6.5 | 1 | 0 | 100.4 | 5 | 47 of 66 | 20.2 |  |
-| Nick Bolton | MLB | 7 | 16 | 1.1 | 6.3 | 2.8 | 0 | 0 | 56.2 | 3 | 2 of 66 | 14.9 |  |
+| Drue Tranquill | WLB | 7 | 29 | 3.0 | 26.9 | 6.5 | 2 | 0 | 112.4 | 6 | 49 of 66 | 20.7 |  |
+| Nick Bolton | MLB | 7 | 17 | 1.0 | 4.3 | 1.8 | 0 | 0 | 48.9 | 5 | 1 of 66 | 15.1 |  |
 | Jeffrey Bassa | SLB | 5 | 3 | 0.2 | 1.0 | 1.7 | 0 | 0 | 42.4 | 0 | too few throws | 1.0 |  |
-| Nohl Williams | LCB | 7 | 37 | 2.4 | 23.9 | 4.5 | 2 | 2 | 54.7 | 6 | 25 of 94 | 24.6 |  |
-| Chamarri Conner | SS | 7 | 20 | 1.7 | 28.4 | 9.9 | 0 | 0 | 93.5 | 3 | 44 of 62 | 27.1 |  |
-| Alohi Gilman | FS | 7 | 8 | 0.6 | 5.9 | 5.1 | 1 | 0 | 104.7 | 2 | too few throws | 9.3 |  |
-| Mansoor Delane | RCB | 7 | 18 | 1.3 | 25.0 | 9.7 | 1 | 0 | 102.8 | 1 | 32 of 94 | 29.2 |  |
-| L'Jarius Sneed | NB | 6 | 43 | 5.7 | 56.8 | 7.9 | 1 | 0 | 107.5 | 1 | 88 of 94 | 56.8 | *** weak |
+| Nohl Williams | LCB | 7 | 40 | 2.7 | 26.6 | 4.7 | 2 | 1 | 67.3 | 5 | 34 of 95 | 24.9 |  |
+| Chamarri Conner | SS | 7 | 24 | 2.0 | 31.3 | 9.1 | 0 | 0 | 88.7 | 3 | 51 of 62 | 26.4 | weak |
+| Alohi Gilman | FS | 7 | 8 | 0.6 | 4.1 | 3.6 | 0 | 0 | 58.9 | 2 | too few throws | 10.5 |  |
+| Mansoor Delane | RCB | 7 | 23 | 1.7 | 28.4 | 8.7 | 2 | 0 | 110.6 | 2 | 39 of 95 | 33.9 |  |
+| L'Jarius Sneed | NB | 7 | 44 | 5.0 | 50.7 | 8.1 | 1 | 0 | 107.9 | 1 | 86 of 95 | 50.7 | *** weak |
 
-- Cornerbacks: average 35.2 yards and 3.1 catches a man each game, 7.0 yards a target, rank 21 of 32 teams (3 men).
-- Linebackers: average 16.1 yards and 2.0 catches a man each game, 5.1 yards a target, rank 5 of 32 teams (2 men).
-- Safeties: average 28.4 yards and 1.7 catches a man each game, 10.0 yards a target, rank 26 of 32 teams (1 men).
+- Cornerbacks: average 35.2 yards and 3.1 catches a man each game, 6.9 yards a target, rank 20 of 32 teams (3 men).
+- Linebackers: average 15.6 yards and 2.0 catches a man each game, 4.7 yards a target, rank 4 of 32 teams (2 men).
+- Safeties: average 31.3 yards and 2.0 catches a man each game, 9.1 yards a target, rank 27 of 32 teams (1 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -62,10 +62,23 @@ Personnel: 11 34%, 21 34%, 12 18%, 22 11%.
 
 Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.
 
-**L'Jarius Sneed (NB)**: 83 yards a game in 1 against offenses where a top-12 receiver led the way, 52 in the other 5.
+**Chamarri Conner (SS)**
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
+| 15 | NE | 20 yards, 2 of 4 | Eli Raridon (TE14) 75 yards; Hunter Henry (TE11) 40 yards |
+| 14 | CIN | 25 yards, 2 of 4 | Ja'Marr Chase (WR4) 80 yards; Tee Higgins (WR7) 46 yards |
+| 13 | LA | 17 yards, 1 of 1 | Tyler Higbee (TE28) 33 yards; Konata Mumpfield (WR77) 33 yards |
+| 11 | ARI | 19 yards, 2 of 5 | Harrison Wallace III (WR29) 57 yards; Trey McBride (TE2) 54 yards |
+| 10 | ATL | 35 yards, 3 of 4 | Drake London (WR12) 109 yards; Jahan Dotson (WR54) 63 yards |
+| 9 | NYJ | 19 yards, 1 of 3 | Omar Cooper Jr. (WR30) 58 yards; Kenyon Sadiq (TE35) 49 yards |
+| 8 | DEN | 84 yards, 3 of 3 | Courtland Sutton (WR102) 53 yards; Jaylen Waddle (WR61) 39 yards |
+
+**L'Jarius Sneed (NB)**: 83 yards a game in 1 against offenses where a top-12 receiver led the way, 45 in the other 6.
+
+| Week | Opponent | He allowed | Their top producers |
+|---|---|---|---|
+| 15 | NE | 14 yards, 1 of 1 | Mack Hollins (WR58) 33 yards; Romeo Doubs (WR59) 27 yards |
 | 7 | SEA | 83 yards, 5 of 6 | Jaxon Smith-Njigba (WR1) 150 yards; Cooper Kupp (WR96) 20 yards |
 | 6 | LAC | 11 yards, 3 of 4 | Quentin Johnston (WR65) 57 yards; KeAndre Lambert-Smith (WR98) 32 yards |
 | 4 | LV | 88 yards, 9 of 11 | Tre Tucker (WR38) 44 yards; Cody White (WR133) 36 yards |
@@ -81,7 +94,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- KC L'Jarius Sneed (NB): smaller role, 29% of snaps last game against 54% before.
+- KC L'Jarius Sneed (NB): smaller role, 29% of snaps last game against 54% before; questionable (ESPN 2026-12-23).
 - SF Mike Evans (X): questionable (ESPN 2026-12-23: Evans (Achilles) won't practice Wednesday, Matt Barrows of The Athletic reports.).
 - SF Deebo Samuel (SLOT): questionable (ESPN 2026-12-23: Samuel (shoulder) won't practice Wednesday, Matt Barrows of The Athletic reports.).
 
@@ -109,13 +122,13 @@ Splits (FTN): blitzed +0.45 EPA on 70; not blitzed +0.27 EPA on 158; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Mike Evans (X) | 2025 with TB, 61 targets: go 23% (6 for 135 yards), deep out 18% (6 for 85 yards), slant 15% (5 for 41 yards), hitch 10% (3 for 26 yards) | L'Jarius Sneed (NB) 27%, Nohl Williams (LCB) 22%, Mansoor Delane (RCB) 18% |
-| Keenan Allen (Z) | 2025 with LAC, 121 targets: hitch 30% (27 for 237 yards), quick out 17% (15 for 105 yards), slant 13% (10 for 70 yards), dig 11% (10 for 155 yards) | L'Jarius Sneed (NB) 28%, Nohl Williams (LCB) 22%, Mansoor Delane (RCB) 16% |
-| Deebo Samuel (SLOT) | 2025 with WAS, 99 targets: screen 24% (23 for 182 yards), dig 13% (7 for 135 yards), hitch 11% (8 for 79 yards), swing 9% (7 for 37 yards) | L'Jarius Sneed (NB) 22%, Nohl Williams (LCB) 17%, Drue Tranquill (WLB) 16% |
-| George Kittle (TE1) | 2025, 69 targets: quick out 25% (13 for 116 yards), deep out 14% (8 for 91 yards), dig 12% (4 for 29 yards), hitch 9% (6 for 69 yards) | Chamarri Conner (SS) 21%, Drue Tranquill (WLB) 20%, Nick Bolton (MLB) 15% |
-| Luke Farrell (TE2) | 2025, 14 targets: drag 29% (4 for 30 yards), quick out 21% (3 for 23 yards), go 14% (1 for 9 yards), dig 7% (1 for 11 yards) | Chamarri Conner (SS) 21%, Drue Tranquill (WLB) 20%, Nick Bolton (MLB) 14% |
-| Christian McCaffrey (RB1) | 2025, 129 targets: quick out 29% (31 for 248 yards), hitch 22% (22 for 160 yards), screen 14% (16 for 153 yards), swing 8% (8 for 52 yards) | Drue Tranquill (WLB) 34%, Nick Bolton (MLB) 25%, Chamarri Conner (SS) 9% |
-| Kaelon Black (RB2) | none charted | Drue Tranquill (WLB) 35%, Nick Bolton (MLB) 26%, Chamarri Conner (SS) 9% |
+| Mike Evans (X) | 2025 with TB, 61 targets: go 23% (6 for 135 yards), deep out 18% (6 for 85 yards), slant 15% (5 for 41 yards), hitch 10% (3 for 26 yards) | L'Jarius Sneed (NB) 25%, Nohl Williams (LCB) 23%, Mansoor Delane (RCB) 20% |
+| Keenan Allen (Z) | 2025 with LAC, 121 targets: hitch 30% (27 for 237 yards), quick out 17% (15 for 105 yards), slant 13% (10 for 70 yards), dig 11% (10 for 155 yards) | L'Jarius Sneed (NB) 26%, Nohl Williams (LCB) 23%, Mansoor Delane (RCB) 17% |
+| Deebo Samuel (SLOT) | 2025 with WAS, 99 targets: screen 24% (23 for 182 yards), dig 13% (7 for 135 yards), hitch 11% (8 for 79 yards), swing 9% (7 for 37 yards) | L'Jarius Sneed (NB) 20%, Nohl Williams (LCB) 18%, Drue Tranquill (WLB) 15% |
+| George Kittle (TE1) | 2025, 69 targets: quick out 25% (13 for 116 yards), deep out 14% (8 for 91 yards), dig 12% (4 for 29 yards), hitch 9% (6 for 69 yards) | Chamarri Conner (SS) 21%, Drue Tranquill (WLB) 19%, Nick Bolton (MLB) 16% |
+| Luke Farrell (TE2) | 2025, 14 targets: drag 29% (4 for 30 yards), quick out 21% (3 for 23 yards), go 14% (1 for 9 yards), dig 7% (1 for 11 yards) | Chamarri Conner (SS) 21%, Drue Tranquill (WLB) 20%, Nick Bolton (MLB) 15% |
+| Christian McCaffrey (RB1) | 2025, 129 targets: quick out 29% (31 for 248 yards), hitch 22% (22 for 160 yards), screen 14% (16 for 153 yards), swing 8% (8 for 52 yards) | Drue Tranquill (WLB) 33%, Nick Bolton (MLB) 26%, Chamarri Conner (SS) 9% |
+| Kaelon Black (RB2) | none charted | Drue Tranquill (WLB) 34%, Nick Bolton (MLB) 27%, Chamarri Conner (SS) 9% |
 
 ### What the KC defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -123,12 +136,12 @@ Leaked well past normal more than once: no zone.
 
 - Week 15 vs NE: KC leaked short left: 93 yards on 6 targets, where 37 was normal for them. (play-by-play)
 - Week 15 vs NE: KC leaked short right: 76 yards on 13 targets, where 45 was normal for them. (play-by-play)
+- Week 15 vs NE: NE went at Mansoor Delane: 4 of 6 for 81 yards, 1 TD. (PFR charting)
 - Week 15 vs NE: -0.37 points a dropback for NE with NE motion before the snap (13 plays), +0.50 without it (27). (FTN charting)
 - Week 14 vs CIN: KC leaked behind the line right: 52 yards on 7 targets, where 13 was normal for them. (play-by-play)
 - Week 14 vs CIN: KC leaked intermediate right: 37 yards on 4 targets, where 10 was normal for them. (play-by-play)
 - Week 14 vs CIN: Ja'Marr Chase got open but was not paid: 4.4 yards of separation on 8 targets, only 80 yards against a 106 average. (Next Gen Stats)
 - Week 13 vs LA: +0.14 points a dropback for LA on LA play action (9 plays), -0.32 on other dropbacks (18). (FTN charting)
-- Week 13 vs LA: Blake Corum ran for 107 yards, 33 more than the blocking and defenders allowed for. 26% of the runs faced eight or more in the box. (Next Gen Stats)
 
 Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.
 
@@ -162,17 +175,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Dre Greenlaw | WLB | 7 | 33 | 3.3 | 21.4 | 4.5 | 0 | 1 | 66.5 | 7 | 36 of 66 | 19.5 |  |
 | Fred Warner | MLB | 7 | 25 | 2.6 | 20.9 | 5.8 | 1 | 0 | 99.8 | 3 | 34 of 66 | 25.2 |  |
 | Jaden Dugger | SLB | 7 | 21 | 2.7 | 16.7 | 5.6 | 1 | 1 | 85.9 | 5 | 18 of 66 | 12.9 |  |
-| Renardo Green | LCB | 7 | 41 | 4.9 | 52.7 | 9.0 | 0 | 1 | 94.0 | 2 | 86 of 94 | 45.1 | *** weak |
-| Marques Sigle | SS | 7 | 16 | 1.3 | 25.3 | 11.1 | 0 | 0 | 95.1 | 2 | 35 of 62 | 17.6 |  |
+| Renardo Green | LCB | 7 | 41 | 4.9 | 52.7 | 9.0 | 0 | 1 | 94.0 | 2 | 88 of 95 | 45.1 | *** weak |
+| Marques Sigle | SS | 7 | 16 | 1.3 | 25.3 | 11.1 | 0 | 0 | 95.1 | 2 | 36 of 62 | 17.6 |  |
 | Ji'Ayir Brown | FS | 7 | 23 | 1.9 | 18.6 | 5.7 | 2 | 4 | 62.1 | 1 | 17 of 62 | 21.9 |  |
-| Nate Hobbs | RCB | 3 | 11 | 2.3 | 32.0 | 8.7 | 0 | 0 | 91.5 | 2 | too few throws | 32.0 |  |
-| Upton Stout | NB | 7 | 20 | 1.9 | 23.6 | 8.2 | 3 | 2 | 90.6 | 0 | 22 of 94 | 33.8 |  |
+| Deommodore Lenoir | RCB | 7 | 48 | 3.4 | 44.4 | 6.5 | 4 | 0 | 98.5 | 4 | 77 of 95 | 38.2 | *** weak |
+| Upton Stout | NB | 7 | 20 | 1.9 | 23.6 | 8.2 | 3 | 2 | 90.6 | 0 | 22 of 95 | 33.8 |  |
 
-- Cornerbacks: average 38.1 yards and 3.4 catches a man each game, 8.8 yards a target, rank 25 of 32 teams (2 men).
-- Linebackers: average 19.7 yards and 2.9 catches a man each game, 5.2 yards a target, rank 14 of 32 teams (3 men).
+- Cornerbacks: average 40.2 yards and 3.4 catches a man each game, 7.8 yards a target, rank 27 of 32 teams (3 men).
+- Linebackers: average 19.7 yards and 2.9 catches a man each game, 5.2 yards a target, rank 13 of 32 teams (3 men).
 - Safeties: average 21.9 yards and 1.6 catches a man each game, 7.9 yards a target, rank 11 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -203,17 +216,30 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 12 | SEA | 39 yards, 5 of 5 | Jaxon Smith-Njigba (WR1) 138 yards; Cooper Kupp (WR96) 38 yards |
 | 11 | MIN | 40 yards, 6 of 8 | Justin Jefferson (WR16) 86 yards; Tai Felton (WR126) 42 yards |
 | 10 | DAL | 37 yards, 5 of 6 | George Pickens (WR17) 145 yards; CeeDee Lamb (WR3) 72 yards |
-| 9 | LV | 71 yards, 7 of 8 | Tre Tucker (WR38) 55 yards; Jack Bech (WR85) 9 yards |
+| 9 | LV | 71 yards, 7 of 8 | Tre Tucker (WR38) 55 yards; Jalen Nailor (WR138) 9 yards |
+
+**Deommodore Lenoir (RCB)**: 70 yards a game in 3 against offenses where a top-12 receiver led the way, 25 in the other 4.
+
+| Week | Opponent | He allowed | Their top producers |
+|---|---|---|---|
+| 14 | LA | 20 yards, 3 of 5 | Tutu Atwell (WR109) 48 yards; Konata Mumpfield (WR77) 47 yards |
+| 13 | NYG | 33 yards, 3 of 9 | Darnell Mooney (WR107) 106 yards; Malik Nabers (WR18) 27 yards |
+| 12 | SEA | 59 yards, 2 of 4, 1 TD | Jaxon Smith-Njigba (WR1) 138 yards; Cooper Kupp (WR96) 38 yards |
+| 11 | MIN | 36 yards, 2 of 6 | Justin Jefferson (WR16) 86 yards; Tai Felton (WR126) 42 yards |
+| 10 | DAL | 134 yards, 10 of 18, 3 TD | George Pickens (WR17) 145 yards; CeeDee Lamb (WR3) 72 yards |
+| 9 | LV | 12 yards, 2 of 3 | Tre Tucker (WR38) 55 yards; Jalen Nailor (WR138) 9 yards |
+| 7 | ATL | 17 yards, 2 of 3 | Drake London (WR12) 66 yards; Zachariah Branch (WR113) 9 yards |
 
 ### Who is likely to draw SF's weak defenders (estimated coverage)
 
-Nobody: no KC regular is likely to see coverage at least 10% softer than average.
+- **Josh Downs (WR)**: 23% likely near Renardo Green (CB), who allows 52.7 yards a game against 33.1 for the average, 88 of 95. All his likely coverage gives up 14% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- SF Nate Hobbs (RCB): bigger role, 77% of snaps last game against 26% before.
+- SF Deommodore Lenoir (RCB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
+- SF Upton Stout (NB): questionable (ESPN 2026-12-24).
 - KC Rashee Rice (SLOT): bigger role, 89% of snaps last game against 64% before.
 - KC Emmett Johnson (RB2): smaller role, 21% of snaps last game against 60% before.
 
@@ -241,9 +267,9 @@ Splits (FTN): blitzed +0.06 EPA on 68; not blitzed +0.16 EPA on 177; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Josh Downs (X) | 2025 with IND, 87 targets: hitch 28% (18 for 138 yards), quick out 21% (13 for 81 yards), deep out 10% (7 for 78 yards), drag 10% (5 for 31 yards) | Renardo Green (LCB) 27%, Upton Stout (NB) 20%, Nate Hobbs (RCB) 18% |
-| Xavier Worthy (Z) | 2025, 73 targets: quick out 19% (11 for 84 yards), hitch 15% (8 for 95 yards), deep out 12% (6 for 126 yards), go 12% (2 for 64 yards) | Renardo Green (LCB) 25%, Upton Stout (NB) 19%, Nate Hobbs (RCB) 16% |
-| Rashee Rice (SLOT) | 2025, 78 targets: screen 22% (16 for 95 yards), slant 21% (9 for 183 yards), hitch 18% (8 for 92 yards), swing 9% (7 for 54 yards) | Renardo Green (LCB) 23%, Upton Stout (NB) 18%, Nate Hobbs (RCB) 16% |
+| Josh Downs (X) | 2025 with IND, 87 targets: hitch 28% (18 for 138 yards), quick out 21% (13 for 81 yards), deep out 10% (7 for 78 yards), drag 10% (5 for 31 yards) | Deommodore Lenoir (RCB) 25%, Renardo Green (LCB) 23%, Upton Stout (NB) 17% |
+| Xavier Worthy (Z) | 2025, 73 targets: quick out 19% (11 for 84 yards), hitch 15% (8 for 95 yards), deep out 12% (6 for 126 yards), go 12% (2 for 64 yards) | Deommodore Lenoir (RCB) 25%, Renardo Green (LCB) 20%, Upton Stout (NB) 15% |
+| Rashee Rice (SLOT) | 2025, 78 targets: screen 22% (16 for 95 yards), slant 21% (9 for 183 yards), hitch 18% (8 for 92 yards), swing 9% (7 for 54 yards) | Deommodore Lenoir (RCB) 23%, Renardo Green (LCB) 19%, Upton Stout (NB) 15% |
 | Travis Kelce (TE1) | 2025, 108 targets: hitch 30% (26 for 217 yards), quick out 17% (13 for 95 yards), drag 11% (8 for 116 yards), slant 10% (6 for 68 yards) | Ji'Ayir Brown (FS) 20%, Dre Greenlaw (WLB) 16%, Fred Warner (MLB) 15% |
 | Noah Gray (TE2) | 2025, 37 targets: quick out 38% (10 for 64 yards), go 11% (1 for 28 yards), slant 11% (2 for 25 yards), hitch 8% (2 for 20 yards) | Dre Greenlaw (WLB) 19%, Ji'Ayir Brown (FS) 17%, Fred Warner (MLB) 17% |
 | Jake Briningstool (TE3) | none charted | Ji'Ayir Brown (FS) 19%, Dre Greenlaw (WLB) 17%, Fred Warner (MLB) 16% |
@@ -271,7 +297,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

@@ -1,6 +1,6 @@
 # 2026_16_CAR_PIT: coverage map
 
-Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Will Howard at quarterback for PIT, but Mason Rudolph threw the most passes in their last game. ESPN on 2026-12-23: The Steelers are expecting Howard to start at quarterback for their next three games in place of the injured Mason Rudolph (hamstring), Ian Rapoport of NFL Network reports.
 
@@ -35,17 +35,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Payton Wilson | LILB | 7 | 34 | 3.3 | 28.0 | 5.8 | 1 | 1 | 80.0 | 6 | 54 of 66 | 30.9 | weak |
 | Patrick Queen | RILB | 7 | 33 | 2.4 | 17.3 | 3.7 | 0 | 0 | 60.3 | 2 | 21 of 66 | 20.3 |  |
 | Alex Highsmith | SLB | 7 | 7 | 0.7 | 4.3 | 4.3 | 1 | 0 | 119.0 | 1 | too few throws | 3.4 |  |
-| Daylen Everette | LCB | 7 | 27 | 2.4 | 25.7 | 6.7 | 0 | 0 | 82.3 | 2 | 35 of 94 | 36.7 |  |
-| Robert Spears-Jennings | SS | 7 | 21 | 1.7 | 21.7 | 7.2 | 0 | 0 | 79.9 | 3 | 28 of 62 | 17.8 |  |
-| Jaquan Brisker | FS | 7 | 29 | 2.1 | 30.3 | 7.3 | 1 | 1 | 72.8 | 3 | 48 of 62 | 31.7 | weak |
-| Jamel Dean | RCB | 7 | 57 | 5.1 | 46.4 | 5.7 | 0 | 1 | 71.2 | 1 | 81 of 94 | 43.8 | *** weak |
-| Jalen Ramsey | NB | 7 | 35 | 3.6 | 26.6 | 5.3 | 3 | 0 | 112.3 | 2 | 37 of 94 | 26.0 |  |
+| Daylen Everette | LCB | 7 | 27 | 2.4 | 25.7 | 6.7 | 0 | 0 | 82.3 | 2 | 32 of 95 | 36.7 |  |
+| Robert Spears-Jennings | SS | 7 | 21 | 1.7 | 21.7 | 7.2 | 0 | 0 | 79.9 | 3 | 29 of 62 | 17.8 |  |
+| Jaquan Brisker | FS | 7 | 29 | 2.1 | 30.3 | 7.3 | 1 | 1 | 72.8 | 3 | 47 of 62 | 31.7 | weak |
+| Jamel Dean | RCB | 7 | 57 | 5.1 | 46.4 | 5.7 | 0 | 1 | 71.2 | 1 | 82 of 95 | 43.8 | *** weak |
+| Jalen Ramsey | NB | 7 | 35 | 3.6 | 26.6 | 5.3 | 3 | 0 | 112.3 | 2 | 34 of 95 | 26.0 |  |
 
-- Cornerbacks: average 32.9 yards and 3.7 catches a man each game, 5.8 yards a target, rank 16 of 32 teams (3 men).
-- Linebackers: average 22.6 yards and 2.9 catches a man each game, 4.7 yards a target, rank 23 of 32 teams (2 men).
+- Cornerbacks: average 32.9 yards and 3.7 catches a man each game, 5.8 yards a target, rank 15 of 32 teams (3 men).
+- Linebackers: average 22.6 yards and 2.9 catches a man each game, 4.7 yards a target, rank 22 of 32 teams (2 men).
 - Safeties: average 26.0 yards and 1.9 catches a man each game, 7.3 yards a target, rank 23 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -55,7 +55,8 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Tetairoa McMillan (WR) | Z | -1% | short left | 23% | 96.8 | 7.4 | 80% |
 | John Metchie III (WR) | SLOT | -1% | short left | 24% | 23.0 | 2.0 | 30% |
 | Tommy Tremble (TE) | TE1 | -7% | behind the line left | 13% | 40.0 | 4.4 | 83% |
-| Mitchell Evans (TE) | TE2 | -7% | behind the line left | 14% | 23.6 | 3.0 | 57% |
+| Darren Waller (TE) | TE2 | -9% | short left | 23% | 40.2 | 4.6 | 55% |
+| Mitchell Evans (TE) | TE3 | -7% | behind the line left | 14% | 23.6 | 3.0 | 57% |
 | Chuba Hubbard (RB) | RB1 | +14% | behind the line left | 22% | 18.8 | 3.6 | 73% |
 | Jonathon Brooks (RB) | RB2 | +14% | behind the line left | 25% | 16.2 | 1.4 | 27% |
 
@@ -87,7 +88,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 13 | HOU | 5 yards, 1 of 6 | Xavier Hutchinson (WR69) 83 yards; Marvin Harrison Jr. (WR78) 48 yards |
 | 11 | PHI | 40 yards, 2 of 2 | Darius Cooper (WR92) 59 yards; DeVonta Smith (WR14) 41 yards |
 | 10 | CIN | 55 yards, 4 of 5, 1 TD | Ja'Marr Chase (WR4) 231 yards; Tee Higgins (WR7) 66 yards |
-| 8 | CLE | 43 yards, 2 of 6 | Harold Fannin Jr. (TE4) 154 yards; Denzel Boston (WR50) 37 yards |
+| 8 | CLE | 43 yards, 2 of 6 | Harold Fannin Jr. (TE4) 154 yards; KC Concepcion (WR37) 37 yards |
 | 7 | NO | 0 yards, 0 of 0 | Barion Brown (WR) 57 yards; Chris Olave (WR5) 56 yards |
 
 **Jamel Dean (RCB)**: 56 yards a game in 3 against offenses where a top-12 receiver led the way, 40 in the other 4.
@@ -99,7 +100,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 13 | HOU | 53 yards, 7 of 10 | Xavier Hutchinson (WR69) 83 yards; Marvin Harrison Jr. (WR78) 48 yards |
 | 11 | PHI | 40 yards, 6 of 8 | Darius Cooper (WR92) 59 yards; DeVonta Smith (WR14) 41 yards |
 | 10 | CIN | 33 yards, 4 of 6 | Ja'Marr Chase (WR4) 231 yards; Tee Higgins (WR7) 66 yards |
-| 8 | CLE | 31 yards, 4 of 8 | Denzel Boston (WR50) 37 yards; KC Concepcion (WR37) 37 yards |
+| 8 | CLE | 31 yards, 4 of 8 | KC Concepcion (WR37) 37 yards; Denzel Boston (WR50) 37 yards |
 | 7 | NO | 86 yards, 6 of 8 | Barion Brown (WR) 57 yards; Chris Olave (WR5) 56 yards |
 
 ### Who is likely to draw PIT's weak defenders (estimated coverage)
@@ -112,6 +113,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 - Tyrel Dodson is drawn ahead of Jackson Kuwatch, who is higher on the depth chart: 90% of snaps last game against 10%, and a gap that wide over the last two.
 - PIT Alex Highsmith (SLB): bigger role, 81% of snaps last game against 55% before.
+- CAR Darren Waller (TE2): did not play a snap in the last game; questionable (ESPN 2026-12-23: Carolina listed Waller (knee) as a non-participant in Wednesday's practice.).
 
 ### Bryce Young, last 7 games (measured)
 
@@ -141,8 +143,8 @@ Splits (FTN): blitzed +0.19 EPA on 86; not blitzed +0.20 EPA on 157; play action
 | Tetairoa McMillan (Z) | 2025, 120 targets: hitch 22% (17 for 175 yards), go 18% (6 for 99 yards), dig 13% (13 for 276 yards), deep out 12% (7 for 110 yards) | Jamel Dean (RCB) 26%, Jalen Ramsey (NB) 21%, Daylen Everette (LCB) 19% |
 | John Metchie III (SLOT) | 2025 with NYJ, 48 targets: quick out 27% (11 for 67 yards), drag 15% (5 for 65 yards), screen 15% (7 for 24 yards), hitch 15% (2 for 18 yards) | Jamel Dean (RCB) 25%, Jalen Ramsey (NB) 20%, Daylen Everette (LCB) 18% |
 | Tommy Tremble (TE1) | 2025, 37 targets: quick out 51% (14 for 98 yards), hitch 16% (6 for 90 yards), drag 8% (2 for 13 yards), dig 5% (1 for 8 yards) | Payton Wilson (LILB) 24%, Jaquan Brisker (FS) 17%, Patrick Queen (RILB) 16% |
-| Mitchell Evans (TE2) | 2025, 25 targets: hitch 28% (4 for 39 yards), quick out 28% (6 for 39 yards), corner 12% (2 for 27 yards), drag 12% (3 for 22 yards) | Payton Wilson (LILB) 23%, Jaquan Brisker (FS) 18%, Patrick Queen (RILB) 15% |
-| Ja'Tavion Sanders (TE3) | 2025, 34 targets: hitch 41% (13 for 98 yards), quick out 24% (8 for 27 yards), dig 12% (3 for 20 yards), post 6% (1 for 12 yards) | Payton Wilson (LILB) 20%, Jaquan Brisker (FS) 19%, Patrick Queen (RILB) 15% |
+| Darren Waller (TE2) | 2025 with MIA, 34 targets: post 21% (4 for 55 yards), dig 18% (3 for 36 yards), quick out 15% (5 for 22 yards), slant 12% (3 for 31 yards) | Jaquan Brisker (FS) 20%, Payton Wilson (LILB) 18%, Patrick Queen (RILB) 15% |
+| Mitchell Evans (TE3) | 2025, 25 targets: hitch 28% (4 for 39 yards), quick out 28% (6 for 39 yards), corner 12% (2 for 27 yards), drag 12% (3 for 22 yards) | Payton Wilson (LILB) 23%, Jaquan Brisker (FS) 18%, Patrick Queen (RILB) 15% |
 | Chuba Hubbard (RB1) | 2025, 39 targets: quick out 33% (9 for 77 yards), screen 21% (7 for 85 yards), swing 21% (8 for 34 yards), hitch 13% (3 for 8 yards) | Payton Wilson (LILB) 34%, Patrick Queen (RILB) 26%, Jaquan Brisker (FS) 9% |
 | Jonathon Brooks (RB2) | none charted | Payton Wilson (LILB) 34%, Patrick Queen (RILB) 22%, Jaquan Brisker (FS) 10% |
 
@@ -185,21 +187,21 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Trevis Gipson | WLB | 7 | 0 | 0.0 | 0.0 |  | 0 | 0 |  | 4 | too few throws | 2.2 |  |
+| Patrick Jones II | WLB | 7 | 2 | 0.1 | 0.6 | 2.0 | 0 | 0 | 56.2 | 2 | too few throws | 0.6 |  |
 | Tyrel Dodson | LILB | 7 | 41 | 4.6 | 27.1 | 4.6 | 0 | 2 | 65.7 | 8 | 50 of 66 | 25.6 | weak |
-| Bobby Okereke | RILB | 7 | 18 | 2.3 | 11.0 | 4.3 | 1 | 0 | 103.0 | 4 | 10 of 66 | 11.3 |  |
+| Bobby Okereke | RILB | 7 | 18 | 2.3 | 11.0 | 4.3 | 1 | 0 | 103.0 | 4 | 9 of 66 | 11.3 |  |
 | Jaelan Phillips | SLB | 7 | 4 | 0.6 | 3.1 | 5.5 | 0 | 0 | 89.6 | 2 | too few throws | 2.0 |  |
-| Will Lee III | LCB | 7 | 47 | 3.7 | 58.6 | 8.7 | 2 | 0 | 98.7 | 6 | 91 of 94 | 54.7 | *** weak |
-| Tre'von Moehrig | SS | 7 | 25 | 2.4 | 29.6 | 8.3 | 2 | 1 | 103.2 | 4 | 47 of 62 | 22.7 | weak |
+| Will Lee III | LCB | 7 | 47 | 3.7 | 58.6 | 8.7 | 2 | 0 | 98.7 | 6 | 92 of 95 | 54.7 | *** weak |
+| Tre'von Moehrig | SS | 7 | 25 | 2.4 | 29.6 | 8.3 | 2 | 1 | 103.2 | 4 | 46 of 62 | 22.7 |  |
 | Zakee Wheatley | FS | 7 | 21 | 2.3 | 51.7 | 17.2 | 3 | 2 | 117.7 | 11 | 61 of 62 | 45.6 | *** weak |
-| Mike Jackson | RCB | 7 | 33 | 2.9 | 29.6 | 6.3 | 1 | 1 | 76.2 | 3 | 43 of 94 | 28.2 |  |
-| Chau Smith-Wade | NB | 7 | 27 | 2.4 | 23.7 | 6.1 | 0 | 2 | 49.3 | 3 | 24 of 94 | 18.4 |  |
+| Mike Jackson | RCB | 7 | 33 | 2.9 | 29.6 | 6.3 | 1 | 1 | 76.2 | 3 | 43 of 95 | 28.2 |  |
+| Chau Smith-Wade | NB | 7 | 27 | 2.4 | 23.7 | 6.1 | 0 | 2 | 49.3 | 3 | 24 of 95 | 18.4 |  |
 
-- Cornerbacks: average 37.3 yards and 3.0 catches a man each game, 7.3 yards a target, rank 24 of 32 teams (3 men).
-- Linebackers: average 19.1 yards and 3.4 catches a man each game, 4.5 yards a target, rank 11 of 32 teams (2 men).
+- Cornerbacks: average 37.3 yards and 3.0 catches a man each game, 7.3 yards a target, rank 25 of 32 teams (3 men).
+- Linebackers: average 19.1 yards and 3.4 catches a man each game, 4.5 yards a target, rank 10 of 32 teams (2 men).
 - Safeties: average 40.6 yards and 2.4 catches a man each game, 12.4 yards a target, rank 32 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -244,18 +246,6 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 8 | GB | 88 yards, 5 of 5 | Christian Watson (WR6) 113 yards; Matthew Golden (WR8) 79 yards |
 | 7 | TB | 0 yards, 0 of 1 | Tez Johnson (WR94) 33 yards; Chris Godwin Jr. (WR95) 27 yards |
 
-**Tre'von Moehrig (SS)**
-
-| Week | Opponent | He allowed | Their top producers |
-|---|---|---|---|
-| 15 | CIN | 14 yards, 1 of 3 | Ja'Marr Chase (WR4) 121 yards; Tee Higgins (WR7) 96 yards |
-| 14 | NO | 46 yards, 4 of 5, 1 TD | Chris Olave (WR5) 146 yards; Juwan Johnson (TE19) 70 yards |
-| 13 | MIN | 27 yards, 2 of 2 | Justin Jefferson (WR16) 219 yards; T.J. Hockenson (TE7) 68 yards |
-| 12 | TB | 68 yards, 5 of 5, 1 TD | Emeka Egbuka (WR60) 74 yards; Cade Otton (TE21) 60 yards |
-| 11 | BAL | 0 yards, 0 of 2 | Zay Flowers (WR11) 97 yards; Rashod Bateman (WR83) 67 yards |
-| 10 | NO | 33 yards, 4 of 6 | Jordyn Tyson (WR70) 80 yards; Chris Olave (WR5) 30 yards |
-| 9 | DEN | 19 yards, 1 of 2 | Pat Bryant (WR33) 56 yards; Courtland Sutton (WR102) 45 yards |
-
 **Zakee Wheatley (FS)**
 
 | Week | Opponent | He allowed | Their top producers |
@@ -270,15 +260,17 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw CAR's weak defenders (estimated coverage)
 
-- **DK Metcalf (WR)**: 28% likely near Will Lee III (CB), who allows 58.6 yards a game against 33.2 for the average, 91 of 94. All his likely coverage gives up 27% more than average.
-- **Pat Freiermuth (TE)**: 16% likely near Zakee Wheatley (S), who allows 51.7 yards a game against 24.9 for the average, 61 of 62. All his likely coverage gives up 27% more than average.
-- **Rico Dowdle (RB)**: 36% likely near Tyrel Dodson (LB), who allows 27.1 yards a game against 21.1 for the average, 50 of 66. All his likely coverage gives up 13% more than average.
+- **DK Metcalf (WR)**: 28% likely near Will Lee III (CB), who allows 58.6 yards a game against 33.1 for the average, 92 of 95. All his likely coverage gives up 27% more than average.
+- **Pat Freiermuth (TE)**: 16% likely near Zakee Wheatley (S), who allows 51.7 yards a game against 25.0 for the average, 61 of 62. All his likely coverage gives up 27% more than average.
+- **Jaylen Warren (RB)**: 35% likely near Tyrel Dodson (LB), who allows 27.1 yards a game against 21.2 for the average, 50 of 66. All his likely coverage gives up 12% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
 - Tyrel Dodson is drawn ahead of Jackson Kuwatch, who is higher on the depth chart: 90% of snaps last game against 10%, and a gap that wide over the last two.
+- CAR Patrick Jones II (WLB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
+- PIT Pat Freiermuth (TE1): questionable (ESPN 2026-12-23: Freiermuth didn't participate in Wednesday's practice due to a knee injury.).
 - PIT Will Howard (QB): no snaps for this team yet.
 
 ### Will Howard, last 0 games (measured)
@@ -296,7 +288,7 @@ No games with 10 or more dropbacks this season or last.
 | Darnell Washington (TE2) | 2025, 43 targets: quick out 26% (8 for 67 yards), hitch 23% (8 for 94 yards), drag 9% (3 for 53 yards), go 9% (3 for 48 yards) | Tyrel Dodson (LILB) 22%, Tre'von Moehrig (SS) 18%, Zakee Wheatley (FS) 14% |
 | Robert Tonyan (TE3) | 2025 with KC, 1 targets: drag 100% (1 for 1 yards) | Tyrel Dodson (LILB) 20%, Tre'von Moehrig (SS) 17%, Zakee Wheatley (FS) 16% |
 | Jaylen Warren (RB1) | 2025, 45 targets: swing 36% (14 for 88 yards), quick out 27% (11 for 107 yards), screen 20% (9 for 53 yards), hitch 9% (2 for 10 yards) | Tyrel Dodson (LILB) 35%, Bobby Okereke (RILB) 24%, Zakee Wheatley (FS) 8% |
-| Rico Dowdle (RB2) | 2025 with CAR, 49 targets: swing 29% (11 for 80 yards), quick out 27% (10 for 47 yards), screen 22% (10 for 92 yards), hitch 8% (4 for 20 yards) | Tyrel Dodson (LILB) 36%, Bobby Okereke (RILB) 23%, Zakee Wheatley (FS) 8% |
+| Rico Dowdle (RB2) | 2025 with CAR, 49 targets: swing 29% (11 for 80 yards), quick out 27% (10 for 47 yards), screen 22% (10 for 92 yards), hitch 8% (4 for 20 yards) | Tyrel Dodson (LILB) 35%, Bobby Okereke (RILB) 23%, Zakee Wheatley (FS) 8% |
 
 ### What the CAR defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -319,7 +311,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

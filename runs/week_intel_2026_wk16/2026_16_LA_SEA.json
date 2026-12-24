@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-23T20:38:32+00:00",
+ "generated_utc": "2026-12-24T14:13:30+00:00",
  "as_of_utc": "2026-12-26T01:15:00+00:00",
  "game": {
   "game_id": "2026_16_LA_SEA",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
-  "pulled_utc": "2026-12-23T19:41:41+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
+  "pulled_utc": "2026-12-24T12:07:55+00:00",
   "home_spread": -3.5,
   "away_spread": 3.5,
   "total": 40.5,
@@ -2921,7 +2921,7 @@
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6067,82 +6067,6 @@
     ],
     "injury_redistribution": [
      {
-      "absent_player_id": "00-0031381",
-      "absent_name": "Davante Adams",
-      "position": "WR",
-      "season_target_share": 0.202,
-      "season_carry_share": 0.0,
-      "games_with": 6,
-      "games_without": 8,
-      "games_without_ids": [
-       "2026_07_LA_LV",
-       "2026_08_LAC_LA",
-       "2026_09_LA_WAS",
-       "2026_10_LA_ARI",
-       "2026_12_GB_LA",
-       "2026_13_KC_LA",
-       "2026_14_LA_SF",
-       "2026_15_DAL_LA"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0039738",
-        "name": "Blake Corum",
-        "position": "RB",
-        "target_share_with": 0.054,
-        "target_share_without": 0.071,
-        "carry_share_with": 0.329,
-        "carry_share_without": 0.556
-       },
-       {
-        "player_id": "00-0037840",
-        "name": "Kyren Williams",
-        "position": "RB",
-        "target_share_with": 0.161,
-        "target_share_without": 0.102,
-        "carry_share_with": 0.559,
-        "carry_share_without": 0.333
-       },
-       {
-        "player_id": "00-0036244",
-        "name": "Colby Parkinson",
-        "position": "TE",
-        "target_share_with": 0.054,
-        "target_share_without": 0.151,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040590",
-        "name": "Konata Mumpfield",
-        "position": "WR",
-        "target_share_with": 0.07,
-        "target_share_without": 0.142,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.004
-       },
-       {
-        "player_id": "00-0036849",
-        "name": "Tutu Atwell",
-        "position": "WR",
-        "target_share_with": 0.017,
-        "target_share_without": 0.08,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040737",
-        "name": "Terrance Ferguson",
-        "position": "TE",
-        "target_share_with": 0.05,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
-     },
-     {
       "absent_player_id": "00-0039075",
       "absent_name": "Puka Nacua",
       "position": "WR",
@@ -6295,9 +6219,85 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
+     },
+     {
+      "absent_player_id": "00-0031381",
+      "absent_name": "Davante Adams",
+      "position": "WR",
+      "season_target_share": 0.202,
+      "season_carry_share": 0.0,
+      "games_with": 6,
+      "games_without": 8,
+      "games_without_ids": [
+       "2026_07_LA_LV",
+       "2026_08_LAC_LA",
+       "2026_09_LA_WAS",
+       "2026_10_LA_ARI",
+       "2026_12_GB_LA",
+       "2026_13_KC_LA",
+       "2026_14_LA_SF",
+       "2026_15_DAL_LA"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0039738",
+        "name": "Blake Corum",
+        "position": "RB",
+        "target_share_with": 0.054,
+        "target_share_without": 0.071,
+        "carry_share_with": 0.329,
+        "carry_share_without": 0.556
+       },
+       {
+        "player_id": "00-0037840",
+        "name": "Kyren Williams",
+        "position": "RB",
+        "target_share_with": 0.161,
+        "target_share_without": 0.102,
+        "carry_share_with": 0.559,
+        "carry_share_without": 0.333
+       },
+       {
+        "player_id": "00-0036244",
+        "name": "Colby Parkinson",
+        "position": "TE",
+        "target_share_with": 0.054,
+        "target_share_without": 0.151,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040590",
+        "name": "Konata Mumpfield",
+        "position": "WR",
+        "target_share_with": 0.07,
+        "target_share_without": 0.142,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.004
+       },
+       {
+        "player_id": "00-0036849",
+        "name": "Tutu Atwell",
+        "position": "WR",
+        "target_share_with": 0.017,
+        "target_share_without": 0.08,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040737",
+        "name": "Terrance Ferguson",
+        "position": "TE",
+        "target_share_with": 0.05,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       }
+      ],
+      "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6683,10 +6683,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-23T19:41:41+00:00",
-    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
+    "pulled_utc": "2026-12-24T12:07:55+00:00",
+    "sha256": "c07acbd398148ba2f08eb2112616b6ee41c7316e12c87db1e4c7113ab0b1fe84",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6763,8 +6763,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "a17e8d73c3c3d02a3a1c39b488b7bc1c86312a0e68a243a20f19e42d45716f7e",
-  "as_of": "2026-12-23T20:38:20Z",
+  "receipt_id": "45e3e117246395bdbddee1c61e58fa5f66ffb10cc621f1552fb6889c0f2b1b15",
+  "as_of": "2026-12-24T14:13:22Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

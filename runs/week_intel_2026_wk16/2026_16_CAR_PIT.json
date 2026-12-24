@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-23T20:38:42+00:00",
+ "generated_utc": "2026-12-24T14:13:36+00:00",
  "as_of_utc": "2026-12-27T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_CAR_PIT",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
-  "pulled_utc": "2026-12-23T19:41:41+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
+  "pulled_utc": "2026-12-24T12:07:55+00:00",
   "home_spread": 3.0,
   "away_spread": -3.0,
   "total": 42.5,
@@ -2870,7 +2870,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3194,7 +3194,14 @@
      "head_coach_changes": [],
      "coordinators": "not in a structured source (MISSING)"
     },
-    "key_defenders_unavailable": []
+    "key_defenders_unavailable": [
+     {
+      "player": "Keeanu Benton",
+      "position": "DT",
+      "season_def_snap_pct": 0.611,
+      "roster_status": "RES"
+     }
+    ]
    },
    "offense_vs_comparable_defenses": {
     "method": "defenses split into terciles by season share of targets allowed to each position; offense's share in games vs the opponent's tercile compared with all its games",
@@ -6031,7 +6038,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6425,10 +6432,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-23T19:41:41+00:00",
-    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
+    "pulled_utc": "2026-12-24T12:07:55+00:00",
+    "sha256": "c07acbd398148ba2f08eb2112616b6ee41c7316e12c87db1e4c7113ab0b1fe84",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6505,8 +6512,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "f88fe72f2bbe69270d72f5b6570109a9cee601ff19b010e5d1552b799af238e3",
-  "as_of": "2026-12-23T20:38:20Z",
+  "receipt_id": "c005b0dd48a70cd96cec230945613b2e976b7813fa5adf9ced45ffde97bb14aa",
+  "as_of": "2026-12-24T14:13:22Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

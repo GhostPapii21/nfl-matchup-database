@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-23T20:38:33+00:00",
+ "generated_utc": "2026-12-24T14:13:31+00:00",
  "as_of_utc": "2026-12-26T21:30:00+00:00",
  "game": {
   "game_id": "2026_16_CIN_IND",
@@ -19,10 +19,10 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
-  "pulled_utc": "2026-12-23T19:41:41+00:00",
-  "home_spread": 7.0,
-  "away_spread": -7.0,
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
+  "pulled_utc": "2026-12-24T12:07:55+00:00",
+  "home_spread": 7.5,
+  "away_spread": -7.5,
   "total": 53.5,
   "caveat": "nflverse reported closing line; sportsbook and quote time not verified. Not a sharp (Pinnacle/Circa) close. Codex owns live book prices; use theirs for any price."
  },
@@ -30,7 +30,7 @@
   "IND": {
    "side": "home",
    "opponent": "CIN",
-   "current_team_spread": 7.0,
+   "current_team_spread": 7.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -502,7 +502,7 @@
         "n": 10
        },
        {
-        "team_line": 0.0,
+        "team_line": 0.5,
         "cover": 2,
         "fail": 8,
         "push": 0,
@@ -530,21 +530,14 @@
         "n": 10
        },
        {
-        "team_line": 4.0,
-        "cover": 2,
+        "team_line": 4.5,
+        "cover": 4,
         "fail": 6,
-        "push": 2,
-        "n": 10
-       },
-       {
-        "team_line": 6.5,
-        "cover": 7,
-        "fail": 3,
         "push": 0,
         "n": 10
        },
        {
-        "team_line": 7.0,
+        "team_line": 6.5,
         "cover": 7,
         "fail": 3,
         "push": 0,
@@ -558,13 +551,6 @@
         "n": 10
        },
        {
-        "team_line": 10.0,
-        "cover": 7,
-        "fail": 3,
-        "push": 0,
-        "n": 10
-       },
-       {
         "team_line": 10.5,
         "cover": 7,
         "fail": 3,
@@ -572,7 +558,7 @@
         "n": 10
        },
        {
-        "team_line": 14.0,
+        "team_line": 14.5,
         "cover": 8,
         "fail": 2,
         "push": 0,
@@ -678,7 +664,7 @@
         "n": 14
        },
        {
-        "team_line": 0.0,
+        "team_line": 0.5,
         "cover": 4,
         "fail": 10,
         "push": 0,
@@ -706,21 +692,14 @@
         "n": 14
        },
        {
-        "team_line": 4.0,
-        "cover": 5,
+        "team_line": 4.5,
+        "cover": 7,
         "fail": 7,
-        "push": 2,
-        "n": 14
-       },
-       {
-        "team_line": 6.5,
-        "cover": 10,
-        "fail": 4,
         "push": 0,
         "n": 14
        },
        {
-        "team_line": 7.0,
+        "team_line": 6.5,
         "cover": 10,
         "fail": 4,
         "push": 0,
@@ -734,13 +713,6 @@
         "n": 14
        },
        {
-        "team_line": 10.0,
-        "cover": 10,
-        "fail": 4,
-        "push": 0,
-        "n": 14
-       },
-       {
         "team_line": 10.5,
         "cover": 10,
         "fail": 4,
@@ -748,7 +720,7 @@
         "n": 14
        },
        {
-        "team_line": 14.0,
+        "team_line": 14.5,
         "cover": 11,
         "fail": 3,
         "push": 0,
@@ -1100,7 +1072,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 3.5,
+         "team_line": 4.0,
          "cover": 3,
          "fail": 2,
          "push": 0,
@@ -1230,10 +1202,10 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 3.5,
+         "team_line": 4.0,
          "cover": 5,
-         "fail": 5,
-         "push": 0,
+         "fail": 4,
+         "push": 1,
          "n": 10
         }
        ],
@@ -1364,10 +1336,10 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 3.5,
+         "team_line": 4.0,
          "cover": 8,
-         "fail": 6,
-         "push": 0,
+         "fail": 5,
+         "push": 1,
          "n": 14
         }
        ],
@@ -1627,7 +1599,7 @@
     ],
     "first_half_threshold_inputs": {
      "spread": [
-      3.5
+      4.0
      ],
      "total": [
       27.0
@@ -2816,7 +2788,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3222,7 +3194,7 @@
   "CIN": {
    "side": "away",
    "opponent": "IND",
-   "current_team_spread": -7.0,
+   "current_team_spread": -7.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -3652,7 +3624,7 @@
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
        {
-        "team_line": -14.0,
+        "team_line": -14.5,
         "cover": 3,
         "fail": 7,
         "push": 0,
@@ -3666,24 +3638,10 @@
         "n": 10
        },
        {
-        "team_line": -10.0,
-        "cover": 3,
-        "fail": 5,
-        "push": 2,
-        "n": 10
-       },
-       {
         "team_line": -7.5,
         "cover": 5,
         "fail": 5,
         "push": 0,
-        "n": 10
-       },
-       {
-        "team_line": -7.0,
-        "cover": 5,
-        "fail": 3,
-        "push": 2,
         "n": 10
        },
        {
@@ -3694,7 +3652,7 @@
         "n": 10
        },
        {
-        "team_line": -4.0,
+        "team_line": -4.5,
         "cover": 7,
         "fail": 3,
         "push": 0,
@@ -3722,7 +3680,7 @@
         "n": 10
        },
        {
-        "team_line": 0.0,
+        "team_line": -0.5,
         "cover": 7,
         "fail": 3,
         "push": 0,
@@ -3828,10 +3786,10 @@
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
        {
-        "team_line": -14.0,
+        "team_line": -14.5,
         "cover": 3,
-        "fail": 10,
-        "push": 1,
+        "fail": 11,
+        "push": 0,
         "n": 14
        },
        {
@@ -3842,24 +3800,10 @@
         "n": 14
        },
        {
-        "team_line": -10.0,
-        "cover": 4,
-        "fail": 8,
-        "push": 2,
-        "n": 14
-       },
-       {
         "team_line": -7.5,
         "cover": 6,
         "fail": 8,
         "push": 0,
-        "n": 14
-       },
-       {
-        "team_line": -7.0,
-        "cover": 6,
-        "fail": 6,
-        "push": 2,
         "n": 14
        },
        {
@@ -3870,7 +3814,7 @@
         "n": 14
        },
        {
-        "team_line": -4.0,
+        "team_line": -4.5,
         "cover": 9,
         "fail": 5,
         "push": 0,
@@ -3898,7 +3842,7 @@
         "n": 14
        },
        {
-        "team_line": 0.0,
+        "team_line": -0.5,
         "cover": 9,
         "fail": 5,
         "push": 0,
@@ -4292,7 +4236,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -3.5,
+         "team_line": -4.0,
          "cover": 2,
          "fail": 3,
          "push": 0,
@@ -4422,7 +4366,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -3.5,
+         "team_line": -4.0,
          "cover": 5,
          "fail": 5,
          "push": 0,
@@ -4556,10 +4500,10 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -3.5,
-         "cover": 7,
+         "team_line": -4.0,
+         "cover": 6,
          "fail": 7,
-         "push": 0,
+         "push": 1,
          "n": 14
         }
        ],
@@ -4819,7 +4763,7 @@
     ],
     "first_half_threshold_inputs": {
      "spread": [
-      -3.5
+      -4.0
      ],
      "total": [
       27.0
@@ -6058,7 +6002,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6431,10 +6375,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-23T19:41:41+00:00",
-    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
+    "pulled_utc": "2026-12-24T12:07:55+00:00",
+    "sha256": "c07acbd398148ba2f08eb2112616b6ee41c7316e12c87db1e4c7113ab0b1fe84",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6511,8 +6455,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "36e662ff05679b722c551b7df299eff525be5fff2af61f554fd07ad1cb2649c9",
-  "as_of": "2026-12-23T20:38:20Z",
+  "receipt_id": "b09dfe8e6bec3e562f67bf01a1eb92b6ca9ae63bd00657e8ad44f5006a240c74",
+  "as_of": "2026-12-24T14:13:22Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"
