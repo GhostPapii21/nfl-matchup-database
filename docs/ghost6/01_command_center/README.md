@@ -19,6 +19,7 @@ Everything GHOST6 runs is listed in [the component registry](../../ghost6_compon
 | `game_bundle` | ACTIVE | [tools/ghost6_game_bundle.py](../../../tools/ghost6_game_bundle.py) | One command for a full breakdown; names what is missing | game board, evidence, engines | game_artifacts/…/manifest.json | [tests/test_game_bundle.py](../../../tests/test_game_bundle.py), [tests/test_repository_structure.py](../../../tests/test_repository_structure.py) |
 | `repository_inventory` | ACTIVE | [tools/ghost6_inventory.py](../../../tools/ghost6_inventory.py) | File inventory, dependency graph, duplicates, game index | git, registry | inventory/ | [tests/test_repository_structure.py](../../../tests/test_repository_structure.py) |
 | `repository_map` | ACTIVE | [docs/ghost6/repository_map.json](../../../docs/ghost6/repository_map.json) | Which path belongs to which category, plus exceptions |  |  | none found |
+| `intelligence_chain` | ACTIVE | [engines/intelligence/pipeline.py](../../../engines/intelligence/pipeline.py) | Runs and checks the 23 mandatory stages of a full breakdown | board, recall, both boards, saved prices | intelligence/receipts.json | [engines/intelligence/tests/conftest.py](../../../engines/intelligence/tests/conftest.py), [engines/intelligence/tests/test_learn.py](../../../engines/intelligence/tests/test_learn.py), [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py) and 1 more |
 
 ### Where files of this category live
 

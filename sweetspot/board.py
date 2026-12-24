@@ -143,17 +143,17 @@ def slip_confidence(sl: pd.DataFrame) -> float:
     return float(np.prod(sl.confidence.values)) * SLIP_HAIRCUT
 
 
-def to_markdown(B: pd.DataFrame, slips_by_n: dict, min_conf: float) -> str:
-    md = ["# Sweet-spot board", "",
+def to_markdown(B: pd.DataFrame, slips_by_n: dict, min_conf: float, decision=()) -> str:
+    md = ["# Sweet-spot board", "", *decision,
           f"Confidence = calibrated chance the player clears the rung (60-70% = sweet spot, 70%+ = strong). Slip legs: the over rung "
           f"closest to the line with confidence >= {min_conf:.0%}, one leg per game, strongest first. Slip confidence includes the "
           f"measured {SLIP_HAIRCUT:.2f}x same-day haircut. Combined yards are PROVISIONAL (no history to fit them on).", "",
           "Confidence is not profit: FanDuel prices step-down rungs heavy. A leg only pays over time when confidence beats its "
           "break-even (shown when a FanDuel price is attached).", ""]
     for n, slips in slips_by_n.items():
-        md.append(f"## {n}-leg slips")
+        md.append(f"## {n}-leg research combinations (not slips)")
         for j, sl in enumerate(slips, 1):
-            md.append(f"**Slip {j}** (slip confidence {slip_confidence(sl):.0%})")
+            md.append(f"**Combination {j}** (joint confidence {slip_confidence(sl):.0%})")
             for _, r in sl.iterrows():
                 price = f", FanDuel {r.fd_line:g}+ at {int(r.fd_price):+d} (break-even {r.fd_break_even:.0%})" if r.fd_price == r.fd_price else ""
                 md.append(f"- {r.player} ({r.game_id}) {r.market} over {r.threshold:g} [{r.rung}]: {r.confidence:.0%}{price}")
@@ -182,9 +182,11 @@ def main(argv=None):
     legs = pick_legs(B, a.min_conf)
     slips = {n: make_slips(legs, n, a.slips) for n in (3, 4)}
     B.drop(columns=["nk"]).to_csv(out / "sweetspot_board.csv", index=False, float_format="%.3f")
-    (out / "sweetspot_board.md").write_text(to_markdown(B, slips, a.min_conf))
+    from rico_slips.eligibility import slip_section      # a slip needs the full intelligence chain; combinations here are research
+    decision, tickets = slip_section(sorted(B.game_id.unique()))
+    (out / "sweetspot_board.md").write_text(to_markdown(B, slips, a.min_conf, decision))
     print(f"{len(B)} player-rungs, {int((B.band == '60-70% SWEET SPOT').sum())} in the 60-70% band, "
-          f"{int((B.confidence >= .7).sum())} at 70%+; {len(legs)} slip legs -> {out}")
+          f"{int((B.confidence >= .7).sum())} at 70%+; {len(legs)} research legs, {len(tickets)} eligible slips -> {out}")
 
 
 if __name__ == "__main__":

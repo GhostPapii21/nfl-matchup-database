@@ -72,7 +72,7 @@
    "status": "ACTIVE",
    "purpose": "One command for a full breakdown; names what is missing",
    "inputs": "game board, evidence, engines",
-   "output": "game_artifacts/\u2026/manifest.json"
+   "output": "game_artifacts/…/manifest.json"
   },
   {
    "id": "repository_inventory",
@@ -958,6 +958,96 @@
    "path": "ghost6/jobs.py",
    "status": "ACTIVE",
    "purpose": "Durable, replayable job runner"
+  },
+  {
+   "id": "intelligence_chain",
+   "category": "01_command_center",
+   "path": "engines/intelligence/pipeline.py",
+   "status": "ACTIVE",
+   "purpose": "Runs and checks the 23 mandatory stages of a full breakdown",
+   "inputs": "board, recall, both boards, saved prices",
+   "output": "intelligence/receipts.json"
+  },
+  {
+   "id": "intelligence_contract",
+   "category": "09_quality_assurance",
+   "path": "engines/intelligence/contract.py",
+   "status": "ACTIVE",
+   "purpose": "Stage order, receipts and the certification gate",
+   "inputs": "stage outputs",
+   "output": "receipts"
+  },
+  {
+   "id": "intelligence_stages",
+   "category": "03_football_intelligence",
+   "path": "engines/intelligence/stages.py",
+   "status": "ACTIVE",
+   "purpose": "The fourteen stages before a projection",
+   "inputs": "pinned play data, frozen board",
+   "output": "stage files"
+  },
+  {
+   "id": "analyst_projection",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/intelligence/model.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Volume-first player forecast, saved before the simulations",
+   "inputs": "pinned play data",
+   "output": "stage 15"
+  },
+  {
+   "id": "decision_stages",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/intelligence/decide.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Reconciliation, resilience, pricing and the weighted decision",
+   "inputs": "stages 1 to 15, simulations",
+   "output": "stages 16 to 23"
+  },
+  {
+   "id": "intelligence_backtest",
+   "category": "09_quality_assurance",
+   "path": "engines/intelligence/backtest.py",
+   "status": "ACTIVE",
+   "purpose": "Decides which parts may change a number",
+   "inputs": "pinned play data, closing prices",
+   "output": "research/intelligence_pipeline/validation.json"
+  },
+  {
+   "id": "decision_learning",
+   "category": "07_learning_memory",
+   "path": "engines/intelligence/learn.py",
+   "status": "ACTIVE",
+   "purpose": "Grades each stage of a frozen pregame run. Observations only",
+   "inputs": "finished games, saved runs",
+   "output": "research/learning_state/decision_learning/"
+  },
+  {
+   "id": "decision_board",
+   "category": "05_dashboards",
+   "path": "engines/intelligence/board.py",
+   "status": "ACTIVE",
+   "purpose": "Eleven-page supplementary decision board, waiting for design approval",
+   "inputs": "a full run",
+   "output": "intelligence/decision_board.html"
+  },
+  {
+   "id": "slip_eligibility",
+   "category": "09_quality_assurance",
+   "path": "rico_slips/eligibility.py",
+   "status": "ACTIVE",
+   "purpose": "The only door into a slip",
+   "inputs": "a checked full run",
+   "output": "status and reason codes"
+  },
+  {
+   "id": "portfolio_exposure",
+   "category": "04_opportunity_intelligence",
+   "path": "rico_slips/exposure.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "What picks have in common and what fails together",
+   "inputs": "picks, owner tickets",
+   "output": "stage 20"
   }
  ],
  "entry_points": [

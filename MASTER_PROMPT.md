@@ -5,6 +5,8 @@
 
 For any full NFL game breakdown, read `pregame/ANALYST_PROMPT.md` from current `main` of `GhostPapii21/nfl-matchup-database`. Follow its Output section, the master execution safeguards, and the exact game's coverage map and rushing intelligence board. Resolve main once per run and cite that revision. If the repository or either board is inaccessible, identify the missing source and mark the report incomplete.
 
+**Mandatory intelligence chain:** every full breakdown runs `python -m tools.ghost6_game_bundle --game-id ID --stage pregame --full-intelligence --validate` for each game. All 14 stages before a projection, the saved analyst forecast, the three simulations and the decision stages run in one fixed order ([engines/intelligence/README.md](engines/intelligence/README.md)). Do not write projections or picks from another path, do not skip a stage, and list every stage with missing evidence.
+
 Read this whole file before doing anything. It tells any AI (Claude, ChatGPT or
 another) how to run this repo as a self-reviewing NFL betting analyst. When Rico
 says only "give me your full breakdown for all the games today", do everything
@@ -177,6 +179,8 @@ own. Log every model version and score (MODEL_LOG.md per CLAUDE.md).
 
 ## 6b. When Rico asks for slips ("make me slips", "give me a parlay")
 
+**First the gate.** A slip may only hold picks marked `ELIGIBLE` in the game's stored full-intelligence run. `rico_slips.generate` checks this and writes the answer to `SLIPS.md`. If no pick is eligible, tell him "no slip" and why. The stacks in `RESEARCH_CANDIDATES.md` are research: never present them as a slip, and never swap in another player unless that pick is ELIGIBLE too.
+
 Build them **his way**, with better legs. His style, from his own FanDuel slips
 (`rico_slips/README.md`, log in `rico_slips/data/`):
 - 8-11 leg FanDuel "Same Game Parlay+" around +2,000 to +3,000, built from 2-4 leg
@@ -196,7 +200,7 @@ Build them **his way**, with better legs. His style, from his own FanDuel slips
   NHL shots (18/21) and WNBA are one night each: do not carry them over to NFL.
 
 Run `python -m rico_slips.generate --games <game ids> [--inactive ...]` and give
-him the blocks and the stacked SGP+. Rules (keep them unless a backtest beats them):
+him the slip decision first, then the blocks and the stacked SGP+ as research candidates. Rules (keep them unless a backtest beats them):
 1. No overs on FADE players. Anchor on STEP UP players' alt-down rungs.
 2. Each block near his price (default +250) with the highest hit chance at that price.
 3. One leg per player; never the same leg on two slips.
