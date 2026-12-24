@@ -56,9 +56,8 @@ def test_manifest_names_every_input_week_and_hash():
     assert pbp["max_game_date_used"] < doc["cutoff"] and pbp["missing_games"] == []
     assert roster["sha256"] == board()["sources"]["rosters"]["sha256"]
     assert roster["latest_week"] == 16
-    # Old charting is allowed only with its age written down.
-    assert doc["inputs"]["ngs_receiving"]["freshness"] == "STALE"
-    assert doc["inputs"]["ngs_receiving"]["latest_week"] == 9
+    assert doc["inputs"]["ngs_receiving"]["freshness"] == "CURRENT"
+    assert doc["inputs"]["ngs_receiving"]["latest_week"] == 15
     assert IM.validate(doc, repo=ROOT, game_id=GAME, as_of=AS_OF, board=board()) == doc
 
 

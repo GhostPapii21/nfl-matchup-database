@@ -645,7 +645,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from .weather_context import build_weather_context
     weather_context = build_weather_context(board)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
-                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v6", "last_five_v1", "ensemble_v1",
+                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v6", "share_gauge_v1", "last_five_v1", "ensemble_v1",
                                 "game_trigger_v1", weather_context["forecast_sha256"])
     names = {gs: (nm, c.team, pos) for c in ctxs.values() for gs, nm, pos in zip(c.players.gsis, c.players.name, c.players.pos)}
     records = []

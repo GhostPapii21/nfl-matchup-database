@@ -34,7 +34,15 @@ def _load(rel):
     p=Path(D.REPO)/rel
     if not p.is_file():
         return pd.DataFrame()
+    if p.suffix == ".parquet":
+        return pd.read_parquet(p)
     return pd.read_csv(p,low_memory=False)
+
+
+def _ngs_rel(kind):
+    """Newest provenance-checked archived NGS pull (engines.source_discovery), not only the Nov-7 fixed file."""
+    from engines import source_discovery as SD
+    return SD.ngs_path(kind, repo=D.REPO)
 
 
 def _ngs(rel, player_id, cutoff_week, season=2026):
@@ -58,10 +66,11 @@ def _weighted(df, col, weight_col):
 
 
 def ngs_qb(player_id, cutoff_week):
-    x=_ngs(NGS_PASSING,player_id,cutoff_week)
+    rel=_ngs_rel("passing")
+    x=_ngs(rel,player_id,cutoff_week)
     if x.empty: return {"status":"MISSING","reason":"no pregame NGS passing observations"}
     last=int(x.week.max())
-    return {"status":"MEASURED_HISTORICAL","source":NGS_PASSING,"weeks":sorted(set(int(a) for a in x.week)),
+    return {"status":"MEASURED_HISTORICAL","source":rel,"weeks":sorted(set(int(a) for a in x.week)),
             "latest_week":last,"lag_weeks":cutoff_week-last,
             "attempts":int(pd.to_numeric(x.attempts,errors='coerce').fillna(0).sum()),
             "avg_time_to_throw_seconds":_weighted(x,"avg_time_to_throw","attempts"),
@@ -74,10 +83,11 @@ def ngs_qb(player_id, cutoff_week):
 
 
 def ngs_receiver(player_id, cutoff_week):
-    x=_ngs(NGS_RECEIVING,player_id,cutoff_week)
+    rel=_ngs_rel("receiving")
+    x=_ngs(rel,player_id,cutoff_week)
     if x.empty:return {"status":"MISSING","reason":"no pregame NGS receiving observations"}
     last=int(x.week.max())
-    return {"status":"MEASURED_HISTORICAL","source":NGS_RECEIVING,
+    return {"status":"MEASURED_HISTORICAL","source":rel,
             "weeks":sorted(set(int(a) for a in x.week)),
             "latest_week":last,"lag_weeks":cutoff_week-last,
             "targets":int(pd.to_numeric(x.targets,errors='coerce').fillna(0).sum()),
@@ -117,7 +127,9 @@ def personnel(offense, defense, required_season=2026):
 
 
 def sharp_2026(team):
-    path=Path(D.REPO)/SHARP_PUBLIC
+    from engines import source_discovery as SD
+    sharp_public_rel=SD.sharp_public_path(repo=D.REPO)   # newest dated snapshot, else the fixed file
+    path=Path(D.REPO)/sharp_public_rel
     if not path.is_file():return {"status":"MISSING_PUBLIC_CAPTURE"}
     try:
         obj=json.loads(path.read_text())
@@ -128,7 +140,7 @@ def sharp_2026(team):
         row=obj["teams"][team]
         if not row.get("line") or not row.get("personnel"):
             return {"status":"REJECTED_PUBLIC_TEAM_ROW"}
-        return {"status":"MEASURED_PUBLIC_2026","source":SHARP_PUBLIC,
+        return {"status":"MEASURED_PUBLIC_2026","source":sharp_public_rel,
                 "retrieved_utc":obj.get("retrieved_utc"),
                 "provider_urls":obj.get("sources"),
                 "season":2026,"as_of_week":"UNVERIFIED",

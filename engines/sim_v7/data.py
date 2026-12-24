@@ -126,6 +126,8 @@ class TeamContext:
     rz: dict                       # gsis -> (rz targets, rz carries)
     league: dict = field(default_factory=dict)
     played: frozenset = frozenset()   # (game_id, gsis) with an offensive snap, window games only
+    gauge: dict = field(default_factory=dict)        # share_gauge.for_team: conserved shares and concentrations
+    rush_gauge: dict = field(default_factory=dict)   # share_gauge.rush_ratings: own and defense yards per carry
 
 
 STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd", "att", "cmp", "passyds", "passtd")
@@ -168,6 +170,20 @@ def load_snaps() -> pd.DataFrame:
         s = s[s.offense_snaps > 0].assign(gsis=lambda x: x.pfr_player_id.map(ids))
         _CACHE["snaps"] = s.dropna(subset=["gsis"])[["game_id", "gsis"]].drop_duplicates()
     return _CACHE["snaps"]
+
+
+def load_snap_share() -> pd.DataFrame:
+    """game_id, gsis, team and share of the team's offensive snaps, for every player with one."""
+    if "snap_share" not in _CACHE:
+        ids = [pd.read_parquet(os.path.join(REPO, f), columns=["gsis_id", "pfr_id"])
+               for f in (PLAYERS_FILE, IM.registered("roster_2026"))]
+        ids = pd.concat(ids).dropna().drop_duplicates("pfr_id").set_index("pfr_id").gsis_id
+        s = pd.concat([pd.read_parquet(os.path.join(REPO, f), columns=["game_id", "pfr_player_id", "team", "offense_pct"])
+                       for f in SNAP_FILES.values()])
+        s = s[s.offense_pct > 0].assign(gsis=lambda x: x.pfr_player_id.map(ids), team=lambda x: x.team.replace(NV))
+        s = s.dropna(subset=["gsis"]).rename(columns={"offense_pct": "snap"})
+        _CACHE["snap_share"] = s[["game_id", "gsis", "team", "snap"]].drop_duplicates(["game_id", "gsis"])
+    return _CACHE["snap_share"]
 
 
 def recent_games(player_id: str, stat: str, cutoff: str, n: int = 10) -> list:
@@ -439,9 +455,12 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     rz = {gs: (float((rzp.receiver_player_id == gs).sum()), float((rzr.rusher_player_id == gs).sum())) for gs in ids}
     rz["_team"] = (float(len(rzp)), float(len(rzr)))
     snaps = load_snaps()
+    from . import share_gauge as SG
     ctx = TeamContext(team, cutoff, gids, games, players, pg[pg.gsis.isin(ids)], d, cols, rec_y, rush_y, rz,
                       league_params(cutoff, before_game_ids),
-                      frozenset(tuple(r) for r in snaps[snaps.game_id.isin(gids)].itertuples(index=False)))
+                      frozenset(tuple(r) for r in snaps[snaps.game_id.isin(gids)].itertuples(index=False)),
+                      SG.for_team(team, cutoff, tuple(ids), set(exclude or ()), before_game_ids),
+                      SG.rush_ratings(cutoff, before_game_ids))
     _CACHE[key] = ctx
     return ctx
 

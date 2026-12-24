@@ -11,7 +11,7 @@ def _board():
 
 def test_sea_sf_route_data_is_measured_but_assignment_unknown():
     r=build(_board())
-    assert r["ngs_public_max_week"]<=9
+    assert r["ngs_public_max_week"]==11  # the file runs later; a Week 12 board reads only the weeks before it
     assert not r["measured_receiver_defender_assignments_available"]
     sea=r["teams"]["SEA"]
     jsn=next(x for x in sea["receivers"] if x["player"]=="Jaxon Smith-Njigba")

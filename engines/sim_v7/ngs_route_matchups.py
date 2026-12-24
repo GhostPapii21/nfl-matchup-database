@@ -19,12 +19,14 @@ def _flt(x):
 
 def build(board,repo_root=None):
     root=Path(repo_root) if repo_root else Path(__file__).resolve().parents[2]
-    data=pd.read_csv(root/NGS,low_memory=False)
+    from engines import source_discovery as SD
+    ngs_rel=SD.ngs_path("receiving", repo=root)
+    data=pd.read_parquet(root/ngs_rel) if str(ngs_rel).endswith(".parquet") else pd.read_csv(root/ngs_rel,low_memory=False)
     game=board["game"]
     season=int(game["season"]);week=int(game["week"])
     data=data[(data.season==season)&(data.week>0)&(data.week<week)]
     out={"schema":"sim-v73-ngs-route-defender-audit/1","game_id":game["game_id"],
-         "source":NGS,"source_tier":"PUBLIC_NGS_WEEKLY_RECEIVING_AGGREGATES",
+         "source":ngs_rel,"source_tier":"PUBLIC_NGS_WEEKLY_RECEIVING_AGGREGATES",
          "measured_route_types_available":False,
          "measured_alignment_by_receiver_available":False,
          "measured_receiver_defender_assignments_available":False,

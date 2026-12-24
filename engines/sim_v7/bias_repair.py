@@ -40,6 +40,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
+from engines import input_manifest as IM
 from engines.asof import kickoff_utc
 from . import data as D
 from . import engine as E
@@ -48,7 +49,8 @@ from . import calibration_gate as CG
 # ------------------------------------------------------------------------------------------------ constants
 REPLAY_FEATURES = ("schedule_close_implied_totals", "last8_team_context", "official_gameday_inactives_excluded",
                    "completed_games_only_cutoff", "rush_fill_reserve", "joint_bias_coupling",
-                   "true_dropback_layer", "decoupled_scoring", "opportunity_v6")
+                   "true_dropback_layer", "decoupled_scoring", "opportunity_v6",
+                   "share_efficiency_gauges")
 GAME_LENGTH = timedelta(hours=4, minutes=30)  # a prior game counts as known only once it has surely finished
 # Splits fixed BEFORE any repaired-engine outcome was scored (2026-12-21). Week 14 2026 informed earlier model
 # work and Week 15 is the live week, so both are diagnostic only.
@@ -61,11 +63,13 @@ SPLITS = {
     "late_validation": [(2025, range(9, 19))],
 }
 LATE_WEEK = 9
-PBP_2026_REPLAY = "data/historical/nflverse/pbp_2026_w1_14_pulled_20261216T0051ET.parquet"
+# The 2026 replay reads the registered current-week inputs (engines/current_inputs.json), the same files the live
+# engine reads, instead of a fixed Week 14 play-by-play and a Dec 21 roster that stopped at Week 15.
+PBP_2026_REPLAY = IM.registered("pbp_2026")
 ROSTERS = {
     2024: "data/historical/nflverse/raw_rosters_weekly/roster_weekly_2024_pulled_20261221T1145Z.parquet",
     2025: "data/historical/nflverse/raw_rosters_weekly/roster_weekly_2025_pulled_20261221T1145Z.parquet",
-    2026: "data/historical/nflverse/roster_weekly_2026_pulled_20261221T1109Z.parquet",
+    2026: IM.registered("roster_2026"),
 }
 LEGACY_WEIGHT = 0.20
 KS = (25, 100, 400, 1600)

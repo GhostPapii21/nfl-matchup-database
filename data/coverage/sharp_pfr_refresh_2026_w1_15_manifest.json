@@ -1,0 +1,310 @@
+{
+ "title": "Sharp Football Analysis + Pro Football Reference (nflverse pfr_advstats) refresh audit, 2026 Weeks 1-15",
+ "branch": "data/refresh-sharp-pfr-2026-w1-15",
+ "base_commit": "7743fc0ee (origin/main at rebase; originally branched from b6ec8029d)",
+ "fetched_utc": {
+  "sharp_pages_and_assets": "2026-12-24T04:31:08Z (2026-12-23 23:31 ET)",
+  "nflverse_pfr_advstats": "2026-12-24T04:32:17Z (2026-12-23 23:32 ET)",
+  "pfr_site_probe": "2026-12-24T04:32:36Z (2026-12-23 23:32 ET)"
+ },
+ "sources": [
+  {
+   "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/",
+   "http_status": 200,
+   "sha256": "556bfbba19ee043dd8cdc4ae2a35b903259d815a72175b9f3d3f067b2baa4f7a",
+   "page_updated": "December 15 (dateModified 2026-12-15T12:27:45-05:00)"
+  },
+  {
+   "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-line-stats/",
+   "http_status": 200,
+   "sha256": "c5ad90804ca24219ab5c99b6e6c78ede96bdbe02244d575aaf491fb4134ff2dd",
+   "page_updated": "December 15 (dateModified 2026-12-15T12:27:46-05:00)"
+  },
+  {
+   "url": "https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-personnel/",
+   "http_status": 200,
+   "sha256": "29ec98554c65b3f98b77fc8a38a9e5b4e52a1d88dd85df733d4d229ec18d67c3",
+   "page_updated": "dateModified 2026-12-22T13:17:48-05:00"
+  },
+  {
+   "url": "https://rmsummerlin.github.io/SFAStatsPages/data/boxscore_2026.json",
+   "http_status": 200,
+   "sha256": "9be6090e22726e4441bfb99bbe306f198c551c4b4d781840d8ece4f4804aa35b",
+   "generated_utc": "2026-12-22 18:00:37",
+   "latest_played_week": 15
+  },
+  {
+   "url": "https://rmsummerlin.github.io/SFAStatsPages/data/boxscore_q_2026.json",
+   "http_status": 200,
+   "sha256": "1e1f9265d767d7c85869998e025336af7482df7e3bda618ebab3c22a09428a08",
+   "generated_utc": "2026-12-22 18:00:37"
+  },
+  {
+   "url": "https://rmsummerlin.github.io/SFAStatsPages/data/personnel_grouping_2026.json",
+   "http_status": 200,
+   "note": "weeks listed 1-15; used only to cross-check personnel coverage"
+  },
+  {
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pfr_advstats/advstats_week_{def,pass,rec,rush}_2026.parquet",
+   "http_status": 200
+  },
+  {
+   "url": "https://www.pro-football-reference.com/robots.txt",
+   "http_status": 403,
+   "note": "Cloudflare managed challenge"
+  },
+  {
+   "url": "https://www.pro-football-reference.com/years/2026/defense_advanced.htm",
+   "http_status": 403,
+   "note": "Cloudflare managed challenge; stopped, no retry, no bypass"
+  }
+ ],
+ "tables": [
+  {
+   "path": "data/coverage/sharp_coverage_2026.csv",
+   "source": "Sharp coverage schemes",
+   "before": "32 rows; page Updated December 1; pulled 2026-12-02T11:01:53Z; about through Week 13",
+   "after": "unchanged (live loader path)",
+   "status": "kept as-is to protect point-in-time consumers"
+  },
+  {
+   "path": "data/coverage/sharp_coverage_2026_pulled_20261224T0431Z.csv",
+   "source": "Sharp coverage schemes",
+   "before": "n/a (new)",
+   "after": "32 rows; page Updated December 15; through Week 14",
+   "status": "refreshed snapshot added; Week 15 NOT live upstream"
+  },
+  {
+   "path": "data/coverage/sharp_public_team_scouting_2026.json",
+   "source": "Sharp offensive line + personnel",
+   "before": "32 teams; retrieved 2026-11-29T00:08:45Z; personnel plays total 19,821 (about through Week 11)",
+   "after": "unchanged",
+   "status": "kept as-is"
+  },
+  {
+   "path": "data/coverage/sharp_public_team_scouting_2026_pulled_20261224T0431Z.json",
+   "source": "Sharp offensive line + personnel",
+   "before": "n/a (new)",
+   "after": "32 teams; personnel plays total 27,240, matches Week 15 cumulative; line table page Updated December 15 (through Week 14)",
+   "status": "refreshed snapshot added; line portion Week 15 NOT live upstream"
+  },
+  {
+   "path": "data_packages/sharp_advanced_2026_w1_10/",
+   "source": "Sharp advanced box scores (SFAStatsPages)",
+   "before": "Weeks 1-10; 150 games; 300 team-game rows; 1,224 quarter rows",
+   "after": "unchanged",
+   "status": "kept; validators/publish workflow pinned to W1-10"
+  },
+  {
+   "path": "data_packages/sharp_advanced_2026_w1_15/",
+   "source": "Sharp advanced box scores (SFAStatsPages)",
+   "before": "n/a (new)",
+   "after": "Weeks 1-15; 224 games; 448 team-game rows; 1,822 quarter rows; W1-10 rows identical to W1-10 package (300/300, 1224/1224)",
+   "status": "refreshed; Week 15 live (all 16 games incl. NE@KC)"
+  },
+  {
+   "path": "research/public_data/sharp_coverage_2026-12-01.csv",
+   "source": "Sharp coverage schemes",
+   "before": "32 rows; dated 2026-12-01; same values as data/coverage/sharp_coverage_2026.csv",
+   "after": "unchanged (dated research snapshot)",
+   "status": "historical snapshot, not refreshed"
+  },
+  {
+   "path": "data/historical/nflverse/pfr_advstats/advstats_week_def_2026_pulled_20261223T1756Z.parquet",
+   "source": "nflverse pfr_advstats (PFR charting)",
+   "before": "6307 rows; 223 games; weeks 1-15; pulled 2026-12-23T17:56Z",
+   "after": "identical bytes on fresh pull (sha256 match); no new file written",
+   "status": "already current; Week 15 partial upstream (15/16 games)"
+  },
+  {
+   "path": "data/historical/nflverse/pfr_advstats/advstats_week_pass_2026_pulled_20261223T1756Z.parquet",
+   "source": "nflverse pfr_advstats (PFR charting)",
+   "before": "529 rows; 223 games; weeks 1-15; pulled 2026-12-23T17:56Z",
+   "after": "identical bytes on fresh pull (sha256 match); no new file written",
+   "status": "already current; Week 15 partial upstream (15/16 games)"
+  },
+  {
+   "path": "data/historical/nflverse/pfr_advstats/advstats_week_rec_2026_pulled_20261223T1756Z.parquet",
+   "source": "nflverse pfr_advstats (PFR charting)",
+   "before": "3565 rows; 223 games; weeks 1-15; pulled 2026-12-23T17:56Z",
+   "after": "identical bytes on fresh pull (sha256 match); no new file written",
+   "status": "already current; Week 15 partial upstream (15/16 games)"
+  },
+  {
+   "path": "data/historical/nflverse/pfr_advstats/advstats_week_rush_2026_pulled_20261223T1756Z.parquet",
+   "source": "nflverse pfr_advstats (PFR charting)",
+   "before": "1783 rows; 223 games; weeks 1-15; pulled 2026-12-23T17:56Z",
+   "after": "identical bytes on fresh pull (sha256 match); no new file written",
+   "status": "already current; Week 15 partial upstream (15/16 games)"
+  },
+  {
+   "path": "data/historical/postgame_lessons/2026_wk01_pfr.csv .. 2026_wk15_pfr.csv",
+   "source": "derived from nflverse pfr_advstats",
+   "before": "weeks 1-15 present; wk15 has 15 games (no NE@KC)",
+   "after": "unchanged",
+   "status": "derived postgame outputs; NE@KC missing upstream"
+  },
+  {
+   "path": "data/historical/research/bal_secondary/pfr_bal_defense_advanced.csv",
+   "source": "PFR advanced defense (direct site)",
+   "before": "25 BAL rows, committed 2026-11-11",
+   "after": "not refreshed",
+   "status": "PFR site returned 403 Cloudflare challenge"
+  },
+  {
+   "path": "data/historical/research/coverage_refresh_2026-11-05/pfr_defense_advanced_BAL_JAX_2026wk8.txt",
+   "source": "PFR advanced defense (direct site)",
+   "before": "through Week 8",
+   "after": "not refreshed",
+   "status": "PFR site returned 403 Cloudflare challenge"
+  },
+  {
+   "path": "data/historical/nflverse/pfr_advstats/pfr_gsis_map.csv",
+   "source": "nflverse players",
+   "before": "id map, not week-scoped",
+   "after": "unchanged",
+   "status": "n/a"
+  }
+ ],
+ "pfr_advstats_detail": {
+  "def": {
+   "file": "data/historical/nflverse/pfr_advstats/advstats_week_def_2026_pulled_20261223T1756Z.parquet",
+   "rows": 6307,
+   "games": 223,
+   "weeks": [
+    1,
+    15
+   ],
+   "games_by_week": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 15,
+    "6": 14,
+    "7": 14,
+    "8": 14,
+    "9": 15,
+    "10": 14,
+    "11": 13,
+    "12": 16,
+    "13": 14,
+    "14": 15,
+    "15": 15
+   },
+   "sha256": "40ebadd55f70454c263a03ccdaa558437891eaaa153b7cde3e6a489befaa44c2",
+   "fresh_pull_sha256": "40ebadd55f70454c263a03ccdaa558437891eaaa153b7cde3e6a489befaa44c2",
+   "unchanged": true,
+   "missing_games": [
+    "2026_15_NE_KC"
+   ]
+  },
+  "pass": {
+   "file": "data/historical/nflverse/pfr_advstats/advstats_week_pass_2026_pulled_20261223T1756Z.parquet",
+   "rows": 529,
+   "games": 223,
+   "weeks": [
+    1,
+    15
+   ],
+   "games_by_week": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 15,
+    "6": 14,
+    "7": 14,
+    "8": 14,
+    "9": 15,
+    "10": 14,
+    "11": 13,
+    "12": 16,
+    "13": 14,
+    "14": 15,
+    "15": 15
+   },
+   "sha256": "f6ad9272c651bb4586726c7f7f38f94345bdadd9ed89ee2b98774f6982fb89d0",
+   "fresh_pull_sha256": "f6ad9272c651bb4586726c7f7f38f94345bdadd9ed89ee2b98774f6982fb89d0",
+   "unchanged": true,
+   "missing_games": [
+    "2026_15_NE_KC"
+   ]
+  },
+  "rec": {
+   "file": "data/historical/nflverse/pfr_advstats/advstats_week_rec_2026_pulled_20261223T1756Z.parquet",
+   "rows": 3565,
+   "games": 223,
+   "weeks": [
+    1,
+    15
+   ],
+   "games_by_week": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 15,
+    "6": 14,
+    "7": 14,
+    "8": 14,
+    "9": 15,
+    "10": 14,
+    "11": 13,
+    "12": 16,
+    "13": 14,
+    "14": 15,
+    "15": 15
+   },
+   "sha256": "4b67111845d01ed7aa2a388c8c5b45eca110e999ffb3899071a9972b8744e7a0",
+   "fresh_pull_sha256": "4b67111845d01ed7aa2a388c8c5b45eca110e999ffb3899071a9972b8744e7a0",
+   "unchanged": true,
+   "missing_games": [
+    "2026_15_NE_KC"
+   ]
+  },
+  "rush": {
+   "file": "data/historical/nflverse/pfr_advstats/advstats_week_rush_2026_pulled_20261223T1756Z.parquet",
+   "rows": 1783,
+   "games": 223,
+   "weeks": [
+    1,
+    15
+   ],
+   "games_by_week": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 15,
+    "6": 14,
+    "7": 14,
+    "8": 14,
+    "9": 15,
+    "10": 14,
+    "11": 13,
+    "12": 16,
+    "13": 14,
+    "14": 15,
+    "15": 15
+   },
+   "sha256": "62fb51a2395ffba1272f67a4d545d8c928da7abdd2ad51f19e94bc2025a372eb",
+   "fresh_pull_sha256": "62fb51a2395ffba1272f67a4d545d8c928da7abdd2ad51f19e94bc2025a372eb",
+   "unchanged": true,
+   "missing_games": [
+    "2026_15_NE_KC"
+   ]
+  }
+ },
+ "upstream_gaps_and_blocks": [
+  "Sharp coverage schemes: page last updated December 15, 2026 (after Week 14 ended Dec 14, before Week 15 began Dec 17), so Week 15 not published. https://www.sharpfootballanalysis.com/stats-nfl/nfl-coverage-schemes/ HTTP 200",
+  "Sharp offensive line stats: page last updated December 15, 2026, so Week 15 not published. https://www.sharpfootballanalysis.com/stats-nfl/nfl-offensive-line-stats/ HTTP 200",
+  "nflverse pfr_advstats 2026 (def/pass/rec/rush): 223 of 224 games; 2026_15_NE_KC (Mon Dec 21) missing in all four files as of 2026-12-24T04:32Z. HTTP 200",
+  "PFR direct site: https://www.pro-football-reference.com/years/2026/defense_advanced.htm and /robots.txt returned HTTP 403 Cloudflare challenge. Not bypassed; PFR season tables not pulled directly."
+ ],
+ "forbidden_files_touched": false,
+ "notes": [
+  "No data fabricated. All rows come from the fetched source bytes.",
+  "Existing live files left unchanged; refreshed copies are dated siblings so point-in-time loaders (analytics/pit_data.py uses pulled_utc; analysis/receiver_breakdown uses source_updated) keep their history."
+ ]
+}

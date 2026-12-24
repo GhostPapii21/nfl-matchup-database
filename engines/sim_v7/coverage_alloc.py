@@ -48,17 +48,29 @@ except Exception:  # research-only fallback if dashboard import path shifts
     LEAGUE_MAN_RATE = 0.324
     LEAGUE_MOFO_RATE = 0.445
 
+# Legacy fixed paths, kept as the fallback names. The files actually read are discovered (engines.source_discovery):
+# the newest provenance-checked NGS receiving pull and Sharp coverage snapshot archived anywhere in the repo.
 SHARP_FILE = "data/coverage/sharp_coverage_2026.csv"
 NGS_RECV = "data/ngs/nflverse_ngs_raw/ngs_receiving.csv.gz"
+
+
+def sharp_file() -> str:
+    from engines import source_discovery as SD
+    return SD.sharp_coverage_path(repo=D.REPO)
+
+
+def ngs_recv_file() -> str:
+    from engines import source_discovery as SD
+    return SD.ngs_path("receiving", repo=D.REPO)
 
 
 def _clip(x, lo=0.70, hi=1.35):
     return float(np.clip(x, lo, hi))
 
 
-@lru_cache(maxsize=1)
-def load_sharp() -> pd.DataFrame:
-    path = os.path.join(D.REPO, SHARP_FILE)
+@lru_cache(maxsize=4)
+def _load_sharp(rel: str) -> pd.DataFrame:
+    path = os.path.join(D.REPO, rel)
     if not os.path.exists(path):
         return pd.DataFrame()
     df = pd.read_csv(path)
@@ -66,15 +78,23 @@ def load_sharp() -> pd.DataFrame:
     return df
 
 
-@lru_cache(maxsize=1)
-def load_ngs_receiving() -> pd.DataFrame:
-    path = os.path.join(D.REPO, NGS_RECV)
+def load_sharp() -> pd.DataFrame:
+    return _load_sharp(sharp_file())
+
+
+@lru_cache(maxsize=4)
+def _load_ngs_receiving(rel: str) -> pd.DataFrame:
+    path = os.path.join(D.REPO, rel)
     if not os.path.exists(path):
         return pd.DataFrame()
-    df = pd.read_csv(path)
+    df = pd.read_parquet(path) if path.endswith(".parquet") else pd.read_csv(path)
     if "season_type" in df.columns:
         df = df[df.season_type == "REG"]
     return df
+
+
+def load_ngs_receiving() -> pd.DataFrame:
+    return _load_ngs_receiving(ngs_recv_file())
 
 
 def sharp_for(team: str) -> dict:
@@ -86,7 +106,7 @@ def sharp_for(team: str) -> dict:
     return {
         "status": "MEASURED",
         "kind": "measured",
-        "source": SHARP_FILE,
+        "source": sharp_file(),
         "source_updated": r.get("source_updated"),
         "man_pct": float(r.man_pct) / 100.0,
         "zone_pct": float(r.zone_pct) / 100.0,
@@ -116,7 +136,7 @@ def ngs_for_player(gsis: str, cutoff_week: int, season: int = 2026) -> dict:
     return {
         "status": "MEASURED",
         "kind": "measured",
-        "source": NGS_RECV,
+        "source": ngs_recv_file(),
         "player_id": gsis,
         "freshness": freshness,
         "latest_week": int(x.week.max()),

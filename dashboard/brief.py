@@ -38,7 +38,16 @@ WR1_SHARE = 0.22
 MIN_PICK = 0.56
 BLITZ_GAME = 0.35       # a game counts as "blitz-heavy" at 35%+ of dropbacks (Sharp advanced box scores)
 SHARP_CODE = {"LA": "LAR"}    # nflverse team code -> Sharp's
-SHARP_PKG = ROOT / "data_packages" / "sharp_advanced_2026_w1_10" / "team_games.jsonl"
+SHARP_PKG = ROOT / "data_packages" / "sharp_advanced_2026_w1_10" / "team_games.jsonl"   # legacy fallback
+
+
+def sharp_pkg() -> Path:
+    """Newest archived Sharp advanced box-score package (data_packages/sharp_advanced_<season>_w1_<N>)."""
+    try:
+        from engines import source_discovery as SD
+    except ImportError:  # pragma: no cover - dashboard run without repo root on sys.path
+        return SHARP_PKG
+    return ROOT / SD.sharp_advanced_path(2026, repo=ROOT)
 WET = ("rain", "shower", "drizzle", "snow", "sleet", "storm", "thunder")
 
 
@@ -159,9 +168,10 @@ def separation_allowed(data, season: int) -> dict:
     return {k: {"vs_norm_yards": round(float(v.sep), 2), "rank": int(v["rank"]), "of": int(len(t))} for k, v in t.iterrows()}
 
 
-def blitz_by_game(defense: str, season: int, before_week: int | None = None, path: Path = SHARP_PKG) -> dict | None:
+def blitz_by_game(defense: str, season: int, before_week: int | None = None, path: Path | None = None) -> dict | None:
     """How steady a defense's blitz is, game by game, from the Sharp advanced box scores (rows are from the offense's
     view, so the defense's games are the rows where it is the opponent). Also its man rate and pressure by game."""
+    path = sharp_pkg() if path is None else Path(path)
     if season != 2026 or not path.exists():
         return None
     defense = SHARP_CODE.get(defense, defense)
