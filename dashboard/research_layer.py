@@ -61,7 +61,8 @@ def main(argv=None) -> int:
     season, last5 = DB.table(g_roles), DB.table(g_roles, 5)
     pz = Z.load()
     t_sharp = TP.sharp()
-    cov = pd.read_csv(ROOT / "data" / "coverage" / "sharp_coverage_2026.csv").set_index("team")
+    from engines import source_discovery as SD
+    cov = pd.read_csv(ROOT / SD.sharp_coverage_path(repo=ROOT)).set_index("team")
     boards = []
     for f in sorted((ROOT / "dashboard" / "data").glob("2026_*.json")):
         b = json.loads(f.read_text())
