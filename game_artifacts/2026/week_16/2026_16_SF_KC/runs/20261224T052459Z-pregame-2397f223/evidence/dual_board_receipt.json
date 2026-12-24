@@ -1,0 +1,69 @@
+{
+ "schema": "ghost6-dual-board-receipt/1",
+ "game_id": "2026_16_SF_KC",
+ "renderer_ready": true,
+ "data_complete": false,
+ "research_complete": false,
+ "simulation_ready": false,
+ "production_certified": false,
+ "artifacts": {
+  "payload": {
+   "path": "payload.json",
+   "sha256": "d0e7dced44b47702a4f81d2ee81f35c1e97acbb8925c2e31a8dd46078dfca726"
+  },
+  "tactical_v5": {
+   "path": "tactical_v5.html",
+   "sha256": "83c46b62c8eae16b5e68ec0daa7aaf6c3001abcfb12d6443e38cf73fe1c368fc",
+   "renderer_id": "ghost6_tactical_intelligence_v5"
+  },
+  "rushing_v4": {
+   "path": "rushing_v4.html",
+   "sha256": "50d83a9d442b51d1bcc35dd4e8d22fdcfa66835d8dbb38242324f219f64a359d",
+   "renderer_id": "ghost6_rushing_intelligence_v4"
+  },
+  "recall": {
+   "path": "recall.json",
+   "sha256": "937281665f5edb4977f9821a58e58feacbc9a2b45d7dee356956cafffd0335d8"
+  }
+ },
+ "issues": [
+  "REQUIRED_DATA_MISSING:None:independent_provenance",
+  "REQUIRED_DATA_MISSING:SF:active_roster",
+  "REQUIRED_DATA_MISSING:SF:quarterback_decision",
+  "REQUIRED_DATA_MISSING:SF:defensive_zones",
+  "REQUIRED_DATA_MISSING:SF:qb_zones",
+  "REQUIRED_DATA_MISSING:SF:conditioned_opportunity",
+  "REQUIRED_DATA_MISSING:SF:receiving_zones.00-0030279",
+  "REQUIRED_DATA_MISSING:SF:receiving_zones.00-0036887",
+  "REQUIRED_DATA_MISSING:SF:rushing_lanes.00-0035719",
+  "REQUIRED_DATA_MISSING:SF:rushing_lanes.00-0037834",
+  "REQUIRED_DATA_MISSING:KC:active_roster",
+  "REQUIRED_DATA_MISSING:KC:quarterback_decision",
+  "REQUIRED_DATA_MISSING:KC:defensive_zones",
+  "REQUIRED_DATA_MISSING:KC:qb_zones",
+  "REQUIRED_DATA_MISSING:KC:conditioned_opportunity",
+  "REQUIRED_DATA_MISSING:KC:receiving_zones.00-0038997",
+  "REQUIRED_DATA_MISSING:KC:receiving_zones.00-0040081",
+  "REQUIRED_DATA_MISSING:KC:rushing_lanes.00-0033873",
+  "REQUIRED_DATA_MISSING:KC:rushing_lanes.00-0040547",
+  "UNRESOLVED_QB:SF",
+  "UNRESOLVED_QB:KC",
+  "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+ ],
+ "renderer_source_sha256": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+ "forecast_at": "2026-12-24T05:24:59+00:00",
+ "board_sha256": "a6949ba8d1a39c159288110d7917ccaeaee210dbac5e060721cb1a0601727afd",
+ "spatial_review": {
+  "complete": false,
+  "data_collected": true,
+  "research_only": true,
+  "research_visualization_available": true,
+  "evidence_verified": false,
+  "status": "INCOMPLETE",
+  "missing": [
+   "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+  ],
+  "projection_ready": false
+ },
+ "recall_verified": true
+}

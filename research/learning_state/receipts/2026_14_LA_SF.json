@@ -1,6 +1,6 @@
 {
  "game_id": "2026_14_LA_SF",
- "written_at": "2026-12-21T11:32:23Z",
+ "written_at": "2026-12-24T04:50:12Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
@@ -26,10 +26,10 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-21T11:30:17Z",
+  "at": "2026-12-24T04:49:09Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-21T03:55:35Z had 103 lessons / 45 games; restored 103 / 45",
-  "render_to_github": "PASS: read render's save from 2026-12-20T12:02:10Z (103 lessons, 45 games)"
+  "restart_persistence": "PASS: my last save 2026-12-23T23:52:07Z had 107 lessons / 45 games; restored 107 / 45",
+  "render_to_github": "PASS: read render's save from 2026-12-24T00:39:59Z (107 lessons, 45 games)"
  },
  "projection_ready": false,
  "production_ready": false,
@@ -39,6 +39,97 @@
    "projection acceptance, calibration, deployment, and holdout gates are separate"
   ]
  },
+ "learning_gates": {
+  "FINAL_GAME_DETECTED": {
+   "status": "COMPLETE",
+   "reason": "final status recorded",
+   "source": "espn_scoreboard"
+  },
+  "OFFICIAL_RESULTS_INGESTED": {
+   "status": "COMPLETE",
+   "reason": "play-by-play stored"
+  },
+  "GAMEBOOK_INGESTED": {
+   "status": "COMPLETE",
+   "reason": "official game book stored"
+  },
+  "ORIGINAL_FORECASTS_LOCATED": {
+   "status": "COMPLETE",
+   "reason": "published before kickoff",
+   "counts": {
+    "ORIGINAL_PACKET": 1,
+    "ORIGINAL_LOCKED_SNAPSHOT": 1,
+    "ORIGINAL_BLUEPRINT_THESIS": 5
+   },
+   "proofs": [
+    "GITHUB_PUSH"
+   ],
+   "retrospective": 0
+  },
+  "ORIGINAL_FORECASTS_GRADED": {
+   "status": "PARTIAL",
+   "reason": "27 of 299 packet rows have no actual (did not play or no name match)",
+   "graded": {
+    "packet": {
+     "source": "git:3c7f7a9db9407c6ffa1895ddad38cb40eb5fe421:pregame/packets/2026_14_LA_SF/packet.json",
+     "rows": 299,
+     "actual_known": 272,
+     "player_projections": 39,
+     "player_projections_graded": 36
+    },
+    "snapshot_scores": 1,
+    "thesis_rows": 31
+   },
+   "settled": true
+  },
+  "STATISTICAL_MECHANISMS_GENERATED": {
+   "status": "COMPLETE",
+   "reason": "breakdown written"
+  },
+  "FILM_ANALYZED": {
+   "status": "BLOCKED",
+   "reason": "the film provider has no credential",
+   "needs": [
+    "GEMINI_API_KEY"
+   ],
+   "where": "GitHub repository Actions secrets (nfl-final-watch)"
+  },
+  "LESSONS_GENERATED": {
+   "status": "PENDING",
+   "reason": "no lesson in the ledger uses this game as evidence yet"
+  },
+  "LESSONS_VALIDATED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "LESSONS_PERSISTED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "LESSONS_RECALLED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "LESSONS_NUMERICALLY_APPLIED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "EFFECTIVENESS_MEASURED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  }
+ },
+ "open_learning_gates": [
+  "ORIGINAL_FORECASTS_GRADED",
+  "FILM_ANALYZED",
+  "LESSONS_GENERATED",
+  "LESSONS_VALIDATED",
+  "LESSONS_PERSISTED",
+  "LESSONS_RECALLED",
+  "LESSONS_NUMERICALLY_APPLIED",
+  "EFFECTIVENESS_MEASURED"
+ ],
+ "original_forecasts_settled": true,
  "outstanding_evidence_gaps": [
   "visual_video_processing_completed",
   "film_comprehension_verified",
@@ -51,11 +142,11 @@
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "1c88f89e984842a08c4d9049676b39aa111d6d586cd9cecc8a06660af9963ada",
-   "e9be64245865e0aa97d965d94ad70287bd9d712cb97536afe0ee8e6a6ac4c420"
+   "2daa4320653b2730b8d81ff83706e581978ec4e213edc4017278f38d0343d830",
+   "b9d6b4c15f7e0da853f8ee3f72e829e565fc230f9899f0a09fe476667a71b325"
   ],
-  "evidence_hash": "aee28150b7ed5205b593f3d4149cf1c7bba7654b1a1ed2f27c4ac33b48bcc640",
-  "journal_digest": "edea4eded46bbfb94e1777ccf1c09b9b4efe076654a519c7f7716e4a8a0b28a2",
+  "evidence_hash": "5b27d699d7c190f3f2aaeb4f7fa48da3b15e31d1d540215e97410821b5ca3137",
+  "journal_digest": "0cb70ffda96394cce01d4efafea5333bba08752345611f91f3600402513fc642",
   "available_at": "2026-12-14T21:22:29Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0

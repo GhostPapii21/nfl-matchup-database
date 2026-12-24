@@ -1,0 +1,1569 @@
+{
+ "schema": "ghost6-intelligence-validation/1",
+ "model": "intelligence-analyst/1",
+ "model_code_sha256": "345856d7266eff60d406476d5292277209cb061f3bb678bf758b5eb217b7e3e6",
+ "development": "2025 weeks 5-18",
+ "held_out": "2026 weeks 4-15",
+ "assumptions": [
+  "closing spread and total",
+  "starting quarterback and active players known"
+ ],
+ "rule": "VALIDATED: removal raises error in 2025, and in 2026 with a 95% interval above zero",
+ "components": {
+  "script": "NOT_PROVEN",
+  "coaching": "NOT_PROVEN",
+  "personnel": "NOT_PROVEN",
+  "opportunity": "VALIDATED",
+  "matchup": "NOT_PROVEN",
+  "weather": "NOT_PROVEN"
+ },
+ "live": {
+  "components": [
+   "opportunity"
+  ],
+  "relative_crps_gain_over_none": {
+   "2025": [
+    0.0312,
+    0.0147,
+    0.0463
+   ],
+   "2026": [
+    0.0184,
+    0.0011,
+    0.0362
+   ]
+  },
+  "accuracy_2026": {
+   "carries": {
+    "rows": 745,
+    "mae": 3.7067,
+    "bias": -0.2066,
+    "crps": 2.6934,
+    "brier": 0.1314,
+    "coverage_p10_p90": 0.796
+   },
+   "pass_att": {
+    "rows": 348,
+    "mae": 6.4971,
+    "bias": 0.6508,
+    "crps": 4.6442,
+    "brier": 0.2076,
+    "coverage_p10_p90": 0.7902
+   },
+   "pass_yds": {
+    "rows": 348,
+    "mae": 58.7313,
+    "bias": 0.4428,
+    "crps": 41.6029,
+    "brier": 0.2175,
+    "coverage_p10_p90": 0.8736
+   },
+   "rec_yds": {
+    "rows": 2040,
+    "mae": 22.1015,
+    "bias": -4.0451,
+    "crps": 15.6838,
+    "brier": 0.1532,
+    "coverage_p10_p90": 0.85
+   },
+   "receptions": {
+    "rows": 1635,
+    "mae": 1.7131,
+    "bias": -0.4399,
+    "crps": 1.2087,
+    "brier": 0.1726,
+    "coverage_p10_p90": 0.8826
+   },
+   "rush_rec_yds": {
+    "rows": 1684,
+    "mae": 27.2081,
+    "bias": -5.6494,
+    "crps": 19.3401,
+    "brier": 0.1721,
+    "coverage_p10_p90": 0.8011
+   },
+   "rush_yds": {
+    "rows": 819,
+    "mae": 21.7521,
+    "bias": 0.6033,
+    "crps": 15.5615,
+    "brier": 0.1524,
+    "coverage_p10_p90": 0.7814
+   },
+   "targets": {
+    "rows": 1692,
+    "mae": 2.2397,
+    "bias": -0.6292,
+    "crps": 1.5788,
+    "brier": 0.177,
+    "coverage_p10_p90": 0.8605
+   }
+  },
+  "status": "VALIDATED"
+ },
+ "accuracy": {
+  "2025": {
+   "carries": {
+    "rows": 893,
+    "mae": 3.6114,
+    "bias": -0.0854,
+    "crps": 2.6083,
+    "brier": 0.1388,
+    "coverage_p10_p90": 0.7951
+   },
+   "pass_att": {
+    "rows": 413,
+    "mae": 6.5339,
+    "bias": 1.5034,
+    "crps": 4.7248,
+    "brier": 0.2078,
+    "coverage_p10_p90": 0.7554
+   },
+   "pass_yds": {
+    "rows": 413,
+    "mae": 58.9383,
+    "bias": 10.7432,
+    "crps": 42.3781,
+    "brier": 0.2129,
+    "coverage_p10_p90": 0.8523
+   },
+   "rec_yds": {
+    "rows": 2421,
+    "mae": 20.7623,
+    "bias": -1.6216,
+    "crps": 14.7717,
+    "brier": 0.1463,
+    "coverage_p10_p90": 0.872
+   },
+   "receptions": {
+    "rows": 1992,
+    "mae": 1.6433,
+    "bias": -0.2226,
+    "crps": 1.1525,
+    "brier": 0.1639,
+    "coverage_p10_p90": 0.8946
+   },
+   "rush_rec_yds": {
+    "rows": 2011,
+    "mae": 26.5594,
+    "bias": -3.2219,
+    "crps": 19.0161,
+    "brier": 0.1712,
+    "coverage_p10_p90": 0.814
+   },
+   "rush_yds": {
+    "rows": 1004,
+    "mae": 21.7814,
+    "bias": 0.0515,
+    "crps": 15.6551,
+    "brier": 0.1514,
+    "coverage_p10_p90": 0.7789
+   },
+   "targets": {
+    "rows": 1937,
+    "mae": 2.1926,
+    "bias": -0.425,
+    "crps": 1.5475,
+    "brier": 0.1733,
+    "coverage_p10_p90": 0.8647
+   }
+  },
+  "2026": {
+   "carries": {
+    "rows": 745,
+    "mae": 3.6799,
+    "bias": -0.2186,
+    "crps": 2.6805,
+    "brier": 0.1304,
+    "coverage_p10_p90": 0.7946
+   },
+   "pass_att": {
+    "rows": 348,
+    "mae": 6.4109,
+    "bias": 0.7176,
+    "crps": 4.6149,
+    "brier": 0.2069,
+    "coverage_p10_p90": 0.7874
+   },
+   "pass_yds": {
+    "rows": 348,
+    "mae": 58.7687,
+    "bias": -0.9791,
+    "crps": 41.4851,
+    "brier": 0.2158,
+    "coverage_p10_p90": 0.8707
+   },
+   "rec_yds": {
+    "rows": 2040,
+    "mae": 22.0797,
+    "bias": -4.0578,
+    "crps": 15.6832,
+    "brier": 0.153,
+    "coverage_p10_p90": 0.8515
+   },
+   "receptions": {
+    "rows": 1635,
+    "mae": 1.7064,
+    "bias": -0.4328,
+    "crps": 1.2038,
+    "brier": 0.1718,
+    "coverage_p10_p90": 0.8832
+   },
+   "rush_rec_yds": {
+    "rows": 1684,
+    "mae": 27.1295,
+    "bias": -5.5988,
+    "crps": 19.2812,
+    "brier": 0.1713,
+    "coverage_p10_p90": 0.8106
+   },
+   "rush_yds": {
+    "rows": 819,
+    "mae": 21.7234,
+    "bias": 0.5766,
+    "crps": 15.49,
+    "brier": 0.151,
+    "coverage_p10_p90": 0.7753
+   },
+   "targets": {
+    "rows": 1692,
+    "mae": 2.2278,
+    "bias": -0.6143,
+    "crps": 1.5734,
+    "brier": 0.1764,
+    "coverage_p10_p90": 0.8576
+   }
+  }
+ },
+ "ablation": {
+  "script": {
+   "2025": {
+    "rows": 11084,
+    "games": 208,
+    "relative_crps_cost_of_removal": [
+     -0.0005,
+     -0.0035,
+     0.0024
+    ],
+    "by_market": {
+     "targets": [
+      -0.002,
+      -0.0061,
+      0.0019
+     ],
+     "receptions": [
+      -0.0029,
+      -0.0056,
+      -0.0003
+     ],
+     "rec_yds": [
+      -0.0317,
+      -0.0554,
+      -0.008
+     ],
+     "carries": [
+      0.0086,
+      -0.0222,
+      0.0377
+     ],
+     "rush_yds": [
+      0.105,
+      -0.0056,
+      0.2221
+     ],
+     "rush_rec_yds": [
+      0.0368,
+      -0.0149,
+      0.0898
+     ],
+     "pass_att": [
+      -0.0416,
+      -0.0972,
+      0.0156
+     ],
+     "pass_yds": [
+      -0.334,
+      -0.6527,
+      -0.0071
+     ]
+    }
+   },
+   "2026": {
+    "rows": 9311,
+    "games": 176,
+    "relative_crps_cost_of_removal": [
+     0.0019,
+     -0.0016,
+     0.0056
+    ],
+    "by_market": {
+     "targets": [
+      0.0032,
+      -0.0016,
+      0.0082
+     ],
+     "receptions": [
+      0.001,
+      -0.0022,
+      0.0043
+     ],
+     "rec_yds": [
+      0.0141,
+      -0.0182,
+      0.0452
+     ],
+     "carries": [
+      0.0104,
+      -0.0192,
+      0.0399
+     ],
+     "rush_yds": [
+      0.0344,
+      -0.0883,
+      0.1539
+     ],
+     "rush_rec_yds": [
+      0.0485,
+      -0.0136,
+      0.1098
+     ],
+     "pass_att": [
+      -0.0036,
+      -0.0696,
+      0.0634
+     ],
+     "pass_yds": [
+      0.0454,
+      -0.373,
+      0.4879
+     ]
+    }
+   },
+   "verdict": "NOT_PROVEN"
+  },
+  "coaching": {
+   "2025": {
+    "rows": 11084,
+    "games": 208,
+    "relative_crps_cost_of_removal": [
+     -0.0015,
+     -0.003,
+     -0.0002
+    ],
+    "by_market": {
+     "targets": [
+      -0.004,
+      -0.0067,
+      -0.0013
+     ],
+     "receptions": [
+      -0.0024,
+      -0.0043,
+      -0.0006
+     ],
+     "rec_yds": [
+      -0.0119,
+      -0.0286,
+      0.0051
+     ],
+     "carries": [
+      -0.0029,
+      -0.0109,
+      0.0043
+     ],
+     "rush_yds": [
+      -0.0111,
+      -0.0456,
+      0.0229
+     ],
+     "rush_rec_yds": [
+      -0.0052,
+      -0.026,
+      0.0156
+     ],
+     "pass_att": [
+      -0.0164,
+      -0.0531,
+      0.0177
+     ],
+     "pass_yds": [
+      -0.0641,
+      -0.2951,
+      0.15
+     ]
+    }
+   },
+   "2026": {
+    "rows": 9311,
+    "games": 176,
+    "relative_crps_cost_of_removal": [
+     0.0012,
+     0.0,
+     0.0023
+    ],
+    "by_market": {
+     "targets": [
+      0.0021,
+      -0.0001,
+      0.0042
+     ],
+     "receptions": [
+      0.0009,
+      -0.0006,
+      0.0024
+     ],
+     "rec_yds": [
+      0.0066,
+      -0.008,
+      0.0214
+     ],
+     "carries": [
+      0.0014,
+      -0.0058,
+      0.0088
+     ],
+     "rush_yds": [
+      0.0006,
+      -0.0345,
+      0.0347
+     ],
+     "rush_rec_yds": [
+      0.0175,
+      -0.0033,
+      0.0394
+     ],
+     "pass_att": [
+      0.0304,
+      0.0096,
+      0.0527
+     ],
+     "pass_yds": [
+      0.1714,
+      0.0062,
+      0.3459
+     ]
+    }
+   },
+   "verdict": "NOT_PROVEN"
+  },
+  "personnel": {
+   "2025": {
+    "rows": 11084,
+    "games": 208,
+    "relative_crps_cost_of_removal": [
+     -0.0009,
+     -0.0032,
+     0.0016
+    ],
+    "by_market": {
+     "targets": [
+      0.0001,
+      -0.0001,
+      0.0004
+     ],
+     "receptions": [
+      -0.0002,
+      -0.002,
+      0.0018
+     ],
+     "rec_yds": [
+      -0.0294,
+      -0.0889,
+      0.0317
+     ],
+     "carries": [
+      -0.0001,
+      -0.0007,
+      0.0005
+     ],
+     "rush_yds": [
+      -0.0053,
+      -0.0095,
+      -0.0015
+     ],
+     "rush_rec_yds": [
+      -0.009,
+      -0.0648,
+      0.0557
+     ],
+     "pass_att": [
+      0.0004,
+      -0.0005,
+      0.0015
+     ],
+     "pass_yds": [
+      -0.3581,
+      -1.1617,
+      0.4357
+     ]
+    }
+   },
+   "2026": {
+    "rows": 9311,
+    "games": 176,
+    "relative_crps_cost_of_removal": [
+     -0.001,
+     -0.0033,
+     0.0012
+    ],
+    "by_market": {
+     "targets": [
+      0.0002,
+      -0.0001,
+      0.0006
+     ],
+     "receptions": [
+      0.0001,
+      -0.0015,
+      0.0016
+     ],
+     "rec_yds": [
+      -0.0201,
+      -0.0734,
+      0.0289
+     ],
+     "carries": [
+      -0.0006,
+      -0.0015,
+      0.0002
+     ],
+     "rush_yds": [
+      -0.0004,
+      -0.0068,
+      0.0062
+     ],
+     "rush_rec_yds": [
+      -0.0283,
+      -0.088,
+      0.0279
+     ],
+     "pass_att": [
+      -0.0003,
+      -0.0013,
+      0.0006
+     ],
+     "pass_yds": [
+      -0.483,
+      -1.3232,
+      0.4076
+     ]
+    }
+   },
+   "verdict": "NOT_PROVEN"
+  },
+  "opportunity": {
+   "2025": {
+    "rows": 11084,
+    "games": 208,
+    "relative_crps_cost_of_removal": [
+     0.0336,
+     0.0168,
+     0.0491
+    ],
+    "by_market": {
+     "targets": [
+      0.0282,
+      -0.0073,
+      0.0631
+     ],
+     "receptions": [
+      0.023,
+      -0.0006,
+      0.0451
+     ],
+     "rec_yds": [
+      0.0377,
+      -0.181,
+      0.246
+     ],
+     "carries": [
+      0.2746,
+      0.188,
+      0.3617
+     ],
+     "rush_yds": [
+      0.8727,
+      0.5308,
+      1.2392
+     ],
+     "rush_rec_yds": [
+      0.4403,
+      0.144,
+      0.7123
+     ],
+     "pass_att": [
+      0.0027,
+      -0.0057,
+      0.0115
+     ],
+     "pass_yds": [
+      7.0868,
+      4.6109,
+      9.5679
+     ]
+    }
+   },
+   "2026": {
+    "rows": 9311,
+    "games": 176,
+    "relative_crps_cost_of_removal": [
+     0.0186,
+     0.0012,
+     0.0366
+    ],
+    "by_market": {
+     "targets": [
+      0.0057,
+      -0.0312,
+      0.0432
+     ],
+     "receptions": [
+      -0.0029,
+      -0.029,
+      0.0221
+     ],
+     "rec_yds": [
+      -0.2345,
+      -0.4563,
+      -0.0072
+     ],
+     "carries": [
+      0.3644,
+      0.2565,
+      0.4748
+     ],
+     "rush_yds": [
+      0.9312,
+      0.4831,
+      1.4039
+     ],
+     "rush_rec_yds": [
+      0.1106,
+      -0.239,
+      0.4642
+     ],
+     "pass_att": [
+      -0.0013,
+      -0.0131,
+      0.01
+     ],
+     "pass_yds": [
+      3.9456,
+      1.3395,
+      6.6447
+     ]
+    }
+   },
+   "verdict": "VALIDATED"
+  },
+  "matchup": {
+   "2025": {
+    "rows": 11084,
+    "games": 208,
+    "relative_crps_cost_of_removal": [
+     0.0015,
+     -0.0004,
+     0.0035
+    ],
+    "by_market": {
+     "targets": [
+      -0.0001,
+      -0.0009,
+      0.0006
+     ],
+     "receptions": [
+      0.0018,
+      -0.0009,
+      0.0047
+     ],
+     "rec_yds": [
+      0.0346,
+      -0.002,
+      0.0709
+     ],
+     "carries": [
+      0.0,
+      -0.0022,
+      0.0021
+     ],
+     "rush_yds": [
+      0.0087,
+      -0.0761,
+      0.0971
+     ],
+     "rush_rec_yds": [
+      0.0413,
+      -0.0206,
+      0.1047
+     ],
+     "pass_att": [
+      -0.0001,
+      -0.0031,
+      0.0032
+     ],
+     "pass_yds": [
+      0.2017,
+      -0.2197,
+      0.6229
+     ]
+    }
+   },
+   "2026": {
+    "rows": 9311,
+    "games": 176,
+    "relative_crps_cost_of_removal": [
+     0.0012,
+     -0.0013,
+     0.0039
+    ],
+    "by_market": {
+     "targets": [
+      0.0002,
+      -0.0008,
+      0.0011
+     ],
+     "receptions": [
+      0.0018,
+      -0.0024,
+      0.0058
+     ],
+     "rec_yds": [
+      0.0159,
+      -0.0405,
+      0.0729
+     ],
+     "carries": [
+      -0.0008,
+      -0.0033,
+      0.0017
+     ],
+     "rush_yds": [
+      0.016,
+      -0.0861,
+      0.1304
+     ],
+     "rush_rec_yds": [
+      0.0375,
+      -0.0439,
+      0.1164
+     ],
+     "pass_att": [
+      0.0005,
+      -0.003,
+      0.0041
+     ],
+     "pass_yds": [
+      0.1795,
+      -0.4116,
+      0.7682
+     ]
+    }
+   },
+   "verdict": "NOT_PROVEN"
+  },
+  "weather": {
+   "2025": {
+    "rows": 11084,
+    "games": 208,
+    "relative_crps_cost_of_removal": [
+     -0.0003,
+     -0.002,
+     0.0014
+    ],
+    "by_market": {
+     "targets": [
+      -0.0004,
+      -0.0028,
+      0.0018
+     ],
+     "receptions": [
+      0.0,
+      -0.0018,
+      0.0017
+     ],
+     "rec_yds": [
+      -0.0059,
+      -0.0312,
+      0.019
+     ],
+     "carries": [
+      0.0003,
+      -0.0062,
+      0.0067
+     ],
+     "rush_yds": [
+      -0.0086,
+      -0.0319,
+      0.0128
+     ],
+     "rush_rec_yds": [
+      -0.0147,
+      -0.0389,
+      0.0106
+     ],
+     "pass_att": [
+      -0.0069,
+      -0.0387,
+      0.0255
+     ],
+     "pass_yds": [
+      0.0558,
+      -0.3444,
+      0.4629
+     ]
+    }
+   },
+   "2026": {
+    "rows": 9311,
+    "games": 176,
+    "relative_crps_cost_of_removal": [
+     -0.0002,
+     -0.0023,
+     0.0018
+    ],
+    "by_market": {
+     "targets": [
+      0.0002,
+      -0.0022,
+      0.0023
+     ],
+     "receptions": [
+      0.0004,
+      -0.0018,
+      0.0026
+     ],
+     "rec_yds": [
+      -0.0168,
+      -0.054,
+      0.0178
+     ],
+     "carries": [
+      0.0032,
+      -0.0041,
+      0.0108
+     ],
+     "rush_yds": [
+      -0.017,
+      -0.0472,
+      0.0089
+     ],
+     "rush_rec_yds": [
+      -0.0068,
+      -0.0437,
+      0.0266
+     ],
+     "pass_att": [
+      0.0108,
+      -0.0158,
+      0.0409
+     ],
+     "pass_yds": [
+      -0.0469,
+      -0.5541,
+      0.4596
+     ]
+    }
+   },
+   "verdict": "NOT_PROVEN"
+  }
+ },
+ "against_simulator": {
+  "2025": {
+   "pass_yds": {
+    "rows": 372,
+    "crps_change": [
+     0.0722,
+     -1.1745,
+     1.3074
+    ],
+    "mae_change": [
+     0.8132,
+     -1.3237,
+     3.0159
+    ]
+   },
+   "rec_yds": {
+    "rows": 2422,
+    "crps_change": [
+     -0.1081,
+     -0.2966,
+     0.0783
+    ],
+    "mae_change": [
+     0.0034,
+     -0.3059,
+     0.3029
+    ]
+   },
+   "receptions": {
+    "rows": 2384,
+    "crps_change": [
+     -0.0108,
+     -0.0267,
+     0.0046
+    ],
+    "mae_change": [
+     -0.0092,
+     -0.04,
+     0.021
+    ]
+   },
+   "rush_yds": {
+    "rows": 1167,
+    "crps_change": [
+     -1.2103,
+     -1.5855,
+     -0.8398
+    ],
+    "mae_change": [
+     -1.9827,
+     -2.6049,
+     -1.3444
+    ]
+   }
+  },
+  "2026": {
+   "pass_yds": {
+    "rows": 321,
+    "crps_change": [
+     -0.9903,
+     -2.6786,
+     0.5674
+    ],
+    "mae_change": [
+     -0.9393,
+     -3.658,
+     1.6992
+    ]
+   },
+   "rec_yds": {
+    "rows": 2174,
+    "crps_change": [
+     0.0816,
+     -0.114,
+     0.297
+    ],
+    "mae_change": [
+     0.1351,
+     -0.184,
+     0.4707
+    ]
+   },
+   "receptions": {
+    "rows": 2098,
+    "crps_change": [
+     -0.0035,
+     -0.0186,
+     0.013
+    ],
+    "mae_change": [
+     -0.0041,
+     -0.0325,
+     0.0279
+    ]
+   },
+   "rush_yds": {
+    "rows": 1001,
+    "crps_change": [
+     -1.2163,
+     -1.5944,
+     -0.8465
+    ],
+    "mae_change": [
+     -1.9047,
+     -2.5119,
+     -1.3052
+    ]
+   }
+  }
+ },
+ "decision_weights": {
+  "version": "decision-weights/1",
+  "train": "2026 weeks 4-9",
+  "test": "2026 weeks 10-15",
+  "train_picks": 1739,
+  "test_picks": 2148,
+  "fitted": {
+   "intercept": 0.103,
+   "simulation_agreement": 0.023,
+   "scenario_resilience": -0.038,
+   "game_script_compatibility": 0.082,
+   "coaching_compatibility": 0.039,
+   "matchup_efficiency": -0.022,
+   "price_quality": 0.1
+  },
+  "log_loss_change_vs_price": [
+   0.0066,
+   0.0029,
+   0.0104
+  ],
+  "intercept_only_vs_price": [
+   0.0041,
+   0.0012,
+   0.0071
+  ],
+  "each_dimension_alone_vs_price": {
+   "simulation_agreement": [
+    0.0049,
+    0.0019,
+    0.008
+   ],
+   "scenario_resilience": [
+    0.0047,
+    0.0015,
+    0.0079
+   ],
+   "game_script_compatibility": [
+    0.0073,
+    0.004,
+    0.0104
+   ],
+   "coaching_compatibility": [
+    0.0038,
+    0.001,
+    0.0067
+   ],
+   "matchup_efficiency": [
+    0.0044,
+    0.0014,
+    0.0075
+   ],
+   "price_quality": [
+    0.0038,
+    0.0001,
+    0.0074
+   ]
+  },
+  "status": "NOT_PROMOTED",
+  "not_testable_on_past_picks": [
+   "opportunity_sufficiency",
+   "opportunity_stability",
+   "production_requirement_realism",
+   "historical_supporting_evidence",
+   "historical_counterevidence",
+   "probability_calibration",
+   "data_completeness",
+   "portfolio_exposure",
+   "shared_failure_mechanisms"
+  ]
+ },
+ "shared_failure": {
+  "same player": {
+   "pairs": 2294,
+   "both_lost_minus_independent": [
+    0.0843,
+    0.0622,
+    0.1076
+   ]
+  },
+  "same team, same opportunity pool, different players": {
+   "pairs": 17772,
+   "both_lost_minus_independent": [
+    0.0065,
+    -0.017,
+    0.0304
+   ]
+  },
+  "same team, different pool": {
+   "pairs": 8913,
+   "both_lost_minus_independent": [
+    -0.0139,
+    -0.0333,
+    0.0061
+   ]
+  },
+  "opposing teams": {
+   "pairs": 30537,
+   "both_lost_minus_independent": [
+    -0.0024,
+    -0.0214,
+    0.017
+   ]
+  }
+ },
+ "decisions": {
+  "rows": 14273,
+  "2026_w04_09": {
+   "existing_model": {
+    "picks": 1416,
+    "games": 74,
+    "hit_rate": 0.5226,
+    "break_even": 0.52,
+    "mean_probability": 0.6779,
+    "brier": 0.2773,
+    "roi": [
+     0.0016,
+     -0.0566,
+     0.0642
+    ]
+   },
+   "existing_slip_generator_rules": {
+    "picks": 39,
+    "games": 28,
+    "hit_rate": 0.359,
+    "break_even": 0.5353,
+    "mean_probability": 0.7764,
+    "brier": 0.4133,
+    "roi": [
+     -0.3396,
+     -0.6405,
+     -0.0397
+    ]
+   },
+   "new_forecast": {
+    "picks": 1508,
+    "games": 74,
+    "hit_rate": 0.5531,
+    "break_even": 0.5226,
+    "mean_probability": 0.6558,
+    "brier": 0.2565,
+    "roi": [
+     0.0554,
+     -0.0026,
+     0.1126
+    ]
+   },
+   "live_forecast": {
+    "picks": 1468,
+    "games": 74,
+    "hit_rate": 0.5613,
+    "break_even": 0.5231,
+    "mean_probability": 0.6567,
+    "brier": 0.2569,
+    "roi": [
+     0.0704,
+     0.0151,
+     0.1262
+    ]
+   },
+   "new_forecast_without_script": {
+    "picks": 1486,
+    "games": 74,
+    "hit_rate": 0.5572,
+    "break_even": 0.5233,
+    "mean_probability": 0.6578,
+    "brier": 0.2568,
+    "roi": [
+     0.0618,
+     0.0,
+     0.1225
+    ]
+   },
+   "new_forecast_without_coaching": {
+    "picks": 1509,
+    "games": 74,
+    "hit_rate": 0.554,
+    "break_even": 0.5227,
+    "mean_probability": 0.6551,
+    "brier": 0.2563,
+    "roi": [
+     0.0571,
+     -0.0011,
+     0.1134
+    ]
+   },
+   "new_forecast_without_opportunity": {
+    "picks": 1323,
+    "games": 74,
+    "hit_rate": 0.5253,
+    "break_even": 0.5258,
+    "mean_probability": 0.6518,
+    "brier": 0.2651,
+    "roi": [
+     -0.0046,
+     -0.0691,
+     0.0591
+    ]
+   },
+   "new_forecast_without_matchup": {
+    "picks": 1487,
+    "games": 74,
+    "hit_rate": 0.5615,
+    "break_even": 0.5227,
+    "mean_probability": 0.6568,
+    "brier": 0.2558,
+    "roi": [
+     0.0725,
+     0.016,
+     0.1302
+    ]
+   },
+   "new_forecast_without_personnel": {
+    "picks": 1507,
+    "games": 74,
+    "hit_rate": 0.5521,
+    "break_even": 0.5225,
+    "mean_probability": 0.6545,
+    "brier": 0.2568,
+    "roi": [
+     0.0538,
+     -0.0039,
+     0.1104
+    ]
+   },
+   "new_forecast_without_weather": {
+    "picks": 1490,
+    "games": 74,
+    "hit_rate": 0.5544,
+    "break_even": 0.5228,
+    "mean_probability": 0.6558,
+    "brier": 0.2562,
+    "roi": [
+     0.0578,
+     0.0002,
+     0.1156
+    ]
+   },
+   "new_forecast_resilience_only": {
+    "picks": 1497,
+    "games": 74,
+    "hit_rate": 0.5538,
+    "break_even": 0.5226,
+    "mean_probability": 0.6564,
+    "brier": 0.2565,
+    "roi": [
+     0.0568,
+     -0.0007,
+     0.1144
+    ]
+   },
+   "new_forecast_exposure_only": {
+    "picks": 372,
+    "games": 74,
+    "hit_rate": 0.5511,
+    "break_even": 0.5177,
+    "mean_probability": 0.6901,
+    "brier": 0.2689,
+    "roi": [
+     0.0612,
+     -0.0314,
+     0.1492
+    ]
+   },
+   "new_pipeline_all_gates": {
+    "picks": 372,
+    "games": 74,
+    "hit_rate": 0.5511,
+    "break_even": 0.5175,
+    "mean_probability": 0.6899,
+    "brier": 0.2686,
+    "roi": [
+     0.0612,
+     -0.0314,
+     0.1492
+    ]
+   },
+   "gate_quality": {
+    "accepted": {
+     "picks": 372,
+     "won_minus_break_even": [
+      0.0336,
+      -0.0141,
+      0.0799
+     ]
+    },
+    "turned_away": {
+     "picks": 1136,
+     "won_minus_break_even": [
+      0.0294,
+      -0.0084,
+      0.0673
+     ]
+    },
+    "accepted_and_lost": 0.4489,
+    "turned_away_and_won": 0.5537,
+    "most_picks_on_one_team_and_pool": {
+     "before": 16,
+     "after": 2
+    },
+    "mean_picks_on_one_team_and_pool": {
+     "before": 5.24,
+     "after": 1.33
+    }
+   },
+   "pick_stability_without": {
+    "script": 0.947,
+    "coaching": 0.978,
+    "opportunity": 0.529,
+    "matchup": 0.947,
+    "personnel": 0.985,
+    "weather": 0.969
+   },
+   "brier_all_lines_existing_model": {
+    "rows": 1870,
+    "model": 0.2695,
+    "market": 0.2469,
+    "model_minus_market": [
+     0.0226,
+     0.0142,
+     0.0315
+    ]
+   },
+   "brier_all_lines_new_forecast": {
+    "rows": 1870,
+    "model": 0.2564,
+    "market": 0.2469,
+    "model_minus_market": [
+     0.0095,
+     0.001,
+     0.0177
+    ]
+   },
+   "brier_all_lines_live_forecast": {
+    "rows": 1870,
+    "model": 0.257,
+    "market": 0.2469,
+    "model_minus_market": [
+     0.0101,
+     0.0025,
+     0.0179
+    ]
+   }
+  },
+  "2026_w10_15": {
+   "existing_model": {
+    "picks": 1658,
+    "games": 75,
+    "hit_rate": 0.4861,
+    "break_even": 0.514,
+    "mean_probability": 0.6587,
+    "brier": 0.2892,
+    "roi": [
+     -0.0595,
+     -0.1163,
+     0.0047
+    ]
+   },
+   "existing_slip_generator_rules": {
+    "picks": 49,
+    "games": 40,
+    "hit_rate": 0.5102,
+    "break_even": 0.5355,
+    "mean_probability": 0.7841,
+    "brier": 0.3272,
+    "roi": [
+     -0.0432,
+     -0.2961,
+     0.2116
+    ]
+   },
+   "new_forecast": {
+    "picks": 1847,
+    "games": 75,
+    "hit_rate": 0.4889,
+    "break_even": 0.5173,
+    "mean_probability": 0.6498,
+    "brier": 0.2741,
+    "roi": [
+     -0.0596,
+     -0.1213,
+     0.0034
+    ]
+   },
+   "live_forecast": {
+    "picks": 1833,
+    "games": 75,
+    "hit_rate": 0.4932,
+    "break_even": 0.5176,
+    "mean_probability": 0.6481,
+    "brier": 0.2736,
+    "roi": [
+     -0.0516,
+     -0.1108,
+     0.0055
+    ]
+   },
+   "new_forecast_without_script": {
+    "picks": 1860,
+    "games": 75,
+    "hit_rate": 0.4855,
+    "break_even": 0.5175,
+    "mean_probability": 0.6489,
+    "brier": 0.2745,
+    "roi": [
+     -0.066,
+     -0.1233,
+     -0.0071
+    ]
+   },
+   "new_forecast_without_coaching": {
+    "picks": 1867,
+    "games": 75,
+    "hit_rate": 0.4863,
+    "break_even": 0.5173,
+    "mean_probability": 0.6488,
+    "brier": 0.2744,
+    "roi": [
+     -0.0645,
+     -0.1268,
+     -0.0017
+    ]
+   },
+   "new_forecast_without_opportunity": {
+    "picks": 1669,
+    "games": 75,
+    "hit_rate": 0.5009,
+    "break_even": 0.5217,
+    "mean_probability": 0.6432,
+    "brier": 0.2736,
+    "roi": [
+     -0.0452,
+     -0.0966,
+     0.0074
+    ]
+   },
+   "new_forecast_without_matchup": {
+    "picks": 1862,
+    "games": 75,
+    "hit_rate": 0.4903,
+    "break_even": 0.5177,
+    "mean_probability": 0.6505,
+    "brier": 0.2753,
+    "roi": [
+     -0.0572,
+     -0.1178,
+     0.001
+    ]
+   },
+   "new_forecast_without_personnel": {
+    "picks": 1849,
+    "games": 75,
+    "hit_rate": 0.49,
+    "break_even": 0.5172,
+    "mean_probability": 0.6483,
+    "brier": 0.2736,
+    "roi": [
+     -0.0573,
+     -0.1227,
+     0.0077
+    ]
+   },
+   "new_forecast_without_weather": {
+    "picks": 1851,
+    "games": 75,
+    "hit_rate": 0.4851,
+    "break_even": 0.5172,
+    "mean_probability": 0.6467,
+    "brier": 0.2741,
+    "roi": [
+     -0.0664,
+     -0.1282,
+     -0.0044
+    ]
+   },
+   "new_forecast_resilience_only": {
+    "picks": 1834,
+    "games": 75,
+    "hit_rate": 0.4891,
+    "break_even": 0.5173,
+    "mean_probability": 0.6504,
+    "brier": 0.2743,
+    "roi": [
+     -0.059,
+     -0.121,
+     0.0041
+    ]
+   },
+   "new_forecast_exposure_only": {
+    "picks": 409,
+    "games": 75,
+    "hit_rate": 0.4939,
+    "break_even": 0.507,
+    "mean_probability": 0.6868,
+    "brier": 0.2855,
+    "roi": [
+     -0.0353,
+     -0.1449,
+     0.0731
+    ]
+   },
+   "new_pipeline_all_gates": {
+    "picks": 404,
+    "games": 75,
+    "hit_rate": 0.495,
+    "break_even": 0.5067,
+    "mean_probability": 0.6883,
+    "brier": 0.2857,
+    "roi": [
+     -0.0328,
+     -0.1408,
+     0.0737
+    ]
+   },
+   "gate_quality": {
+    "accepted": {
+     "picks": 404,
+     "won_minus_break_even": [
+      -0.0117,
+      -0.0668,
+      0.0411
+     ]
+    },
+    "turned_away": {
+     "picks": 1443,
+     "won_minus_break_even": [
+      -0.0331,
+      -0.0671,
+      0.001
+     ]
+    },
+    "accepted_and_lost": 0.505,
+    "turned_away_and_won": 0.4872,
+    "most_picks_on_one_team_and_pool": {
+     "before": 16,
+     "after": 2
+    },
+    "mean_picks_on_one_team_and_pool": {
+     "before": 6.2,
+     "after": 1.42
+    }
+   },
+   "pick_stability_without": {
+    "script": 0.953,
+    "coaching": 0.985,
+    "opportunity": 0.516,
+    "matchup": 0.953,
+    "personnel": 0.973,
+    "weather": 0.97
+   },
+   "brier_all_lines_existing_model": {
+    "rows": 2310,
+    "model": 0.2784,
+    "market": 0.2477,
+    "model_minus_market": [
+     0.0306,
+     0.0226,
+     0.0387
+    ]
+   },
+   "brier_all_lines_new_forecast": {
+    "rows": 2310,
+    "model": 0.2702,
+    "market": 0.2477,
+    "model_minus_market": [
+     0.0225,
+     0.0146,
+     0.0301
+    ]
+   },
+   "brier_all_lines_live_forecast": {
+    "rows": 2310,
+    "model": 0.2697,
+    "market": 0.2477,
+    "model_minus_market": [
+     0.022,
+     0.0142,
+     0.0298
+    ]
+   }
+  }
+ },
+ "inputs": {
+  "data/historical/nflverse/pbp_2023.parquet": "110cff7521eb00d6c93b9b9fce34676687158b069e917b93943518fd8b0db053",
+  "data/historical/nflverse/play_by_play_2024.parquet": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+  "data/historical/nflverse/pbp_2025.parquet": "4137176d4fd558c95a9d857509452ac22c1b3d043a963471aff5fb66c666c7ce",
+  "data/historical/nflverse/pbp_2026_w1_15_pulled_20261222T1406ET.parquet": "29e7e73953cf86a4b6566ca5145c01c244dbfb4acef5721154ba55bc30305c9a"
+ },
+ "projection_ready": false,
+ "draws": 2000
+}

@@ -1,0 +1,448 @@
+{
+ "schema": "ghost6-baseline/1",
+ "recorded": "2026-12-23",
+ "commits": {
+  "main": "07b8e93656ef25fc5a98bf6cc873b9ddc2dcdf26",
+  "maintenance_branch": "2f59b49147c30898555c8c2701db1f11be22736d",
+  "data/learning-state": "a3e027de2212ff91b1d6d84f6f71262655977ee7"
+ },
+ "recover": {
+  "how": "git checkout 07b8e93656ef25fc5a98bf6cc873b9ddc2dcdf26 -- <path>",
+  "reachable_from": {
+   "main": "origin/main",
+   "data/learning-state": "origin/data/learning-state",
+   "maintenance_branch": "the pull request 374 branch"
+  },
+  "note": "All three commits are ancestors of pushed branches, so they cannot be garbage-collected. Named tags could not be pushed: this environment only accepts branch pushes. The owner can add them with: git tag ghost6-baseline-20261223 07b8e936 && git push origin ghost6-baseline-20261223"
+ },
+ "tracked_files": {
+  "count": 18754,
+  "tree": "ffecd069f2c3dcb468910dd0852b9da44da9fa95",
+  "note": "The tree id fixes the path and content of every file; git ls-tree -r on it is the full inventory.",
+  "by_directory": {
+   "(root)": 42,
+   ".github": 29,
+   "analysis": 42,
+   "analytics": 18,
+   "backtests": 26,
+   "betmath": 8,
+   "calibration": 112,
+   "core": 577,
+   "dashboard": 174,
+   "data": 9633,
+   "data_ingest": 11,
+   "data_packages": 4,
+   "diagnostics": 4,
+   "docs": 34,
+   "engines": 245,
+   "evaluation": 17,
+   "fixtures": 14,
+   "ghost6": 37,
+   "grading": 311,
+   "inventory": 15,
+   "known_flags": 2,
+   "learning": 26,
+   "linear": 1,
+   "market_calibration": 134,
+   "market_scanner": 17,
+   "model_v1": 21,
+   "outputs": 8,
+   "personnel": 4,
+   "phase15": 41,
+   "pipeline": 148,
+   "postgame_review": 25,
+   "pregame": 1241,
+   "reasoning": 7,
+   "research": 3719,
+   "rico_slips": 36,
+   "rocket_gate": 3,
+   "runs": 1080,
+   "scripts": 5,
+   "sim": 30,
+   "slips": 5,
+   "snapshots": 422,
+   "source_adapters": 21,
+   "sunday": 217,
+   "sweetspot": 6,
+   "tests": 41,
+   "tools": 67,
+   "unfinished_legacy": 1,
+   "wf_backtest": 31,
+   "workflows": 42
+  }
+ },
+ "critical_sha256": {
+  "README.md": "4899837a370f9135ef610bc04b94c70053cfbb7f48e950eeb48e548e33f01219",
+  "CLAUDE.md": "aad0e1f7f12e0707c94ba469082224fc003d05c5ead53352265d9ddd1ca5b8cb",
+  "MASTER_PROMPT.md": "d7fb20ef2fa64e8bc1da8fafc61a37c4f8c3422a99e6d69656a7fe810fa415ec",
+  "MODEL_LOG.md": "b4f38245515c08d9fa984ca687e9a7e4ceb158f03f5745af9e17e8fe6da27db5",
+  "pregame/ANALYST_PROMPT.md": "34c2ae361826290b4d9ad3fdb73f73b5c98ac07b6df048a795e1b111f5fb19f0",
+  "pregame/GHOST6_DUAL_BOARD_STANDARD.md": "d4513067b3f31b5a2ee5b90fdacc91502d161cd9e39fbc35880bd4219b459472",
+  "pregame/GHOST6_TACTICAL_V5.md": "464ad81042516fffa729934cdb71a964c55bd1520334aab471714e3f881583d5",
+  "nfl_matchups.sqlite.gz": "70a54b74444a1f7f28c674b2f3ea5f891e126c40f9b1f6dd4264f6ea513269ee",
+  "research/learning_memory/ledger.json": "0b742024dba104c6778997929d59e2ab5ed72005d4741bb4454681893ea028fc",
+  "tools/run_autonomous_research.sh": "9101cf76ffd8ff440049dbe929f5ed548f491c7fa15fa368a177c46348acfca6",
+  "tools/persist_learning_state.sh": "fd40e57423034f5168c603129a798ef241726d22b2f3d66e2e87fd2f8d1c0466",
+  "tools/run_learning_cycle.py": "ecdf56fc5fa66c7611ad9feebf6e323e0b4f55f858d16da9edd889b9c4ab8d92",
+  "engines/learning_memory.py": "532284d9824372e66aaac0916b7d5285229bf1849ca131dc689b2e86a1c1e435",
+  "engines/sim_v7/engine.py": "1e9650e15aba5f1c48c889c908dc935293b8f5488cb55074813c733e43a30312",
+  "engines/sim_v7/cli.py": "2099787f6cddfc4c17e105763c047e257bd3b14c8972ec969a1e290d541bfc74",
+  "engines/spatial/sim.py": "6a417e60316834237dae0cf3e2b7a5cad54d85cfd8fbd239addd7c2b4512873a",
+  "dashboard/build.py": "d43f51254939f515f6530d9b4a9b8a138067bbe90606af114adcd00ca9352dc7"
+ },
+ "dashboard_sha256": {
+  "tools/ghost6_dual_board_render.py": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+  "tools/dual_board_data.py": "8600dfbb4c349a4e41461bc7911438e5c51b9d01f0bcb9f2f1fde7217bb9524e",
+  "tools/dual_board_gate.py": "42e8243e9e55835858434ad588a525f64c99c10255743d28cfe0f75b05695e5d",
+  "tools/dual_board_attestation.py": "3c4de803cebdd11aee3012596d359ebf82674b1522187f3aee155d22e7ec21f2",
+  "tools/dual_board_pbp.py": "9d34c06c9aa70e9487f5f8684ed05b7e28519e4130a1efbf93c0e4d13d8fd28a",
+  "ghost6/dual_board_learning.py": "64e0dc19af9e16d38fdb54fccaf10d215ca4f1699f07ecab2db6cf00d0b2d4da",
+  "fixtures/ghost6_dual_board/rushing_v4_owner_reference.jpg": "eb79e0d16c0c6213cfa5e27576528c098ca22dda35f6b75a1ec76d4496097a90",
+  "fixtures/ghost6_dual_board/tactical_v5_owner_reference.jpg": "fe2a3909a83988d786818d875af5d3e881e92e1bf2b015adeb4ec5db38121405"
+ },
+ "learning_inventory": {
+  "source": "data/learning-state",
+  "ledger_sha256": "4911da6f8b8eb16130b17ffaa395e4c8f79979d822872a3f2f607b0838c59c1a",
+  "lessons": 107,
+  "grades": 9406,
+  "original_forecast_grades": 4344
+ },
+ "pregame_packets": {
+  "files": 224,
+  "tree": "3ce9392931b4ab9375e557c80a5c73a6e0cd9928"
+ },
+ "production": {
+  "render_service": "nfl-autonomous-learning-research",
+  "schedule": "0 12 * * *",
+  "start": "bash tools/run_autonomous_research.sh",
+  "workflows": [
+   ".github/workflows/autonomous-learning.yml",
+   ".github/workflows/cin-atl-live-tracker.yml",
+   ".github/workflows/ghost6-ci.yml",
+   ".github/workflows/ghost6-reliability.yml",
+   ".github/workflows/nfl-direct-lines.yml",
+   ".github/workflows/nfl-final-watch.yml",
+   ".github/workflows/nfl-gameday-gate.yml",
+   ".github/workflows/nfl-live-connector-probe.yml",
+   ".github/workflows/nfl-live-tracker.yml",
+   ".github/workflows/nfl-mnf-100k-conditional-simulation.yml",
+   ".github/workflows/nfl-mnf-route-opportunity-audit.yml",
+   ".github/workflows/nfl-odds-api-verify.yml",
+   ".github/workflows/nfl-odds-backfill.yml",
+   ".github/workflows/nfl-pbp-log.yml",
+   ".github/workflows/nfl-pregame-packets.yml",
+   ".github/workflows/nfl-provider-connectors.yml",
+   ".github/workflows/nfl-season-data.yml",
+   ".github/workflows/nfl-sgo-props.yml",
+   ".github/workflows/nfl-sportsdataverse-source-parity.yml",
+   ".github/workflows/nfl-week9-history-seed.yml",
+   ".github/workflows/nfl-week9-release-quality-gate.yml",
+   ".github/workflows/nfl-week9-source-rescan.yml",
+   ".github/workflows/nfl-wentz-receiver-prop-join.yml",
+   ".github/workflows/nfl-wentz-third-down-audit.yml",
+   ".github/workflows/ngs-charts.yml",
+   ".github/workflows/offline-tests.yml",
+   ".github/workflows/publish-sharp-advanced-snapshot.yml",
+   ".github/workflows/rocket-ci.yml",
+   ".github/workflows/week9-readiness-audit.yml"
+  ]
+ },
+ "tests": {
+  "commit": "07b8e93656ef25fc5a98bf6cc873b9ddc2dcdf26",
+  "wall_s": 441.5,
+  "offline": {
+   "passed": 2210,
+   "failed": 0,
+   "skipped": 50,
+   "error": 0
+  },
+  "extra": {
+   "passed": 261,
+   "failed": 4,
+   "skipped": 5,
+   "error": 0
+  },
+  "known_failures": "4 in tests/, not covered by scripts/test_offline.sh at that commit",
+  "suites": [
+   {
+    "suite": "core/possession_engine_v0 :: tests",
+    "rc": 0,
+    "secs": 441.5,
+    "sha256": "95548c74086e288f3ae540250d6523221d8a01d5ebd1772043887360016338b3",
+    "passed": 386,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: engines/sim_v7/tests",
+    "rc": 0,
+    "secs": 96.5,
+    "sha256": "813a166fb45e92e11aed98148539b42c4ebef1001ffa03eb117bb9a5d7381f4d",
+    "passed": 262,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: ghost6/tests",
+    "rc": 0,
+    "secs": 33.0,
+    "sha256": "bfa975041339cfbc4752e9ab5f86782d0cdb7f0226495390f25c704f191c44db",
+    "passed": 89,
+    "failed": 0,
+    "skipped": 5
+   },
+   {
+    "suite": ". :: tests",
+    "rc": 1,
+    "secs": 22.6,
+    "sha256": "fe204bed3b1d0fa93f0f40e8336865f42639cb3e76e5276ee56053149eb214b6",
+    "passed": 172,
+    "failed": 4,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: test_*.py",
+    "rc": 0,
+    "secs": 4.4,
+    "sha256": "226d1fb85711bc5b90a9ce5cae651c39276862805e7475848889ddd0442b4bdb",
+    "passed": 147,
+    "failed": 0,
+    "skipped": 1
+   },
+   {
+    "suite": "core/period_engine_v0 :: tests",
+    "rc": 0,
+    "secs": 17.0,
+    "sha256": "ddd346410eed06d399cf4fdf7955442676f3724ae041f6b2291ffb7b7e1f27fb",
+    "passed": 40,
+    "failed": 0,
+    "skipped": 1
+   },
+   {
+    "suite": "data/gamebooks :: tests",
+    "rc": 0,
+    "secs": 1.1,
+    "sha256": "6adde25cbc2bad6b02c7a00071a6cbeb636b7919276acdfb6b1d7b85109bf9b3",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": "data/scheme_profiles :: tests",
+    "rc": 0,
+    "secs": 7.5,
+    "sha256": "ab99670a97d84f2c2ff287f5b831dc7cbdd31dc5aca697087a57f057c05a0a4b",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: pregame/tests",
+    "rc": 0,
+    "secs": 3.2,
+    "sha256": "12c46a0e2c5c3221665f7194a33d5fca8de16fab1cb3e674d1c4548601cc7d93",
+    "passed": 46,
+    "failed": 0,
+    "skipped": 1
+   },
+   {
+    "suite": ". :: dashboard/tests",
+    "rc": 0,
+    "secs": 3.3,
+    "sha256": "264aa2ec919ad1022927f67d5555268f2fd38404dbff7e42d929ad7d41534397",
+    "passed": 89,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: pipeline/tests",
+    "rc": 0,
+    "secs": 6.9,
+    "sha256": "5bfdebf61dcef8ede825caf761952ba3cb00d9573cfa49e832352d8934722674",
+    "passed": 237,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: grading/tests",
+    "rc": 0,
+    "secs": 3.5,
+    "sha256": "a6bd28be4dacb3f1f8f734f254f94747a409b8935900dc2a7f3cf641b2218b1c",
+    "passed": 63,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": "data/redistributable/teams :: tests",
+    "rc": 0,
+    "secs": 0.5,
+    "sha256": "ee09f6debd9f81709cd5af75a47e8b1c6ed9a94b8e82a9b34c00f597199e9c17",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": "market_calibration :: tests reviews/test_independent_false_pass.py",
+    "rc": 0,
+    "secs": 5.6,
+    "sha256": "ae6de10e16837049da73e849d54793f3f82e79cf27c73e97e4f18fbc72c62ac8",
+    "passed": 301,
+    "failed": 0,
+    "skipped": 43
+   },
+   {
+    "suite": "research/nfl_sim_integration_2026-11-06/source_run_gate :: tests",
+    "rc": 0,
+    "secs": 3.8,
+    "sha256": "dd91bfb2f8e12615d0c35f6600002aa4cc6e98d8c13906d2eb6177b43ee072b9",
+    "passed": 87,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: rocket_gate/tests",
+    "rc": 0,
+    "secs": 1.7,
+    "sha256": "641baf96b978afe3ce2ca3bf476c5f84e26782b1083bbf8cd3873fc9be97557f",
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: phase15/tests",
+    "rc": 0,
+    "secs": 0.9,
+    "sha256": "e07cf3ea2f75a57c4af107165a06eebecbe08d801151fd5e0c8513beca4b5599",
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: snapshots/tests",
+    "rc": 0,
+    "secs": 3.3,
+    "sha256": "932c3fa6c64df74048361d204e20cf1b8bc554092aca947135b4eafdaca28655",
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: calibration/tests",
+    "rc": 0,
+    "secs": 78.3,
+    "sha256": "c0459fecb3cc317b4e2aafae26ac53dc06dd11ec7443b726bbb799f9989c5c32",
+    "passed": 242,
+    "failed": 0,
+    "skipped": 3
+   },
+   {
+    "suite": ". :: slips/tests",
+    "rc": 0,
+    "secs": 5.0,
+    "sha256": "60be80725e8f0e52d0fde49a06ecf33e5fb9c25c05092d06bd57fff9591f699e",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: evaluation/tests",
+    "rc": 0,
+    "secs": 9.6,
+    "sha256": "33f77ebaa354eab97c37b80d78db634b848d551056404dd3320f41a2a878d59c",
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: betmath/tests",
+    "rc": 0,
+    "secs": 2.3,
+    "sha256": "5dd97a3225a4d075b56a2b5f0230fbfa01951ae7a11bd06bfc8affa5721849ca",
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: data_ingest/odds_history/tests",
+    "rc": 0,
+    "secs": 2.4,
+    "sha256": "d7b8f157c4be1f474353830b0a6b13785be505e430566fd1ef4d27e380d9eae3",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: data_ingest/odds_backfill/tests",
+    "rc": 0,
+    "secs": 0.9,
+    "sha256": "615346574e154b3beff92a0c3300cc216b1d715cbac6441c7dbf923797c8c68f",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: market_scanner/tests",
+    "rc": 0,
+    "secs": 2.5,
+    "sha256": "1a9e065d194fb4087a92dba0bd9da4792a7b533f36361de2e5a7c154e56ae229",
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: wf_backtest/tests",
+    "rc": 0,
+    "secs": 2.5,
+    "sha256": "47fcf447dbabadadfc951f798460bfcd33199165d1ee4df0acb8f92b5372e732",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: tests/test_postgame_learning_loop.py",
+    "rc": 0,
+    "secs": 5.8,
+    "sha256": "c30bf10b8c019f1c788662723dc08940e7bb31ca48467a0b9d3d837c4c46ae43",
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: model_v1/tests",
+    "rc": 0,
+    "secs": 3.6,
+    "sha256": "529a8a1797d6e534aafe4f30f1480608cff6d67c365a689aec75748225e4efbc",
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: sweetspot/tests",
+    "rc": 0,
+    "secs": 3.5,
+    "sha256": "744b3092f766f51add253acff64ab87683a727f8bc7fe1102014212dbee32956",
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: engines/coverage_map/tests",
+    "rc": 0,
+    "secs": 6.1,
+    "sha256": "64590bddf756193ac498a784978e2d8a09e593af053484a8bbf7597a7347892b",
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0
+   },
+   {
+    "suite": ". :: tools/tests/test_dual_board_data.py tools/tests/test_dual_board_gate.py tools/tests/test_dual_board_pbp.py tools/tests/test_ghost6_dual_board_render.py tools/tests/test_spatial_v4_gate.py ghost6/tests/test_dual_board_learning.py",
+    "rc": 0,
+    "secs": 6.1,
+    "sha256": "2449ed25a18b73184be61325173a96ba383582aeb56774bfab7ca1d920b405c1",
+    "passed": 52,
+    "failed": 0,
+    "skipped": 1
+   }
+  ]
+ }
+}

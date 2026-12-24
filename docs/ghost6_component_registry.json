@@ -1,0 +1,1375 @@
+{
+ "schema": "ghost6-component-registry/2",
+ "scope": "Authoritative file for each function. Status is about use, not proof of quality; projection_ready stays false.",
+ "statuses": [
+  "ACTIVE",
+  "EXPERIMENTAL",
+  "RESEARCH_ONLY",
+  "LEGACY",
+  "DEPRECATED",
+  "ARCHIVED",
+  "BLOCKED",
+  "UNKNOWN"
+ ],
+ "categories": [
+  {
+   "id": "01",
+   "directory": "docs/ghost6/01_command_center"
+  },
+  {
+   "id": "02",
+   "directory": "docs/ghost6/02_data_intelligence"
+  },
+  {
+   "id": "03",
+   "directory": "docs/ghost6/03_football_intelligence"
+  },
+  {
+   "id": "04",
+   "directory": "docs/ghost6/04_opportunity_intelligence"
+  },
+  {
+   "id": "05",
+   "directory": "docs/ghost6/05_dashboards"
+  },
+  {
+   "id": "06",
+   "directory": "docs/ghost6/06_simulation_engines"
+  },
+  {
+   "id": "07",
+   "directory": "docs/ghost6/07_learning_memory"
+  },
+  {
+   "id": "08",
+   "directory": "docs/ghost6/08_game_research"
+  },
+  {
+   "id": "09",
+   "directory": "docs/ghost6/09_quality_assurance"
+  },
+  {
+   "id": "10",
+   "directory": "docs/ghost6/10_production_operations"
+  },
+  {
+   "id": "11",
+   "directory": "docs/ghost6/11_archive"
+  }
+ ],
+ "durable_state": {
+  "ref": "data/learning-state",
+  "paths": [
+   "research/learning_state/continuity.json",
+   "research/learning_state/game_states.json"
+  ]
+ },
+ "components": [
+  {
+   "id": "game_bundle",
+   "category": "01_command_center",
+   "path": "tools/ghost6_game_bundle.py",
+   "status": "ACTIVE",
+   "purpose": "One command for a full breakdown; names what is missing",
+   "inputs": "game board, evidence, engines",
+   "output": "game_artifacts/…/manifest.json"
+  },
+  {
+   "id": "repository_inventory",
+   "category": "01_command_center",
+   "path": "tools/ghost6_inventory.py",
+   "status": "ACTIVE",
+   "purpose": "File inventory, dependency graph, duplicates, game index",
+   "inputs": "git, registry",
+   "output": "inventory/"
+  },
+  {
+   "id": "repository_map",
+   "category": "01_command_center",
+   "path": "docs/ghost6/repository_map.json",
+   "status": "ACTIVE",
+   "purpose": "Which path belongs to which category, plus exceptions"
+  },
+  {
+   "id": "gamebooks",
+   "category": "02_data_intelligence",
+   "path": "tools/pull_gamebooks.py",
+   "status": "ACTIVE",
+   "purpose": "Official NFL game book PDFs, finished games only",
+   "inputs": "nfl.com",
+   "output": "data/gamebooks/",
+   "group": "Official results and play data"
+  },
+  {
+   "id": "play_by_play",
+   "category": "02_data_intelligence",
+   "path": "postgame_review/pbp_log.py",
+   "status": "ACTIVE",
+   "purpose": "Play-by-play log after each game",
+   "inputs": "ESPN, nflverse",
+   "output": "data/historical/pbp_log/",
+   "group": "Official results and play data"
+  },
+  {
+   "id": "box_scores_player_team_stats",
+   "category": "02_data_intelligence",
+   "path": "data/gamebooks",
+   "status": "ACTIVE",
+   "purpose": "Box scores, player and team statistics parsed from game books",
+   "inputs": "game books",
+   "output": "CSV",
+   "group": "Official results and play data"
+  },
+  {
+   "id": "ftn_charting",
+   "category": "02_data_intelligence",
+   "path": "pipeline/ftn_charting.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Charted blitz, play action and personnel",
+   "inputs": "FTN through nflverse",
+   "group": "Official results and play data"
+  },
+  {
+   "id": "pff_coverage",
+   "category": "02_data_intelligence",
+   "path": "data/pff_captures_w1_8",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Coverage and pressure charting captures, weeks 1-8 only",
+   "inputs": "PFF",
+   "output": "JSON and CSV",
+   "group": "Official results and play data"
+  },
+  {
+   "id": "ngs_tables",
+   "category": "02_data_intelligence",
+   "path": "pipeline/ngs_matchup.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Next Gen Stats separation, cushion, time to throw",
+   "inputs": "NGS",
+   "group": "Official results and play data"
+  },
+  {
+   "id": "rosters_injuries",
+   "category": "02_data_intelligence",
+   "path": "personnel/ledger.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Point-in-time roster, injury and starter ledger",
+   "inputs": "nflverse rosters, reports",
+   "output": "snapshot JSON",
+   "group": "Availability"
+  },
+  {
+   "id": "roster_binding",
+   "category": "02_data_intelligence",
+   "path": "engines/sim_v7/roster_input.py",
+   "status": "ACTIVE",
+   "purpose": "Binds a simulation to the exact roster bytes its board used",
+   "inputs": "roster parquet",
+   "output": "hash",
+   "group": "Availability"
+  },
+  {
+   "id": "inactives",
+   "category": "02_data_intelligence",
+   "path": "phase15/official_inactives.py",
+   "status": "ACTIVE",
+   "purpose": "Official inactives about 90 minutes before kickoff",
+   "inputs": "NFL",
+   "output": "phase15/",
+   "group": "Availability"
+  },
+  {
+   "id": "depth_and_snaps",
+   "category": "02_data_intelligence",
+   "path": "engines/coverage_map/roles.py",
+   "status": "ACTIVE",
+   "purpose": "Depth chart corrected by recent snap counts",
+   "inputs": "nflverse snap counts",
+   "output": "roles",
+   "group": "Availability"
+  },
+  {
+   "id": "weather",
+   "category": "02_data_intelligence",
+   "path": "pregame/weather.py",
+   "status": "ACTIVE",
+   "purpose": "NWS kickoff forecast",
+   "inputs": "api.weather.gov",
+   "output": "packet weather block",
+   "group": "Weather and markets"
+  },
+  {
+   "id": "sportsbook_quotes",
+   "category": "02_data_intelligence",
+   "path": "pregame/sportsbooks.py",
+   "status": "ACTIVE",
+   "purpose": "Direct quotes from several books, timestamped",
+   "inputs": "book endpoints",
+   "output": "pregame/direct_lines/",
+   "group": "Weather and markets"
+  },
+  {
+   "id": "line_history",
+   "category": "02_data_intelligence",
+   "path": "pregame/line_history",
+   "status": "ACTIVE",
+   "purpose": "Line movement per game, open to close",
+   "inputs": "direct quotes",
+   "output": "CSV",
+   "group": "Weather and markets"
+  },
+  {
+   "id": "odds_math",
+   "category": "02_data_intelligence",
+   "path": "betmath",
+   "status": "ACTIVE",
+   "purpose": "Implied probability, de-vig, EV, Kelly, CLV, key numbers",
+   "inputs": "odds",
+   "output": "functions",
+   "group": "Weather and markets"
+  },
+  {
+   "id": "market_scanner",
+   "category": "02_data_intelligence",
+   "path": "market_scanner",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Flags soft prices against the de-vigged sharp book",
+   "inputs": "quotes",
+   "output": "candidates",
+   "group": "Weather and markets"
+  },
+  {
+   "id": "data_freshness",
+   "category": "02_data_intelligence",
+   "path": "pipeline/freshness.py",
+   "status": "ACTIVE",
+   "purpose": "Refuses stale inputs",
+   "inputs": "input timestamps",
+   "output": "status",
+   "group": "Provenance, freshness and failures"
+  },
+  {
+   "id": "source_gaps",
+   "category": "02_data_intelligence",
+   "path": "source_gap_ledger.py",
+   "status": "ACTIVE",
+   "purpose": "Ledger of missing sources",
+   "output": "ledger",
+   "group": "Provenance, freshness and failures"
+  },
+  {
+   "id": "missing_feeds",
+   "category": "02_data_intelligence",
+   "path": "tools/audit_missing_feeds.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Which feeds a run lacked",
+   "inputs": "game outputs",
+   "output": "JSON",
+   "group": "Provenance, freshness and failures"
+  },
+  {
+   "id": "point_in_time_reads",
+   "category": "02_data_intelligence",
+   "path": "ghost6/pit.py",
+   "status": "ACTIVE",
+   "purpose": "Reads a file as it stood at a past time",
+   "inputs": "git history",
+   "output": "bytes",
+   "group": "Provenance, freshness and failures"
+  },
+  {
+   "id": "quarterback",
+   "category": "03_football_intelligence",
+   "path": "engines/spatial/qdre.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Quarterback response to coverage and pressure",
+   "inputs": "pbp (nflverse), charting",
+   "output": "per-dropback rates",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "quarterback_lessons",
+   "category": "03_football_intelligence",
+   "path": "engines/qb_learning.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Walk-forward QB lessons, annotation only",
+   "inputs": "game books",
+   "output": "ledger rows",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "quarterback_status",
+   "category": "03_football_intelligence",
+   "path": "engines/sim_v7/qb_resolver.py",
+   "status": "ACTIVE",
+   "purpose": "Who starts, and refuses when unproven",
+   "inputs": "roster, dated evidence",
+   "output": "resolution receipt",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "running_back",
+   "category": "03_football_intelligence",
+   "path": "engines/usage_reliance.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Who an offense relies on by score, quarter, red zone",
+   "inputs": "pbp (nflverse)",
+   "output": "research/usage_reliance/",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "wide_receiver",
+   "category": "03_football_intelligence",
+   "path": "engines/sim_v7/receiver_breakdown.py",
+   "status": "ACTIVE",
+   "purpose": "Receiver and tight end breakdown beside each simulation",
+   "inputs": "pbp (nflverse), NGS",
+   "output": "sim output block",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "tight_end",
+   "category": "03_football_intelligence",
+   "path": "engines/coverage_map/mismatch.py",
+   "status": "ACTIVE",
+   "purpose": "Which receiver, tight end or back draws the weak defender",
+   "inputs": "roles, coverage",
+   "output": "map pointer",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "offensive_line",
+   "category": "03_football_intelligence",
+   "path": "tools/five_game_pass_protection_audit.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Sacks and protection from play data. No blocker-level grades exist",
+   "inputs": "pbp (nflverse)",
+   "output": "CSV",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "defensive_line",
+   "category": "03_football_intelligence",
+   "path": "engines/sim_v7/qb_disruption_targets.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Team pressure and where the ball goes under it",
+   "inputs": "pbp (nflverse)",
+   "output": "rates",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "linebacker_and_secondary",
+   "category": "03_football_intelligence",
+   "path": "engines/coverage_map/defenders.py",
+   "status": "ACTIVE",
+   "purpose": "What each corner, linebacker and safety gave up in coverage",
+   "inputs": "charting",
+   "output": "defender rows",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "coverage",
+   "category": "03_football_intelligence",
+   "path": "engines/coverage_map/build.py",
+   "status": "ACTIVE",
+   "purpose": "Required zone coverage map for both defenses",
+   "inputs": "pbp (nflverse), charting, roles",
+   "output": "coverage map page and brief",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "coaching",
+   "category": "03_football_intelligence",
+   "path": null,
+   "status": "BLOCKED",
+   "purpose": "No coaching engine exists. Coordinator tendencies appear only in packet text",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "personnel_packages",
+   "category": "03_football_intelligence",
+   "path": "engines/spatial/census.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Offensive personnel census and emerging-role alerts",
+   "inputs": "participation",
+   "output": "census",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "situational",
+   "category": "03_football_intelligence",
+   "path": "engines/team_style_memory.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Team style by down, score and quarter",
+   "inputs": "pbp (nflverse)",
+   "output": "JSON",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "red_zone",
+   "category": "03_football_intelligence",
+   "path": "engines/usage_reliance.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Red zone and goal line usage (same engine as running_back)",
+   "inputs": "pbp (nflverse)",
+   "output": "research/usage_reliance/",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "touchdown",
+   "category": "03_football_intelligence",
+   "path": "engines/sim_v7/engine.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Touchdown chances from the simulations. Not calibrated for this version",
+   "inputs": "sim inputs",
+   "output": "anytime TD probability",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "player_archetypes",
+   "category": "03_football_intelligence",
+   "path": "engines/player_tier_study.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Players grouped by what they had already done",
+   "inputs": "game books",
+   "output": "ledger study",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "defense_rankings",
+   "category": "03_football_intelligence",
+   "path": "engines/defense_rankings.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "32 defenses by what they allow",
+   "inputs": "game books",
+   "output": "ledger study",
+   "group": "Positions and situations"
+  },
+  {
+   "id": "game_script",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/sim_v7/engine.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Three scripts plus residual, by simulated margin",
+   "inputs": "team contexts",
+   "output": "records by scenario"
+  },
+  {
+   "id": "possessions",
+   "category": "04_opportunity_intelligence",
+   "path": "core/possession_engine_v0",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Possession forecast v0",
+   "inputs": "drives",
+   "output": "possession counts"
+  },
+  {
+   "id": "play_volume",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/dooe/counts.py",
+   "status": "EXPERIMENTAL",
+   "purpose": "Team play and dropback volume baselines",
+   "inputs": "pbp (nflverse)",
+   "output": "counts"
+  },
+  {
+   "id": "snaps_and_personnel",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/coverage_map/roles.py",
+   "status": "ACTIVE",
+   "purpose": "Recent roles from snap counts",
+   "inputs": "snap counts",
+   "output": "roles"
+  },
+  {
+   "id": "routes",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/sim_v7/ngs_route_matchups.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Route and depth against defender matchup",
+   "inputs": "NGS",
+   "output": "evidence tiers"
+  },
+  {
+   "id": "targets",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/sim_v7/coverage_alloc.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Coverage context for receivers, display only: it never moves a projection",
+   "inputs": "charting",
+   "output": "shares"
+  },
+  {
+   "id": "carries",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/sim_v7/gr_workload.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Carry allocation in the replay method",
+   "inputs": "carries",
+   "output": "shares"
+  },
+  {
+   "id": "backfield_rotation",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/sim_v7/opportunity_window.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Last five team games of use",
+   "inputs": "pbp",
+   "output": "window"
+  },
+  {
+   "id": "redistribution",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/spatial/workload.py",
+   "status": "EXPERIMENTAL",
+   "purpose": "Opt-in workload scenario when a player returns or is out",
+   "inputs": "scenario file",
+   "output": "team spec"
+  },
+  {
+   "id": "conditioned_projections",
+   "category": "04_opportunity_intelligence",
+   "path": "tools/spatial_opportunity.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Opportunity by game state. Needs reviewed evidence to certify",
+   "inputs": "spatial draws",
+   "output": "receipt"
+  },
+  {
+   "id": "breakout",
+   "category": "04_opportunity_intelligence",
+   "path": "tools/walkforward_breakout_research.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Walk-forward role-volume breakout signal",
+   "inputs": "pbp (nflverse)",
+   "output": "CSV"
+  },
+  {
+   "id": "red_zone_opportunity",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/usage_reliance.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Red zone share",
+   "inputs": "pbp (nflverse)",
+   "output": "JSON"
+  },
+  {
+   "id": "grok_integration_point",
+   "category": "04_opportunity_intelligence",
+   "path": null,
+   "status": "BLOCKED",
+   "purpose": "Reserved for the independent opportunity research. Nothing is wired. See the notes above"
+  },
+  {
+   "id": "GHOST6_TACTICAL_V5",
+   "category": "05_dashboards",
+   "path": "dashboards/tactical_v5/spec.json",
+   "status": "ACTIVE",
+   "purpose": "Tactical Intelligence V5: controls, layout, source files",
+   "inputs": "board payload",
+   "output": "tactical_v5.html",
+   "version": "V5"
+  },
+  {
+   "id": "GHOST6_RUSHING_V4",
+   "category": "05_dashboards",
+   "path": "dashboards/rushing_v4/spec.json",
+   "status": "ACTIVE",
+   "purpose": "Rushing Intelligence V4: controls, layout, source files",
+   "inputs": "board payload",
+   "output": "rushing_v4.html",
+   "version": "V4"
+  },
+  {
+   "id": "dashboard_registry",
+   "category": "05_dashboards",
+   "path": "dashboards/registry.json",
+   "status": "ACTIVE",
+   "purpose": "IDs, one renderer, hashes of every source and reference"
+  },
+  {
+   "id": "board_renderer",
+   "category": "05_dashboards",
+   "path": "tools/ghost6_dual_board_render.py",
+   "status": "ACTIVE",
+   "purpose": "The only renderer: HTML, CSS and JavaScript of both boards",
+   "inputs": "payload",
+   "output": "self-contained HTML"
+  },
+  {
+   "id": "board_adapter",
+   "category": "05_dashboards",
+   "path": "tools/dual_board_data.py",
+   "status": "ACTIVE",
+   "purpose": "Game board to payload, fails closed",
+   "inputs": "dashboard/data/<game>.json",
+   "output": "dashboards/shared/payload.schema.json"
+  },
+  {
+   "id": "board_gate",
+   "category": "05_dashboards",
+   "path": "tools/dual_board_gate.py",
+   "status": "ACTIVE",
+   "purpose": "Generates both boards and the evidence receipt",
+   "inputs": "payload, ledger",
+   "output": "manifest"
+  },
+  {
+   "id": "board_browser_driver",
+   "category": "05_dashboards",
+   "path": "tests/browser/drive_boards.js",
+   "status": "ACTIVE",
+   "purpose": "Clicks every control offline in Chromium",
+   "inputs": "HTML",
+   "output": "JSON"
+  },
+  {
+   "id": "game_board_builder",
+   "category": "05_dashboards",
+   "path": "dashboard/build.py",
+   "status": "ACTIVE",
+   "purpose": "Builds the per-game board JSON both boards read",
+   "inputs": "packet",
+   "output": "dashboard/data/<game>.json"
+  },
+  {
+   "id": "mc",
+   "category": "06_simulation_engines",
+   "path": "engines/sim_v7/engine.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Method 1: play-level Monte Carlo (mc_batch)",
+   "inputs": "team contexts",
+   "output": "sim_v7 record",
+   "version": "v7"
+  },
+  {
+   "id": "gr",
+   "category": "06_simulation_engines",
+   "path": "engines/sim_v7/engine.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Method 2: replay of real games (gr_batch)",
+   "inputs": "team contexts",
+   "output": "sim_v7 record",
+   "version": "v7"
+  },
+  {
+   "id": "sp",
+   "category": "06_simulation_engines",
+   "path": "engines/spatial/sim.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Method 3: spatial play simulation",
+   "inputs": "team specs",
+   "output": "draws by zone"
+  },
+  {
+   "id": "bias",
+   "category": "06_simulation_engines",
+   "path": "engines/sim_v7/bias_repair.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Recalibrates mc. Not an independent method and never counted as one",
+   "inputs": "mc draws",
+   "output": "calibrated probability"
+  },
+  {
+   "id": "sim_runner",
+   "category": "06_simulation_engines",
+   "path": "engines/sim_v7/cli.py",
+   "status": "ACTIVE",
+   "purpose": "Runs mc and gr, 100,000 per scenario, refuses without recall and a proven QB",
+   "inputs": "board, roster, ledger",
+   "output": "records JSON"
+  },
+  {
+   "id": "spatial_runner",
+   "category": "06_simulation_engines",
+   "path": "engines/spatial/slate.py",
+   "status": "ACTIVE",
+   "purpose": "Runs sp at 100,000",
+   "inputs": "board",
+   "output": "summary JSON"
+  },
+  {
+   "id": "calibration_gate",
+   "category": "06_simulation_engines",
+   "path": "engines/sim_v7/calibration_gate.py",
+   "status": "ACTIVE",
+   "purpose": "Refuses calibration fitted on another engine version",
+   "inputs": "calibration artifact",
+   "output": "eligibility"
+  },
+  {
+   "id": "engine_comparison",
+   "category": "06_simulation_engines",
+   "path": "engines/spatial/case_study.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Joins the three independent methods for one game",
+   "inputs": "three outputs",
+   "output": "comparison"
+  },
+  {
+   "id": "aggregation",
+   "category": "06_simulation_engines",
+   "path": "engines/board_feed.py",
+   "status": "ACTIVE",
+   "purpose": "Reduces engine outputs to one file per game",
+   "inputs": "engine outputs",
+   "output": "board feed"
+  },
+  {
+   "id": "quantiles",
+   "category": "06_simulation_engines",
+   "path": "tools/sim_quantile_archive.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Quantiles and intervals from finished runs",
+   "inputs": "draws",
+   "output": "archive"
+  },
+  {
+   "id": "model_v1",
+   "category": "06_simulation_engines",
+   "path": "model_v1",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Sides and totals against the closing line",
+   "inputs": "EPA, closes",
+   "output": "scores",
+   "version": "v1"
+  },
+  {
+   "id": "dooe",
+   "category": "06_simulation_engines",
+   "path": "engines/dooe/engine.py",
+   "status": "EXPERIMENTAL",
+   "purpose": "Snap-by-snap engine, not one of the three methods",
+   "inputs": "pbp (nflverse)",
+   "output": "draws"
+  },
+  {
+   "id": "lesson_ledger",
+   "category": "07_learning_memory",
+   "path": "engines/learning_memory.py",
+   "status": "ACTIVE",
+   "purpose": "Lesson schema, holdout activation, recall, authorized shift",
+   "inputs": "game books",
+   "output": "research/learning_memory/ledger.json"
+  },
+  {
+   "id": "learning_cycle",
+   "category": "07_learning_memory",
+   "path": "tools/run_learning_cycle.py",
+   "status": "ACTIVE",
+   "purpose": "Weekly learning on GitHub Actions and Render",
+   "inputs": "final games",
+   "output": "ledger"
+  },
+  {
+   "id": "final_watch",
+   "category": "07_learning_memory",
+   "path": "postgame_review/final_watch.py",
+   "status": "ACTIVE",
+   "purpose": "Detects finals and runs postgame learning per game",
+   "inputs": "ESPN",
+   "output": "watch state"
+  },
+  {
+   "id": "original_forecasts",
+   "category": "07_learning_memory",
+   "path": "postgame_review/original_forecasts.py",
+   "status": "ACTIVE",
+   "purpose": "Finds forecasts proven to predate kickoff; keeps four inventories apart",
+   "inputs": "git history",
+   "output": "inventory"
+  },
+  {
+   "id": "learning_gates",
+   "category": "07_learning_memory",
+   "path": "postgame_review/learning_gates.py",
+   "status": "ACTIVE",
+   "purpose": "Thirteen completion gates per game and the backlog",
+   "inputs": "all learning state",
+   "output": "backlog"
+  },
+  {
+   "id": "learning_effectiveness",
+   "category": "07_learning_memory",
+   "path": "postgame_review/learning_effectiveness.py",
+   "status": "ACTIVE",
+   "purpose": "Forecasts with and without lessons, walk-forward",
+   "inputs": "ledger grades",
+   "output": "report"
+  },
+  {
+   "id": "lesson_application",
+   "category": "07_learning_memory",
+   "path": "postgame_review/lesson_application.py",
+   "status": "ACTIVE",
+   "purpose": "Traces each lesson from ledger to simulation factor",
+   "inputs": "ledger, recall",
+   "output": "application report"
+  },
+  {
+   "id": "recall",
+   "category": "07_learning_memory",
+   "path": "ghost6/recall.py",
+   "status": "ACTIVE",
+   "purpose": "Mandatory pregame recall with receipts",
+   "inputs": "memory",
+   "output": "receipt"
+  },
+  {
+   "id": "lesson_store",
+   "category": "07_learning_memory",
+   "path": "tools/lesson_store_guard.py",
+   "status": "ACTIVE",
+   "purpose": "Rebuilds the shadow store or keeps the last good one and says so",
+   "inputs": "ledger",
+   "output": "lesson_store_status.json"
+  },
+  {
+   "id": "quarantine",
+   "category": "07_learning_memory",
+   "path": "engines/learning_quarantine.py",
+   "status": "ACTIVE",
+   "purpose": "Holds lessons that failed the holdout, with the reason",
+   "inputs": "ledger",
+   "output": "quarantine rows"
+  },
+  {
+   "id": "error_attribution",
+   "category": "07_learning_memory",
+   "path": "postgame_review/attribute.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Why a miss missed",
+   "inputs": "grades",
+   "output": "diagnoses"
+  },
+  {
+   "id": "durable_store",
+   "category": "07_learning_memory",
+   "path": "tools/persist_learning_state.sh",
+   "status": "ACTIVE",
+   "purpose": "Restore and save on data/learning-state with a stale-base guard",
+   "output": "branch data/learning-state"
+  },
+  {
+   "id": "continuity",
+   "category": "07_learning_memory",
+   "path": "tools/verify_durable_store.py",
+   "status": "ACTIVE",
+   "purpose": "Proves state survived a restart and crossed environments",
+   "inputs": "ledger, markers",
+   "output": "continuity.json"
+  },
+  {
+   "id": "film_learning",
+   "category": "07_learning_memory",
+   "path": "engines/film_providers.py",
+   "status": "BLOCKED",
+   "purpose": "Video model review of highlights. Needs GEMINI_API_KEY and YOUTUBE_API_KEY in Actions secrets",
+   "inputs": "NFL.com, YouTube",
+   "output": "film notes"
+  },
+  {
+   "id": "game_index",
+   "category": "08_game_research",
+   "path": "docs/ghost6/08_game_research/games.json",
+   "status": "ACTIVE",
+   "purpose": "Every game: season, week, teams, file counts by stage",
+   "inputs": "git",
+   "output": "JSON"
+  },
+  {
+   "id": "pregame_packet",
+   "category": "08_game_research",
+   "path": "pregame/build_packets.py",
+   "status": "ACTIVE",
+   "purpose": "Pregame packet, 15 phases",
+   "inputs": "sources above",
+   "output": "pregame/packets/"
+  },
+  {
+   "id": "breakdown_policy",
+   "category": "08_game_research",
+   "path": "pregame/ANALYST_PROMPT.md",
+   "status": "ACTIVE",
+   "purpose": "How a full breakdown is written"
+  },
+  {
+   "id": "postgame_review",
+   "category": "08_game_research",
+   "path": "postgame_review/game_review.py",
+   "status": "ACTIVE",
+   "purpose": "Same-night review of a finished game",
+   "inputs": "pbp, box",
+   "output": "research/game_reviews/"
+  },
+  {
+   "id": "offline_suite",
+   "category": "09_quality_assurance",
+   "path": "scripts/test_offline.sh",
+   "status": "ACTIVE",
+   "purpose": "Every offline test suite; CI runs it"
+  },
+  {
+   "id": "structure_validator",
+   "category": "09_quality_assurance",
+   "path": "tools/ghost6_structure.py",
+   "status": "ACTIVE",
+   "purpose": "Checks placement, registry, links, artifacts and entry points",
+   "inputs": "registry, map",
+   "output": "violations"
+  },
+  {
+   "id": "walk_forward_harness",
+   "category": "09_quality_assurance",
+   "path": "wf_backtest",
+   "status": "ACTIVE",
+   "purpose": "CLV, log loss, Brier, calibration, ROI interval, drawdown",
+   "inputs": "picks",
+   "output": "report"
+  },
+  {
+   "id": "execution_receipts",
+   "category": "10_production_operations",
+   "path": "tools/execution_receipts.py",
+   "status": "ACTIVE",
+   "purpose": "Per-stage receipts and the certification line",
+   "inputs": "stage commands",
+   "output": "execution_receipts/<run>.json"
+  },
+  {
+   "id": "health",
+   "category": "10_production_operations",
+   "path": "ghost6/health.py",
+   "status": "ACTIVE",
+   "purpose": "Machine-readable health report",
+   "inputs": "state",
+   "output": "health JSON"
+  },
+  {
+   "id": "leases",
+   "category": "10_production_operations",
+   "path": "ghost6/leases.py",
+   "status": "ACTIVE",
+   "purpose": "Execution leases with fencing"
+  },
+  {
+   "id": "jobs",
+   "category": "10_production_operations",
+   "path": "ghost6/jobs.py",
+   "status": "ACTIVE",
+   "purpose": "Durable, replayable job runner"
+  },
+  {
+   "id": "intelligence_chain",
+   "category": "01_command_center",
+   "path": "engines/intelligence/pipeline.py",
+   "status": "ACTIVE",
+   "purpose": "Runs and checks the 23 mandatory stages of a full breakdown",
+   "inputs": "board, recall, both boards, saved prices",
+   "output": "intelligence/receipts.json"
+  },
+  {
+   "id": "intelligence_contract",
+   "category": "09_quality_assurance",
+   "path": "engines/intelligence/contract.py",
+   "status": "ACTIVE",
+   "purpose": "Stage order, receipts and the certification gate",
+   "inputs": "stage outputs",
+   "output": "receipts"
+  },
+  {
+   "id": "intelligence_stages",
+   "category": "03_football_intelligence",
+   "path": "engines/intelligence/stages.py",
+   "status": "ACTIVE",
+   "purpose": "The fourteen stages before a projection",
+   "inputs": "pinned play data, frozen board",
+   "output": "stage files"
+  },
+  {
+   "id": "analyst_projection",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/intelligence/model.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Volume-first player forecast, saved before the simulations",
+   "inputs": "pinned play data",
+   "output": "stage 15"
+  },
+  {
+   "id": "decision_stages",
+   "category": "04_opportunity_intelligence",
+   "path": "engines/intelligence/decide.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Reconciliation, resilience, pricing and the weighted decision",
+   "inputs": "stages 1 to 15, simulations",
+   "output": "stages 16 to 23"
+  },
+  {
+   "id": "intelligence_backtest",
+   "category": "09_quality_assurance",
+   "path": "engines/intelligence/backtest.py",
+   "status": "ACTIVE",
+   "purpose": "Decides which parts may change a number",
+   "inputs": "pinned play data, closing prices",
+   "output": "research/intelligence_pipeline/validation.json"
+  },
+  {
+   "id": "decision_learning",
+   "category": "07_learning_memory",
+   "path": "engines/intelligence/learn.py",
+   "status": "ACTIVE",
+   "purpose": "Grades each stage of a frozen pregame run. Observations only",
+   "inputs": "finished games, saved runs",
+   "output": "research/learning_state/decision_learning/"
+  },
+  {
+   "id": "decision_board",
+   "category": "05_dashboards",
+   "path": "engines/intelligence/board.py",
+   "status": "ACTIVE",
+   "purpose": "Eleven-page supplementary decision board, waiting for design approval",
+   "inputs": "a full run",
+   "output": "intelligence/decision_board.html"
+  },
+  {
+   "id": "slip_eligibility",
+   "category": "09_quality_assurance",
+   "path": "rico_slips/eligibility.py",
+   "status": "ACTIVE",
+   "purpose": "The only door into a slip",
+   "inputs": "a checked full run",
+   "output": "status and reason codes"
+  },
+  {
+   "id": "portfolio_exposure",
+   "category": "04_opportunity_intelligence",
+   "path": "rico_slips/exposure.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "What picks have in common and what fails together",
+   "inputs": "picks, owner tickets",
+   "output": "stage 20"
+  }
+ ],
+ "entry_points": [
+  {
+   "path": "tools/run_autonomous_research.sh",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "Render cron `nfl-autonomous-learning-research`",
+   "schedule": "0 12 * * *",
+   "purpose": "Learning cycle, boards, simulations, receipts"
+  },
+  {
+   "path": ".github/workflows/autonomous-learning.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, schedule, push)",
+   "schedule": "0 13 * 1 0",
+   "purpose": "Autonomous learning research"
+  },
+  {
+   "path": ".github/workflows/cin-atl-live-tracker.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (schedule, workflow_dispatch)",
+   "schedule": "*/15 14-19 8 11 *",
+   "purpose": "Bengals-Falcons live tracker. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/ghost6-ci.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, pull_request)",
+   "schedule": "",
+   "purpose": "Ghost6 infrastructure tests"
+  },
+  {
+   "path": ".github/workflows/ghost6-reliability.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (schedule, workflow_dispatch)",
+   "schedule": "17 */3 * * *",
+   "purpose": "Ghost6 reliability (reconcile, continuity marker, health)"
+  },
+  {
+   "path": ".github/workflows/nfl-direct-lines.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, push, schedule)",
+   "schedule": "0 15 * * 2,4,6; 40 1-23/3 * * 1-6; 15 * * * 0,1,4; 45 16,17,19,20 * * 0; 45 23 * * 0,1,4; 50 0 * * 1,2,5; */10 16,17,19,20 * * 0; */10 0,1 * * 1,2,5",
+   "purpose": "NFL direct book lines (FanDuel, Pinnacle, StartWho; no Odds API)"
+  },
+  {
+   "path": ".github/workflows/nfl-final-watch.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, push, schedule)",
+   "schedule": "*/20 13-23 * * *; */20 0-5 * * *; 17 11 * * *",
+   "purpose": "NFL final-status learning trigger"
+  },
+  {
+   "path": ".github/workflows/nfl-gameday-gate.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (schedule, workflow_dispatch)",
+   "schedule": "*/15 * * * 0,1,4; */15 0-6 * * 2,5; */15 16-23 * * 5,6",
+   "purpose": "NFL game-day gate (inactives, prices, locked snapshot, 100k)"
+  },
+  {
+   "path": ".github/workflows/nfl-live-connector-probe.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "Verify NFL live connector access without publishing credentials"
+  },
+  {
+   "path": ".github/workflows/nfl-live-tracker.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NFL live play-by-play tracker"
+  },
+  {
+   "path": ".github/workflows/nfl-mnf-100k-conditional-simulation.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "MNF 100k x 3 game scripts x 3 research sensitivities. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/nfl-mnf-route-opportunity-audit.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "MNF Week 9 verified Hockenson routes and opportunity scenarios. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/nfl-odds-api-verify.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch)",
+   "schedule": "",
+   "purpose": "Verify NFL Odds API credentials and quote freshness"
+  },
+  {
+   "path": ".github/workflows/nfl-odds-backfill.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, push)",
+   "schedule": "",
+   "purpose": "NFL odds history backfill (The Odds API historical)"
+  },
+  {
+   "path": ".github/workflows/nfl-pbp-log.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, schedule)",
+   "schedule": "*/20 17-23 * * 0; */20 0-4 * * 1; */20 1-4 * * 2; */20 1-4 * * 5; 30 21 * * 0; 45 0 * * 1; 30 4 * * 1; 30 4 * * 2; 30 13 * * 2; 30 13 * * 3; 30 13 * * 4; 30 4 * * 5",
+   "purpose": "NFL play-by-play log + same-night game reviews"
+  },
+  {
+   "path": ".github/workflows/nfl-pregame-packets.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, schedule)",
+   "schedule": "0 14 * * 2; 0 15 * * 3; 0 14 * * 4; 30 22 * * 4; 0 15 * * 6; 30 14 * * 0; 30 19 * * 0; 30 23 * * 0; 0 15 * * 1; 30 22 * * 1",
+   "purpose": "NFL pregame packets (every game day)"
+  },
+  {
+   "path": ".github/workflows/nfl-provider-connectors.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (pull_request, push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NFL provider connector boundary tests"
+  },
+  {
+   "path": ".github/workflows/nfl-season-data.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, push, schedule)",
+   "schedule": "0 12 * * 2; 0 12 * * 3; 30 15 * * 3",
+   "purpose": "NFL season data (game books, season context database, audit)"
+  },
+  {
+   "path": ".github/workflows/nfl-sgo-props.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, schedule)",
+   "schedule": "20 14,23 * * 1-6; 20 3 * * 2-6; 20 15,16,19 * * 0",
+   "purpose": "NFL DraftKings/BetMGM props via SportsGameOdds"
+  },
+  {
+   "path": ".github/workflows/nfl-sportsdataverse-source-parity.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NFL SportsDataverse public source live parity"
+  },
+  {
+   "path": ".github/workflows/nfl-week9-history-seed.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (pull_request, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NFL Week 9 historical research seed safety. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/nfl-week9-release-quality-gate.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NFL Week 9 fail-closed forecast publication gate. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/nfl-week9-source-rescan.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NFL Sunday source and archived-model integrity rescan. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/nfl-wentz-receiver-prop-join.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "Wentz third-down sacks versus receiver prop thresholds. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/nfl-wentz-third-down-audit.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NFL QB third-down and drive research audit. One-off from November, kept for its tests"
+  },
+  {
+   "path": ".github/workflows/ngs-charts.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch)",
+   "schedule": "",
+   "purpose": "NGS route and carry charts (private artifact)"
+  },
+  {
+   "path": ".github/workflows/offline-tests.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, pull_request, push)",
+   "schedule": "",
+   "purpose": "Offline test suites"
+  },
+  {
+   "path": ".github/workflows/publish-sharp-advanced-snapshot.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "Publish Sharp Advanced Box Score Snapshot"
+  },
+  {
+   "path": ".github/workflows/rocket-ci.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (pull_request, push, workflow_dispatch)",
+   "schedule": "",
+   "purpose": "rocket (NFL-49 single validation command)"
+  },
+  {
+   "path": ".github/workflows/week9-readiness-audit.yml",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "GitHub Actions (workflow_dispatch, push)",
+   "schedule": "",
+   "purpose": "Week 9 readiness snapshot audit. One-off from November, kept for its tests"
+  },
+  {
+   "path": "scripts/test_offline.sh",
+   "category": "09_quality_assurance",
+   "status": "ACTIVE",
+   "runs_on": "command line and workflows",
+   "schedule": "",
+   "purpose": "All offline tests"
+  },
+  {
+   "path": "tools/ghost6_game_bundle.py",
+   "category": "08_game_research",
+   "status": "ACTIVE",
+   "runs_on": "command line and workflows",
+   "schedule": "",
+   "purpose": "Full breakdown for one game or date"
+  },
+  {
+   "path": "postgame_review/final_watch.py",
+   "category": "07_learning_memory",
+   "status": "ACTIVE",
+   "runs_on": "command line and workflows",
+   "schedule": "",
+   "purpose": "Postgame learning"
+  },
+  {
+   "path": "ghost6/__main__.py",
+   "category": "07_learning_memory",
+   "status": "ACTIVE",
+   "runs_on": "command line and workflows",
+   "schedule": "",
+   "purpose": "Ghost6 CLI"
+  },
+  {
+   "path": "tools/ghost6_structure.py",
+   "category": "09_quality_assurance",
+   "status": "ACTIVE",
+   "runs_on": "command line and workflows",
+   "schedule": "",
+   "purpose": "Structure check"
+  },
+  {
+   "path": "dashboard/build.py",
+   "category": "05_dashboards",
+   "status": "ACTIVE",
+   "runs_on": "command line and workflows",
+   "schedule": "",
+   "purpose": "Board JSON"
+  },
+  {
+   "path": "pregame/build_packets.py",
+   "category": "08_game_research",
+   "status": "ACTIVE",
+   "runs_on": "command line and workflows",
+   "schedule": "",
+   "purpose": "Packets"
+  },
+  {
+   "path": "tools/run_sunday_v72_scheduled.sh",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "manual",
+   "schedule": "",
+   "purpose": "Written for one November slate; no schedule calls it"
+  },
+  {
+   "path": "tools/run_noon_market_lock.sh",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "manual",
+   "schedule": "",
+   "purpose": "Written for one November slate; no schedule calls it"
+  },
+  {
+   "path": "tools/run_first_sunday_v7.sh",
+   "category": "10_production_operations",
+   "status": "LEGACY",
+   "runs_on": "manual",
+   "schedule": "",
+   "purpose": "Written for one November slate; no schedule calls it"
+  }
+ ]
+}

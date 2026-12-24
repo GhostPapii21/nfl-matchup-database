@@ -14,6 +14,8 @@ What this generator changes (each rule is backed by a backtest in this repo, see
   7. Receptions rungs of 6+ only on STEP UP players. Rico's own history (history.py, Sep-Dec 2026): receptions
      6+ hit 8/18 (44%) vs 1-5 rungs 23/31; the 6+ miss showed up in 3 of 4 periods (Waddle 6+ killed two slips 12-06).
   Each leg also shows Rico's own record on that market and rung (out/history_nfl_rungs.csv), for context only.
+A slip needs the full intelligence chain: SLIPS.md lists only picks marked ELIGIBLE in the game's stored run
+(rico_slips/eligibility.py). The stacks this file builds are saved in RESEARCH_CANDIDATES.md and are not slips.
 Prices: FanDuel's pregame alt ladders saved in pregame/direct_lines. The slip price shown is the product of leg prices;
 FanDuel's real SGP price is usually SHORTER (they adjust for correlation and add margin). Check it in the app.
 """
@@ -29,6 +31,7 @@ import pandas as pd
 
 from rico_slips import prices as P
 from rico_slips.boxscore import norm_name
+from rico_slips.eligibility import slip_section
 from rico_slips.common import HERE, action, dec, engine_medians, gap_rel, p_read, to_american
 from rico_slips.history import rico_record, ticket_note
 from rico_slips.td_model import predict_2026
@@ -185,7 +188,8 @@ def main(argv=None):
     inactive = {norm_name(x) for x in a.inactive}
     if a.structure != "current":
         return pod_main(a, before, inactive, out)
-    allc, metas, md = [], [], [f"# Slips in Rico's style ({datetime.now(timezone.utc):%Y-%m-%d %H:%MZ})", ""]
+    allc, metas, md = [], [], [f"# Research candidates in Rico's style ({datetime.now(timezone.utc):%Y-%m-%d %H:%MZ})", "",
+                             "**Not a slip.** These stacks skip the projection, opportunity, script, exposure and price checks. The slip decision is in SLIPS.md.", ""]
     sgps = {}
     for g in a.games:
         c, meta = candidate_legs(g, Path(a.reads_dir), before, inactive)
@@ -221,9 +225,12 @@ def main(argv=None):
            "hit rate, so the expected return stays negative: these slips are built to HIT more often, not to be +EV."
            .format(a.min_p)]
     pd.concat(allc).to_csv(out / "candidate_legs.csv", index=False)
-    (out / "SLIPS.md").write_text("\n".join(md) + "\n")
+    section, tickets = slip_section(a.games)
+    (out / "RESEARCH_CANDIDATES.md").write_text("\n".join(md) + "\n")
+    (out / "SLIPS.md").write_text("\n".join(["# Slip decision", "", *section]) + "\n")
     (out / "meta.json").write_text(json.dumps(metas, indent=1))
-    print("\n".join(md))
+    (out / "tickets.json").write_text(json.dumps({"result": "PICKS" if tickets else "ABSTAINED", "tickets": tickets}, indent=1) + "\n")
+    print("\n".join(section + md))
 
 
 def pod_main(a, before, inactive, out: Path) -> int:
@@ -248,7 +255,8 @@ def pod_main(a, before, inactive, out: Path) -> int:
         allc.append(c)
         pods[g] = {"2": PD.best_pod(c, tr, 2, leg_t ** 2, a.style_min_p), "1": PD.best_pod(c, tr, 1, leg_t, a.style_min_p)}
     slips = PD.assemble(pods, a.structure)
-    md = [f"# Pod slips {a.structure} ({datetime.now(timezone.utc):%Y-%m-%d %H:%MZ})", "",
+    md = [f"# Pod research candidates {a.structure} ({datetime.now(timezone.utc):%Y-%m-%d %H:%MZ})", "",
+          "**Not a slip.** Pods skip the intelligence-chain eligibility gate (rico_slips/eligibility.py); a slip needs it.", "",
           f"Two legs per game, slip priced to {a.slip_target:+d} or longer. Joint chances come from shared simulated "
           "games (DOOE trials), not from multiplying legs inside a game. Games are multiplied with each other.", ""]
     for i, s in enumerate(slips, 1):
@@ -260,7 +268,7 @@ def pod_main(a, before, inactive, out: Path) -> int:
            "(research/slip_pods_2026-12-21/README.md). FanDuel's SGP+ price will be shorter than the product shown."]
     if allc:
         pd.concat(allc).to_csv(out / "candidate_legs.csv", index=False)
-    (out / "POD_SLIPS.md").write_text("\n".join(md) + "\n")
+    (out / "POD_RESEARCH_CANDIDATES.md").write_text("\n".join(md) + "\n")
     (out / "meta.json").write_text(json.dumps(metas, indent=1))
     print("\n".join(md))
     return 0

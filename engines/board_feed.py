@@ -135,9 +135,15 @@ def collect(gid: str, sim_v7_path=None, sp_path=None, dooe_path=None) -> dict:
     if sim_v7_path and os.path.exists(sim_v7_path):
         doc = _load(sim_v7_path)
         engines_used["sim_v7_mc"] = {"source_cutoff": next((r.get("source_cutoff") for r in doc["unconditional_records"]), None)}
+        # Receiving and rushing yards use the published Monte Carlo + last-ten blend when the run has one.
+        blended = {(r["player_id"], r["market"]): r for r in doc.get("ensemble_records") or []
+                   if r.get("recipe") == "MC50_LAST10_50"}
+        if blended:
+            engines_used["sim_v7_mc"]["yards_recipe"] = "MC50_LAST10_50"
         for r in doc["unconditional_records"]:
             if r.get("method") != "mc" or r.get("market") not in MARKETS or not r.get("player_id"):
                 continue
+            r = blended.get((r["player_id"], r["market"]), r)
             d = r["distribution"]
             ex = {a["threshold"]: a["probability"] for a in r.get("audit_threshold_probabilities", [])}
             m = slot(r["player_id"], r.get("player_name"), r.get("team"), r.get("position"))["markets"].setdefault(r["market"], {})
@@ -255,7 +261,11 @@ def run(games, cutoff, n, work, out_dir, skip_dooe=False):
     for g in games:
         try:
             if not os.path.exists(os.path.join(sim, f"{g}.sim_v7.json")):
-                _sh([py, "-m", "engines.sim_v7.cli", "run", "--game", g, "--n", str(n), "--out", sim, "--cutoff", cutoff], log)
+                manifests = os.path.join(work, "input_manifests")
+                now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+                _sh([py, "-m", "tools.build_input_manifest", "game", "--game", g, "--as-of", now, "--cutoff", cutoff, "--out", manifests], log)
+                _sh([py, "-m", "engines.sim_v7.cli", "run", "--game", g, "--n", str(n), "--out", sim, "--cutoff", cutoff,
+                     "--input-manifest", manifests], log)
             # spatial and DOOE verify the frozen sim's lesson recall and require its forecast time
             fa = ["--forecast-at", _forecast_at(os.path.join(sim, f"{g}.sim_v7.json"))]
             if not os.path.exists(os.path.join(sp, f"{g}.sp.json")):

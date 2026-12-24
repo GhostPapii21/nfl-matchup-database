@@ -1,0 +1,118 @@
+{
+ "id": "GHOST6_DECISION_V1",
+ "title": "GHOST6 Projection & Slip Decision Intelligence V1",
+ "approval": "WAITING_FOR_OWNER",
+ "pages": [
+  {
+   "n": 1,
+   "title": "Game script",
+   "stages": [
+    "game_script",
+    "game_randomness_intelligence"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Coaching",
+   "stages": [
+    "coaching_decisions"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Opportunity",
+   "stages": [
+    "opportunity"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Tactical and rushing",
+   "stages": [
+    "tactical_v5",
+    "rushing_v4",
+    "breakout_environment"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Production needs",
+   "stages": [
+    "production_requirements"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Learning",
+   "stages": [
+    "historical_recall",
+    "historical_counterevidence"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Simulations",
+   "stages": [
+    "three_independent_simulations",
+    "projection_reconciliation"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Resilience",
+   "stages": [
+    "scenario_resilience"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Price",
+   "stages": [
+    "probability_and_pricing"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Exposure",
+   "stages": [
+    "portfolio_exposure"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Decision",
+   "stages": [
+    "weighted_decision",
+    "slip_eligibility",
+    "slip_generator"
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "control": "page button",
+   "does": "shows one page"
+  },
+  {
+   "control": "left and right arrow keys on a page button",
+   "does": "previous or next page"
+  },
+  {
+   "control": "Team list",
+   "does": "limits player rows to one team"
+  },
+  {
+   "control": "Player list",
+   "does": "limits player rows to one player; stays set across pages"
+  },
+  {
+   "control": "What is missing here",
+   "does": "opens the missing evidence of that page's stage"
+  }
+ ],
+ "states": {
+  "no eligible pick": "header says so",
+  "missing evidence": "listed on the page",
+  "unsupported simulation market": "shown as not modeled"
+ }
+}

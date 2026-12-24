@@ -7,6 +7,7 @@ import json
 import numpy as np
 import pytest
 
+from engines.input_manifest import WEEK12_REPLAY
 from engines.sim_v7 import coverage_alloc as CA
 from engines.sim_v7 import data as D
 from engines.sim_v7 import defensive as DEF
@@ -19,7 +20,7 @@ GAME = "2026_12_NO_CIN"
 
 @pytest.fixture(scope="module")
 def board_cfg():
-    return cli.game_config(GAME)
+    return cli.game_config(GAME, replay=WEEK12_REPLAY)
 
 
 def test_defensive_profiles_change_draws(board_cfg):
@@ -36,11 +37,15 @@ def test_defensive_profiles_change_draws(board_cfg):
         return float(r["results"]["mc"]["cells"]["competitive"]["X"][f"{qb}|att"].mean())
 
     neutral = {t: dict(p, completion=1.0, yards_per_completion=1.0, attempts=1.0) for t, p in profiles.items()}
-    high = copy.deepcopy(profiles)
+    high = copy.deepcopy(neutral)
     for p in high.values():
         p["attempts"] = 0.85
-        p["completion"] = 0.90
-    assert abs(mean_att(high) - mean_att(neutral)) > 0.5
+    # "attempts" is a sack-rate ratio. With the pressure layer on, sacks are drawn once, so it must not cut twice.
+    assert abs(mean_att(high) - mean_att(neutral)) < 0.3
+    sacked = copy.deepcopy(neutral)
+    for p in sacked.values():
+        p["scramble"]["pressure"]["p_sack_given_pressure"] = 0.6
+    assert mean_att(sacked) < mean_att(neutral) - 2
 
 
 def test_matchup_variants_pressure_man_zone(board_cfg):
@@ -53,7 +58,7 @@ def test_matchup_variants_pressure_man_zone(board_cfg):
             cp["man_rate"] = man
             cp["zone_rate"] = 1 - man
             cp["pressure_rate"] = pressure
-        return {D.NV.get(t, t): p for t, p in DEF.profiles(b).items()}
+        return {D.NV.get(t, t): p for t, p in DEF.profiles(b, WEEK12_REPLAY.cutoff).items()}
 
     cases = {
         "high_pressure": force(0.25, 0.45),
@@ -75,7 +80,7 @@ def test_matchup_variants_pressure_man_zone(board_cfg):
 
 def test_coverage_allocation_measured_vs_inferred(board_cfg):
     cfg, board = board_cfg
-    alloc = CA.profiles_from_board(board)
+    alloc = CA.profiles_from_board(board, WEEK12_REPLAY.cutoff)
     assert alloc
     side = next(iter(alloc.values()))
     assert side["charting"]["play_level_coverage_assignment"] == "MISSING"
@@ -90,7 +95,7 @@ def test_coverage_allocation_measured_vs_inferred(board_cfg):
 
 
 def test_scramble_separated_from_designed():
-    cfg, _ = cli.game_config(GAME)
+    cfg, _ = cli.game_config(GAME, replay=WEEK12_REPLAY)
     qb = None
     for p in cfg["defensive_profiles"].values():
         qb = p.get("qb_id")
@@ -108,7 +113,7 @@ def test_scramble_separated_from_designed():
 
 
 def test_residual_exhaustive_and_unconditional():
-    doc = cli.simulate_game(GAME, n=1500, seed=2, batch=8_000, log=lambda *_: None)
+    doc = cli.simulate_game(GAME, n=1500, seed=2, batch=8_000, log=lambda *_: None, replay=WEEK12_REPLAY)
     assert doc["residual_records"]
     assert doc["unconditional_records"]
     # primary scenarios disjoint from residual in classify
@@ -126,7 +131,7 @@ def test_residual_exhaustive_and_unconditional():
 
 
 def test_td_pass_rec_consistency():
-    cfg, _ = cli.game_config(GAME)
+    cfg, _ = cli.game_config(GAME, replay=WEEK12_REPLAY)
     run = E.run_cells(cfg, methods=("mc",), scenarios=("competitive",), n=3000, batch=12_000,
                       include_residual=False, log=lambda *_: None)
     X = run["results"]["mc"]["cells"]["competitive"]["X"]
@@ -150,7 +155,7 @@ def test_gr_uses_opponent_defense_weights(board_cfg):
 
 
 def test_acceptance_receipt_shape():
-    doc = cli.simulate_game(GAME, n=1000, seed=4, batch=5_000, log=lambda *_: None)
+    doc = cli.simulate_game(GAME, n=1000, seed=4, batch=5_000, log=lambda *_: None, replay=WEEK12_REPLAY)
     rec = cli.acceptance_receipt(doc, n_required=1000)
     assert rec["schema"] == "sim-v7-acceptance-receipt/1"
     assert rec["projection_ready"] is False

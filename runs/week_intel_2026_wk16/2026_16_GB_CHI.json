@@ -1,0 +1,6696 @@
+{
+ "schema": "week-intel/1",
+ "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
+ "generated_utc": "2026-12-23T20:38:29+00:00",
+ "as_of_utc": "2026-12-25T18:00:00+00:00",
+ "game": {
+  "game_id": "2026_16_GB_CHI",
+  "season": 2026,
+  "week": 16,
+  "home": "CHI",
+  "away": "GB",
+  "kickoff_utc": "2026-12-25T18:00:00+00:00",
+  "roof": "outdoors",
+  "div_game": true,
+  "home_coach": "Ben Johnson",
+  "away_coach": "Matt LaFleur",
+  "final": false
+ },
+ "market_snapshot": {
+  "line_kind": "pregame_snapshot",
+  "source": "nflverse_nfldata_reported_close",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+  "pulled_utc": "2026-12-23T19:41:41+00:00",
+  "home_spread": -3.5,
+  "away_spread": 3.5,
+  "total": 48.5,
+  "caveat": "nflverse reported closing line; sportsbook and quote time not verified. Not a sharp (Pinnacle/Circa) close. Codex owns live book prices; use theirs for any price."
+ },
+ "teams": {
+  "CHI": {
+   "side": "home",
+   "opponent": "GB",
+   "current_team_spread": -3.5,
+   "scoring": {
+    "windows": {
+     "last5": {
+      "n": 5,
+      "games": [
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "points_for_pg": 28.8,
+      "points_against_pg": 22.8,
+      "game_total_pg": 51.6,
+      "margin_pg": 6.0,
+      "points_for_median": 28.0,
+      "points_against_median": 23.0,
+      "su": {
+       "w": 4,
+       "l": 1,
+       "p": 0,
+       "pct": 0.8
+      },
+      "closing_spread_avg": -5.9,
+      "closing_total_avg": 48.5,
+      "ats": {
+       "w": 2,
+       "l": 3,
+       "p": 0,
+       "pct": 0.4
+      },
+      "ats_margin_pg": 0.1,
+      "ou": {
+       "over": 3,
+       "under": 2,
+       "push": 0
+      },
+      "total_vs_close_pg": 3.1,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 3.05,
+       "def_pts_vs_opp_scored_pg": 1.61,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "last10": {
+      "n": 10,
+      "games": [
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_07_NE_CHI",
+       "2026_08_CHI_SEA",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "points_for_pg": 27.3,
+      "points_against_pg": 23.3,
+      "game_total_pg": 50.6,
+      "margin_pg": 4.0,
+      "points_for_median": 28.5,
+      "points_against_median": 23.5,
+      "su": {
+       "w": 8,
+       "l": 2,
+       "p": 0,
+       "pct": 0.8
+      },
+      "closing_spread_avg": -3.9,
+      "closing_total_avg": 48.5,
+      "ats": {
+       "w": 5,
+       "l": 5,
+       "p": 0,
+       "pct": 0.5
+      },
+      "ats_margin_pg": 0.1,
+      "ou": {
+       "over": 7,
+       "under": 3,
+       "push": 0
+      },
+      "total_vs_close_pg": 2.1,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 5.1,
+       "def_pts_vs_opp_scored_pg": 1.31,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season": {
+      "n": 14,
+      "games": [
+       "2026_01_CHI_CAR",
+       "2026_02_MIN_CHI",
+       "2026_03_PHI_CHI",
+       "2026_04_NYJ_CHI",
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_07_NE_CHI",
+       "2026_08_CHI_SEA",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "points_for_pg": 27.5,
+      "points_against_pg": 21.29,
+      "game_total_pg": 48.79,
+      "margin_pg": 6.21,
+      "points_for_median": 27.5,
+      "points_against_median": 23.0,
+      "su": {
+       "w": 11,
+       "l": 3,
+       "p": 0,
+       "pct": 0.786
+      },
+      "closing_spread_avg": -3.32,
+      "closing_total_avg": 47.5,
+      "ats": {
+       "w": 8,
+       "l": 6,
+       "p": 0,
+       "pct": 0.571
+      },
+      "ats_margin_pg": 2.89,
+      "ou": {
+       "over": 8,
+       "under": 6,
+       "push": 0
+      },
+      "total_vs_close_pg": 1.29,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 3.7,
+       "def_pts_vs_opp_scored_pg": 0.89,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     }
+    },
+    "splits": {
+     "season_home": {
+      "n": 7,
+      "games": [
+       "2026_02_MIN_CHI",
+       "2026_03_PHI_CHI",
+       "2026_04_NYJ_CHI",
+       "2026_07_NE_CHI",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_13_JAX_CHI"
+      ],
+      "points_for_pg": 22.57,
+      "points_against_pg": 14.0,
+      "game_total_pg": 36.57,
+      "margin_pg": 8.57,
+      "points_for_median": 27.0,
+      "points_against_median": 12.0,
+      "su": {
+       "w": 6,
+       "l": 1,
+       "p": 0,
+       "pct": 0.857
+      },
+      "closing_spread_avg": -4.07,
+      "closing_total_avg": 45.79,
+      "ats": {
+       "w": 4,
+       "l": 3,
+       "p": 0,
+       "pct": 0.571
+      },
+      "ats_margin_pg": 4.5,
+      "ou": {
+       "over": 2,
+       "under": 5,
+       "push": 0
+      },
+      "total_vs_close_pg": -9.21,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -0.42,
+       "def_pts_vs_opp_scored_pg": -2.61,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season_away": {
+      "n": 7,
+      "games": [
+       "2026_01_CHI_CAR",
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_08_CHI_SEA",
+       "2026_12_CHI_DET",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "points_for_pg": 32.43,
+      "points_against_pg": 28.57,
+      "game_total_pg": 61.0,
+      "margin_pg": 3.86,
+      "points_for_median": 31.0,
+      "points_against_median": 31.0,
+      "su": {
+       "w": 5,
+       "l": 2,
+       "p": 0,
+       "pct": 0.714
+      },
+      "closing_spread_avg": -2.57,
+      "closing_total_avg": 49.21,
+      "ats": {
+       "w": 4,
+       "l": 3,
+       "p": 0,
+       "pct": 0.571
+      },
+      "ats_margin_pg": 1.29,
+      "ou": {
+       "over": 6,
+       "under": 1,
+       "push": 0
+      },
+      "total_vs_close_pg": 11.79,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 7.82,
+       "def_pts_vs_opp_scored_pg": 4.39,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "last10_home": {
+      "n": 4,
+      "games": [
+       "2026_07_NE_CHI",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_13_JAX_CHI"
+      ],
+      "points_for_pg": 26.25,
+      "points_against_pg": 17.5,
+      "game_total_pg": 43.75,
+      "margin_pg": 8.75,
+      "points_for_median": 27.0,
+      "points_against_median": 18.5,
+      "su": {
+       "w": 4,
+       "l": 0,
+       "p": 0,
+       "pct": 1.0
+      },
+      "closing_spread_avg": -6.0,
+      "closing_total_avg": 47.0,
+      "ats": {
+       "w": 2,
+       "l": 2,
+       "p": 0,
+       "pct": 0.5
+      },
+      "ats_margin_pg": 2.75,
+      "ou": {
+       "over": 2,
+       "under": 2,
+       "push": 0
+      },
+      "total_vs_close_pg": -3.25,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -2.0,
+       "def_pts_vs_opp_scored_pg": -2.23,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "last10_away": {
+      "n": 6,
+      "games": [
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_08_CHI_SEA",
+       "2026_12_CHI_DET",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "points_for_pg": 28.0,
+      "points_against_pg": 27.17,
+      "game_total_pg": 55.17,
+      "margin_pg": 0.83,
+      "points_for_median": 30.0,
+      "points_against_median": 27.0,
+      "su": {
+       "w": 4,
+       "l": 2,
+       "p": 0,
+       "pct": 0.667
+      },
+      "closing_spread_avg": -2.5,
+      "closing_total_avg": 49.5,
+      "ats": {
+       "w": 3,
+       "l": 3,
+       "p": 0,
+       "pct": 0.5
+      },
+      "ats_margin_pg": -1.67,
+      "ou": {
+       "over": 5,
+       "under": 1,
+       "push": 0
+      },
+      "total_vs_close_pg": 5.67,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 9.84,
+       "def_pts_vs_opp_scored_pg": 3.66,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season_favored": {
+      "n": 11,
+      "games": [
+       "2026_01_CHI_CAR",
+       "2026_02_MIN_CHI",
+       "2026_04_NYJ_CHI",
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_07_NE_CHI",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA"
+      ],
+      "points_for_pg": 26.91,
+      "points_against_pg": 21.82,
+      "game_total_pg": 48.73,
+      "margin_pg": 5.09,
+      "points_for_median": 27.0,
+      "points_against_median": 23.0,
+      "su": {
+       "w": 9,
+       "l": 2,
+       "p": 0,
+       "pct": 0.818
+      },
+      "closing_spread_avg": -5.09,
+      "closing_total_avg": 47.23,
+      "ats": {
+       "w": 6,
+       "l": 5,
+       "p": 0,
+       "pct": 0.545
+      },
+      "ats_margin_pg": 0.0,
+      "ou": {
+       "over": 6,
+       "under": 5,
+       "push": 0
+      },
+      "total_vs_close_pg": 1.5,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 1.75,
+       "def_pts_vs_opp_scored_pg": 3.11,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season_underdog": {
+      "n": 3,
+      "games": [
+       "2026_03_PHI_CHI",
+       "2026_08_CHI_SEA",
+       "2026_15_CHI_BUF"
+      ],
+      "points_for_pg": 29.67,
+      "points_against_pg": 19.33,
+      "game_total_pg": 49.0,
+      "margin_pg": 10.33,
+      "points_for_median": 28.0,
+      "points_against_median": 17.0,
+      "su": {
+       "w": 2,
+       "l": 1,
+       "p": 0,
+       "pct": 0.667
+      },
+      "closing_spread_avg": 3.17,
+      "closing_total_avg": 48.5,
+      "ats": {
+       "w": 2,
+       "l": 1,
+       "p": 0,
+       "pct": 0.667
+      },
+      "ats_margin_pg": 13.5,
+      "ou": {
+       "over": 2,
+       "under": 1,
+       "push": 0
+      },
+      "total_vs_close_pg": 0.5,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 10.85,
+       "def_pts_vs_opp_scored_pg": -7.25,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     }
+    },
+    "thresholds": {
+     "last10": {
+      "line_kind": "hypothetical_threshold",
+      "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
+      "spread": [
+       {
+        "team_line": -10.5,
+        "cover": 2,
+        "fail": 8,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -7.5,
+        "cover": 4,
+        "fail": 6,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -6.5,
+        "cover": 4,
+        "fail": 6,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -3.5,
+        "cover": 7,
+        "fail": 3,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -2.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -1.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -0.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 1.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 2.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 3.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 6.5,
+        "cover": 9,
+        "fail": 1,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 7.5,
+        "cover": 9,
+        "fail": 1,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 10.5,
+        "cover": 9,
+        "fail": 1,
+        "push": 0,
+        "n": 10
+       }
+      ],
+      "total": [
+       {
+        "total": 41.5,
+        "over": 7,
+        "under": 3,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 44.5,
+        "over": 7,
+        "under": 3,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 45.5,
+        "over": 7,
+        "under": 3,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 48.5,
+        "over": 7,
+        "under": 3,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 51.5,
+        "over": 5,
+        "under": 5,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 52.5,
+        "over": 4,
+        "under": 6,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 55.5,
+        "over": 2,
+        "under": 8,
+        "push": 0,
+        "n": 10
+       }
+      ]
+     },
+     "season": {
+      "line_kind": "hypothetical_threshold",
+      "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
+      "spread": [
+       {
+        "team_line": -10.5,
+        "cover": 5,
+        "fail": 9,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -7.5,
+        "cover": 7,
+        "fail": 7,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -6.5,
+        "cover": 7,
+        "fail": 7,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -3.5,
+        "cover": 10,
+        "fail": 4,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -2.5,
+        "cover": 11,
+        "fail": 3,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -1.5,
+        "cover": 11,
+        "fail": 3,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -0.5,
+        "cover": 11,
+        "fail": 3,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 1.5,
+        "cover": 11,
+        "fail": 3,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 2.5,
+        "cover": 11,
+        "fail": 3,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 3.5,
+        "cover": 11,
+        "fail": 3,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 6.5,
+        "cover": 13,
+        "fail": 1,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 7.5,
+        "cover": 13,
+        "fail": 1,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 10.5,
+        "cover": 13,
+        "fail": 1,
+        "push": 0,
+        "n": 14
+       }
+      ],
+      "total": [
+       {
+        "total": 41.5,
+        "over": 8,
+        "under": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 44.5,
+        "over": 8,
+        "under": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 45.5,
+        "over": 8,
+        "under": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 48.5,
+        "over": 8,
+        "under": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 51.5,
+        "over": 6,
+        "under": 8,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 52.5,
+        "over": 5,
+        "under": 9,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 55.5,
+        "over": 3,
+        "under": 11,
+        "push": 0,
+        "n": 14
+       }
+      ]
+     }
+    },
+    "game_log": [
+     {
+      "game_id": "2026_05_CHI_GB",
+      "season": 2026,
+      "week": 5,
+      "opp": "GB",
+      "home": false,
+      "pf": 7,
+      "pa": 31,
+      "margin": -24,
+      "game_total": 38,
+      "closing_team_spread": -1.5,
+      "closing_total": 46.5,
+      "ats": -1,
+      "ou": -1,
+      "adj_off": 5.83,
+      "adj_def": 5.4,
+      "known_at_utc": "2026-10-11T21:30:00+00:00"
+     },
+     {
+      "game_id": "2026_06_CHI_ATL",
+      "season": 2026,
+      "week": 6,
+      "opp": "ATL",
+      "home": false,
+      "pf": 31,
+      "pa": 23,
+      "margin": 8,
+      "game_total": 54,
+      "closing_team_spread": -1.5,
+      "closing_total": 51.5,
+      "ats": 1,
+      "ou": 1,
+      "adj_off": -1.46,
+      "adj_def": 3.54,
+      "known_at_utc": "2026-10-18T21:30:00+00:00"
+     },
+     {
+      "game_id": "2026_07_NE_CHI",
+      "season": 2026,
+      "week": 7,
+      "opp": "NE",
+      "home": true,
+      "pf": 30,
+      "pa": 24,
+      "margin": 6,
+      "game_total": 54,
+      "closing_team_spread": -3.0,
+      "closing_total": 50.5,
+      "ats": 1,
+      "ou": 1,
+      "adj_off": 9.75,
+      "adj_def": 1.19,
+      "known_at_utc": "2026-10-23T04:45:00+00:00"
+     },
+     {
+      "game_id": "2026_08_CHI_SEA",
+      "season": 2026,
+      "week": 8,
+      "opp": "SEA",
+      "home": false,
+      "pf": 34,
+      "pa": 17,
+      "margin": 17,
+      "game_total": 51,
+      "closing_team_spread": 3.0,
+      "closing_total": 46.5,
+      "ats": 1,
+      "ou": 1,
+      "adj_off": 14.59,
+      "adj_def": -6.71,
+      "known_at_utc": "2026-11-03T05:45:00+00:00"
+     },
+     {
+      "game_id": "2026_09_TB_CHI",
+      "season": 2026,
+      "week": 9,
+      "opp": "TB",
+      "home": true,
+      "pf": 27,
+      "pa": 24,
+      "margin": 3,
+      "game_total": 51,
+      "closing_team_spread": -6.5,
+      "closing_total": 47.5,
+      "ats": -1,
+      "ou": 1,
+      "adj_off": 7.03,
+      "adj_def": 1.57,
+      "known_at_utc": "2026-11-09T05:50:00+00:00"
+     },
+     {
+      "game_id": "2026_11_NO_CHI",
+      "season": 2026,
+      "week": 11,
+      "opp": "NO",
+      "home": true,
+      "pf": 21,
+      "pa": 13,
+      "margin": 8,
+      "game_total": 34,
+      "closing_team_spread": -11.5,
+      "closing_total": 47.5,
+      "ats": -1,
+      "ou": -1,
+      "adj_off": -13.34,
+      "adj_def": -3.67,
+      "known_at_utc": "2026-11-22T22:30:00+00:00"
+     },
+     {
+      "game_id": "2026_12_CHI_DET",
+      "season": 2026,
+      "week": 12,
+      "opp": "DET",
+      "home": false,
+      "pf": 39,
+      "pa": 35,
+      "margin": 4,
+      "game_total": 74,
+      "closing_team_spread": -1.5,
+      "closing_total": 56.5,
+      "ats": 1,
+      "ou": 1,
+      "adj_off": 16.75,
+      "adj_def": 7.51,
+      "known_at_utc": "2026-11-26T22:30:00+00:00"
+     },
+     {
+      "game_id": "2026_13_JAX_CHI",
+      "season": 2026,
+      "week": 13,
+      "opp": "JAX",
+      "home": true,
+      "pf": 27,
+      "pa": 9,
+      "margin": 18,
+      "game_total": 36,
+      "closing_team_spread": -3.0,
+      "closing_total": 42.5,
+      "ats": 1,
+      "ou": -1,
+      "adj_off": -11.44,
+      "adj_def": -8.01,
+      "known_at_utc": "2026-12-06T22:30:00+00:00"
+     },
+     {
+      "game_id": "2026_14_CHI_MIA",
+      "season": 2026,
+      "week": 14,
+      "opp": "MIA",
+      "home": false,
+      "pf": 29,
+      "pa": 23,
+      "margin": 6,
+      "game_total": 52,
+      "closing_team_spread": -16.5,
+      "closing_total": 39.5,
+      "ats": -1,
+      "ou": 1,
+      "adj_off": 10.14,
+      "adj_def": 10.88,
+      "known_at_utc": "2026-12-13T22:30:00+00:00"
+     },
+     {
+      "game_id": "2026_15_CHI_BUF",
+      "season": 2026,
+      "week": 15,
+      "opp": "BUF",
+      "home": false,
+      "pf": 28,
+      "pa": 34,
+      "margin": -6,
+      "game_total": 62,
+      "closing_team_spread": 3.0,
+      "closing_total": 56.5,
+      "ats": -1,
+      "ou": 1,
+      "adj_off": 13.16,
+      "adj_def": 1.35,
+      "known_at_utc": "2026-12-20T05:50:00+00:00"
+     }
+    ]
+   },
+   "quarters": {
+    "windows": {
+     "last5": {
+      "n": 5,
+      "games": [
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "period_sources": [
+       "nfl_official_gamebook"
+      ],
+      "q1": {
+       "pf_pg": 5.4,
+       "pa_pg": 3.6,
+       "total_pg": 9.0,
+       "won": {
+        "w": 3,
+        "l": 2,
+        "p": 0,
+        "pct": 0.6
+       },
+       "scored_in": 3
+      },
+      "q2": {
+       "pf_pg": 8.4,
+       "pa_pg": 8.4,
+       "total_pg": 16.8,
+       "margin_pg": 0.0,
+       "won": {
+        "w": 2,
+        "l": 3,
+        "p": 0,
+        "pct": 0.4
+       },
+       "scored_in": 4,
+       "note": "Second quarter alone (not cumulative first half)."
+      },
+      "first_half": {
+       "pf_pg": 13.8,
+       "pa_pg": 12.0,
+       "total_pg": 25.8,
+       "margin_pg": 1.8,
+       "halftime": {
+        "w": 4,
+        "l": 1,
+        "p": 0,
+        "pct": 0.8
+       },
+       "share_of_game_points": 0.5
+      },
+      "second_half": {
+       "pf_pg": 15.0,
+       "pa_pg": 10.8,
+       "margin_pg": 4.2,
+       "won": {
+        "w": 3,
+        "l": 1,
+        "p": 1,
+        "pct": 0.75
+       },
+       "adjustment_pg": 2.4,
+       "adjustment_note": "2H margin minus 1H margin; positive = team outscores its first half after the break"
+      },
+      "ot_games": 0,
+      "second_half_by_halftime_state": {
+       "leading": {
+        "n": 4,
+        "h2_margin_pg": 2.0,
+        "h2_pf_pg": 11.5,
+        "h2_pa_pg": 9.5,
+        "won_game": 3
+       },
+       "trailing": {
+        "n": 1,
+        "h2_margin_pg": 13.0,
+        "h2_pf_pg": 29.0,
+        "h2_pa_pg": 16.0,
+        "won_game": 1
+       },
+       "tied": {
+        "n": 0,
+        "h2_margin_pg": null,
+        "h2_pf_pg": null,
+        "h2_pa_pg": null,
+        "won_game": 0
+       }
+      },
+      "first_half_vs_derived_lines": {
+       "line_kind": "derived_threshold_not_market",
+       "method": "each past game's full-game closing spread and total halved, rounded to 0.5",
+       "spread": {
+        "w": 1,
+        "l": 3,
+        "p": 1,
+        "pct": 0.25
+       },
+       "total": {
+        "over": 3,
+        "under": 2,
+        "push": 0
+       }
+      },
+      "first_half_thresholds": {
+       "line_kind": "hypothetical_threshold",
+       "spread": [
+        {
+         "team_line": -2.0,
+         "cover": 3,
+         "fail": 2,
+         "push": 0,
+         "n": 5
+        }
+       ],
+       "total": [
+        {
+         "total": 24.5,
+         "over": 3,
+         "under": 2,
+         "push": 0,
+         "n": 5
+        }
+       ]
+      }
+     },
+     "last10": {
+      "n": 10,
+      "games": [
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_07_NE_CHI",
+       "2026_08_CHI_SEA",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "period_sources": [
+       "nfl_official_gamebook"
+      ],
+      "q1": {
+       "pf_pg": 7.2,
+       "pa_pg": 2.5,
+       "total_pg": 9.7,
+       "won": {
+        "w": 7,
+        "l": 3,
+        "p": 0,
+        "pct": 0.7
+       },
+       "scored_in": 7
+      },
+      "q2": {
+       "pf_pg": 7.5,
+       "pa_pg": 8.5,
+       "total_pg": 16.0,
+       "margin_pg": -1.0,
+       "won": {
+        "w": 2,
+        "l": 6,
+        "p": 2,
+        "pct": 0.25
+       },
+       "scored_in": 9,
+       "note": "Second quarter alone (not cumulative first half)."
+      },
+      "first_half": {
+       "pf_pg": 14.7,
+       "pa_pg": 11.0,
+       "total_pg": 25.7,
+       "margin_pg": 3.7,
+       "halftime": {
+        "w": 8,
+        "l": 2,
+        "p": 0,
+        "pct": 0.8
+       },
+       "share_of_game_points": 0.508
+      },
+      "second_half": {
+       "pf_pg": 12.6,
+       "pa_pg": 12.3,
+       "margin_pg": 0.3,
+       "won": {
+        "w": 4,
+        "l": 4,
+        "p": 2,
+        "pct": 0.5
+       },
+       "adjustment_pg": -3.4,
+       "adjustment_note": "2H margin minus 1H margin; positive = team outscores its first half after the break"
+      },
+      "ot_games": 0,
+      "second_half_by_halftime_state": {
+       "leading": {
+        "n": 8,
+        "h2_margin_pg": 0.88,
+        "h2_pf_pg": 12.12,
+        "h2_pa_pg": 11.25,
+        "won_game": 7
+       },
+       "trailing": {
+        "n": 2,
+        "h2_margin_pg": -2.0,
+        "h2_pf_pg": 14.5,
+        "h2_pa_pg": 16.5,
+        "won_game": 1
+       },
+       "tied": {
+        "n": 0,
+        "h2_margin_pg": null,
+        "h2_pf_pg": null,
+        "h2_pa_pg": null,
+        "won_game": 0
+       }
+      },
+      "first_half_vs_derived_lines": {
+       "line_kind": "derived_threshold_not_market",
+       "method": "each past game's full-game closing spread and total halved, rounded to 0.5",
+       "spread": {
+        "w": 5,
+        "l": 4,
+        "p": 1,
+        "pct": 0.556
+       },
+       "total": {
+        "over": 5,
+        "under": 5,
+        "push": 0
+       }
+      },
+      "first_half_thresholds": {
+       "line_kind": "hypothetical_threshold",
+       "spread": [
+        {
+         "team_line": -2.0,
+         "cover": 7,
+         "fail": 3,
+         "push": 0,
+         "n": 10
+        }
+       ],
+       "total": [
+        {
+         "total": 24.5,
+         "over": 5,
+         "under": 5,
+         "push": 0,
+         "n": 10
+        }
+       ]
+      }
+     },
+     "season": {
+      "n": 14,
+      "games": [
+       "2026_01_CHI_CAR",
+       "2026_02_MIN_CHI",
+       "2026_03_PHI_CHI",
+       "2026_04_NYJ_CHI",
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_07_NE_CHI",
+       "2026_08_CHI_SEA",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "period_sources": [
+       "nfl_official_gamebook"
+      ],
+      "q1": {
+       "pf_pg": 7.36,
+       "pa_pg": 2.5,
+       "total_pg": 9.86,
+       "won": {
+        "w": 10,
+        "l": 3,
+        "p": 1,
+        "pct": 0.769
+       },
+       "scored_in": 11
+      },
+      "q2": {
+       "pf_pg": 7.21,
+       "pa_pg": 8.21,
+       "total_pg": 15.43,
+       "margin_pg": -1.0,
+       "won": {
+        "w": 3,
+        "l": 8,
+        "p": 3,
+        "pct": 0.273
+       },
+       "scored_in": 12,
+       "note": "Second quarter alone (not cumulative first half)."
+      },
+      "first_half": {
+       "pf_pg": 14.57,
+       "pa_pg": 10.71,
+       "total_pg": 25.29,
+       "margin_pg": 3.86,
+       "halftime": {
+        "w": 11,
+        "l": 3,
+        "p": 0,
+        "pct": 0.786
+       },
+       "share_of_game_points": 0.518
+      },
+      "second_half": {
+       "pf_pg": 12.93,
+       "pa_pg": 10.57,
+       "margin_pg": 2.36,
+       "won": {
+        "w": 7,
+        "l": 5,
+        "p": 2,
+        "pct": 0.583
+       },
+       "adjustment_pg": -1.5,
+       "adjustment_note": "2H margin minus 1H margin; positive = team outscores its first half after the break"
+      },
+      "ot_games": 0,
+      "second_half_by_halftime_state": {
+       "leading": {
+        "n": 11,
+        "h2_margin_pg": 3.64,
+        "h2_pf_pg": 13.82,
+        "h2_pa_pg": 10.18,
+        "won_game": 10
+       },
+       "trailing": {
+        "n": 3,
+        "h2_margin_pg": -2.33,
+        "h2_pf_pg": 9.67,
+        "h2_pa_pg": 12.0,
+        "won_game": 1
+       },
+       "tied": {
+        "n": 0,
+        "h2_margin_pg": null,
+        "h2_pf_pg": null,
+        "h2_pa_pg": null,
+        "won_game": 0
+       }
+      },
+      "first_half_vs_derived_lines": {
+       "line_kind": "derived_threshold_not_market",
+       "method": "each past game's full-game closing spread and total halved, rounded to 0.5",
+       "spread": {
+        "w": 8,
+        "l": 5,
+        "p": 1,
+        "pct": 0.615
+       },
+       "total": {
+        "over": 6,
+        "under": 8,
+        "push": 0
+       }
+      },
+      "first_half_thresholds": {
+       "line_kind": "hypothetical_threshold",
+       "spread": [
+        {
+         "team_line": -2.0,
+         "cover": 10,
+         "fail": 4,
+         "push": 0,
+         "n": 14
+        }
+       ],
+       "total": [
+        {
+         "total": 24.5,
+         "over": 6,
+         "under": 8,
+         "push": 0,
+         "n": 14
+        }
+       ]
+      }
+     }
+    },
+    "game_log": [
+     {
+      "game_id": "2026_05_CHI_GB",
+      "q1": [
+       0.0,
+       7.0
+      ],
+      "q2": [
+       7.0,
+       7.0
+      ],
+      "h1": [
+       7.0,
+       14.0
+      ],
+      "h2": [
+       0.0,
+       17.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_06_CHI_ATL",
+      "q1": [
+       14.0,
+       0.0
+      ],
+      "q2": [
+       7.0,
+       7.0
+      ],
+      "h1": [
+       21.0,
+       7.0
+      ],
+      "h2": [
+       10.0,
+       16.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_07_NE_CHI",
+      "q1": [
+       10.0,
+       0.0
+      ],
+      "q2": [
+       10.0,
+       14.0
+      ],
+      "h1": [
+       20.0,
+       14.0
+      ],
+      "h2": [
+       10.0,
+       10.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_08_CHI_SEA",
+      "q1": [
+       7.0,
+       0.0
+      ],
+      "q2": [
+       6.0,
+       9.0
+      ],
+      "h1": [
+       13.0,
+       9.0
+      ],
+      "h2": [
+       21.0,
+       8.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_09_TB_CHI",
+      "q1": [
+       14.0,
+       0.0
+      ],
+      "q2": [
+       3.0,
+       6.0
+      ],
+      "h1": [
+       17.0,
+       6.0
+      ],
+      "h2": [
+       10.0,
+       18.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_11_NO_CHI",
+      "q1": [
+       3.0,
+       0.0
+      ],
+      "q2": [
+       13.0,
+       10.0
+      ],
+      "h1": [
+       16.0,
+       10.0
+      ],
+      "h2": [
+       5.0,
+       3.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_12_CHI_DET",
+      "q1": [
+       0.0,
+       3.0
+      ],
+      "q2": [
+       10.0,
+       16.0
+      ],
+      "h1": [
+       10.0,
+       19.0
+      ],
+      "h2": [
+       29.0,
+       16.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_13_JAX_CHI",
+      "q1": [
+       0.0,
+       6.0
+      ],
+      "q2": [
+       10.0,
+       3.0
+      ],
+      "h1": [
+       10.0,
+       9.0
+      ],
+      "h2": [
+       17.0,
+       0.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_14_CHI_MIA",
+      "q1": [
+       10.0,
+       3.0
+      ],
+      "q2": [
+       9.0,
+       10.0
+      ],
+      "h1": [
+       19.0,
+       13.0
+      ],
+      "h2": [
+       10.0,
+       10.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_15_CHI_BUF",
+      "q1": [
+       14.0,
+       6.0
+      ],
+      "q2": [
+       0.0,
+       3.0
+      ],
+      "h1": [
+       14.0,
+       9.0
+      ],
+      "h2": [
+       14.0,
+       25.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     }
+    ],
+    "first_half_threshold_inputs": {
+     "spread": [
+      -2.0
+     ],
+     "total": [
+      24.5
+     ]
+    }
+   },
+   "coaching_by_score_state": {
+    "season": {
+     "games": 14,
+     "states": {
+      "trailing_9plus": {
+       "early_down_plays": 75,
+       "early_down_pass_rate": 0.68,
+       "league_early_down_pass_rate": 0.641,
+       "pass_rate_vs_league": 0.039,
+       "fourth_short_decisions": 6,
+       "fourth_go_rate": 0.5
+      },
+      "trailing_1to8": {
+       "early_down_plays": 84,
+       "early_down_pass_rate": 0.524,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": -0.01,
+       "fourth_short_decisions": 10,
+       "fourth_go_rate": 0.6
+      },
+      "tied": {
+       "early_down_plays": 120,
+       "early_down_pass_rate": 0.5,
+       "league_early_down_pass_rate": 0.492,
+       "pass_rate_vs_league": 0.008,
+       "fourth_short_decisions": 9,
+       "fourth_go_rate": 0.556
+      },
+      "leading_1to8": {
+       "early_down_plays": 250,
+       "early_down_pass_rate": 0.492,
+       "league_early_down_pass_rate": 0.475,
+       "pass_rate_vs_league": 0.017,
+       "fourth_short_decisions": 18,
+       "fourth_go_rate": 0.333
+      },
+      "leading_9plus": {
+       "early_down_plays": 119,
+       "early_down_pass_rate": 0.387,
+       "league_early_down_pass_rate": 0.403,
+       "pass_rate_vs_league": -0.016,
+       "fourth_short_decisions": 5,
+       "fourth_go_rate": 0.2
+      }
+     },
+     "definitions": {
+      "early_down_pass_rate": "dropbacks / plays on 1st-2nd down, outside the last 2 min of each half, no kneels/spikes",
+      "fourth_go_rate": "go-for-it / (go + punt + FG) on 4th and 5 or less",
+      "state": "offense score differential at the snap"
+     }
+    },
+    "last5": {
+     "games": 5,
+     "states": {
+      "trailing_9plus": {
+       "early_down_plays": 37,
+       "early_down_pass_rate": 0.73,
+       "league_early_down_pass_rate": 0.641,
+       "pass_rate_vs_league": 0.089,
+       "fourth_short_decisions": 2,
+       "fourth_go_rate": 0.0
+      },
+      "trailing_1to8": {
+       "early_down_plays": 35,
+       "early_down_pass_rate": 0.6,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": 0.066,
+       "fourth_short_decisions": 5,
+       "fourth_go_rate": 0.6
+      },
+      "tied": {
+       "early_down_plays": 28,
+       "early_down_pass_rate": 0.464,
+       "league_early_down_pass_rate": 0.492,
+       "pass_rate_vs_league": -0.028,
+       "fourth_short_decisions": 2,
+       "fourth_go_rate": 0.0
+      },
+      "leading_1to8": {
+       "early_down_plays": 95,
+       "early_down_pass_rate": 0.495,
+       "league_early_down_pass_rate": 0.475,
+       "pass_rate_vs_league": 0.02,
+       "fourth_short_decisions": 6,
+       "fourth_go_rate": 0.333
+      },
+      "leading_9plus": {
+       "early_down_plays": 19,
+       "early_down_pass_rate": 0.158,
+       "league_early_down_pass_rate": 0.403,
+       "pass_rate_vs_league": -0.245,
+       "fourth_short_decisions": 2,
+       "fourth_go_rate": 0.0
+      }
+     },
+     "definitions": {
+      "early_down_pass_rate": "dropbacks / plays on 1st-2nd down, outside the last 2 min of each half, no kneels/spikes",
+      "fourth_go_rate": "go-for-it / (go + punt + FG) on 4th and 5 or less",
+      "state": "offense score differential at the snap"
+     }
+    }
+   },
+   "players": {
+    "season": 2026,
+    "roster_week": 16,
+    "players": [
+     {
+      "player_id": "00-0036275",
+      "name": "D'Andre Swift",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 4,
+        "team_games_in_window": 5,
+        "targets_pg": 3.75,
+        "receptions_pg": 3.25,
+        "rec_yds_pg": 36.25,
+        "carries_pg": 10.75,
+        "rush_yds_pg": 44.0,
+        "combined_yds_pg": 80.25,
+        "combined_yds_median": 62.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.119,
+        "carry_share": 0.422,
+        "rz_opps_pg": 1.5,
+        "rz_share": 0.429,
+        "third_down_opps_pg": 2.0,
+        "inside10_carries_pg": 0.5,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.51,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.53,
+        "explosive_yards_share": 0.196,
+        "combined_yds_cv": 0.605
+       },
+       "last10": {
+        "games_played": 9,
+        "team_games_in_window": 10,
+        "targets_pg": 3.67,
+        "receptions_pg": 3.0,
+        "rec_yds_pg": 24.78,
+        "carries_pg": 14.33,
+        "rush_yds_pg": 49.0,
+        "combined_yds_pg": 73.78,
+        "combined_yds_median": 70.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.111,
+        "carry_share": 0.535,
+        "rz_opps_pg": 3.0,
+        "rz_share": 0.39,
+        "third_down_opps_pg": 2.56,
+        "inside10_carries_pg": 1.78,
+        "air_yards_pg": -0.33,
+        "snap_share": 0.617,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.1,
+        "explosive_yards_share": 0.095,
+        "combined_yds_cv": 0.489
+       },
+       "season": {
+        "games_played": 13,
+        "team_games_in_window": 14,
+        "targets_pg": 3.38,
+        "receptions_pg": 2.85,
+        "rec_yds_pg": 23.62,
+        "carries_pg": 15.23,
+        "rush_yds_pg": 57.85,
+        "combined_yds_pg": 81.46,
+        "combined_yds_median": 74.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.105,
+        "carry_share": 0.501,
+        "rz_opps_pg": 3.62,
+        "rz_share": 0.368,
+        "third_down_opps_pg": 2.54,
+        "inside10_carries_pg": 2.23,
+        "air_yards_pg": -2.08,
+        "snap_share": 0.603,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.38,
+        "explosive_yards_share": 0.161,
+        "combined_yds_cv": 0.423
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": -0.25,
+       "log_efficiency_change": 0.233,
+       "explosive_yards_share_last5": 0.196,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0040236",
+      "name": "Kyle Monangai",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 1.4,
+        "receptions_pg": 0.8,
+        "rec_yds_pg": 10.8,
+        "carries_pg": 11.6,
+        "rush_yds_pg": 42.4,
+        "combined_yds_pg": 53.2,
+        "combined_yds_median": 59.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.047,
+        "carry_share": 0.443,
+        "rz_opps_pg": 2.0,
+        "rz_share": 0.306,
+        "third_down_opps_pg": 1.2,
+        "inside10_carries_pg": 1.2,
+        "air_yards_pg": 1.2,
+        "snap_share": 0.464,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.09,
+        "explosive_yards_share": 0.068,
+        "combined_yds_cv": 0.503
+       },
+       "last10": {
+        "games_played": 5,
+        "team_games_in_window": 10,
+        "targets_pg": 1.4,
+        "receptions_pg": 0.8,
+        "rec_yds_pg": 10.8,
+        "carries_pg": 11.6,
+        "rush_yds_pg": 42.4,
+        "combined_yds_pg": 53.2,
+        "combined_yds_median": 59.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.047,
+        "carry_share": 0.443,
+        "rz_opps_pg": 2.0,
+        "rz_share": 0.306,
+        "third_down_opps_pg": 1.2,
+        "inside10_carries_pg": 1.2,
+        "air_yards_pg": 1.2,
+        "snap_share": 0.464,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.09,
+        "explosive_yards_share": 0.068,
+        "combined_yds_cv": 0.503
+       },
+       "season": {
+        "games_played": 9,
+        "team_games_in_window": 14,
+        "targets_pg": 1.33,
+        "receptions_pg": 1.0,
+        "rec_yds_pg": 10.33,
+        "carries_pg": 13.11,
+        "rush_yds_pg": 59.56,
+        "combined_yds_pg": 69.89,
+        "combined_yds_median": 59.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.044,
+        "carry_share": 0.414,
+        "rz_opps_pg": 2.78,
+        "rz_share": 0.266,
+        "third_down_opps_pg": 1.44,
+        "inside10_carries_pg": 1.89,
+        "air_yards_pg": 1.11,
+        "snap_share": 0.438,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.84,
+        "explosive_yards_share": 0.221,
+        "combined_yds_cv": 0.603
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": -0.105,
+       "log_efficiency_change": -0.168,
+       "explosive_yards_share_last5": 0.068,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0040735",
+      "name": "Luther Burden III",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 5.8,
+        "receptions_pg": 3.6,
+        "rec_yds_pg": 48.4,
+        "carries_pg": 0.4,
+        "rush_yds_pg": 0.8,
+        "combined_yds_pg": 49.2,
+        "combined_yds_median": 45.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.195,
+        "carry_share": 0.015,
+        "rz_opps_pg": 0.6,
+        "rz_share": 0.098,
+        "third_down_opps_pg": 2.4,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 32.4,
+        "snap_share": 0.662,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.94,
+        "explosive_yards_share": 0.565,
+        "combined_yds_cv": 0.538
+       },
+       "last10": {
+        "games_played": 10,
+        "team_games_in_window": 10,
+        "targets_pg": 6.5,
+        "receptions_pg": 4.8,
+        "rec_yds_pg": 66.7,
+        "carries_pg": 0.7,
+        "rush_yds_pg": 1.3,
+        "combined_yds_pg": 68.0,
+        "combined_yds_median": 58.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.203,
+        "carry_share": 0.026,
+        "rz_opps_pg": 1.0,
+        "rz_share": 0.113,
+        "third_down_opps_pg": 2.0,
+        "inside10_carries_pg": 0.1,
+        "air_yards_pg": 42.0,
+        "snap_share": 0.621,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 9.44,
+        "explosive_yards_share": 0.653,
+        "combined_yds_cv": 0.512
+       },
+       "season": {
+        "games_played": 14,
+        "team_games_in_window": 14,
+        "targets_pg": 6.71,
+        "receptions_pg": 4.79,
+        "rec_yds_pg": 63.29,
+        "carries_pg": 0.71,
+        "rush_yds_pg": 2.36,
+        "combined_yds_pg": 65.64,
+        "combined_yds_median": 63.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.213,
+        "carry_share": 0.024,
+        "rz_opps_pg": 1.21,
+        "rz_share": 0.111,
+        "third_down_opps_pg": 1.79,
+        "inside10_carries_pg": 0.07,
+        "air_yards_pg": 47.0,
+        "snap_share": 0.62,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.84,
+        "explosive_yards_share": 0.582,
+        "combined_yds_cv": 0.471
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": -0.18,
+       "log_efficiency_change": -0.107,
+       "explosive_yards_share_last5": 0.565,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0039919",
+      "name": "Rome Odunze",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 6.4,
+        "receptions_pg": 4.8,
+        "rec_yds_pg": 85.2,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 85.2,
+        "combined_yds_median": 87.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.215,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.8,
+        "rz_share": 0.103,
+        "third_down_opps_pg": 1.4,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 114.2,
+        "snap_share": 0.894,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 13.31,
+        "explosive_yards_share": 0.596,
+        "combined_yds_cv": 0.345
+       },
+       "last10": {
+        "games_played": 10,
+        "team_games_in_window": 10,
+        "targets_pg": 6.3,
+        "receptions_pg": 4.2,
+        "rec_yds_pg": 72.1,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 72.1,
+        "combined_yds_median": 66.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.197,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.9,
+        "rz_share": 0.111,
+        "third_down_opps_pg": 2.1,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 101.3,
+        "snap_share": 0.91,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 11.44,
+        "explosive_yards_share": 0.627,
+        "combined_yds_cv": 0.384
+       },
+       "season": {
+        "games_played": 14,
+        "team_games_in_window": 14,
+        "targets_pg": 5.93,
+        "receptions_pg": 4.0,
+        "rec_yds_pg": 68.14,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 68.14,
+        "combined_yds_median": 61.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.188,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.79,
+        "rz_share": 0.087,
+        "third_down_opps_pg": 2.07,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 94.14,
+        "snap_share": 0.869,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 11.49,
+        "explosive_yards_share": 0.65,
+        "combined_yds_cv": 0.392
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": 0.076,
+       "log_efficiency_change": 0.147,
+       "explosive_yards_share_last5": 0.596,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0032464",
+      "name": "Kalif Raymond",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 5.2,
+        "receptions_pg": 2.6,
+        "rec_yds_pg": 28.6,
+        "carries_pg": 0.2,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 28.6,
+        "combined_yds_median": 20.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.174,
+        "carry_share": 0.008,
+        "rz_opps_pg": 0.0,
+        "rz_share": 0.0,
+        "third_down_opps_pg": 1.6,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 52.4,
+        "snap_share": 0.56,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.3,
+        "explosive_yards_share": 0.21,
+        "combined_yds_cv": 0.647
+       },
+       "last10": {
+        "games_played": 10,
+        "team_games_in_window": 10,
+        "targets_pg": 4.4,
+        "receptions_pg": 2.4,
+        "rec_yds_pg": 21.3,
+        "carries_pg": 0.3,
+        "rush_yds_pg": 3.7,
+        "combined_yds_pg": 25.0,
+        "combined_yds_median": 19.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.138,
+        "carry_share": 0.011,
+        "rz_opps_pg": 0.3,
+        "rz_share": 0.028,
+        "third_down_opps_pg": 1.4,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 41.9,
+        "snap_share": 0.604,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.32,
+        "explosive_yards_share": 0.276,
+        "combined_yds_cv": 0.772
+       },
+       "season": {
+        "games_played": 14,
+        "team_games_in_window": 14,
+        "targets_pg": 4.79,
+        "receptions_pg": 3.21,
+        "rec_yds_pg": 30.93,
+        "carries_pg": 0.21,
+        "rush_yds_pg": 2.64,
+        "combined_yds_pg": 33.57,
+        "combined_yds_median": 26.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.152,
+        "carry_share": 0.007,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.039,
+        "third_down_opps_pg": 1.57,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 39.21,
+        "snap_share": 0.609,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.71,
+        "explosive_yards_share": 0.294,
+        "combined_yds_cv": 0.834
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": 0.077,
+       "log_efficiency_change": -0.236,
+       "explosive_yards_share_last5": 0.21,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0040126",
+      "name": "Colston Loveland",
+      "position": "TE",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 2,
+        "team_games_in_window": 5,
+        "targets_pg": 2.0,
+        "receptions_pg": 2.0,
+        "rec_yds_pg": 17.0,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 17.0,
+        "combined_yds_median": 17.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.062,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.083,
+        "third_down_opps_pg": 1.0,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 2.5,
+        "snap_share": 0.51,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.5,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": null
+       },
+       "last10": {
+        "games_played": 7,
+        "team_games_in_window": 10,
+        "targets_pg": 6.14,
+        "receptions_pg": 4.29,
+        "rec_yds_pg": 43.71,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 43.71,
+        "combined_yds_median": 54.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.182,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.86,
+        "rz_share": 0.092,
+        "third_down_opps_pg": 1.71,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 42.71,
+        "snap_share": 0.763,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.12,
+        "explosive_yards_share": 0.196,
+        "combined_yds_cv": 0.545
+       },
+       "season": {
+        "games_played": 11,
+        "team_games_in_window": 14,
+        "targets_pg": 5.55,
+        "receptions_pg": 3.73,
+        "rec_yds_pg": 36.09,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 36.09,
+        "combined_yds_median": 31.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.171,
+        "carry_share": 0.0,
+        "rz_opps_pg": 1.09,
+        "rz_share": 0.091,
+        "third_down_opps_pg": 1.55,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 36.45,
+        "snap_share": 0.798,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.51,
+        "explosive_yards_share": 0.151,
+        "combined_yds_cv": 0.711
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": -1.021,
+       "log_efficiency_change": 0.267,
+       "explosive_yards_share_last5": 0,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0039918",
+      "name": "Caleb Williams",
+      "position": "QB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 0.2,
+        "receptions_pg": 0.2,
+        "rec_yds_pg": 2.2,
+        "carries_pg": 2.6,
+        "rush_yds_pg": 19.6,
+        "combined_yds_pg": 21.8,
+        "combined_yds_median": 15.0,
+        "pass_att_pg": 32.4,
+        "completions_pg": 20.2,
+        "pass_yds_pg": 274.6,
+        "target_share": 0.007,
+        "carry_share": 0.099,
+        "rz_opps_pg": 0.2,
+        "rz_share": 0.04,
+        "third_down_opps_pg": 1.0,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": -1.8,
+        "snap_share": 1.0,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.79,
+        "explosive_yards_share": 0.22,
+        "combined_yds_cv": 0.913
+       },
+       "last10": {
+        "games_played": 9,
+        "team_games_in_window": 10,
+        "targets_pg": 0.11,
+        "receptions_pg": 0.11,
+        "rec_yds_pg": 1.22,
+        "carries_pg": 2.67,
+        "rush_yds_pg": 15.89,
+        "combined_yds_pg": 17.11,
+        "combined_yds_median": 15.0,
+        "pass_att_pg": 33.56,
+        "completions_pg": 22.11,
+        "pass_yds_pg": 279.11,
+        "target_share": 0.004,
+        "carry_share": 0.098,
+        "rz_opps_pg": 0.33,
+        "rz_share": 0.048,
+        "third_down_opps_pg": 0.89,
+        "inside10_carries_pg": 0.11,
+        "air_yards_pg": -1.0,
+        "snap_share": 1.0,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.16,
+        "explosive_yards_share": 0.156,
+        "combined_yds_cv": 0.975
+       },
+       "season": {
+        "games_played": 11,
+        "team_games_in_window": 14,
+        "targets_pg": 0.09,
+        "receptions_pg": 0.09,
+        "rec_yds_pg": 1.0,
+        "carries_pg": 3.55,
+        "rush_yds_pg": 22.73,
+        "combined_yds_pg": 23.73,
+        "combined_yds_median": 19.0,
+        "pass_att_pg": 32.45,
+        "completions_pg": 21.36,
+        "pass_yds_pg": 265.36,
+        "target_share": 0.003,
+        "carry_share": 0.123,
+        "rz_opps_pg": 0.64,
+        "rz_share": 0.068,
+        "third_down_opps_pg": 1.09,
+        "inside10_carries_pg": 0.36,
+        "air_yards_pg": -0.82,
+        "snap_share": 0.987,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.53,
+        "explosive_yards_share": 0.268,
+        "combined_yds_cv": 0.893
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": -0.262,
+       "log_efficiency_change": 0.176,
+       "explosive_yards_share_last5": 0.22,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0039021",
+      "name": "Roschon Johnson",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 0
+       },
+       "last10": {
+        "games_played": 4,
+        "team_games_in_window": 10,
+        "targets_pg": 2.5,
+        "receptions_pg": 2.0,
+        "rec_yds_pg": 16.75,
+        "carries_pg": 6.25,
+        "rush_yds_pg": 21.75,
+        "combined_yds_pg": 38.5,
+        "combined_yds_median": 34.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.073,
+        "carry_share": 0.21,
+        "rz_opps_pg": 2.5,
+        "rz_share": 0.175,
+        "third_down_opps_pg": 1.5,
+        "inside10_carries_pg": 0.75,
+        "air_yards_pg": 5.0,
+        "snap_share": 0.283,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.4,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.574
+       },
+       "season": {
+        "games_played": 5,
+        "team_games_in_window": 14,
+        "targets_pg": 2.2,
+        "receptions_pg": 1.8,
+        "rec_yds_pg": 14.8,
+        "carries_pg": 5.8,
+        "rush_yds_pg": 20.6,
+        "combined_yds_pg": 35.4,
+        "combined_yds_median": 28.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.065,
+        "carry_share": 0.171,
+        "rz_opps_pg": 2.6,
+        "rz_share": 0.168,
+        "third_down_opps_pg": 1.4,
+        "inside10_carries_pg": 0.8,
+        "air_yards_pg": 5.0,
+        "snap_share": 0.248,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.42,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.585
+       }
+      },
+      "production_driver": {
+       "label": "insufficient",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0036020",
+      "name": "Salvon Ahmed",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 3,
+        "team_games_in_window": 5,
+        "targets_pg": 1.0,
+        "receptions_pg": 1.0,
+        "rec_yds_pg": 7.33,
+        "carries_pg": 4.33,
+        "rush_yds_pg": 32.67,
+        "combined_yds_pg": 40.0,
+        "combined_yds_median": 33.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.034,
+        "carry_share": 0.155,
+        "rz_opps_pg": 0.33,
+        "rz_share": 0.03,
+        "third_down_opps_pg": 1.0,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 2.67,
+        "snap_share": 0.147,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.5,
+        "explosive_yards_share": 0.542,
+        "combined_yds_cv": 0.495
+       },
+       "last10": {
+        "games_played": 4,
+        "team_games_in_window": 10,
+        "targets_pg": 0.75,
+        "receptions_pg": 0.75,
+        "rec_yds_pg": 5.5,
+        "carries_pg": 4.5,
+        "rush_yds_pg": 30.75,
+        "combined_yds_pg": 36.25,
+        "combined_yds_median": 29.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.025,
+        "carry_share": 0.173,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.054,
+        "third_down_opps_pg": 0.75,
+        "inside10_carries_pg": 0.25,
+        "air_yards_pg": 2.0,
+        "snap_share": 0.18,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.9,
+        "explosive_yards_share": 0.448,
+        "combined_yds_cv": 0.506
+       },
+       "season": {
+        "games_played": 4,
+        "team_games_in_window": 14,
+        "targets_pg": 0.75,
+        "receptions_pg": 0.75,
+        "rec_yds_pg": 5.5,
+        "carries_pg": 4.5,
+        "rush_yds_pg": 30.75,
+        "combined_yds_pg": 36.25,
+        "combined_yds_median": 29.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.025,
+        "carry_share": 0.173,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.054,
+        "third_down_opps_pg": 0.75,
+        "inside10_carries_pg": 0.25,
+        "air_yards_pg": 2.0,
+        "snap_share": 0.18,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.9,
+        "explosive_yards_share": 0.448,
+        "combined_yds_cv": 0.506
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": 0.015,
+       "log_efficiency_change": 0.083,
+       "explosive_yards_share_last5": 0.542,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0041558",
+      "name": "Sam Roush",
+      "position": "TE",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 2.4,
+        "receptions_pg": 2.0,
+        "rec_yds_pg": 20.0,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 20.0,
+        "combined_yds_median": 22.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.081,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.0,
+        "rz_share": 0.0,
+        "third_down_opps_pg": 0.4,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 16.0,
+        "snap_share": 0.786,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.33,
+        "explosive_yards_share": 0.28,
+        "combined_yds_cv": 0.543
+       },
+       "last10": {
+        "games_played": 6,
+        "team_games_in_window": 10,
+        "targets_pg": 2.33,
+        "receptions_pg": 2.0,
+        "rec_yds_pg": 20.5,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 20.5,
+        "combined_yds_median": 22.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.077,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.0,
+        "rz_share": 0.0,
+        "third_down_opps_pg": 0.33,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 14.5,
+        "snap_share": 0.742,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.79,
+        "explosive_yards_share": 0.228,
+        "combined_yds_cv": 0.487
+       },
+       "season": {
+        "games_played": 9,
+        "team_games_in_window": 14,
+        "targets_pg": 2.11,
+        "receptions_pg": 1.67,
+        "rec_yds_pg": 17.33,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 17.33,
+        "combined_yds_median": 19.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.068,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.11,
+        "rz_share": 0.009,
+        "third_down_opps_pg": 0.22,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 11.33,
+        "snap_share": 0.577,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.21,
+        "explosive_yards_share": 0.179,
+        "combined_yds_cv": 0.549
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": 0.129,
+       "log_efficiency_change": 0.015,
+       "explosive_yards_share_last5": 0.28,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0041051",
+      "name": "Zavion Thomas",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 3,
+        "team_games_in_window": 5,
+        "targets_pg": 2.33,
+        "receptions_pg": 1.67,
+        "rec_yds_pg": 33.67,
+        "carries_pg": 0.33,
+        "rush_yds_pg": 10.0,
+        "combined_yds_pg": 43.67,
+        "combined_yds_median": 39.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.085,
+        "carry_share": 0.013,
+        "rz_opps_pg": 0.33,
+        "rz_share": 0.067,
+        "third_down_opps_pg": 0.67,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 63.33,
+        "snap_share": 0.37,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 16.38,
+        "explosive_yards_share": 0.779,
+        "combined_yds_cv": 0.752
+       },
+       "last10": {
+        "games_played": 7,
+        "team_games_in_window": 10,
+        "targets_pg": 2.29,
+        "receptions_pg": 1.57,
+        "rec_yds_pg": 22.0,
+        "carries_pg": 0.29,
+        "rush_yds_pg": 5.86,
+        "combined_yds_pg": 27.86,
+        "combined_yds_median": 22.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.072,
+        "carry_share": 0.011,
+        "rz_opps_pg": 0.14,
+        "rz_share": 0.029,
+        "third_down_opps_pg": 0.71,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 45.86,
+        "snap_share": 0.247,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 10.83,
+        "explosive_yards_share": 0.523,
+        "combined_yds_cv": 0.941
+       },
+       "season": {
+        "games_played": 8,
+        "team_games_in_window": 14,
+        "targets_pg": 2.12,
+        "receptions_pg": 1.5,
+        "rec_yds_pg": 19.38,
+        "carries_pg": 0.25,
+        "rush_yds_pg": 5.12,
+        "combined_yds_pg": 24.5,
+        "combined_yds_median": 17.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.066,
+        "carry_share": 0.009,
+        "rz_opps_pg": 0.12,
+        "rz_share": 0.025,
+        "third_down_opps_pg": 0.62,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 39.62,
+        "snap_share": 0.23,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 10.32,
+        "explosive_yards_share": 0.52,
+        "combined_yds_cv": 1.065
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": 0.115,
+       "log_efficiency_change": 0.462,
+       "explosive_yards_share_last5": 0.779,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0036290",
+      "name": "Cole Kmet",
+      "position": "TE",
+      "roster_status_latest": "RES",
+      "windows": {
+       "last5": {
+        "games_played": 0
+       },
+       "last10": {
+        "games_played": 3,
+        "team_games_in_window": 10,
+        "targets_pg": 2.33,
+        "receptions_pg": 2.0,
+        "rec_yds_pg": 13.0,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 13.0,
+        "combined_yds_median": 8.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.068,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.33,
+        "rz_share": 0.021,
+        "third_down_opps_pg": 0.33,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 6.67,
+        "snap_share": 0.57,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.57,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.831
+       },
+       "season": {
+        "games_played": 7,
+        "team_games_in_window": 14,
+        "targets_pg": 2.0,
+        "receptions_pg": 1.43,
+        "rec_yds_pg": 12.43,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 12.43,
+        "combined_yds_median": 8.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.062,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.14,
+        "rz_share": 0.009,
+        "third_down_opps_pg": 0.43,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 13.0,
+        "snap_share": 0.614,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.21,
+        "explosive_yards_share": 0.253,
+        "combined_yds_cv": 1.04
+       }
+      },
+      "production_driver": {
+       "label": "insufficient",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0028986",
+      "name": "Case Keenum",
+      "position": "QB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 0
+       },
+       "last10": {
+        "games_played": 1,
+        "team_games_in_window": 10,
+        "targets_pg": 0.0,
+        "receptions_pg": 0.0,
+        "rec_yds_pg": 0.0,
+        "carries_pg": 1.0,
+        "rush_yds_pg": 4.0,
+        "combined_yds_pg": 4.0,
+        "combined_yds_median": 4.0,
+        "pass_att_pg": 19.0,
+        "completions_pg": 11.0,
+        "pass_yds_pg": 108.0,
+        "target_share": 0.0,
+        "carry_share": 0.042,
+        "rz_opps_pg": 0.0,
+        "rz_share": 0.0,
+        "third_down_opps_pg": 0.0,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.33,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.0,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": null
+       },
+       "season": {
+        "games_played": 2,
+        "team_games_in_window": 14,
+        "targets_pg": 0.0,
+        "receptions_pg": 0.0,
+        "rec_yds_pg": 0.0,
+        "carries_pg": 1.5,
+        "rush_yds_pg": 6.0,
+        "combined_yds_pg": 6.0,
+        "combined_yds_median": 6.0,
+        "pass_att_pg": 26.5,
+        "completions_pg": 17.5,
+        "pass_yds_pg": 177.5,
+        "target_share": 0.0,
+        "carry_share": 0.053,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.026,
+        "third_down_opps_pg": 1.0,
+        "inside10_carries_pg": 0.5,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.665,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.0,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": null
+       }
+      },
+      "production_driver": {
+       "label": "insufficient",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0038416",
+      "name": "Tyson Bagent",
+      "position": "QB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 0
+       },
+       "last10": {
+        "games_played": 1,
+        "team_games_in_window": 10,
+        "targets_pg": 0.0,
+        "receptions_pg": 0.0,
+        "rec_yds_pg": 0.0,
+        "carries_pg": 3.0,
+        "rush_yds_pg": 17.0,
+        "combined_yds_pg": 17.0,
+        "combined_yds_median": 17.0,
+        "pass_att_pg": 21.0,
+        "completions_pg": 12.0,
+        "pass_yds_pg": 87.0,
+        "target_share": 0.0,
+        "carry_share": 0.125,
+        "rz_opps_pg": 1.0,
+        "rz_share": 0.091,
+        "third_down_opps_pg": 0.0,
+        "inside10_carries_pg": 1.0,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.67,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.67,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": null
+       },
+       "season": {
+        "games_played": 3,
+        "team_games_in_window": 14,
+        "targets_pg": 0.0,
+        "receptions_pg": 0.0,
+        "rec_yds_pg": 0.0,
+        "carries_pg": 1.33,
+        "rush_yds_pg": 7.0,
+        "combined_yds_pg": 7.0,
+        "combined_yds_median": 4.0,
+        "pass_att_pg": 21.0,
+        "completions_pg": 14.0,
+        "pass_yds_pg": 136.33,
+        "target_share": 0.0,
+        "carry_share": 0.038,
+        "rz_opps_pg": 0.67,
+        "rz_share": 0.046,
+        "third_down_opps_pg": 0.0,
+        "inside10_carries_pg": 0.33,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.603,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.25,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 1.037
+       }
+      },
+      "production_driver": {
+       "label": "insufficient",
+       "validated": false
+      }
+     }
+    ],
+    "injury_redistribution": [],
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
+    "red_zone_definition": "yardline_100 <= 20 at the snap"
+   },
+   "defense": {
+    "windows": {
+     "last5": {
+      "games": 5,
+      "game_ids": [
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "pass_att_pg": 37.2,
+      "pass_yds_pg": 259.0,
+      "yds_per_att": 6.96,
+      "epa_per_dropback": -0.039,
+      "rush_att_pg": 27.8,
+      "rush_yds_pg": 149.6,
+      "yds_per_carry": 5.38,
+      "sacks_pg": 2.8,
+      "qb_hits_pg": 6.0,
+      "sack_rate_per_dropback": 0.066,
+      "qb_hit_rate_per_dropback": 0.142,
+      "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
+      "blitz": {
+       "charted_dropbacks": 211,
+       "dropbacks": 212,
+       "blitz_rate_5plus": 0.265,
+       "avg_pass_rushers": 4.36,
+       "source": "FTN charting (n_pass_rushers), directly charted"
+      },
+      "positional": {
+       "WR": {
+        "targets_pg": 23.2,
+        "receptions_pg": 13.6,
+        "rec_yds_pg": 193.0,
+        "target_share_allowed": 0.652
+       },
+       "TE": {
+        "targets_pg": 6.8,
+        "receptions_pg": 3.8,
+        "rec_yds_pg": 32.4,
+        "target_share_allowed": 0.191
+       },
+       "RB": {
+        "targets_pg": 5.4,
+        "receptions_pg": 4.4,
+        "rec_yds_pg": 30.2,
+        "target_share_allowed": 0.152,
+        "rush_yds_pg": 112.4,
+        "combined_yds_pg": 142.6
+       },
+       "unknown_position_targets": 0
+      }
+     },
+     "last10": {
+      "games": 10,
+      "game_ids": [
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_07_NE_CHI",
+       "2026_08_CHI_SEA",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "pass_att_pg": 34.6,
+      "pass_yds_pg": 263.9,
+      "yds_per_att": 7.63,
+      "epa_per_dropback": -0.017,
+      "rush_att_pg": 24.2,
+      "rush_yds_pg": 116.2,
+      "yds_per_carry": 4.8,
+      "sacks_pg": 3.0,
+      "qb_hits_pg": 5.8,
+      "sack_rate_per_dropback": 0.075,
+      "qb_hit_rate_per_dropback": 0.145,
+      "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
+      "blitz": {
+       "charted_dropbacks": 398,
+       "dropbacks": 399,
+       "blitz_rate_5plus": 0.307,
+       "avg_pass_rushers": 4.41,
+       "source": "FTN charting (n_pass_rushers), directly charted"
+      },
+      "positional": {
+       "WR": {
+        "targets_pg": 20.7,
+        "receptions_pg": 11.7,
+        "rec_yds_pg": 177.7,
+        "target_share_allowed": 0.609
+       },
+       "TE": {
+        "targets_pg": 7.1,
+        "receptions_pg": 4.6,
+        "rec_yds_pg": 46.7,
+        "target_share_allowed": 0.209
+       },
+       "RB": {
+        "targets_pg": 6.1,
+        "receptions_pg": 4.9,
+        "rec_yds_pg": 37.8,
+        "target_share_allowed": 0.179,
+        "rush_yds_pg": 90.6,
+        "combined_yds_pg": 128.4
+       },
+       "unknown_position_targets": 0
+      }
+     },
+     "season": {
+      "games": 14,
+      "game_ids": [
+       "2026_01_CHI_CAR",
+       "2026_02_MIN_CHI",
+       "2026_03_PHI_CHI",
+       "2026_04_NYJ_CHI",
+       "2026_05_CHI_GB",
+       "2026_06_CHI_ATL",
+       "2026_07_NE_CHI",
+       "2026_08_CHI_SEA",
+       "2026_09_TB_CHI",
+       "2026_11_NO_CHI",
+       "2026_12_CHI_DET",
+       "2026_13_JAX_CHI",
+       "2026_14_CHI_MIA",
+       "2026_15_CHI_BUF"
+      ],
+      "pass_att_pg": 31.79,
+      "pass_yds_pg": 243.9,
+      "yds_per_att": 7.67,
+      "epa_per_dropback": -0.035,
+      "rush_att_pg": 23.57,
+      "rush_yds_pg": 112.3,
+      "yds_per_carry": 4.76,
+      "sacks_pg": 2.86,
+      "qb_hits_pg": 5.57,
+      "sack_rate_per_dropback": 0.078,
+      "qb_hit_rate_per_dropback": 0.151,
+      "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
+      "blitz": {
+       "charted_dropbacks": 514,
+       "dropbacks": 515,
+       "blitz_rate_5plus": 0.329,
+       "avg_pass_rushers": 4.46,
+       "source": "FTN charting (n_pass_rushers), directly charted"
+      },
+      "positional": {
+       "WR": {
+        "targets_pg": 18.86,
+        "receptions_pg": 10.79,
+        "rec_yds_pg": 163.7,
+        "target_share_allowed": 0.61
+       },
+       "TE": {
+        "targets_pg": 6.64,
+        "receptions_pg": 4.21,
+        "rec_yds_pg": 43.3,
+        "target_share_allowed": 0.215
+       },
+       "RB": {
+        "targets_pg": 5.36,
+        "receptions_pg": 4.29,
+        "rec_yds_pg": 35.7,
+        "target_share_allowed": 0.173,
+        "rush_yds_pg": 89.4,
+        "combined_yds_pg": 125.1
+       },
+       "unknown_position_targets": 0
+      }
+     }
+    },
+    "league_per_team_game": {
+     "sacks_pg": 2.41,
+     "blitz_rate_5plus": 0.313
+    },
+    "throw_destinations_allowed": {
+     "zones": [
+      {
+       "zone": "L_BLOS",
+       "league_share": 0.079,
+       "league_epa_per_att": -0.169,
+       "att": 30,
+       "share": 0.067,
+       "epa_per_att": -0.399,
+       "yds_per_att": 4.37,
+       "comp_pct": 0.7
+      },
+      {
+       "zone": "L_DEEP",
+       "league_share": 0.045,
+       "league_epa_per_att": 0.362,
+       "att": 29,
+       "share": 0.065,
+       "epa_per_att": 0.353,
+       "yds_per_att": 10.66,
+       "comp_pct": 0.31
+      },
+      {
+       "zone": "L_INT",
+       "league_share": 0.074,
+       "league_epa_per_att": 0.298,
+       "att": 42,
+       "share": 0.094,
+       "epa_per_att": 0.362,
+       "yds_per_att": 9.43,
+       "comp_pct": 0.524
+      },
+      {
+       "zone": "L_SHORT",
+       "league_share": 0.176,
+       "league_epa_per_att": 0.101,
+       "att": 93,
+       "share": 0.209,
+       "epa_per_att": 0.011,
+       "yds_per_att": 5.53,
+       "comp_pct": 0.613
+      },
+      {
+       "zone": "M_BLOS",
+       "league_share": 0.018,
+       "league_epa_per_att": -0.459,
+       "att": 7,
+       "share": 0.016,
+       "epa_per_att": -1.441,
+       "yds_per_att": 0.14,
+       "comp_pct": 0.571
+      },
+      {
+       "zone": "M_DEEP",
+       "league_share": 0.023,
+       "league_epa_per_att": 0.534,
+       "att": 10,
+       "share": 0.022,
+       "epa_per_att": 2.504,
+       "yds_per_att": 32.8,
+       "comp_pct": 0.8
+      },
+      {
+       "zone": "M_INT",
+       "league_share": 0.063,
+       "league_epa_per_att": 0.555,
+       "att": 26,
+       "share": 0.058,
+       "epa_per_att": 0.419,
+       "yds_per_att": 11.38,
+       "comp_pct": 0.692
+      },
+      {
+       "zone": "M_SHORT",
+       "league_share": 0.109,
+       "league_epa_per_att": 0.141,
+       "att": 47,
+       "share": 0.106,
+       "epa_per_att": -0.011,
+       "yds_per_att": 6.47,
+       "comp_pct": 0.787
+      },
+      {
+       "zone": "R_BLOS",
+       "league_share": 0.086,
+       "league_epa_per_att": -0.171,
+       "att": 28,
+       "share": 0.063,
+       "epa_per_att": -0.405,
+       "yds_per_att": 3.64,
+       "comp_pct": 0.75
+      },
+      {
+       "zone": "R_DEEP",
+       "league_share": 0.05,
+       "league_epa_per_att": 0.421,
+       "att": 21,
+       "share": 0.047,
+       "epa_per_att": 0.714,
+       "yds_per_att": 16.0,
+       "comp_pct": 0.429
+      },
+      {
+       "zone": "R_INT",
+       "league_share": 0.077,
+       "league_epa_per_att": 0.279,
+       "att": 38,
+       "share": 0.085,
+       "epa_per_att": -0.273,
+       "yds_per_att": 6.74,
+       "comp_pct": 0.421
+      },
+      {
+       "zone": "R_SHORT",
+       "league_share": 0.2,
+       "league_epa_per_att": 0.101,
+       "att": 74,
+       "share": 0.166,
+       "epa_per_att": -0.127,
+       "yds_per_att": 5.97,
+       "comp_pct": 0.649
+      }
+     ],
+     "vulnerable_zones": [
+      {
+       "zone": "R_DEEP",
+       "att": 21,
+       "epa_over_league": 0.293
+      }
+     ],
+     "zone_definition": "lane (L/M/R from pass_location) x depth (BLOS <0, SHORT 0-9, INT 10-19, DEEP 20+ air yards)",
+     "flag_rule": ">= 15 attempts and EPA/att allowed >= league + 0.15. Descriptive; not validated."
+    },
+    "coaching": {
+     "head_coach_latest": "Ben Johnson",
+     "head_coach_changes": [],
+     "coordinators": "not in a structured source (MISSING)"
+    },
+    "key_defenders_unavailable": [
+     {
+      "player": "Devin Bush Jr.",
+      "position": "LB",
+      "season_def_snap_pct": 0.925,
+      "roster_status": "RES"
+     },
+     {
+      "player": "Dayo Odeyingbo",
+      "position": "DL",
+      "season_def_snap_pct": 0.564,
+      "roster_status": "RES"
+     }
+    ]
+   },
+   "offense_vs_comparable_defenses": {
+    "method": "defenses split into terciles by season share of targets allowed to each position; offense's share in games vs the opponent's tercile compared with all its games",
+    "validated": false,
+    "RB": {
+     "opponent_share_allowed": 0.162,
+     "opponent_tercile": "low",
+     "offense_share_all_games": 0.159,
+     "offense_share_vs_same_tercile": 0.144,
+     "games_vs_same_tercile": 4,
+     "comparable_defenses": [
+      "CLE",
+      "DAL",
+      "LV",
+      "MIN",
+      "NE",
+      "NYG",
+      "NYJ",
+      "PHI",
+      "SF",
+      "TEN"
+     ]
+    },
+    "TE": {
+     "opponent_share_allowed": 0.201,
+     "opponent_tercile": "low",
+     "offense_share_all_games": 0.238,
+     "offense_share_vs_same_tercile": 0.221,
+     "games_vs_same_tercile": 4,
+     "comparable_defenses": [
+      "ATL",
+      "BAL",
+      "CAR",
+      "CHI",
+      "CLE",
+      "HOU",
+      "JAX",
+      "PHI",
+      "PIT",
+      "TEN"
+     ]
+    }
+   }
+  },
+  "GB": {
+   "side": "away",
+   "opponent": "CHI",
+   "current_team_spread": 3.5,
+   "scoring": {
+    "windows": {
+     "last5": {
+      "n": 5,
+      "games": [
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "points_for_pg": 24.2,
+      "points_against_pg": 24.6,
+      "game_total_pg": 48.8,
+      "margin_pg": -0.4,
+      "points_for_median": 28.0,
+      "points_against_median": 26.0,
+      "su": {
+       "w": 2,
+       "l": 3,
+       "p": 0,
+       "pct": 0.4
+      },
+      "closing_spread_avg": -3.5,
+      "closing_total_avg": 45.5,
+      "ats": {
+       "w": 2,
+       "l": 3,
+       "p": 0,
+       "pct": 0.4
+      },
+      "ats_margin_pg": -3.9,
+      "ou": {
+       "over": 2,
+       "under": 3,
+       "push": 0
+      },
+      "total_vs_close_pg": 3.3,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -2.67,
+       "def_pts_vs_opp_scored_pg": 0.77,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "last10": {
+      "n": 10,
+      "games": [
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_07_GB_DET",
+       "2026_08_CAR_GB",
+       "2026_09_GB_NE",
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "points_for_pg": 26.4,
+      "points_against_pg": 20.9,
+      "game_total_pg": 47.3,
+      "margin_pg": 5.5,
+      "points_for_median": 27.5,
+      "points_against_median": 20.0,
+      "su": {
+       "w": 6,
+       "l": 4,
+       "p": 0,
+       "pct": 0.6
+      },
+      "closing_spread_avg": -1.15,
+      "closing_total_avg": 47.5,
+      "ats": {
+       "w": 7,
+       "l": 3,
+       "p": 0,
+       "pct": 0.7
+      },
+      "ats_margin_pg": 4.35,
+      "ou": {
+       "over": 3,
+       "under": 7,
+       "push": 0
+      },
+      "total_vs_close_pg": -0.2,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -0.34,
+       "def_pts_vs_opp_scored_pg": 0.35,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season": {
+      "n": 14,
+      "games": [
+       "2026_01_GB_MIN",
+       "2026_02_GB_NYJ",
+       "2026_03_ATL_GB",
+       "2026_04_GB_TB",
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_07_GB_DET",
+       "2026_08_CAR_GB",
+       "2026_09_GB_NE",
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "points_for_pg": 24.07,
+      "points_against_pg": 22.43,
+      "game_total_pg": 46.5,
+      "margin_pg": 1.64,
+      "points_for_median": 22.5,
+      "points_against_median": 20.0,
+      "su": {
+       "w": 8,
+       "l": 6,
+       "p": 0,
+       "pct": 0.571
+      },
+      "closing_spread_avg": -1.5,
+      "closing_total_avg": 46.29,
+      "ats": {
+       "w": 7,
+       "l": 6,
+       "p": 1,
+       "pct": 0.538
+      },
+      "ats_margin_pg": 0.14,
+      "ou": {
+       "over": 5,
+       "under": 9,
+       "push": 0
+      },
+      "total_vs_close_pg": 0.21,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -2.37,
+       "def_pts_vs_opp_scored_pg": 0.23,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     }
+    },
+    "splits": {
+     "season_home": {
+      "n": 7,
+      "games": [
+       "2026_03_ATL_GB",
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_08_CAR_GB",
+       "2026_10_MIN_GB",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "points_for_pg": 24.29,
+      "points_against_pg": 21.57,
+      "game_total_pg": 45.86,
+      "margin_pg": 2.71,
+      "points_for_median": 27.0,
+      "points_against_median": 19.0,
+      "su": {
+       "w": 4,
+       "l": 3,
+       "p": 0,
+       "pct": 0.571
+      },
+      "closing_spread_avg": -2.64,
+      "closing_total_avg": 47.21,
+      "ats": {
+       "w": 4,
+       "l": 3,
+       "p": 0,
+       "pct": 0.571
+      },
+      "ats_margin_pg": 0.07,
+      "ou": {
+       "over": 2,
+       "under": 5,
+       "push": 0
+      },
+      "total_vs_close_pg": -1.36,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 0.54,
+       "def_pts_vs_opp_scored_pg": 1.7,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season_away": {
+      "n": 7,
+      "games": [
+       "2026_01_GB_MIN",
+       "2026_02_GB_NYJ",
+       "2026_04_GB_TB",
+       "2026_07_GB_DET",
+       "2026_09_GB_NE",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO"
+      ],
+      "points_for_pg": 23.86,
+      "points_against_pg": 23.29,
+      "game_total_pg": 47.14,
+      "margin_pg": 0.57,
+      "points_for_median": 20.0,
+      "points_against_median": 20.0,
+      "su": {
+       "w": 4,
+       "l": 3,
+       "p": 0,
+       "pct": 0.571
+      },
+      "closing_spread_avg": -0.36,
+      "closing_total_avg": 45.36,
+      "ats": {
+       "w": 3,
+       "l": 3,
+       "p": 1,
+       "pct": 0.5
+      },
+      "ats_margin_pg": 0.21,
+      "ou": {
+       "over": 3,
+       "under": 4,
+       "push": 0
+      },
+      "total_vs_close_pg": 1.79,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -5.28,
+       "def_pts_vs_opp_scored_pg": -1.24,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "last10_home": {
+      "n": 6,
+      "games": [
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_08_CAR_GB",
+       "2026_10_MIN_GB",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "points_for_pg": 26.0,
+      "points_against_pg": 19.33,
+      "game_total_pg": 45.33,
+      "margin_pg": 6.67,
+      "points_for_median": 27.5,
+      "points_against_median": 16.0,
+      "su": {
+       "w": 4,
+       "l": 2,
+       "p": 0,
+       "pct": 0.667
+      },
+      "closing_spread_avg": -2.33,
+      "closing_total_avg": 47.83,
+      "ats": {
+       "w": 4,
+       "l": 2,
+       "p": 0,
+       "pct": 0.667
+      },
+      "ats_margin_pg": 4.33,
+      "ou": {
+       "over": 1,
+       "under": 5,
+       "push": 0
+      },
+      "total_vs_close_pg": -2.5,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 2.34,
+       "def_pts_vs_opp_scored_pg": -1.07,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "last10_away": {
+      "n": 4,
+      "games": [
+       "2026_07_GB_DET",
+       "2026_09_GB_NE",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO"
+      ],
+      "points_for_pg": 27.0,
+      "points_against_pg": 23.25,
+      "game_total_pg": 50.25,
+      "margin_pg": 3.75,
+      "points_for_median": 25.0,
+      "points_against_median": 23.0,
+      "su": {
+       "w": 2,
+       "l": 2,
+       "p": 0,
+       "pct": 0.5
+      },
+      "closing_spread_avg": 0.62,
+      "closing_total_avg": 47.0,
+      "ats": {
+       "w": 3,
+       "l": 1,
+       "p": 0,
+       "pct": 0.75
+      },
+      "ats_margin_pg": 4.38,
+      "ou": {
+       "over": 2,
+       "under": 2,
+       "push": 0
+      },
+      "total_vs_close_pg": 3.25,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -4.37,
+       "def_pts_vs_opp_scored_pg": 2.49,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season_favored": {
+      "n": 7,
+      "games": [
+       "2026_02_GB_NYJ",
+       "2026_03_ATL_GB",
+       "2026_04_GB_TB",
+       "2026_08_CAR_GB",
+       "2026_10_MIN_GB",
+       "2026_13_GB_NO",
+       "2026_15_MIA_GB"
+      ],
+      "points_for_pg": 21.29,
+      "points_against_pg": 20.29,
+      "game_total_pg": 41.57,
+      "margin_pg": 1.0,
+      "points_for_median": 20.0,
+      "points_against_median": 19.0,
+      "su": {
+       "w": 5,
+       "l": 2,
+       "p": 0,
+       "pct": 0.714
+      },
+      "closing_spread_avg": -5.29,
+      "closing_total_avg": 43.79,
+      "ats": {
+       "w": 3,
+       "l": 3,
+       "p": 1,
+       "pct": 0.5
+      },
+      "ats_margin_pg": -4.29,
+      "ou": {
+       "over": 2,
+       "under": 5,
+       "push": 0
+      },
+      "total_vs_close_pg": -2.21,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": -7.41,
+       "def_pts_vs_opp_scored_pg": -4.49,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     },
+     "season_underdog": {
+      "n": 7,
+      "games": [
+       "2026_01_GB_MIN",
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_07_GB_DET",
+       "2026_09_GB_NE",
+       "2026_12_GB_LA",
+       "2026_14_BUF_GB"
+      ],
+      "points_for_pg": 26.86,
+      "points_against_pg": 24.57,
+      "game_total_pg": 51.43,
+      "margin_pg": 2.29,
+      "points_for_median": 23.0,
+      "points_against_median": 26.0,
+      "su": {
+       "w": 3,
+       "l": 4,
+       "p": 0,
+       "pct": 0.429
+      },
+      "closing_spread_avg": 2.29,
+      "closing_total_avg": 48.79,
+      "ats": {
+       "w": 4,
+       "l": 3,
+       "p": 0,
+       "pct": 0.571
+      },
+      "ats_margin_pg": 4.57,
+      "ou": {
+       "over": 3,
+       "under": 4,
+       "push": 0
+      },
+      "total_vs_close_pg": 2.64,
+      "opp_adjusted": {
+       "off_pts_vs_opp_allowed_pg": 2.67,
+       "def_pts_vs_opp_scored_pg": 4.94,
+       "method": "points minus opponent same-season per-game average known before kickoff, shrunk 3 games to league mean"
+      },
+      "line_kind": "historical_closing_line",
+      "line_source": "nflverse_nfldata_reported_close"
+     }
+    },
+    "thresholds": {
+     "last10": {
+      "line_kind": "hypothetical_threshold",
+      "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
+      "spread": [
+       {
+        "team_line": -10.5,
+        "cover": 4,
+        "fail": 6,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -7.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -6.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -3.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -2.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": -1.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 0.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 1.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 2.5,
+        "cover": 6,
+        "fail": 4,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 3.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 6.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 7.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "team_line": 10.5,
+        "cover": 8,
+        "fail": 2,
+        "push": 0,
+        "n": 10
+       }
+      ],
+      "total": [
+       {
+        "total": 41.5,
+        "over": 4,
+        "under": 6,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 44.5,
+        "over": 4,
+        "under": 6,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 45.5,
+        "over": 4,
+        "under": 6,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 48.5,
+        "over": 3,
+        "under": 7,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 51.5,
+        "over": 3,
+        "under": 7,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 52.5,
+        "over": 3,
+        "under": 7,
+        "push": 0,
+        "n": 10
+       },
+       {
+        "total": 55.5,
+        "over": 2,
+        "under": 8,
+        "push": 0,
+        "n": 10
+       }
+      ]
+     },
+     "season": {
+      "line_kind": "hypothetical_threshold",
+      "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
+      "spread": [
+       {
+        "team_line": -10.5,
+        "cover": 4,
+        "fail": 10,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -7.5,
+        "cover": 6,
+        "fail": 8,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -6.5,
+        "cover": 6,
+        "fail": 8,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -3.5,
+        "cover": 6,
+        "fail": 8,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -2.5,
+        "cover": 8,
+        "fail": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": -1.5,
+        "cover": 8,
+        "fail": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 0.5,
+        "cover": 8,
+        "fail": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 1.5,
+        "cover": 8,
+        "fail": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 2.5,
+        "cover": 8,
+        "fail": 6,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 3.5,
+        "cover": 10,
+        "fail": 4,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 6.5,
+        "cover": 10,
+        "fail": 4,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 7.5,
+        "cover": 10,
+        "fail": 4,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "team_line": 10.5,
+        "cover": 10,
+        "fail": 4,
+        "push": 0,
+        "n": 14
+       }
+      ],
+      "total": [
+       {
+        "total": 41.5,
+        "over": 6,
+        "under": 8,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 44.5,
+        "over": 6,
+        "under": 8,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 45.5,
+        "over": 6,
+        "under": 8,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 48.5,
+        "over": 5,
+        "under": 9,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 51.5,
+        "over": 4,
+        "under": 10,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 52.5,
+        "over": 4,
+        "under": 10,
+        "push": 0,
+        "n": 14
+       },
+       {
+        "total": 55.5,
+        "over": 3,
+        "under": 11,
+        "push": 0,
+        "n": 14
+       }
+      ]
+     }
+    },
+    "game_log": [
+     {
+      "game_id": "2026_05_CHI_GB",
+      "season": 2026,
+      "week": 5,
+      "opp": "CHI",
+      "home": true,
+      "pf": 31,
+      "pa": 7,
+      "margin": 24,
+      "game_total": 38,
+      "closing_team_spread": 1.5,
+      "closing_total": 46.5,
+      "ats": 1,
+      "ou": -1,
+      "adj_off": 23.12,
+      "adj_def": -9.31,
+      "known_at_utc": "2026-10-11T21:30:00+00:00"
+     },
+     {
+      "game_id": "2026_06_DAL_GB",
+      "season": 2026,
+      "week": 6,
+      "opp": "DAL",
+      "home": true,
+      "pf": 23,
+      "pa": 13,
+      "margin": 10,
+      "game_total": 36,
+      "closing_team_spread": 1.5,
+      "closing_total": 53.5,
+      "ats": 1,
+      "ou": -1,
+      "adj_off": -9.72,
+      "adj_def": 1.28,
+      "known_at_utc": "2026-10-19T04:50:00+00:00"
+     },
+     {
+      "game_id": "2026_07_GB_DET",
+      "season": 2026,
+      "week": 7,
+      "opp": "DET",
+      "home": false,
+      "pf": 17,
+      "pa": 20,
+      "margin": -3,
+      "game_total": 37,
+      "closing_team_spread": 3.5,
+      "closing_total": 55.5,
+      "ats": 1,
+      "ou": -1,
+      "adj_off": -10.13,
+      "adj_def": -9.13,
+      "known_at_utc": "2026-10-26T00:55:00+00:00"
+     },
+     {
+      "game_id": "2026_08_CAR_GB",
+      "season": 2026,
+      "week": 8,
+      "opp": "CAR",
+      "home": true,
+      "pf": 27,
+      "pa": 19,
+      "margin": 8,
+      "game_total": 46,
+      "closing_team_spread": -3.5,
+      "closing_total": 47.5,
+      "ats": 1,
+      "ou": -1,
+      "adj_off": 0.88,
+      "adj_def": -6.34,
+      "known_at_utc": "2026-10-30T04:45:00+00:00"
+     },
+     {
+      "game_id": "2026_09_GB_NE",
+      "season": 2026,
+      "week": 9,
+      "opp": "NE",
+      "home": false,
+      "pf": 45,
+      "pa": 27,
+      "margin": 18,
+      "game_total": 72,
+      "closing_team_spread": 3.0,
+      "closing_total": 44.5,
+      "ats": 1,
+      "ou": 1,
+      "adj_off": 5.8,
+      "adj_def": 23.17,
+      "known_at_utc": "2026-11-09T01:55:00+00:00"
+     },
+     {
+      "game_id": "2026_10_MIN_GB",
+      "season": 2026,
+      "week": 10,
+      "opp": "MIN",
+      "home": true,
+      "pf": 10,
+      "pa": 30,
+      "margin": -20,
+      "game_total": 40,
+      "closing_team_spread": -2.5,
+      "closing_total": 42.5,
+      "ats": -1,
+      "ou": -1,
+      "adj_off": -11.26,
+      "adj_def": 1.47,
+      "known_at_utc": "2026-11-15T22:30:00+00:00"
+     },
+     {
+      "game_id": "2026_12_GB_LA",
+      "season": 2026,
+      "week": 12,
+      "opp": "LA",
+      "home": false,
+      "pf": 13,
+      "pa": 26,
+      "margin": -13,
+      "game_total": 39,
+      "closing_team_spread": 2.5,
+      "closing_total": 43.5,
+      "ats": -1,
+      "ou": -1,
+      "adj_off": -6.72,
+      "adj_def": 1.59,
+      "known_at_utc": "2026-11-26T05:30:00+00:00"
+     },
+     {
+      "game_id": "2026_13_GB_NO",
+      "season": 2026,
+      "week": 13,
+      "opp": "NO",
+      "home": false,
+      "pf": 33,
+      "pa": 20,
+      "margin": 13,
+      "game_total": 53,
+      "closing_team_spread": -6.5,
+      "closing_total": 44.5,
+      "ats": 1,
+      "ou": 1,
+      "adj_off": -6.44,
+      "adj_def": -5.65,
+      "known_at_utc": "2026-12-06T22:30:00+00:00"
+     },
+     {
+      "game_id": "2026_14_BUF_GB",
+      "season": 2026,
+      "week": 14,
+      "opp": "BUF",
+      "home": true,
+      "pf": 37,
+      "pa": 40,
+      "margin": -3,
+      "game_total": 77,
+      "closing_team_spread": 2.5,
+      "closing_total": 51.5,
+      "ats": -1,
+      "ou": 1,
+      "adj_off": 17.59,
+      "adj_def": 14.25,
+      "known_at_utc": "2026-12-14T05:50:00+00:00"
+     },
+     {
+      "game_id": "2026_15_MIA_GB",
+      "season": 2026,
+      "week": 15,
+      "opp": "MIA",
+      "home": true,
+      "pf": 28,
+      "pa": 7,
+      "margin": 21,
+      "game_total": 35,
+      "closing_team_spread": -13.5,
+      "closing_total": 45.5,
+      "ats": 1,
+      "ou": -1,
+      "adj_off": -6.53,
+      "adj_def": -7.78,
+      "known_at_utc": "2026-12-20T22:30:00+00:00"
+     }
+    ]
+   },
+   "quarters": {
+    "windows": {
+     "last5": {
+      "n": 5,
+      "games": [
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "period_sources": [
+       "nfl_official_gamebook"
+      ],
+      "q1": {
+       "pf_pg": 2.6,
+       "pa_pg": 6.0,
+       "total_pg": 8.6,
+       "won": {
+        "w": 0,
+        "l": 3,
+        "p": 2,
+        "pct": 0.0
+       },
+       "scored_in": 3
+      },
+      "q2": {
+       "pf_pg": 9.4,
+       "pa_pg": 6.0,
+       "total_pg": 15.4,
+       "margin_pg": 3.4,
+       "won": {
+        "w": 3,
+        "l": 1,
+        "p": 1,
+        "pct": 0.75
+       },
+       "scored_in": 4,
+       "note": "Second quarter alone (not cumulative first half)."
+      },
+      "first_half": {
+       "pf_pg": 12.0,
+       "pa_pg": 12.0,
+       "total_pg": 24.0,
+       "margin_pg": 0.0,
+       "halftime": {
+        "w": 2,
+        "l": 1,
+        "p": 2,
+        "pct": 0.667
+       },
+       "share_of_game_points": 0.492
+      },
+      "second_half": {
+       "pf_pg": 12.2,
+       "pa_pg": 12.6,
+       "margin_pg": -0.4,
+       "won": {
+        "w": 2,
+        "l": 3,
+        "p": 0,
+        "pct": 0.4
+       },
+       "adjustment_pg": -0.4,
+       "adjustment_note": "2H margin minus 1H margin; positive = team outscores its first half after the break"
+      },
+      "ot_games": 0,
+      "second_half_by_halftime_state": {
+       "leading": {
+        "n": 2,
+        "h2_margin_pg": 0.5,
+        "h2_pf_pg": 14.0,
+        "h2_pa_pg": 13.5,
+        "won_game": 1
+       },
+       "trailing": {
+        "n": 1,
+        "h2_margin_pg": -3.0,
+        "h2_pf_pg": 10.0,
+        "h2_pa_pg": 13.0,
+        "won_game": 0
+       },
+       "tied": {
+        "n": 2,
+        "h2_margin_pg": 0.0,
+        "h2_pf_pg": 11.5,
+        "h2_pa_pg": 11.5,
+        "won_game": 1
+       }
+      },
+      "first_half_vs_derived_lines": {
+       "line_kind": "derived_threshold_not_market",
+       "method": "each past game's full-game closing spread and total halved, rounded to 0.5",
+       "spread": {
+        "w": 2,
+        "l": 2,
+        "p": 1,
+        "pct": 0.5
+       },
+       "total": {
+        "over": 2,
+        "under": 3,
+        "push": 0
+       }
+      },
+      "first_half_thresholds": {
+       "line_kind": "hypothetical_threshold",
+       "spread": [
+        {
+         "team_line": 2.0,
+         "cover": 4,
+         "fail": 1,
+         "push": 0,
+         "n": 5
+        }
+       ],
+       "total": [
+        {
+         "total": 24.5,
+         "over": 2,
+         "under": 3,
+         "push": 0,
+         "n": 5
+        }
+       ]
+      }
+     },
+     "last10": {
+      "n": 10,
+      "games": [
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_07_GB_DET",
+       "2026_08_CAR_GB",
+       "2026_09_GB_NE",
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "period_sources": [
+       "nfl_official_gamebook"
+      ],
+      "q1": {
+       "pf_pg": 5.4,
+       "pa_pg": 4.0,
+       "total_pg": 9.4,
+       "won": {
+        "w": 4,
+        "l": 3,
+        "p": 3,
+        "pct": 0.571
+       },
+       "scored_in": 8
+      },
+      "q2": {
+       "pf_pg": 8.8,
+       "pa_pg": 6.1,
+       "total_pg": 14.9,
+       "margin_pg": 2.7,
+       "won": {
+        "w": 5,
+        "l": 3,
+        "p": 2,
+        "pct": 0.625
+       },
+       "scored_in": 8,
+       "note": "Second quarter alone (not cumulative first half)."
+      },
+      "first_half": {
+       "pf_pg": 14.2,
+       "pa_pg": 10.1,
+       "total_pg": 24.3,
+       "margin_pg": 4.1,
+       "halftime": {
+        "w": 6,
+        "l": 2,
+        "p": 2,
+        "pct": 0.75
+       },
+       "share_of_game_points": 0.514
+      },
+      "second_half": {
+       "pf_pg": 12.2,
+       "pa_pg": 10.8,
+       "margin_pg": 1.4,
+       "won": {
+        "w": 4,
+        "l": 5,
+        "p": 1,
+        "pct": 0.444
+       },
+       "adjustment_pg": -2.7,
+       "adjustment_note": "2H margin minus 1H margin; positive = team outscores its first half after the break"
+      },
+      "ot_games": 0,
+      "second_half_by_halftime_state": {
+       "leading": {
+        "n": 6,
+        "h2_margin_pg": 2.83,
+        "h2_pf_pg": 13.17,
+        "h2_pa_pg": 10.33,
+        "won_game": 5
+       },
+       "trailing": {
+        "n": 2,
+        "h2_margin_pg": -1.5,
+        "h2_pf_pg": 10.0,
+        "h2_pa_pg": 11.5,
+        "won_game": 0
+       },
+       "tied": {
+        "n": 2,
+        "h2_margin_pg": 0.0,
+        "h2_pf_pg": 11.5,
+        "h2_pa_pg": 11.5,
+        "won_game": 1
+       }
+      },
+      "first_half_vs_derived_lines": {
+       "line_kind": "derived_threshold_not_market",
+       "method": "each past game's full-game closing spread and total halved, rounded to 0.5",
+       "spread": {
+        "w": 6,
+        "l": 3,
+        "p": 1,
+        "pct": 0.667
+       },
+       "total": {
+        "over": 4,
+        "under": 6,
+        "push": 0
+       }
+      },
+      "first_half_thresholds": {
+       "line_kind": "hypothetical_threshold",
+       "spread": [
+        {
+         "team_line": 2.0,
+         "cover": 8,
+         "fail": 2,
+         "push": 0,
+         "n": 10
+        }
+       ],
+       "total": [
+        {
+         "total": 24.5,
+         "over": 4,
+         "under": 6,
+         "push": 0,
+         "n": 10
+        }
+       ]
+      }
+     },
+     "season": {
+      "n": 14,
+      "games": [
+       "2026_01_GB_MIN",
+       "2026_02_GB_NYJ",
+       "2026_03_ATL_GB",
+       "2026_04_GB_TB",
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_07_GB_DET",
+       "2026_08_CAR_GB",
+       "2026_09_GB_NE",
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "period_sources": [
+       "nfl_official_gamebook"
+      ],
+      "q1": {
+       "pf_pg": 5.0,
+       "pa_pg": 3.57,
+       "total_pg": 8.57,
+       "won": {
+        "w": 5,
+        "l": 3,
+        "p": 6,
+        "pct": 0.625
+       },
+       "scored_in": 10
+      },
+      "q2": {
+       "pf_pg": 8.21,
+       "pa_pg": 6.57,
+       "total_pg": 14.79,
+       "margin_pg": 1.64,
+       "won": {
+        "w": 7,
+        "l": 4,
+        "p": 3,
+        "pct": 0.636
+       },
+       "scored_in": 11,
+       "note": "Second quarter alone (not cumulative first half)."
+      },
+      "first_half": {
+       "pf_pg": 13.21,
+       "pa_pg": 10.14,
+       "total_pg": 23.36,
+       "margin_pg": 3.07,
+       "halftime": {
+        "w": 8,
+        "l": 3,
+        "p": 3,
+        "pct": 0.727
+       },
+       "share_of_game_points": 0.502
+      },
+      "second_half": {
+       "pf_pg": 10.64,
+       "pa_pg": 12.29,
+       "margin_pg": -1.64,
+       "won": {
+        "w": 4,
+        "l": 7,
+        "p": 3,
+        "pct": 0.364
+       },
+       "adjustment_pg": -4.71,
+       "adjustment_note": "2H margin minus 1H margin; positive = team outscores its first half after the break"
+      },
+      "ot_games": 1,
+      "second_half_by_halftime_state": {
+       "leading": {
+        "n": 8,
+        "h2_margin_pg": -1.12,
+        "h2_pf_pg": 11.12,
+        "h2_pa_pg": 12.25,
+        "won_game": 6
+       },
+       "trailing": {
+        "n": 3,
+        "h2_margin_pg": -4.67,
+        "h2_pf_pg": 9.0,
+        "h2_pa_pg": 13.67,
+        "won_game": 0
+       },
+       "tied": {
+        "n": 3,
+        "h2_margin_pg": 0.0,
+        "h2_pf_pg": 11.0,
+        "h2_pa_pg": 11.0,
+        "won_game": 2
+       }
+      },
+      "first_half_vs_derived_lines": {
+       "line_kind": "derived_threshold_not_market",
+       "method": "each past game's full-game closing spread and total halved, rounded to 0.5",
+       "spread": {
+        "w": 8,
+        "l": 5,
+        "p": 1,
+        "pct": 0.615
+       },
+       "total": {
+        "over": 6,
+        "under": 8,
+        "push": 0
+       }
+      },
+      "first_half_thresholds": {
+       "line_kind": "hypothetical_threshold",
+       "spread": [
+        {
+         "team_line": 2.0,
+         "cover": 11,
+         "fail": 3,
+         "push": 0,
+         "n": 14
+        }
+       ],
+       "total": [
+        {
+         "total": 24.5,
+         "over": 5,
+         "under": 9,
+         "push": 0,
+         "n": 14
+        }
+       ]
+      }
+     }
+    },
+    "game_log": [
+     {
+      "game_id": "2026_05_CHI_GB",
+      "q1": [
+       7.0,
+       0.0
+      ],
+      "q2": [
+       7.0,
+       7.0
+      ],
+      "h1": [
+       14.0,
+       7.0
+      ],
+      "h2": [
+       17.0,
+       0.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_06_DAL_GB",
+      "q1": [
+       7.0,
+       0.0
+      ],
+      "q2": [
+       10.0,
+       0.0
+      ],
+      "h1": [
+       17.0,
+       0.0
+      ],
+      "h2": [
+       6.0,
+       13.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_07_GB_DET",
+      "q1": [
+       7.0,
+       7.0
+      ],
+      "q2": [
+       0.0,
+       3.0
+      ],
+      "h1": [
+       7.0,
+       10.0
+      ],
+      "h2": [
+       10.0,
+       10.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_08_CAR_GB",
+      "q1": [
+       6.0,
+       3.0
+      ],
+      "q2": [
+       14.0,
+       7.0
+      ],
+      "h1": [
+       20.0,
+       10.0
+      ],
+      "h2": [
+       7.0,
+       9.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_09_GB_NE",
+      "q1": [
+       14.0,
+       0.0
+      ],
+      "q2": [
+       10.0,
+       14.0
+      ],
+      "h1": [
+       24.0,
+       14.0
+      ],
+      "h2": [
+       21.0,
+       13.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_10_MIN_GB",
+      "q1": [
+       0.0,
+       10.0
+      ],
+      "q2": [
+       0.0,
+       7.0
+      ],
+      "h1": [
+       0.0,
+       17.0
+      ],
+      "h2": [
+       10.0,
+       13.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_12_GB_LA",
+      "q1": [
+       3.0,
+       6.0
+      ],
+      "q2": [
+       10.0,
+       7.0
+      ],
+      "h1": [
+       13.0,
+       13.0
+      ],
+      "h2": [
+       0.0,
+       13.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_13_GB_NO",
+      "q1": [
+       7.0,
+       7.0
+      ],
+      "q2": [
+       3.0,
+       3.0
+      ],
+      "h1": [
+       10.0,
+       10.0
+      ],
+      "h2": [
+       23.0,
+       10.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_14_BUF_GB",
+      "q1": [
+       3.0,
+       7.0
+      ],
+      "q2": [
+       20.0,
+       6.0
+      ],
+      "h1": [
+       23.0,
+       13.0
+      ],
+      "h2": [
+       14.0,
+       27.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     },
+     {
+      "game_id": "2026_15_MIA_GB",
+      "q1": [
+       0.0,
+       0.0
+      ],
+      "q2": [
+       14.0,
+       7.0
+      ],
+      "h1": [
+       14.0,
+       7.0
+      ],
+      "h2": [
+       14.0,
+       0.0
+      ],
+      "ot": [
+       0.0,
+       0.0
+      ],
+      "source": "nfl_official_gamebook"
+     }
+    ],
+    "first_half_threshold_inputs": {
+     "spread": [
+      2.0
+     ],
+     "total": [
+      24.5
+     ]
+    }
+   },
+   "coaching_by_score_state": {
+    "season": {
+     "games": 14,
+     "states": {
+      "trailing_9plus": {
+       "early_down_plays": 80,
+       "early_down_pass_rate": 0.75,
+       "league_early_down_pass_rate": 0.641,
+       "pass_rate_vs_league": 0.109,
+       "fourth_short_decisions": 3,
+       "fourth_go_rate": 0.667
+      },
+      "trailing_1to8": {
+       "early_down_plays": 100,
+       "early_down_pass_rate": 0.54,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": 0.006,
+       "fourth_short_decisions": 10,
+       "fourth_go_rate": 0.3
+      },
+      "tied": {
+       "early_down_plays": 138,
+       "early_down_pass_rate": 0.514,
+       "league_early_down_pass_rate": 0.492,
+       "pass_rate_vs_league": 0.022,
+       "fourth_short_decisions": 14,
+       "fourth_go_rate": 0.429
+      },
+      "leading_1to8": {
+       "early_down_plays": 117,
+       "early_down_pass_rate": 0.573,
+       "league_early_down_pass_rate": 0.475,
+       "pass_rate_vs_league": 0.098,
+       "fourth_short_decisions": 4,
+       "fourth_go_rate": 0.75
+      },
+      "leading_9plus": {
+       "early_down_plays": 155,
+       "early_down_pass_rate": 0.484,
+       "league_early_down_pass_rate": 0.403,
+       "pass_rate_vs_league": 0.081,
+       "fourth_short_decisions": 9,
+       "fourth_go_rate": 0.222
+      }
+     },
+     "definitions": {
+      "early_down_pass_rate": "dropbacks / plays on 1st-2nd down, outside the last 2 min of each half, no kneels/spikes",
+      "fourth_go_rate": "go-for-it / (go + punt + FG) on 4th and 5 or less",
+      "state": "offense score differential at the snap"
+     }
+    },
+    "last5": {
+     "games": 5,
+     "states": {
+      "trailing_9plus": {
+       "early_down_plays": 43,
+       "early_down_pass_rate": 0.651,
+       "league_early_down_pass_rate": 0.641,
+       "pass_rate_vs_league": 0.01,
+       "fourth_short_decisions": 0,
+       "fourth_go_rate": null
+      },
+      "trailing_1to8": {
+       "early_down_plays": 35,
+       "early_down_pass_rate": 0.514,
+       "league_early_down_pass_rate": 0.534,
+       "pass_rate_vs_league": -0.02,
+       "fourth_short_decisions": 4,
+       "fourth_go_rate": 0.0
+      },
+      "tied": {
+       "early_down_plays": 48,
+       "early_down_pass_rate": 0.521,
+       "league_early_down_pass_rate": 0.492,
+       "pass_rate_vs_league": 0.028,
+       "fourth_short_decisions": 6,
+       "fourth_go_rate": 0.333
+      },
+      "leading_1to8": {
+       "early_down_plays": 48,
+       "early_down_pass_rate": 0.542,
+       "league_early_down_pass_rate": 0.475,
+       "pass_rate_vs_league": 0.067,
+       "fourth_short_decisions": 2,
+       "fourth_go_rate": 0.5
+      },
+      "leading_9plus": {
+       "early_down_plays": 36,
+       "early_down_pass_rate": 0.389,
+       "league_early_down_pass_rate": 0.403,
+       "pass_rate_vs_league": -0.014,
+       "fourth_short_decisions": 1,
+       "fourth_go_rate": 0.0
+      }
+     },
+     "definitions": {
+      "early_down_pass_rate": "dropbacks / plays on 1st-2nd down, outside the last 2 min of each half, no kneels/spikes",
+      "fourth_go_rate": "go-for-it / (go + punt + FG) on 4th and 5 or less",
+      "state": "offense score differential at the snap"
+     }
+    }
+   },
+   "players": {
+    "season": 2026,
+    "roster_week": 16,
+    "players": [
+     {
+      "player_id": "00-0040667",
+      "name": "Matthew Golden",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 6.8,
+        "receptions_pg": 4.0,
+        "rec_yds_pg": 75.4,
+        "carries_pg": 0.2,
+        "rush_yds_pg": 1.2,
+        "combined_yds_pg": 76.6,
+        "combined_yds_median": 70.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.221,
+        "carry_share": 0.009,
+        "rz_opps_pg": 0.6,
+        "rz_share": 0.072,
+        "third_down_opps_pg": 0.6,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 98.2,
+        "snap_share": 0.81,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 10.94,
+        "explosive_yards_share": 0.676,
+        "combined_yds_cv": 0.465
+       },
+       "last10": {
+        "games_played": 10,
+        "team_games_in_window": 10,
+        "targets_pg": 8.9,
+        "receptions_pg": 5.5,
+        "rec_yds_pg": 88.6,
+        "carries_pg": 0.1,
+        "rush_yds_pg": 0.6,
+        "combined_yds_pg": 89.2,
+        "combined_yds_median": 86.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.267,
+        "carry_share": 0.004,
+        "rz_opps_pg": 1.4,
+        "rz_share": 0.143,
+        "third_down_opps_pg": 1.9,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 127.1,
+        "snap_share": 0.811,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 9.91,
+        "explosive_yards_share": 0.657,
+        "combined_yds_cv": 0.458
+       },
+       "season": {
+        "games_played": 14,
+        "team_games_in_window": 14,
+        "targets_pg": 9.0,
+        "receptions_pg": 5.21,
+        "rec_yds_pg": 82.86,
+        "carries_pg": 0.14,
+        "rush_yds_pg": 0.86,
+        "combined_yds_pg": 83.71,
+        "combined_yds_median": 86.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.261,
+        "carry_share": 0.006,
+        "rz_opps_pg": 1.36,
+        "rz_share": 0.135,
+        "third_down_opps_pg": 2.36,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 126.86,
+        "snap_share": 0.821,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 9.16,
+        "explosive_yards_share": 0.608,
+        "combined_yds_cv": 0.466
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": -0.267,
+       "log_efficiency_change": 0.178,
+       "explosive_yards_share_last5": 0.676,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0035700",
+      "name": "Josh Jacobs",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 3,
+        "team_games_in_window": 5,
+        "targets_pg": 3.0,
+        "receptions_pg": 2.33,
+        "rec_yds_pg": 15.33,
+        "carries_pg": 19.67,
+        "rush_yds_pg": 75.67,
+        "combined_yds_pg": 91.0,
+        "combined_yds_median": 91.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.094,
+        "carry_share": 0.686,
+        "rz_opps_pg": 3.67,
+        "rz_share": 0.353,
+        "third_down_opps_pg": 2.0,
+        "inside10_carries_pg": 1.33,
+        "air_yards_pg": -2.67,
+        "snap_share": 0.607,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 4.01,
+        "explosive_yards_share": 0.22,
+        "combined_yds_cv": 0.126
+       },
+       "last10": {
+        "games_played": 6,
+        "team_games_in_window": 10,
+        "targets_pg": 3.67,
+        "receptions_pg": 3.0,
+        "rec_yds_pg": 19.0,
+        "carries_pg": 15.83,
+        "rush_yds_pg": 51.17,
+        "combined_yds_pg": 70.17,
+        "combined_yds_median": 84.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.108,
+        "carry_share": 0.583,
+        "rz_opps_pg": 4.67,
+        "rz_share": 0.435,
+        "third_down_opps_pg": 2.67,
+        "inside10_carries_pg": 1.83,
+        "air_yards_pg": 4.83,
+        "snap_share": 0.533,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.6,
+        "explosive_yards_share": 0.202,
+        "combined_yds_cv": 0.476
+       },
+       "season": {
+        "games_played": 6,
+        "team_games_in_window": 14,
+        "targets_pg": 3.67,
+        "receptions_pg": 3.0,
+        "rec_yds_pg": 19.0,
+        "carries_pg": 15.83,
+        "rush_yds_pg": 51.17,
+        "combined_yds_pg": 70.17,
+        "combined_yds_median": 84.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.108,
+        "carry_share": 0.583,
+        "rz_opps_pg": 4.67,
+        "rz_share": 0.435,
+        "third_down_opps_pg": 2.67,
+        "inside10_carries_pg": 1.83,
+        "air_yards_pg": 4.83,
+        "snap_share": 0.533,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.6,
+        "explosive_yards_share": 0.202,
+        "combined_yds_cv": 0.476
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": 0.151,
+       "log_efficiency_change": 0.108,
+       "explosive_yards_share_last5": 0.22,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0038124",
+      "name": "Christian Watson",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 7.6,
+        "receptions_pg": 4.6,
+        "rec_yds_pg": 61.8,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 61.8,
+        "combined_yds_median": 56.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.247,
+        "carry_share": 0.0,
+        "rz_opps_pg": 1.0,
+        "rz_share": 0.126,
+        "third_down_opps_pg": 2.8,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 91.0,
+        "snap_share": 0.776,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.13,
+        "explosive_yards_share": 0.434,
+        "combined_yds_cv": 0.365
+       },
+       "last10": {
+        "games_played": 10,
+        "team_games_in_window": 10,
+        "targets_pg": 8.0,
+        "receptions_pg": 5.2,
+        "rec_yds_pg": 85.7,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 85.7,
+        "combined_yds_median": 64.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.24,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.063,
+        "third_down_opps_pg": 2.5,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 120.0,
+        "snap_share": 0.763,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 10.71,
+        "explosive_yards_share": 0.657,
+        "combined_yds_cv": 0.495
+       },
+       "season": {
+        "games_played": 14,
+        "team_games_in_window": 14,
+        "targets_pg": 8.0,
+        "receptions_pg": 5.14,
+        "rec_yds_pg": 84.86,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 84.86,
+        "combined_yds_median": 64.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.232,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.86,
+        "rz_share": 0.094,
+        "third_down_opps_pg": 2.64,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 109.07,
+        "snap_share": 0.769,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 10.61,
+        "explosive_yards_share": 0.633,
+        "combined_yds_cv": 0.501
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": -0.051,
+       "log_efficiency_change": -0.266,
+       "explosive_yards_share_last5": 0.434,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0039811",
+      "name": "MarShawn Lloyd",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 2,
+        "team_games_in_window": 5,
+        "targets_pg": 2.0,
+        "receptions_pg": 2.0,
+        "rec_yds_pg": 16.0,
+        "carries_pg": 2.5,
+        "rush_yds_pg": 11.5,
+        "combined_yds_pg": 27.5,
+        "combined_yds_median": 27.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.069,
+        "carry_share": 0.161,
+        "rz_opps_pg": 0.0,
+        "rz_share": 0.0,
+        "third_down_opps_pg": 0.0,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": -1.0,
+        "snap_share": 0.16,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.11,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": null
+       },
+       "last10": {
+        "games_played": 6,
+        "team_games_in_window": 10,
+        "targets_pg": 1.67,
+        "receptions_pg": 1.33,
+        "rec_yds_pg": 9.5,
+        "carries_pg": 5.33,
+        "rush_yds_pg": 15.17,
+        "combined_yds_pg": 24.67,
+        "combined_yds_median": 23.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.048,
+        "carry_share": 0.258,
+        "rz_opps_pg": 0.67,
+        "rz_share": 0.072,
+        "third_down_opps_pg": 0.17,
+        "inside10_carries_pg": 0.33,
+        "air_yards_pg": -1.0,
+        "snap_share": 0.28,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.52,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.454
+       },
+       "season": {
+        "games_played": 10,
+        "team_games_in_window": 14,
+        "targets_pg": 2.1,
+        "receptions_pg": 1.7,
+        "rec_yds_pg": 10.6,
+        "carries_pg": 6.2,
+        "rush_yds_pg": 17.2,
+        "combined_yds_pg": 27.8,
+        "combined_yds_median": 28.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.058,
+        "carry_share": 0.32,
+        "rz_opps_pg": 1.6,
+        "rz_share": 0.155,
+        "third_down_opps_pg": 0.4,
+        "inside10_carries_pg": 0.7,
+        "air_yards_pg": -1.5,
+        "snap_share": 0.317,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.35,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.432
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": -0.612,
+       "log_efficiency_change": 0.601,
+       "explosive_yards_share_last5": 0,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0040142",
+      "name": "Kaleb Johnson",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 4,
+        "team_games_in_window": 5,
+        "targets_pg": 1.0,
+        "receptions_pg": 0.25,
+        "rec_yds_pg": 4.75,
+        "carries_pg": 6.25,
+        "rush_yds_pg": 17.5,
+        "combined_yds_pg": 22.25,
+        "combined_yds_median": 22.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.034,
+        "carry_share": 0.272,
+        "rz_opps_pg": 1.5,
+        "rz_share": 0.164,
+        "third_down_opps_pg": 0.25,
+        "inside10_carries_pg": 1.0,
+        "air_yards_pg": -0.75,
+        "snap_share": 0.245,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.07,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.697
+       },
+       "last10": {
+        "games_played": 7,
+        "team_games_in_window": 10,
+        "targets_pg": 0.57,
+        "receptions_pg": 0.14,
+        "rec_yds_pg": 2.71,
+        "carries_pg": 6.71,
+        "rush_yds_pg": 23.14,
+        "combined_yds_pg": 25.86,
+        "combined_yds_median": 26.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.018,
+        "carry_share": 0.273,
+        "rz_opps_pg": 1.14,
+        "rz_share": 0.115,
+        "third_down_opps_pg": 0.71,
+        "inside10_carries_pg": 0.71,
+        "air_yards_pg": -0.43,
+        "snap_share": 0.224,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.55,
+        "explosive_yards_share": 0.315,
+        "combined_yds_cv": 0.873
+       },
+       "season": {
+        "games_played": 10,
+        "team_games_in_window": 14,
+        "targets_pg": 0.7,
+        "receptions_pg": 0.2,
+        "rec_yds_pg": 2.9,
+        "carries_pg": 6.7,
+        "rush_yds_pg": 24.2,
+        "combined_yds_pg": 27.1,
+        "combined_yds_median": 29.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.021,
+        "carry_share": 0.303,
+        "rz_opps_pg": 1.0,
+        "rz_share": 0.094,
+        "third_down_opps_pg": 0.5,
+        "inside10_carries_pg": 0.7,
+        "air_yards_pg": -0.4,
+        "snap_share": 0.248,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.66,
+        "explosive_yards_share": 0.325,
+        "combined_yds_cv": 0.733
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": -0.02,
+       "log_efficiency_change": -0.176,
+       "explosive_yards_share_last5": 0,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0038996",
+      "name": "Tucker Kraft",
+      "position": "TE",
+      "roster_status_latest": "RES",
+      "windows": {
+       "last5": {
+        "games_played": 4,
+        "team_games_in_window": 5,
+        "targets_pg": 3.75,
+        "receptions_pg": 2.5,
+        "rec_yds_pg": 26.75,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 26.75,
+        "combined_yds_median": 21.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.123,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.161,
+        "third_down_opps_pg": 0.5,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 20.75,
+        "snap_share": 0.785,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.13,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.447
+       },
+       "last10": {
+        "games_played": 9,
+        "team_games_in_window": 10,
+        "targets_pg": 4.78,
+        "receptions_pg": 3.44,
+        "rec_yds_pg": 34.44,
+        "carries_pg": 0.33,
+        "rush_yds_pg": 1.11,
+        "combined_yds_pg": 35.56,
+        "combined_yds_median": 37.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.143,
+        "carry_share": 0.014,
+        "rz_opps_pg": 0.89,
+        "rz_share": 0.135,
+        "third_down_opps_pg": 1.33,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 29.0,
+        "snap_share": 0.807,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.96,
+        "explosive_yards_share": 0.212,
+        "combined_yds_cv": 0.511
+       },
+       "season": {
+        "games_played": 13,
+        "team_games_in_window": 14,
+        "targets_pg": 5.15,
+        "receptions_pg": 3.54,
+        "rec_yds_pg": 35.23,
+        "carries_pg": 0.31,
+        "rush_yds_pg": 1.0,
+        "combined_yds_pg": 36.23,
+        "combined_yds_median": 37.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.149,
+        "carry_share": 0.014,
+        "rz_opps_pg": 1.0,
+        "rz_share": 0.121,
+        "third_down_opps_pg": 1.08,
+        "inside10_carries_pg": 0.08,
+        "air_yards_pg": 30.15,
+        "snap_share": 0.814,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.63,
+        "explosive_yards_share": 0.257,
+        "combined_yds_cv": 0.51
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": -0.376,
+       "log_efficiency_change": 0.073,
+       "explosive_yards_share_last5": 0,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0038685",
+      "name": "Chris Brooks",
+      "position": "RB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 2.8,
+        "receptions_pg": 2.4,
+        "rec_yds_pg": 18.2,
+        "carries_pg": 2.2,
+        "rush_yds_pg": 9.2,
+        "combined_yds_pg": 27.4,
+        "combined_yds_median": 26.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.091,
+        "carry_share": 0.094,
+        "rz_opps_pg": 0.8,
+        "rz_share": 0.169,
+        "third_down_opps_pg": 1.4,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.394,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.48,
+        "explosive_yards_share": 0.212,
+        "combined_yds_cv": 0.625
+       },
+       "last10": {
+        "games_played": 5,
+        "team_games_in_window": 10,
+        "targets_pg": 2.8,
+        "receptions_pg": 2.4,
+        "rec_yds_pg": 18.2,
+        "carries_pg": 2.2,
+        "rush_yds_pg": 9.2,
+        "combined_yds_pg": 27.4,
+        "combined_yds_median": 26.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.091,
+        "carry_share": 0.094,
+        "rz_opps_pg": 0.8,
+        "rz_share": 0.169,
+        "third_down_opps_pg": 1.4,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.394,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.48,
+        "explosive_yards_share": 0.212,
+        "combined_yds_cv": 0.625
+       },
+       "season": {
+        "games_played": 9,
+        "team_games_in_window": 14,
+        "targets_pg": 2.11,
+        "receptions_pg": 1.67,
+        "rec_yds_pg": 12.78,
+        "carries_pg": 2.89,
+        "rush_yds_pg": 12.89,
+        "combined_yds_pg": 25.67,
+        "combined_yds_median": 26.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.062,
+        "carry_share": 0.139,
+        "rz_opps_pg": 1.11,
+        "rz_share": 0.161,
+        "third_down_opps_pg": 1.0,
+        "inside10_carries_pg": 0.44,
+        "air_yards_pg": -0.78,
+        "snap_share": 0.397,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.13,
+        "explosive_yards_share": 0.242,
+        "combined_yds_cv": 0.588
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": 0.0,
+       "log_efficiency_change": 0.066,
+       "explosive_yards_share_last5": 0.212,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0040009",
+      "name": "Savion Williams",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 3.4,
+        "receptions_pg": 2.4,
+        "rec_yds_pg": 29.0,
+        "carries_pg": 1.2,
+        "rush_yds_pg": 9.6,
+        "combined_yds_pg": 38.6,
+        "combined_yds_median": 27.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.11,
+        "carry_share": 0.051,
+        "rz_opps_pg": 0.2,
+        "rz_share": 0.014,
+        "third_down_opps_pg": 1.4,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 34.4,
+        "snap_share": 0.594,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.39,
+        "explosive_yards_share": 0.373,
+        "combined_yds_cv": 0.498
+       },
+       "last10": {
+        "games_played": 9,
+        "team_games_in_window": 10,
+        "targets_pg": 3.33,
+        "receptions_pg": 2.56,
+        "rec_yds_pg": 28.22,
+        "carries_pg": 1.56,
+        "rush_yds_pg": 10.22,
+        "combined_yds_pg": 38.44,
+        "combined_yds_median": 38.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.099,
+        "carry_share": 0.064,
+        "rz_opps_pg": 0.44,
+        "rz_share": 0.034,
+        "third_down_opps_pg": 1.22,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 28.33,
+        "snap_share": 0.57,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.86,
+        "explosive_yards_share": 0.396,
+        "combined_yds_cv": 0.411
+       },
+       "season": {
+        "games_played": 9,
+        "team_games_in_window": 14,
+        "targets_pg": 3.33,
+        "receptions_pg": 2.56,
+        "rec_yds_pg": 28.22,
+        "carries_pg": 1.56,
+        "rush_yds_pg": 10.22,
+        "combined_yds_pg": 38.44,
+        "combined_yds_median": 38.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.099,
+        "carry_share": 0.064,
+        "rz_opps_pg": 0.44,
+        "rz_share": 0.034,
+        "third_down_opps_pg": 1.22,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 28.33,
+        "snap_share": 0.57,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.86,
+        "explosive_yards_share": 0.396,
+        "combined_yds_cv": 0.411
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": -0.061,
+       "log_efficiency_change": 0.065,
+       "explosive_yards_share_last5": 0.373,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0038098",
+      "name": "Pierre Strong",
+      "position": "RB",
+      "roster_status_latest": null,
+      "windows": {
+       "last5": {
+        "games_played": 0
+       },
+       "last10": {
+        "games_played": 4,
+        "team_games_in_window": 10,
+        "targets_pg": 3.0,
+        "receptions_pg": 2.5,
+        "rec_yds_pg": 15.25,
+        "carries_pg": 6.25,
+        "rush_yds_pg": 14.75,
+        "combined_yds_pg": 30.0,
+        "combined_yds_median": 25.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.088,
+        "carry_share": 0.236,
+        "rz_opps_pg": 2.0,
+        "rz_share": 0.174,
+        "third_down_opps_pg": 2.0,
+        "inside10_carries_pg": 0.5,
+        "air_yards_pg": -3.75,
+        "snap_share": 0.385,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.24,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.8
+       },
+       "season": {
+        "games_played": 4,
+        "team_games_in_window": 14,
+        "targets_pg": 3.0,
+        "receptions_pg": 2.5,
+        "rec_yds_pg": 15.25,
+        "carries_pg": 6.25,
+        "rush_yds_pg": 14.75,
+        "combined_yds_pg": 30.0,
+        "combined_yds_median": 25.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.088,
+        "carry_share": 0.236,
+        "rz_opps_pg": 2.0,
+        "rz_share": 0.174,
+        "third_down_opps_pg": 2.0,
+        "inside10_carries_pg": 0.5,
+        "air_yards_pg": -3.75,
+        "snap_share": 0.385,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.24,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 0.8
+       }
+      },
+      "production_driver": {
+       "label": "insufficient",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0037091",
+      "name": "Bo Melton",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 4,
+        "team_games_in_window": 5,
+        "targets_pg": 1.75,
+        "receptions_pg": 1.0,
+        "rec_yds_pg": 10.0,
+        "carries_pg": 0.5,
+        "rush_yds_pg": 7.0,
+        "combined_yds_pg": 17.0,
+        "combined_yds_median": 19.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.056,
+        "carry_share": 0.02,
+        "rz_opps_pg": 0.75,
+        "rz_share": 0.063,
+        "third_down_opps_pg": 0.5,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 20.0,
+        "snap_share": 0.323,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.56,
+        "explosive_yards_share": 0.368,
+        "combined_yds_cv": 0.463
+       },
+       "last10": {
+        "games_played": 6,
+        "team_games_in_window": 10,
+        "targets_pg": 2.17,
+        "receptions_pg": 1.33,
+        "rec_yds_pg": 10.67,
+        "carries_pg": 0.33,
+        "rush_yds_pg": 4.67,
+        "combined_yds_pg": 15.33,
+        "combined_yds_median": 17.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.066,
+        "carry_share": 0.014,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.042,
+        "third_down_opps_pg": 0.83,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 22.83,
+        "snap_share": 0.328,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.13,
+        "explosive_yards_share": 0.272,
+        "combined_yds_cv": 0.539
+       },
+       "season": {
+        "games_played": 10,
+        "team_games_in_window": 14,
+        "targets_pg": 1.7,
+        "receptions_pg": 0.9,
+        "rec_yds_pg": 7.4,
+        "carries_pg": 0.2,
+        "rush_yds_pg": 2.8,
+        "combined_yds_pg": 10.2,
+        "combined_yds_median": 7.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.049,
+        "carry_share": 0.009,
+        "rz_opps_pg": 0.3,
+        "rz_share": 0.025,
+        "third_down_opps_pg": 0.7,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 21.1,
+        "snap_share": 0.274,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 5.37,
+        "explosive_yards_share": 0.245,
+        "combined_yds_cv": 0.919
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": 0.169,
+       "log_efficiency_change": 0.342,
+       "explosive_yards_share_last5": 0.368,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0036264",
+      "name": "Jordan Love",
+      "position": "QB",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 5,
+        "team_games_in_window": 5,
+        "targets_pg": 0.0,
+        "receptions_pg": 0.0,
+        "rec_yds_pg": 0.0,
+        "carries_pg": 1.6,
+        "rush_yds_pg": 11.2,
+        "combined_yds_pg": 11.2,
+        "combined_yds_median": 1.0,
+        "pass_att_pg": 30.6,
+        "completions_pg": 19.8,
+        "pass_yds_pg": 251.8,
+        "target_share": 0.0,
+        "carry_share": 0.068,
+        "rz_opps_pg": 0.8,
+        "rz_share": 0.097,
+        "third_down_opps_pg": 0.4,
+        "inside10_carries_pg": 0.4,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.974,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.0,
+        "explosive_yards_share": 0.375,
+        "combined_yds_cv": 1.659
+       },
+       "last10": {
+        "games_played": 10,
+        "team_games_in_window": 10,
+        "targets_pg": 0.0,
+        "receptions_pg": 0.0,
+        "rec_yds_pg": 0.0,
+        "carries_pg": 1.2,
+        "rush_yds_pg": 8.9,
+        "combined_yds_pg": 8.9,
+        "combined_yds_median": 3.5,
+        "pass_att_pg": 34.0,
+        "completions_pg": 22.7,
+        "pass_yds_pg": 283.6,
+        "target_share": 0.0,
+        "carry_share": 0.05,
+        "rz_opps_pg": 0.6,
+        "rz_share": 0.065,
+        "third_down_opps_pg": 0.3,
+        "inside10_carries_pg": 0.3,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.972,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 7.42,
+        "explosive_yards_share": 0.236,
+        "combined_yds_cv": 1.574
+       },
+       "season": {
+        "games_played": 14,
+        "team_games_in_window": 14,
+        "targets_pg": 0.0,
+        "receptions_pg": 0.0,
+        "rec_yds_pg": 0.0,
+        "carries_pg": 1.07,
+        "rush_yds_pg": 6.64,
+        "combined_yds_pg": 6.64,
+        "combined_yds_median": 0.5,
+        "pass_att_pg": 35.29,
+        "completions_pg": 22.43,
+        "pass_yds_pg": 276.93,
+        "target_share": 0.0,
+        "carry_share": 0.048,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.053,
+        "third_down_opps_pg": 0.21,
+        "inside10_carries_pg": 0.21,
+        "air_yards_pg": 0.0,
+        "snap_share": 0.98,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 6.2,
+        "explosive_yards_share": 0.226,
+        "combined_yds_cv": 1.867
+       }
+      },
+      "production_driver": {
+       "label": "opportunity_driven",
+       "log_volume_change": 0.402,
+       "log_efficiency_change": 0.121,
+       "explosive_yards_share_last5": 0.375,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     },
+     {
+      "player_id": "00-0038090",
+      "name": "Skyy Moore",
+      "position": "WR",
+      "roster_status_latest": "ACT",
+      "windows": {
+       "last5": {
+        "games_played": 1,
+        "team_games_in_window": 5,
+        "targets_pg": 1.0,
+        "receptions_pg": 1.0,
+        "rec_yds_pg": 17.0,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 17.0,
+        "combined_yds_median": 17.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.034,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.0,
+        "rz_share": 0.0,
+        "third_down_opps_pg": 0.0,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 3.0,
+        "snap_share": 0.12,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 17.0,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": null
+       },
+       "last10": {
+        "games_played": 2,
+        "team_games_in_window": 10,
+        "targets_pg": 1.0,
+        "receptions_pg": 1.0,
+        "rec_yds_pg": 8.5,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 8.5,
+        "combined_yds_median": 8.5,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.033,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.5,
+        "rz_share": 0.062,
+        "third_down_opps_pg": 0.0,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 1.5,
+        "snap_share": 0.15,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 8.5,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": null
+       },
+       "season": {
+        "games_played": 6,
+        "team_games_in_window": 14,
+        "targets_pg": 2.5,
+        "receptions_pg": 1.33,
+        "rec_yds_pg": 8.67,
+        "carries_pg": 0.0,
+        "rush_yds_pg": 0.0,
+        "combined_yds_pg": 8.67,
+        "combined_yds_median": 3.0,
+        "pass_att_pg": 0.0,
+        "completions_pg": 0.0,
+        "pass_yds_pg": 0.0,
+        "target_share": 0.071,
+        "carry_share": 0.0,
+        "rz_opps_pg": 0.83,
+        "rz_share": 0.079,
+        "third_down_opps_pg": 0.33,
+        "inside10_carries_pg": 0.0,
+        "air_yards_pg": 12.33,
+        "snap_share": 0.27,
+        "snap_share_kind": "offense snap % (nflverse/PFR); routes run not available for 2026",
+        "yards_per_opportunity": 3.47,
+        "explosive_yards_share": 0.0,
+        "combined_yds_cv": 1.365
+       }
+      },
+      "production_driver": {
+       "label": "efficiency_driven",
+       "log_volume_change": -0.916,
+       "log_efficiency_change": 1.589,
+       "explosive_yards_share_last5": 0,
+       "rule": "explosive if >=40% of last-5 yards came on 20+ rec / 15+ rush plays and median game < 75% of mean; else the larger of log(volume l5/season) and log(yards per opportunity l5/season)",
+       "validated": false
+      }
+     }
+    ],
+    "injury_redistribution": [
+     {
+      "absent_player_id": "00-0038996",
+      "absent_name": "Tucker Kraft",
+      "position": "TE",
+      "season_target_share": 0.149,
+      "season_carry_share": 0.014,
+      "games_with": 13,
+      "games_without": 1,
+      "games_without_ids": [
+       "2026_15_MIA_GB"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0035700",
+        "name": "Josh Jacobs",
+        "position": "RB",
+        "target_share_with": 0.044,
+        "target_share_without": 0.062,
+        "carry_share_with": 0.264,
+        "carry_share_without": 0.629
+       },
+       {
+        "player_id": "00-0039811",
+        "name": "MarShawn Lloyd",
+        "position": "RB",
+        "target_share_with": 0.047,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.224,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040142",
+        "name": "Kaleb Johnson",
+        "position": "RB",
+        "target_share_with": 0.011,
+        "target_share_without": 0.062,
+        "carry_share_with": 0.235,
+        "carry_share_without": 0.057
+       },
+       {
+        "player_id": "00-0040009",
+        "name": "Savion Williams",
+        "position": "WR",
+        "target_share_with": 0.053,
+        "target_share_without": 0.188,
+        "carry_share_with": 0.051,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0038124",
+        "name": "Christian Watson",
+        "position": "WR",
+        "target_share_with": 0.224,
+        "target_share_without": 0.344,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040667",
+        "name": "Matthew Golden",
+        "position": "WR",
+        "target_share_with": 0.268,
+        "target_share_without": 0.156,
+        "carry_share_with": 0.004,
+        "carry_share_without": 0.029
+       }
+      ],
+      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
+     }
+    ],
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
+    "red_zone_definition": "yardline_100 <= 20 at the snap"
+   },
+   "defense": {
+    "windows": {
+     "last5": {
+      "games": 5,
+      "game_ids": [
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "pass_att_pg": 25.4,
+      "pass_yds_pg": 165.4,
+      "yds_per_att": 6.51,
+      "epa_per_dropback": 0.121,
+      "rush_att_pg": 34.8,
+      "rush_yds_pg": 167.4,
+      "yds_per_carry": 4.81,
+      "sacks_pg": 2.4,
+      "qb_hits_pg": 3.8,
+      "sack_rate_per_dropback": 0.078,
+      "qb_hit_rate_per_dropback": 0.123,
+      "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
+      "blitz": {
+       "charted_dropbacks": 154,
+       "dropbacks": 154,
+       "blitz_rate_5plus": 0.435,
+       "avg_pass_rushers": 4.51,
+       "source": "FTN charting (n_pass_rushers), directly charted"
+      },
+      "positional": {
+       "WR": {
+        "targets_pg": 14.4,
+        "receptions_pg": 10.2,
+        "rec_yds_pg": 117.0,
+        "target_share_allowed": 0.61
+       },
+       "TE": {
+        "targets_pg": 5.6,
+        "receptions_pg": 4.4,
+        "rec_yds_pg": 31.8,
+        "target_share_allowed": 0.237
+       },
+       "RB": {
+        "targets_pg": 3.6,
+        "receptions_pg": 2.6,
+        "rec_yds_pg": 16.6,
+        "target_share_allowed": 0.153,
+        "rush_yds_pg": 140.6,
+        "combined_yds_pg": 157.2
+       },
+       "unknown_position_targets": 0
+      }
+     },
+     "last10": {
+      "games": 10,
+      "game_ids": [
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_07_GB_DET",
+       "2026_08_CAR_GB",
+       "2026_09_GB_NE",
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "pass_att_pg": 33.4,
+      "pass_yds_pg": 211.2,
+      "yds_per_att": 6.32,
+      "epa_per_dropback": -0.057,
+      "rush_att_pg": 28.5,
+      "rush_yds_pg": 126.2,
+      "yds_per_carry": 4.43,
+      "sacks_pg": 2.8,
+      "qb_hits_pg": 5.3,
+      "sack_rate_per_dropback": 0.073,
+      "qb_hit_rate_per_dropback": 0.138,
+      "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
+      "blitz": {
+       "charted_dropbacks": 385,
+       "dropbacks": 385,
+       "blitz_rate_5plus": 0.361,
+       "avg_pass_rushers": 4.43,
+       "source": "FTN charting (n_pass_rushers), directly charted"
+      },
+      "positional": {
+       "WR": {
+        "targets_pg": 19.8,
+        "receptions_pg": 12.4,
+        "rec_yds_pg": 143.1,
+        "target_share_allowed": 0.625
+       },
+       "TE": {
+        "targets_pg": 6.2,
+        "receptions_pg": 4.3,
+        "rec_yds_pg": 39.5,
+        "target_share_allowed": 0.196
+       },
+       "RB": {
+        "targets_pg": 5.7,
+        "receptions_pg": 4.3,
+        "rec_yds_pg": 27.9,
+        "target_share_allowed": 0.18,
+        "rush_yds_pg": 108.7,
+        "combined_yds_pg": 136.6
+       },
+       "unknown_position_targets": 0
+      }
+     },
+     "season": {
+      "games": 14,
+      "game_ids": [
+       "2026_01_GB_MIN",
+       "2026_02_GB_NYJ",
+       "2026_03_ATL_GB",
+       "2026_04_GB_TB",
+       "2026_05_CHI_GB",
+       "2026_06_DAL_GB",
+       "2026_07_GB_DET",
+       "2026_08_CAR_GB",
+       "2026_09_GB_NE",
+       "2026_10_MIN_GB",
+       "2026_12_GB_LA",
+       "2026_13_GB_NO",
+       "2026_14_BUF_GB",
+       "2026_15_MIA_GB"
+      ],
+      "pass_att_pg": 32.14,
+      "pass_yds_pg": 208.1,
+      "yds_per_att": 6.48,
+      "epa_per_dropback": -0.017,
+      "rush_att_pg": 29.64,
+      "rush_yds_pg": 130.3,
+      "yds_per_carry": 4.4,
+      "sacks_pg": 2.71,
+      "qb_hits_pg": 5.29,
+      "sack_rate_per_dropback": 0.072,
+      "qb_hit_rate_per_dropback": 0.141,
+      "sack_qb_hit_kind": "event counts from play-by-play; NOT a measured pressure rate",
+      "blitz": {
+       "charted_dropbacks": 525,
+       "dropbacks": 526,
+       "blitz_rate_5plus": 0.371,
+       "avg_pass_rushers": 4.45,
+       "source": "FTN charting (n_pass_rushers), directly charted"
+      },
+      "positional": {
+       "WR": {
+        "targets_pg": 19.43,
+        "receptions_pg": 12.5,
+        "rec_yds_pg": 141.9,
+        "target_share_allowed": 0.637
+       },
+       "TE": {
+        "targets_pg": 6.14,
+        "receptions_pg": 4.29,
+        "rec_yds_pg": 37.7,
+        "target_share_allowed": 0.201
+       },
+       "RB": {
+        "targets_pg": 4.93,
+        "receptions_pg": 3.86,
+        "rec_yds_pg": 28.0,
+        "target_share_allowed": 0.162,
+        "rush_yds_pg": 110.1,
+        "combined_yds_pg": 138.1
+       },
+       "unknown_position_targets": 0
+      }
+     }
+    },
+    "league_per_team_game": {
+     "sacks_pg": 2.41,
+     "blitz_rate_5plus": 0.313
+    },
+    "throw_destinations_allowed": {
+     "zones": [
+      {
+       "zone": "L_BLOS",
+       "league_share": 0.079,
+       "league_epa_per_att": -0.169,
+       "att": 45,
+       "share": 0.1,
+       "epa_per_att": -0.131,
+       "yds_per_att": 4.4,
+       "comp_pct": 0.778
+      },
+      {
+       "zone": "L_DEEP",
+       "league_share": 0.045,
+       "league_epa_per_att": 0.362,
+       "att": 19,
+       "share": 0.042,
+       "epa_per_att": 0.876,
+       "yds_per_att": 15.84,
+       "comp_pct": 0.421
+      },
+      {
+       "zone": "L_INT",
+       "league_share": 0.074,
+       "league_epa_per_att": 0.298,
+       "att": 36,
+       "share": 0.08,
+       "epa_per_att": -0.259,
+       "yds_per_att": 7.08,
+       "comp_pct": 0.389
+      },
+      {
+       "zone": "L_SHORT",
+       "league_share": 0.176,
+       "league_epa_per_att": 0.101,
+       "att": 73,
+       "share": 0.162,
+       "epa_per_att": 0.298,
+       "yds_per_att": 6.07,
+       "comp_pct": 0.671
+      },
+      {
+       "zone": "M_BLOS",
+       "league_share": 0.018,
+       "league_epa_per_att": -0.459,
+       "att": 4,
+       "share": 0.009,
+       "epa_per_att": -1.09,
+       "yds_per_att": -0.75,
+       "comp_pct": 0.5
+      },
+      {
+       "zone": "M_DEEP",
+       "league_share": 0.023,
+       "league_epa_per_att": 0.534,
+       "att": 3,
+       "share": 0.007,
+       "epa_per_att": -0.953,
+       "yds_per_att": 0.0,
+       "comp_pct": 0.0
+      },
+      {
+       "zone": "M_INT",
+       "league_share": 0.063,
+       "league_epa_per_att": 0.555,
+       "att": 29,
+       "share": 0.064,
+       "epa_per_att": 0.068,
+       "yds_per_att": 9.52,
+       "comp_pct": 0.552
+      },
+      {
+       "zone": "M_SHORT",
+       "league_share": 0.109,
+       "league_epa_per_att": 0.141,
+       "att": 64,
+       "share": 0.142,
+       "epa_per_att": 0.256,
+       "yds_per_att": 6.5,
+       "comp_pct": 0.734
+      },
+      {
+       "zone": "R_BLOS",
+       "league_share": 0.086,
+       "league_epa_per_att": -0.171,
+       "att": 44,
+       "share": 0.098,
+       "epa_per_att": -0.363,
+       "yds_per_att": 3.61,
+       "comp_pct": 0.75
+      },
+      {
+       "zone": "R_DEEP",
+       "league_share": 0.05,
+       "league_epa_per_att": 0.421,
+       "att": 16,
+       "share": 0.036,
+       "epa_per_att": -0.128,
+       "yds_per_att": 9.56,
+       "comp_pct": 0.375
+      },
+      {
+       "zone": "R_INT",
+       "league_share": 0.077,
+       "league_epa_per_att": 0.279,
+       "att": 29,
+       "share": 0.064,
+       "epa_per_att": 0.21,
+       "yds_per_att": 8.24,
+       "comp_pct": 0.483
+      },
+      {
+       "zone": "R_SHORT",
+       "league_share": 0.2,
+       "league_epa_per_att": 0.101,
+       "att": 88,
+       "share": 0.196,
+       "epa_per_att": 0.162,
+       "yds_per_att": 5.42,
+       "comp_pct": 0.739
+      }
+     ],
+     "vulnerable_zones": [
+      {
+       "zone": "L_DEEP",
+       "att": 19,
+       "epa_over_league": 0.515
+      },
+      {
+       "zone": "L_SHORT",
+       "att": 73,
+       "epa_over_league": 0.197
+      }
+     ],
+     "zone_definition": "lane (L/M/R from pass_location) x depth (BLOS <0, SHORT 0-9, INT 10-19, DEEP 20+ air yards)",
+     "flag_rule": ">= 15 attempts and EPA/att allowed >= league + 0.15. Descriptive; not validated."
+    },
+    "coaching": {
+     "head_coach_latest": "Matt LaFleur",
+     "head_coach_changes": [],
+     "coordinators": "not in a structured source (MISSING)"
+    },
+    "key_defenders_unavailable": [
+     {
+      "player": "Karl Brooks",
+      "position": "DT",
+      "season_def_snap_pct": 0.574,
+      "roster_status": "RES"
+     },
+     {
+      "player": "Edgerrin Cooper",
+      "position": "LB",
+      "season_def_snap_pct": 0.825,
+      "roster_status": "RES"
+     }
+    ]
+   },
+   "offense_vs_comparable_defenses": {
+    "method": "defenses split into terciles by season share of targets allowed to each position; offense's share in games vs the opponent's tercile compared with all its games",
+    "validated": false,
+    "RB": {
+     "opponent_share_allowed": 0.173,
+     "opponent_tercile": "mid",
+     "offense_share_all_games": 0.167,
+     "offense_share_vs_same_tercile": 0.2,
+     "games_vs_same_tercile": 4,
+     "comparable_defenses": [
+      "BAL",
+      "CAR",
+      "CIN",
+      "DET",
+      "IND",
+      "KC",
+      "NO",
+      "SEA",
+      "TB"
+     ]
+    },
+    "TE": {
+     "opponent_share_allowed": 0.215,
+     "opponent_tercile": "low",
+     "offense_share_all_games": 0.171,
+     "offense_share_vs_same_tercile": 0.189,
+     "games_vs_same_tercile": 2,
+     "comparable_defenses": [
+      "ATL",
+      "BAL",
+      "CAR",
+      "CLE",
+      "GB",
+      "HOU",
+      "JAX",
+      "PHI",
+      "PIT",
+      "TEN"
+     ]
+    }
+   }
+  }
+ },
+ "leakage": {
+  "games_used": 27,
+  "target_game_used": false,
+  "games_final_after_as_of": [],
+  "rule": "game usable only if kickoff + 4.5 h <= as_of",
+  "pass": true
+ },
+ "provenance": {
+  "games": [
+   {
+    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+    "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "pulled_utc": "2026-12-23T19:41:41+00:00",
+    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
+    "publisher": "nflverse nfldata (CC-BY 4.0)"
+   },
+   {
+    "path": "data/historical/nflverse/games.csv"
+   }
+  ],
+  "quarter_scores": [
+   {
+    "path": "data/gamebooks/2026/combined/quarter_scores.csv",
+    "role": "primary (official gamebook)"
+   },
+   {
+    "path": "nflverse play-by-play cumulative scores",
+    "role": "fallback when no gamebook"
+   }
+  ],
+  "plays": "analytics.pit_data.plays_season (nflverse pbp newest pull + pbp_log, FTN joined)"
+ },
+ "missing_sources": [
+  {
+   "item": "sharp (Pinnacle/Circa) closing spreads and totals for past games",
+   "status": "PARTIAL",
+   "detail": "Historical ATS/OU use nflverse reported closes (book and time unverified). Pinnacle pre-kickoff quotes exist only for some 2026 wk6+ games in data/odds_history/clean (built 12-08).",
+   "owner": "Codex sportsbook integration"
+  },
+  {
+   "item": "first-half, second-half and quarter market lines (spreads, totals, moneylines)",
+   "status": "MISSING",
+   "detail": "No period odds for any season are stored. 1H lines here are derived (half the full-game close) or hypothetical thresholds, never prices.",
+   "owner": "Codex sportsbook integration"
+  },
+  {
+   "item": "alternate spread/total ladders for game lines",
+   "status": "MISSING",
+   "detail": "Only main lines stored; alt thresholds are applied to results as hypotheticals.",
+   "owner": "Codex"
+  },
+  {
+   "item": "official week 15 injury report / game-day inactives",
+   "status": "PARTIAL",
+   "detail": "Injury redistribution uses weekly roster status (nflverse roster_weekly pull) and games missed; the stored injuries file is from 12-05. Inactives post ~90 min before kickoff.",
+   "owner": "Codex game-day refresh"
+  },
+  {
+   "item": "route participation, routes run, TPRR (2026)",
+   "status": "MISSING",
+   "detail": "No free per-play 2026 route data (participation releases after the season). Snap share is the proxy.",
+   "owner": "none (paid source)"
+  },
+  {
+   "item": "measured pressure rate (2026)",
+   "status": "MISSING",
+   "detail": "Sacks and QB hits are reported as event counts and rates per dropback, never as pressure. FTN rusher counts give blitz rate (5+ rushers) directly.",
+   "owner": "none (paid source)"
+  },
+  {
+   "item": "coverage assignments, defensive alignment, shadow coverage",
+   "status": "MISSING",
+   "detail": "Not in any free source. Not fabricated; field-location vulnerability uses pass lane x depth from play-by-play.",
+   "owner": "none (paid source)"
+  },
+  {
+   "item": "coordinator and play-caller changes",
+   "status": "PARTIAL",
+   "detail": "Head coach per game from nflverse schedule; coordinator changes are not in a structured source.",
+   "owner": "manual"
+  },
+  {
+   "item": "nflverse player weekly stats 2026",
+   "status": "STALE",
+   "detail": "stats_player_week_2026.parquet stops at week 5; player production is rebuilt from play-by-play instead.",
+   "owner": "data refresh"
+  }
+ ],
+ "recall": {
+  "state": "RESEARCH_ONLY",
+  "receipt_id": "2f64f8a21d387a6ae0036e9c058b8653170dc138b59c64b28f8552fd500e61f2",
+  "as_of": "2026-12-23T20:38:20Z",
+  "degraded": [
+   "positional_memory",
+   "learning_freshness"
+  ],
+  "blockers": [],
+  "native_lessons": 80,
+  "external_lessons": [
+   {
+    "lesson_key": "intake:cov-map-chi-wk15",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Coverage map of the CHI defense, weeks 13, 14, 15: leaked more than once short left (2 of 3)."
+   },
+   {
+    "lesson_key": "intake:cov-map-gb-wk15",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Coverage map of the GB defense, weeks 13, 14, 15: no zone leaked more than once."
+   },
+   {
+    "lesson_key": "intake:w14-postgame-buf-gb",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme."
+   },
+   {
+    "lesson_key": "intake:w14-postgame-chi-mia",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Compare prior role and opportunity with realized volume before attributing a yardage surprise to efficiency or scheme."
+   },
+   {
+    "lesson_key": "intake:w15-sat-agree-alt-down-core",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Build slip cores from AGREE players' alt-down rungs (one or two rungs below the FanDuel line, our read 65-73%)."
+   },
+   {
+    "lesson_key": "intake:w15-sat-chi-buf-team-period-market-disagreement",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Treat Buffalo-Chicago high market total as a separate question from winner, and test drive efficiency, red-zone defense, weather, RB combined production and receiver redistribution. Do not conflate Q2 winner with halftime leader."
+   },
+   {
+    "lesson_key": "intake:w15-sat-competitive-game-receiver-boost",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Close, high-scoring games boost receivers who normally get 40-50 yards (Rico after CHI 28 @ BUF 34: Raymond 46, Burden 92, Odunze 102)."
+   },
+   {
+    "lesson_key": "intake:w15-sat-engine-zero-qb-rush-artifacts",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "When sim_v7 gives a player about 0 volume, or projects a QB under 10 rush yards, treat it as a missing-player artifact. Don't use it as a read."
+   },
+   {
+    "lesson_key": "intake:w15-sat-fade-is-veto-not-under",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "A FADE read (engine median 15%+ below the line) is a veto on overs, not a reason to bet the under."
+   },
+   {
+    "lesson_key": "intake:w15-sat-market-ladder-research-requirement",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "For future pregame market audits retain timestamped, book-specific exact-line quotes, \u00b110 and \u00b115 yard thresholds, integer reception ladders \u00b11 and \u00b12, main and alternative spread/total, Q2 winner/spread and first-half winner, distinguishing unquoted thresholds from listed odds."
+   },
+   {
+    "lesson_key": "intake:wi-ats-last5-streak-null",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "A team's last-5 ATS record does not predict its next ATS result."
+   },
+   {
+    "lesson_key": "intake:wi-first-half-half-close-unbiased",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Half of the full-game closing total (rounded to 0.5) has been an unbiased first-half total reference."
+   },
+   {
+    "lesson_key": "intake:wi-h2-adjustment-persistence-null",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "A team's 'second-half adjustment' (2H margin minus 1H margin) does not persist to the next game."
+   },
+   {
+    "lesson_key": "intake:wi-implied-total-streak-null",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Beating the implied team total over the last 5 does not carry to the next game."
+   },
+   {
+    "lesson_key": "intake:wi-opp-adjusted-offense-null",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Last-5 opponent-adjusted scoring does not predict points vs the market-implied team total."
+   },
+   {
+    "lesson_key": "intake:wi-over-rate-hot-teams-regress",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Teams whose games went over 60%+ of the time so far this season go over LESS than the base rate next game."
+   },
+   {
+    "lesson_key": "intake:wi-q1-scoring-persistence-null",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Season-to-date first-quarter points do not predict next-game Q1 points beyond the implied team total."
+   },
+   {
+    "lesson_key": "intake:wi-q2-margin-persistence-null",
+    "mandatory": false,
+    "validation_status": "unvalidated_recall_only",
+    "summary": "Season-to-date second-quarter scoring margin does not predict the next game's Q2 margin beyond the closing spread."
+   }
+  ],
+  "weight_policy": "recall is context only; numeric weight 0 for every quarantined lesson"
+ }
+}

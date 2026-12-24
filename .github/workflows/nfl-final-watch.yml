@@ -66,15 +66,22 @@ jobs:
       - name: Log play-by-play
         if: steps.due.outputs.due == 'true'
         run: python -m postgame_review.pbp_log refresh --season 2026 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Full commit history (original pregame packets are older versions in git; blobs load on demand)
+        if: steps.due.outputs.due == 'true'
+        run: git fetch -q --unshallow --filter=blob:none origin "$GITHUB_REF_NAME" || git fetch -q origin "$GITHUB_REF_NAME"
       - name: Advance every final game (grade, breakdown, role cards, reliance, gamebook, film, receipt)
         if: steps.due.outputs.due == 'true'
         run: |
+          # originals first: the receipts written below say whether every published forecast was graded
+          python -m postgame_review.original_forecasts build --season 2026 --write || echo "ORIGINAL_FORECAST_INVENTORY_FAILED"
           if [ -n "$GAME_INPUT" ]; then
             case "$GAME_INPUT" in *[!A-Za-z0-9_]*) echo "::error::game id must look like 2026_14_NO_CAR"; exit 1;; esac
             python -m postgame_review.final_watch replay --game "$GAME_INPUT" --refreshed;
           else python -m postgame_review.final_watch run --refreshed; fi | tee -a "$GITHUB_STEP_SUMMARY"
           python -m postgame_review.final_watch status | tee -a "$GITHUB_STEP_SUMMARY"
           python -m tools.verify_durable_store stalled | tee -a "$GITHUB_STEP_SUMMARY"
+          python -m postgame_review.learning_gates backlog --write | tee -a "$GITHUB_STEP_SUMMARY" || echo "LEARNING_BACKLOG_FAILED"
+          python -m postgame_review.learning_effectiveness --write | tee -a "$GITHUB_STEP_SUMMARY" || echo "LEARNING_EFFECTIVENESS_FAILED"
       - name: Save shared learning state
         if: always()
         run: python -m tools.verify_durable_store mark --env github && bash tools/persist_learning_state.sh save
@@ -85,7 +92,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/historical/pbp_log data/historical/nflverse data/historical/postgame_lessons data/historical/pregame_reads \
                   research/game_reviews research/defense_role_cards research/usage_reliance research/learning_state \
-                  research/film_learning research/film_intake data/gamebooks grading/results \
+                  research/film_learning research/film_intake data/gamebooks grading/results data/historical/original_forecasts research/learning_effectiveness \
                   research/ghost6_state/journal 2>/dev/null || true
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -q -m "final watch: postgame learning $(date -u +%Y-%m-%dT%H:%MZ)"

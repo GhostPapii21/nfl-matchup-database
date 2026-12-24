@@ -89,6 +89,11 @@ jobs:
           python -m pregame.coverage_rates || true     # this season's man/zone (Sharp public table, at most daily); fail-soft
           python -m dashboard.build
           python -m dashboard.research_layer || true    # today's read: reads, adjusted projections, defense roles, QB targets, zones (fail-soft)
+      - name: Coverage map page (upcoming games and every finished game) on the board site
+        continue-on-error: true
+        run: |
+          wk=$(python -c "import json; print(json.load(open('pregame/packets/latest.json'))['games'][0]['week'])")
+          python -m engines.coverage_map.build --week "$wk" --no-fetch --out dashboard/site/coverage_map/index.html | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Blueprint Sunday breakdown (learning loop thesis, games not yet kicked off)
         continue-on-error: true
         run: |

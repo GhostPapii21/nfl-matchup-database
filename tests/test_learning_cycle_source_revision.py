@@ -85,6 +85,7 @@ def test_revised_game_books_skip_book_learning_without_crashing(tmp_path, monkey
     books = tmp_path / "books"
     books.mkdir()
     monkeypatch.setattr(cycle, "GAMEBOOK_ROOT", books)
+    monkeypatch.setattr(cycle, "gamebook_source_digest", lambda root: "d" * 64)  # the empty folder stands in for parsed books
 
     def revised_books(doc, *args, **kwargs):
         doc["film_summary"] = {"touched": True}  # partial writes must not leak into the saved ledger

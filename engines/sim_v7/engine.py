@@ -38,6 +38,8 @@ import numpy as np
 
 from . import data as D
 from . import calibration_gate as CG
+from . import opportunity_v6 as O6
+from . import scoring as SCORE
 
 METHODS = ("mc", "bias", "gr")
 PRIMARY_SCENARIOS = ("favorite_controls", "competitive", "underdog_chases")
@@ -63,7 +65,18 @@ TARGET_FILL_RESERVE = os.environ.get("SIMV7_TARGET_FILL", "0") == "1"
 # both offenses together. V5.1 found real home/away points correlation +0.08/+0.13 vs sim about -0.02.
 ENV_RHO = float(os.environ.get("SIMV7_ENV_RHO", "0") or 0)
 TARGET_RESERVE = 0.06
-ENGINE_VERSION = ("sim_v7.3.2-joint-td-capacity" if TD_CAPACITY else "sim_v7.3.2-td-capacity-off") + (
+# Game Randomness hears the market, coverage and board opportunity (gr_board_inputs.py). SIMV7_GR_BOARD_INPUTS=0
+# restores the 7.3.2 replay, which ignored all three.
+GR_BOARD_INPUTS = os.environ.get("SIMV7_GR_BOARD_INPUTS", "1") == "1"
+# Points no longer share the yardage efficiency shock, and scoring chances are limited (scoring.py).
+SCORING_DECOUPLED = os.environ.get("SIMV7_SCORING_DECOUPLED", "1") == "1"
+# Conserved team volume and shares (opportunity_v6.py). RB_V3, when switched on, still supplies its own back shares.
+# Both switches exist so the walk-forward benchmark can measure each change on its own.
+OPPORTUNITY_V6 = os.environ.get("SIMV7_OPPORTUNITY_V6", "1") == "1"
+_VERSION = "sim_v7.4.0" if GR_BOARD_INPUTS else "sim_v7.4.0-gr-board-off"
+ENGINE_VERSION = (f"{_VERSION}-joint-td-capacity" if TD_CAPACITY else f"{_VERSION}-td-capacity-off") + (
+    "+gr-board-inputs" if GR_BOARD_INPUTS else "") + (
+    "" if SCORING_DECOUPLED else "-scoring-coupled") + ("" if OPPORTUNITY_V6 else "-opportunity-v5") + (
     "+target-fill" if TARGET_FILL_RESERVE else "") + (f"+env-rho{ENV_RHO:g}" if ENV_RHO > 0 else "")
 
 
@@ -226,6 +239,7 @@ def mc_team_plan(ctx, opp_ctx, implied_pts: float | None):
     qsh = (qtot + 40 * np.array([0.2, 0.3, 0.2, 0.3])) / (qtot.sum() + 40)
     return dict(implied=float(implied_pts), lam_td=r * implied_pts / 6.95, lam_fg=(1 - r) * implied_pts / 3.0,
                 p_pass=float(p_pass), qsh=qsh / qsh.sum(), pa=g.pa.mean(), ra=g.ra.mean(),
+                db=g.db.mean(), designed=(g.ra - g.scr - g.kn).mean(),
                 exp_margin=0.0)
 
 
@@ -295,19 +309,25 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         z = rng.standard_normal(n)
         if z_game is not None:
             z = ENV_RHO * z_game + np.sqrt(1 - ENV_RHO ** 2) * z
-        e = np.exp(sig_e * z - sig_e ** 2 / 2)
-        eff[t] = e
+        if not SCORING_DECOUPLED:
+            e = np.exp(sig_e * z - sig_e ** 2 / 2)
+            eff[t] = e
         # Mild opponent-defense points tilt when available
         opp = [x for x in teams if x != t][0]
         def_pts = float((plans[t].get("defensive") or {}).get("opp_points_factor", 1.0))
         lesson_pts = float(plans[t].get("lesson_points_factor", 1.0))
-        td = rng.poisson(P["lam_td"] * e * pace * def_pts * lesson_pts)
-        fg = rng.poisson(P["lam_fg"] * pace * def_pts)
+        if SCORING_DECOUPLED:
+            td, fg = SCORE.draw_scores(rng, P["lam_td"] * def_pts * lesson_pts, P["lam_fg"] * def_pts, n)
+        else:
+            td = rng.poisson(P["lam_td"] * e * pace * def_pts * lesson_pts)
+            fg = rng.poisson(P["lam_fg"] * pace * def_pts)
         tdq = rng.multinomial(td, P["qsh"])
         fgq = rng.multinomial(fg, P["qsh"])
         xpq = rng.binomial(tdq, 0.95)
         qp[t] = 6 * tdq + xpq + 3 * fgq
         pts[t] = qp[t].sum(1)
+        if SCORING_DECOUPLED:
+            eff[t] = SCORE.efficiency_shock(z, pts[t], sig_e)
         out[f"{t}|td"] = td
     for t in teams:
         o = [x for x in teams if x != t][0]
@@ -315,25 +335,35 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         margin = pts[t] - pts[o]
         exp_m = P["implied"] - plans[o]["implied"]
         noise = rng.lognormal(0, 0.10, n)
-        PA0 = rng.poisson(np.clip(P["pa"] * pace * noise * np.exp(lg["bP"] * (margin - exp_m)), 5, 80))
         adj = P.get("defensive", {})
+        qb = ctx.players.gsis.iloc[0]
+        scr_prof = adj.get("scramble") or {}
+        layered = ("MEASURED", "EXPERIMENTAL_UNVALIDATED")
+        from . import scramble as SC
+        if OPPORTUNITY_V6 and scr_prof.get("status") not in layered:
+            scr_prof = SC.qb_scramble_profile(qb, ctx.cutoff)
+        layered = scr_prof.get("status") in layered
+        v6 = O6.expected_volume(lg["volume_v6"], t, o, exp_m) if OPPORTUNITY_V6 else None
+        # With the pressure layer on, the draw is dropbacks; attempts are what remains after sacks and scrambles.
+        passes = v6["db"] if v6 else P["db"] if layered else P["pa"]
+        rushes = v6["skr"] if v6 else P["designed"] if layered else P["ra"]
+        PA0 = rng.poisson(np.clip(passes * pace * noise * np.exp(lg["bP"] * (margin - exp_m)), 5, 90 if layered else 80))
         shared = P.get("shared_intelligence") or {}
         from .shared_intelligence import require_enabled_recall, yard_multiplier
         require_enabled_recall(shared)
         applied = set()
-        PA0 = rng.binomial(PA0, min(1., adj.get("attempts", 1.))) + rng.poisson(PA0 * max(0., adj.get("attempts", 1.) - 1.))
-        RA = rng.poisson(np.clip(P["ra"] * pace / noise ** 0.5 * np.exp(lg["bR"] * (margin - exp_m)), 5, 60))
+        if not layered:   # this factor is a sack-rate ratio; the layer already removes sacks once
+            PA0 = rng.binomial(PA0, min(1., adj.get("attempts", 1.))) + rng.poisson(PA0 * max(0., adj.get("attempts", 1.) - 1.))
+        RA = rng.poisson(np.clip(rushes * pace / noise ** 0.5 * np.exp(lg["bR"] * (margin - exp_m)), 5, 60))
         pl = ctx.players
-        qb = pl.gsis.iloc[0]
         rec_ids = [g for g, r in zip(pl.gsis, pl.role) if r != "QB" and ctx.pgame[ctx.pgame.gsis == g].tgt.sum() > 0]
         # Designed rushers exclude QB scramble volume; QB designed runs handled via scramble profile
         rush_ids = [g for g in pl.gsis if g != qb and ctx.pgame[ctx.pgame.gsis == g].car.sum() > 0]
-        # --- pressure / scramble on dropbacks (PA0 ≈ dropbacks)
-        scr_prof = adj.get("scramble") or {}
-        if scr_prof.get("status") in ("MEASURED", "EXPERIMENTAL_UNVALIDATED"):
-            from . import scramble as SC
+        # --- pressure / scramble on true dropbacks
+        if layered:
             scr = SC.apply_scramble_to_dropbacks(rng, n, PA0, scr_prof)
-            PA = scr["thrown"]  # attempts that become throws (targets)
+            PA = scr["attempts"]
+            sacks, untargeted = scr["sacked"].astype(int), scr["throwaway"].astype(int)
             qb_scr_att = scr["scrambled"]
             qb_scr_yds = scr["scramble_yds"]
             qb_scr_td = scr["scramble_td"]
@@ -343,22 +373,28 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             PA = PA0.astype(np.float32)
             qb_scr_att = qb_scr_yds = qb_scr_td = np.zeros(n, np.float32)
             designed_mu, designed_ypc = 0.0, 2.5
+            sacks = untargeted = np.zeros(n, dtype=int)
         # --- targets (coverage-tilted shares)
         from . import opportunity as OP
         from . import opportunity_window as OW
         opportunity = adj.get("opportunity") or {}
+        PA_i = np.maximum(np.asarray(PA, dtype=int), 0)
         means = OP.allocate_means(_coverage_share_means(ctx, rec_ids, adj), rec_ids,
                                   opportunity.get("receivers") or {},
                                   recent_five=OW.shares(ctx, rec_ids, "target"),
                                   **({"reserve": TARGET_RESERVE, "fill_reserve": True} if TARGET_FILL_RESERVE else {}))
         means = OP.apply_workload(means, rec_ids, P.get("workload"), "target")
-        sh = np.column_stack([_beta(rng, m, v, n) for m, v in means]) if rec_ids else np.zeros((n, 0))
-        tot = sh.sum(1, keepdims=True)
-        cap_sh = 1 - TARGET_RESERVE if TARGET_FILL_RESERVE else 0.97
-        sh = np.where(tot > cap_sh, sh * cap_sh / np.maximum(tot, 1e-9), sh)
-        pv = np.column_stack([sh, 1 - sh.sum(1)]) if rec_ids else np.ones((n, 1))
-        PA_i = np.maximum(np.asarray(PA, dtype=int), 0)
-        T = rng.multinomial(PA_i, pv)
+        if v6:
+            pv = O6.draw_shares(rng, O6.means(ctx, rec_ids, "target", opportunity.get("receivers") or {},
+                                              P.get("workload")), "target", n)
+            T = rng.multinomial(PA_i - untargeted, pv)
+        else:
+            sh = np.column_stack([_beta(rng, m, v, n) for m, v in means]) if rec_ids else np.zeros((n, 0))
+            tot = sh.sum(1, keepdims=True)
+            cap_sh = 1 - TARGET_RESERVE if TARGET_FILL_RESERVE else 0.97
+            sh = np.where(tot > cap_sh, sh * cap_sh / np.maximum(tot, 1e-9), sh)
+            pv = np.column_stack([sh, 1 - sh.sum(1)]) if rec_ids else np.ones((n, 1))
+            T = rng.multinomial(PA_i, pv)
         # --- carries (skill only; QB designed added below)
         rush_means = OP.allocate_means(_shares(ctx, "car", "ra", rush_ids), rush_ids,
                                         opportunity.get("rushers") or {}, reserve=.02,
@@ -381,13 +417,19 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
                 m3 = np.array([mm for mm, _ in OP.apply_workload([(x, 0.0) for x in m3], rush_ids, P["workload"], "carry")])
             dd_players = _rb_v3_joint_shares(rng, m3, n)
             shr = dd_players * (1 - 1e-9)
+        elif v6:
+            shr = O6.draw_shares(rng, O6.means(ctx, rush_ids, "carry", opportunity.get("rushers") or {},
+                                               P.get("workload")), "carry", n)[:, :-1] * (1 - 1e-9)
         else:
             shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
             tot = shr.sum(1, keepdims=True)
             shr = np.where(tot > 0.98, shr * 0.98 / np.maximum(tot, 1e-9), shr)
         # Reserve a designed-QB slice from RA so scrambles are not double-counted into RA shares
         qb_des = rng.poisson(np.clip(designed_mu * pace, 0, 8)) if designed_mu > 0 else np.zeros(n, dtype=int)
-        RA_skill = np.maximum(RA - qb_des, 0)
+        if v6:   # V6 volume is non-quarterback rushes, so the quarterback's own runs are added, not carved out
+            RA_skill, RA = RA, RA + qb_des
+        else:
+            RA_skill = np.maximum(RA - qb_des, 0)
         C = rng.multinomial(RA_skill, np.column_stack([shr, 1 - shr.sum(1)])) if rush_ids else np.zeros((n, 1), dtype=int)
         e = eff[t]
         opp = o
@@ -397,7 +439,7 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         for i, g in enumerate(rec_ids + ["_other"]):
             pos = "WR" if g == "_other" else ctx.players.set_index("gsis").pos.get(g, "WR")
             if g == "_other":
-                cr_m, cr_n, y_m, y_v = lg["cr_all"], 0, lg["ypr_all"], lg["ypr_var_all"]
+                cr_m, cr_n, y_m, y_v = lg["cr_targeted" if v6 else "cr_all"], 0, lg["ypr_all"], lg["ypr_var_all"]
             else:
                 x = ctx.pgame[ctx.pgame.gsis == g]
                 cr_n = x.tgt.sum()
@@ -471,8 +513,10 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             out[f"{g}|rushtd"] = UT[:, i]
         # QB: designed runs + scrambles (no double-count with skill RA)
         qb_des_yds = _gamma_sum(rng, qb_des, designed_ypc * a_ypc, max(lg["ypc_var"], 9.0), shift=3.0) * e
-        qb_rush_att = qb_des + qb_scr_att
-        qb_rush_yds = qb_des_yds + qb_scr_yds
+        # Official quarterback carries include kneels, about one yard lost each, mostly by the winner.
+        kneels = rng.poisson(np.where(margin > 0, lg["kneels"]["won"], lg["kneels"]["other"])) if layered else 0
+        qb_rush_att = qb_des + qb_scr_att + kneels
+        qb_rush_yds = qb_des_yds + qb_scr_yds - kneels
         # QB rush TDs from scramble TDs + share of rush TD multinomial if qb in rush_td_ids
         if qb in rush_td_ids:
             qi = rush_td_ids.index(qb)
@@ -492,8 +536,13 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         out[f"{qb}|rushyds"] = qb_rush_yds
         out[f"{qb}|rushtd"] = qb_rush_td
         # Team opportunity totals (DOOE diagnostics). Pure outputs: no RNG draws, so seeded runs are unchanged.
-        out[f"{t}|team_dropbacks"] = PA0.astype(np.float32)          # pre-scramble "dropbacks" (sacks not modelled)
-        out[f"{t}|team_targets"] = PA_i.astype(np.float32)           # thrown = targets incl. _other (== QB att)
+        out[f"{t}|team_dropbacks"] = PA0.astype(np.float32)          # attempts + sacks + scrambles with the layer on
+        out[f"{t}|team_targets"] = PA_i.astype(np.float32)           # official attempts (== QB att), incl. untargeted
+        out[f"{t}|team_sacks"] = sacks.astype(np.float32)
+        out[f"{t}|team_untargeted"] = untargeted.astype(np.float32)
+        out[f"{t}|other_targets"] = T[:, -1].astype(np.float32)
+        out[f"{t}|other_rec_yds"] = np.asarray(Y, np.float32)
+        out[f"{t}|other_carries"] = C[:, -1].astype(np.float32) if rush_ids else RA_skill.astype(np.float32)
         out[f"{t}|team_scrambles"] = np.asarray(qb_scr_att, np.float32)
         out[f"{t}|team_designed"] = RA.astype(np.float32)            # designed rushes incl. QB designed slice
         out[f"{t}|team_skill_designed"] = RA_skill.astype(np.float32)
@@ -584,11 +633,14 @@ def _weighted_choice(rng, pool_idx, weights, k):
 
 def gr_batch(ctxs: dict, n: int, rng, max_iter: int = 60, defenses: dict | None = None,
              lesson_points: dict | None = None, workload: dict | None = None,
-             removed_by_team: dict | None = None) -> dict:
+             removed_by_team: dict | None = None, drive_tilts: dict | None = None) -> dict:
     teams = list(ctxs)
     defenses = defenses or {}
     pools = [DrivePool(ctxs[t], opp_ctx=ctxs[[x for x in teams if x != t][0]],
                        defensive=defenses.get(t)) for t in teams]
+    for t, pool in zip(teams, pools):
+        if drive_tilts and t in drive_tilts:
+            pool.weights = pool.weights * drive_tilts[t]
     acc = [np.zeros((n, p.S.shape[1]), np.float32) for p in pools]
     removed_by_team = removed_by_team or {}
     active_workload = [bool((workload and any(pid in workload for pid in ctxs[t].players.gsis))
@@ -718,6 +770,52 @@ def joint_bias_reweight(X: dict, ctxs: dict, calib: dict, rng,
                     "validated": False}
 
 
+GR_PILOT_TRIALS = 4000
+GR_PILOT_ROUNDS = 3
+
+
+def gr_board_tilts(game: dict, ctxs: dict, defenses: dict, seed: int) -> tuple[dict, dict]:
+    """{team: weight multiplier per real drive}, {team: receipt}.
+
+    Drives are drawn by score and half, so the average drive does not translate directly into game points. Fixed-seed
+    pilot games measure what GR scores, and each round corrects the drive goal by the miss.
+    """
+    if not GR_BOARD_INPUTS:
+        return {}, {}
+    from . import gr_board_inputs as GBI
+    implied = game.get("implied") or {}
+    for t, value in implied.items():
+        GBI.checked(value, "implied points", 0.5, 80)
+    profiles = game.get("defensive_profiles") or {}   # roles hold whoever plays quarterback
+    points_only = bool(game.get("workload") or game.get("personnel_scenario"))
+    base = {}
+    for t, ctx in ctxs.items():
+        pool = DrivePool(ctx, opp_ctx=ctxs[[x for x in ctxs if x != t][0]], defensive=defenses.get(t))
+        base[t] = _drive_weights(pool.weights, pool.off, pool.def_factor_pts)
+
+    def pilot(tilts):
+        X = gr_batch(ctxs, GR_PILOT_TRIALS, np.random.default_rng(seed_for(seed, game["game_id"], "gr_pilot")),
+                     defenses=defenses, drive_tilts=tilts)
+        return {t: max(float(X[f"{t}|pts"].mean()), 0.1) for t in ctxs}
+
+    def build(ratio):
+        built = {t: GBI.build(ctx, base[t], implied.get(t), ratio[t], profiles.get(t), points_only=points_only)
+                 for t, ctx in ctxs.items()}
+        return {t: b[0] for t, b in built.items()}, {t: b[1] for t, b in built.items()}
+
+    ratio = {t: 1.0 for t in ctxs}
+    if not implied:
+        return build(ratio)
+    before = now = pilot(None)
+    for _ in range(GR_PILOT_ROUNDS):
+        ratio = {t: float(np.clip(ratio[t] * implied[t] / now[t], *GBI.POINTS_RATIO_LIMITS)) for t in ctxs}
+        tilts, receipts = build(ratio)
+        now = pilot(tilts)
+    for t, r in receipts.items():
+        r["market"] |= {"gr_points_before": round(before[t], 2), "gr_points_after": round(now[t], 2)}
+    return tilts, receipts
+
+
 def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000, seed: int = 20261129,
               batch: int = 100_000, max_raw_mult: int = 40, calib: dict | None = None, log=print,
               include_residual: bool = True, calibration_eligible: bool = False) -> dict:
@@ -786,6 +884,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
     collect = list(scenarios)
     if include_residual and RESIDUAL_SCENARIO not in collect:
         collect = list(collect) + [RESIDUAL_SCENARIO]
+    gr_tilts, gr_receipts = gr_board_tilts(game, ctxs, defenses, seed) if "gr" in methods else ({}, {})
     results = {}
     for method in methods:
         base = "mc" if method == "bias" else method
@@ -806,7 +905,7 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
             else:
                 b = gr_batch(ctxs, batch, rng, defenses=defenses,
                              lesson_points={t: plans[t].get("lesson_points_factor", 1.0) for t in plans},
-                             workload=game.get("workload"), removed_by_team=removed_by_team)
+                             workload=game.get("workload"), removed_by_team=removed_by_team, drive_tilts=gr_tilts)
             raw += batch
             H = (b[f"{fav}|q1"] + b[f"{fav}|q2"]) - (b[f"{dog}|q1"] + b[f"{dog}|q2"])
             F = b[f"{fav}|pts"] - b[f"{dog}|pts"]
@@ -858,7 +957,8 @@ def run_cells(game: dict, methods=METHODS, scenarios=SCENARIOS, n: int = 100_000
                                primary_scenarios=list(scenarios),
                                residual_scenario=RESIDUAL_SCENARIO if include_residual else None)
         log(f"  {game['game_id']} {method}: raw={raw} accepted={have} freq={scenario_frequency} in {results[method]['seconds']}s")
-    return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog, shared_intelligence=shared_summary)
+    return dict(ctxs=ctxs, plans=plans, results=results, fav=fav, dog=dog, shared_intelligence=shared_summary,
+                gr_drive_tilts=gr_tilts, gr_board_inputs=gr_receipts)
 
 
 def summarize(x: np.ndarray) -> dict:

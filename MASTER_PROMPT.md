@@ -1,5 +1,12 @@
 # Master prompt: "Give me your full breakdown for all the games today"
 
+**Mandatory GHOST6 Tactical Intelligence V5:** Read and apply `pregame/GHOST6_TACTICAL_V5.md` for every full game breakdown and postgame learning review. Use the canonical V5 board, including Opportunity, for both teams; never substitute a new layout. If unavailable or incomplete, explicitly mark the full breakdown incomplete. Preserve all existing safeguards, rushing boards, report order and validation gates.
+
+
+For any full NFL game breakdown, read `pregame/ANALYST_PROMPT.md` from current `main` of `GhostPapii21/nfl-matchup-database`. Follow its Output section, the master execution safeguards, and the exact game's coverage map and rushing intelligence board. Resolve main once per run and cite that revision. If the repository or either board is inaccessible, identify the missing source and mark the report incomplete.
+
+**Mandatory intelligence chain:** every full breakdown runs `python -m tools.ghost6_game_bundle --game-id ID --stage pregame --full-intelligence --validate` for each game. All 14 stages before a projection, the saved analyst forecast, the three simulations and the decision stages run in one fixed order ([engines/intelligence/README.md](engines/intelligence/README.md)). Do not write projections or picks from another path, do not skip a stage, and list every stage with missing evidence.
+
 Read this whole file before doing anything. It tells any AI (Claude, ChatGPT or
 another) how to run this repo as a self-reviewing NFL betting analyst. When Rico
 says only "give me your full breakdown for all the games today", do everything
@@ -63,7 +70,11 @@ fails, fix the input and say what you fixed; do not skip silently.
    defense column (`research/archetype_matchup_2026-12-05/matchup_column.py`,
    PR #211 branch), RB-G rushing (`research/rb_audit_2026-12-05/week13.py`,
    PR #212 branch).
-8. **Write the breakdown** (section 6).
+8. **Coverage map (required for every game).** Open `pregame/packets/<game>/coverage_map.md` for both defenses.
+   Packets build it on their own. If it is missing or older than the final injury report, run
+   `python -m engines.coverage_map.attach --games <ids>`, with lineup changes and your own reads in a plug
+   file (`engines/coverage_map/AI_GUIDE.md`). If it still cannot be built, say so in the breakdown.
+9. **Write the breakdown** (section 6).
 
 ## 3. The backbone of every game breakdown
 
@@ -80,6 +91,13 @@ Open each game with its identifiers and scenario layers, then the players.
   - Injuries/inactives: whose targets or carries are freed and who absorbs them.
   - Defense profile: pass yards allowed, coverage shell (Sharp man/zone,
     MOFO/MOFC), where it leaks (zones), blitz rate.
+- **Coverage map, both defenses (required):** the zones each defense leaks and its rank there, the
+  defenders giving up the most, who on the other side works those zones, the breakout and edge
+  players the numbers pick, your own pick if you disagree and why, and what its last three finished
+  maps showed. Also read its three matchup layers: this week's starting QB's last seven games by zone against
+  this defense's rank there, each receiver's routes (season printed beside them), and who likely covers him.
+  Coverage is an ESTIMATE, never an assignment; name any layer the map marks Missing. The matchup % is not a projection, and the edge pick has shown no gain in testing.
+- **Rushing intelligence board, both offenses (required):** Immediately after the coverage maps, pull the exact game's Game Board run-direction table and each relevant back's seven-lane field chart. Follow the retrieval and freshness checks in `pregame/ANALYST_PROMPT.md`. Show both directions and cite the board path. Mark missing or stale rushing evidence at the top and the full breakdown incomplete.
 - **Per player:** the eight markets where offered, each with engine median,
   learned median, book line and price, P(over), action, and one line of why.
 - **Spread and total:** engine margin/total, learned margin/total, closing
@@ -108,6 +126,16 @@ was known before that week's kickoff):
    out-of-sample accuracy worse with a 95% bootstrap interval that excludes
    zero. Everything else is "not proven" or "hurt". Write the verdicts into
    `lessons.csv` and the summary into the PR.
+
+**Coverage map of finished games (required).** Run `python -m engines.coverage_map.postgame --season <S>`
+(the play-by-play workflow runs it after games). For every finished game it redraws the map with what
+happened, layers play-by-play, Next Gen Stats, FTN and PFR charting on it, grades the pre-game breakout and edge
+picks, and lists what the play-by-play text hides: open receivers who were not paid, catchable yards left
+on the field, blitz, motion and play-action gaps, box counts, attacked defenders. Records go to
+`data/historical/coverage_map/<S>.json`. A note per defense goes to the research intake, so the next
+pre-game recall shows it. `engines/coverage_map/carryforward.py` tests which findings repeat. As of
+2026-12-21 only the zone leak does (about 2 yards the next game, already inside the season average), so
+none of it moves a projection. Re-run that test after each season and when a new finding is added.
 
 Then think like an analyst about what the tables show: which misses repeat,
 which reasons dominate breakouts and duds, what data would have caught them.
@@ -143,13 +171,15 @@ own. Log every model version and score (MODEL_LOG.md per CLAUDE.md).
 - Lead with the strongest reads of the day: player, market, book, line, price,
   our probability, EV, action (take / step up to rung X / step down / pass),
   one-line reason, and whether the scanner also found a soft price.
-- Then each game (section 3 backbone).
+- Then each game (section 3 backbone), with its coverage map read. A breakdown without one is not finished.
 - Then "what is proven vs not": which rules behind today's reads passed
   out-of-sample tests, with sample size; which are only leans.
 - Sample size every time. Under about 1,000 bets, results prove very little;
   say so plainly. If something cannot be validated, say that instead of guessing.
 
 ## 6b. When Rico asks for slips ("make me slips", "give me a parlay")
+
+**First the gate.** A slip may only hold picks marked `ELIGIBLE` in the game's stored full-intelligence run. `rico_slips.generate` checks this and writes the answer to `SLIPS.md`. If no pick is eligible, tell him "no slip" and why. The stacks in `RESEARCH_CANDIDATES.md` are research: never present them as a slip, and never swap in another player unless that pick is ELIGIBLE too.
 
 Build them **his way**, with better legs. His style, from his own FanDuel slips
 (`rico_slips/README.md`, log in `rico_slips/data/`):
@@ -170,7 +200,7 @@ Build them **his way**, with better legs. His style, from his own FanDuel slips
   NHL shots (18/21) and WNBA are one night each: do not carry them over to NFL.
 
 Run `python -m rico_slips.generate --games <game ids> [--inactive ...]` and give
-him the blocks and the stacked SGP+. Rules (keep them unless a backtest beats them):
+him the slip decision first, then the blocks and the stacked SGP+ as research candidates. Rules (keep them unless a backtest beats them):
 1. No overs on FADE players. Anchor on STEP UP players' alt-down rungs.
 2. Each block near his price (default +250) with the highest hit chance at that price.
 3. One leg per player; never the same leg on two slips.

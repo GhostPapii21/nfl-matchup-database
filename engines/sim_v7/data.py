@@ -9,19 +9,22 @@ import hashlib
 import json
 import os
 import re
+import sys
 from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
 
+from engines import input_manifest as IM
+
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PBP_FILES = {
-    2024: "data/historical/nflverse/play_by_play_2024.parquet",
-    2025: "fixtures/week8/phase_walk/src/pbp25.parquet",
-    2026: "data/historical/nflverse/pbp_2026_w1_13_pulled_20261208T1827ET.parquet",  # W1-13 input, Rico OK Dec 11 2026 4:41 PM ET (refs NFL-98)
-}
+# The 2026 pin lives in engines/current_inputs.json; a run's input manifest may activate another file (use_pbp_2026).
+PBP_FILES = {2024: IM.registered("pbp_2024"), 2025: IM.registered("pbp_2025"), 2026: IM.registered("pbp_2026")}
 PLAYERS_FILE = "fixtures/players.parquet"
 GAMES_FILE = "data/historical/nflverse/games.csv"
+# Who was on the field, by finished game. The 2026 file is the registered current-week input.
+SNAP_FILES = {2024: "data/historical/nflverse/snap_counts_2024.parquet",
+              2025: "data/historical/nflverse/snaps_2025.parquet", 2026: IM.registered("snaps_2026")}
 NV = {"LAR": "LA", "WSH": "WAS", "JAC": "JAX"}
 
 COLS = [
@@ -32,17 +35,31 @@ COLS = [
     "passer_player_id", "receiver_player_id", "rusher_player_id",
     "passing_yards", "receiving_yards", "rushing_yards", "pass_touchdown", "rush_touchdown", "td_player_id",
     "yardline_100", "total_home_score", "total_away_score", "home_score", "away_score",
+    "qb_scramble", "qb_kneel", "spread_line",
 ]
 
 _CACHE: dict = {}
 
 
-def sha256_file(path: str) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+sha256_file = IM.sha256_file
+# These modules keep their own cached reads of PBP_FILES.
+_PBP_READERS = ("scramble", "ftn_blitz_target_profiles", "qb_disruption_targets")
+
+
+def use_pbp_2026(rel: str) -> None:
+    """Make one archived 2026 file the active one everywhere in sim_v7 and drop every read of the previous file."""
+    if PBP_FILES[2026] == rel:
+        return
+    PBP_FILES[2026] = rel
+    players = _CACHE.get("players")
+    _CACHE.clear()
+    if players is not None:
+        _CACHE["players"] = players
+    for name in _PBP_READERS:
+        module = sys.modules.get(f"{__package__}.{name}")
+        for obj in vars(module).values() if module else ():
+            if hasattr(obj, "cache_clear") and getattr(obj, "__module__", None) == module.__name__:
+                obj.cache_clear()
 
 
 def load_pbp() -> pd.DataFrame:
@@ -67,7 +84,8 @@ def load_players() -> pd.DataFrame:
 
 def provenance() -> dict:
     if "prov" not in _CACHE:
-        files = {**{str(k): v for k, v in PBP_FILES.items()}, "players": PLAYERS_FILE}
+        files = {**{str(k): v for k, v in PBP_FILES.items()}, "players": PLAYERS_FILE,
+                 **{f"snaps_{k}": v for k, v in SNAP_FILES.items()}}
         _CACHE["prov"] = {k: {"path": v, "sha256": sha256_file(os.path.join(REPO, v))} for k, v in files.items()}
     return _CACHE["prov"]
 
@@ -107,6 +125,7 @@ class TeamContext:
     rush_yards: dict               # gsis -> array of yards per carry (window)
     rz: dict                       # gsis -> (rz targets, rz carries)
     league: dict = field(default_factory=dict)
+    played: frozenset = frozenset()   # (game_id, gsis) with an offensive snap, window games only
 
 
 STATS = ("tgt", "rec", "recyds", "rectd", "car", "rushyds", "rushtd", "att", "cmp", "passyds", "passtd")
@@ -136,6 +155,48 @@ def _player_stats(df: pd.DataFrame, keys: list) -> pd.DataFrame:
             out[c] = 0.0
         out[c] = out[c].fillna(0).astype(float)
     return out
+
+
+def load_snaps() -> pd.DataFrame:
+    """game_id, gsis for every player with an offensive snap. Rows without an id match are left out."""
+    if "snaps" not in _CACHE:
+        ids = [pd.read_parquet(os.path.join(REPO, f), columns=["gsis_id", "pfr_id"])
+               for f in (PLAYERS_FILE, IM.registered("roster_2026"))]
+        ids = pd.concat(ids).dropna().drop_duplicates("pfr_id").set_index("pfr_id").gsis_id
+        s = pd.concat([pd.read_parquet(os.path.join(REPO, f), columns=["game_id", "pfr_player_id", "offense_snaps"])
+                       for f in SNAP_FILES.values()])
+        s = s[s.offense_snaps > 0].assign(gsis=lambda x: x.pfr_player_id.map(ids))
+        _CACHE["snaps"] = s.dropna(subset=["gsis"])[["game_id", "gsis"]].drop_duplicates()
+    return _CACHE["snaps"]
+
+
+def recent_games(player_id: str, stat: str, cutoff: str, n: int = 10) -> list:
+    """The player's last n games before the cutoff, any team, oldest first. A game with a snap and no touch is a zero."""
+    if "player_log" not in _CACHE:
+        p = load_pbp()
+        p = p[p.two_point_attempt != 1]
+        when = p.groupby("game_id").game_date.first()
+        log = load_snaps().merge(_player_stats(p, ["game_id"]), on=["game_id", "gsis"], how="outer")
+        log["date"] = log.game_id.map(when)
+        log = log.dropna(subset=["date"]).fillna({c: 0.0 for c in STATS}).sort_values(["date", "game_id"])
+        _CACHE["player_log"] = {k: x for k, x in log.groupby("gsis")}
+    log = _CACHE["player_log"].get(player_id)
+    return [] if log is None else [float(v) for v in log[log.date < cutoff][stat].tail(n)]
+
+
+def _volume(plays: pd.DataFrame) -> pd.DataFrame:
+    """Team volume pieces per (game_id, posteam). plays must already exclude two-point tries."""
+    pos = load_players().drop_duplicates("gsis_id").set_index("gsis_id").position_group
+    who = plays.rusher_player_id.map(pos)
+    att = (plays.pass_attempt == 1) & (plays.sack != 1)
+    rush = (plays.rush_attempt == 1) & (plays.qb_scramble != 1) & (plays.qb_kneel != 1)
+    x = plays[["game_id", "posteam"]].assign(
+        att=att, tgt_n=att & plays.receiver_player_id.notna(), sk=plays.sack == 1,
+        scr=(plays.qb_scramble == 1) & (plays.rush_attempt == 1),   # a scramble wiped out by a penalty is not a play
+        kn=(plays.rush_attempt == 1) & (plays.qb_kneel == 1), skr=rush & (who != "QB"), rb_car=rush & who.isin(["RB", "FB"]))
+    v = x.groupby(["game_id", "posteam"]).sum().astype(float)
+    v["db"] = v.att + v.sk + v.scr
+    return v
 
 
 def _quarter_points(g: pd.DataFrame, team: str) -> dict:
@@ -194,6 +255,19 @@ def league_params(cutoff: str, before_game_ids=None) -> dict:
     pl = pas.groupby(["game_id", "posteam"]).size() + ru.groupby(["game_id", "posteam"]).size()
     lg["sd_log_ypp"] = float(np.nanstd(np.log((yp / pl).clip(lower=0.5))))
     lg["pts_mean"] = float(tg.pts.mean())
+    # conserved opportunity (opportunity_v6.py): volume fit, running back room, catch rate per target, kneels
+    from .opportunity_v6 import fit_volume
+    vol = _volume(p).reset_index().rename(columns={"posteam": "team"})
+    meta = p.groupby("game_id").agg(date=("game_date", "first"), home=("home_team", "first"), away=("away_team", "first"),
+                                    line=("spread_line", "first"), hs=("home_score", "max"), as_=("away_score", "max"))
+    vol = vol.merge(meta.reset_index(), on="game_id")
+    sign = np.where(vol.team == vol.home, 1, -1)
+    vol["opp"], vol["spread"] = np.where(sign == 1, vol.away, vol.home), vol.line * sign
+    won = (vol.hs - vol.as_) * sign > 0
+    lg["volume_v6"] = fit_volume(vol)
+    lg["rb_room"] = float(vol.rb_car.sum() / vol.skr.sum())
+    lg["cr_targeted"] = float(pas[pas.receiver_player_id.notna()].complete_pass.mean())
+    lg["kneels"] = {"won": float(vol.kn[won].mean()), "other": float(vol.kn[~won].mean())}
     # opponent allowances by position group (ratio to league), and defence points allowed
     lg["opp_cr"] = {}
     lg["opp_ypt"] = {}
@@ -318,6 +392,9 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
                          **_quarter_points(g, team)))
     games = pd.DataFrame(rows)
     games["td"] = games.pass_td + games.rush_td
+    volume = _volume(s).reset_index().query("posteam == @team").set_index("game_id")
+    for c in ("tgt_n", "sk", "scr", "kn", "skr", "rb_car", "db"):
+        games[c] = volume[c].reindex(games.game_id).fillna(0).to_numpy(float)
     # --- per-drive table (possession engine)
     d = p.groupby(["game_id", "fixed_drive"]).agg(
         result=("fixed_drive_result", "first"), top=("drive_time_of_possession", "first"), qtr=("qtr", "min"),
@@ -361,8 +438,10 @@ def team_context(team: str, cutoff: str, n_games: int = 8, exclude: set | None =
     rzp, rzr = pas[pas.yardline_100 <= 20], ru[ru.yardline_100 <= 20]
     rz = {gs: (float((rzp.receiver_player_id == gs).sum()), float((rzr.rusher_player_id == gs).sum())) for gs in ids}
     rz["_team"] = (float(len(rzp)), float(len(rzr)))
+    snaps = load_snaps()
     ctx = TeamContext(team, cutoff, gids, games, players, pg[pg.gsis.isin(ids)], d, cols, rec_y, rush_y, rz,
-                      league_params(cutoff, before_game_ids))
+                      league_params(cutoff, before_game_ids),
+                      frozenset(tuple(r) for r in snaps[snaps.game_id.isin(gids)].itertuples(index=False)))
     _CACHE[key] = ctx
     return ctx
 

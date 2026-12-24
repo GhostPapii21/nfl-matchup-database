@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from engines.input_manifest import ReplayInputs, find_roster
 from engines.sim_v7 import cli
 
 
@@ -30,7 +31,7 @@ def _contains_numeric_probability(value):
 
 @pytest.mark.parametrize("scenario_id", sorted(EXPECTED))
 def test_week13_qb_scenario_resolves_stable_ids_and_keeps_branches_unweighted(
-        monkeypatch, scenario_id, historical_dashboard_board):
+        scenario_id, historical_dashboard_board):
     game_id, expected_ids = EXPECTED[scenario_id]
     path = INPUTS / f"{scenario_id}.json"
     manifest = json.loads(path.read_text())
@@ -42,10 +43,10 @@ def test_week13_qb_scenario_resolves_stable_ids_and_keeps_branches_unweighted(
     roster = original["sources"]["rosters"]
     assert roster["sha256"] == manifest["roster_snapshot"]["sha256"]
     assert roster["retrieved_utc"] == manifest["roster_snapshot"]["retrieved_utc"]
-    with (ROOT / cli.ROSTER_2026).open("rb") as source:
+    replay = ReplayInputs("week-13 QB scenario", "2026-12-06", find_roster(roster["sha256"]))
+    with (ROOT / replay.roster_path).open("rb") as source:
         assert hashlib.file_digest(source, "sha256").hexdigest() == roster["sha256"]
-    monkeypatch.setattr(cli, "SOURCE_CUTOFF", "2026-12-06")
-    cfg, board = cli.game_config(game_id, as_of=manifest["as_of"], qb_scenario_file=str(path))
+    cfg, board = cli.game_config(game_id, as_of=manifest["as_of"], qb_scenario_file=str(path), replay=replay)
     assert cfg["starter_qb_ids"] == expected_ids
     assert board["game"]["listed_qbs"] == cfg["starter_qbs"]
     assert board["game"]["listed_qb_ids"] == expected_ids

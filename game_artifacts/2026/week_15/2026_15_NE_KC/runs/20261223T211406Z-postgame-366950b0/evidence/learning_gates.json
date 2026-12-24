@@ -1,0 +1,81 @@
+{
+ "FINAL_GAME_DETECTED": {
+  "status": "COMPLETE",
+  "reason": "final status recorded",
+  "source": "espn_scoreboard"
+ },
+ "OFFICIAL_RESULTS_INGESTED": {
+  "status": "COMPLETE",
+  "reason": "play-by-play stored"
+ },
+ "GAMEBOOK_INGESTED": {
+  "status": "COMPLETE",
+  "reason": "official game book stored"
+ },
+ "ORIGINAL_FORECASTS_LOCATED": {
+  "status": "COMPLETE",
+  "reason": "published before kickoff",
+  "counts": {
+   "ORIGINAL_PACKET": 1,
+   "ORIGINAL_LOCKED_SNAPSHOT": 1,
+   "ORIGINAL_BLUEPRINT_THESIS": 3
+  },
+  "proofs": [
+   "GITHUB_PUSH"
+  ],
+  "retrospective": 0
+ },
+ "ORIGINAL_FORECASTS_GRADED": {
+  "status": "PARTIAL",
+  "reason": "26 of 297 packet rows have no actual (did not play or no name match)",
+  "graded": {
+   "packet": {
+    "source": "git:fe1d13ed7f1d94d9cd4d59a9fbf8918fdb925ecf:pregame/packets/2026_15_NE_KC/packet.json",
+    "rows": 297,
+    "actual_known": 271,
+    "player_projections": 48,
+    "player_projections_graded": 48
+   },
+   "snapshot_scores": 1,
+   "thesis_rows": 38
+  },
+  "settled": true
+ },
+ "STATISTICAL_MECHANISMS_GENERATED": {
+  "status": "COMPLETE",
+  "reason": "breakdown written"
+ },
+ "FILM_ANALYZED": {
+  "status": "BLOCKED",
+  "reason": "the film provider has no credential",
+  "needs": [
+   "GEMINI_API_KEY",
+   "YOUTUBE_API_KEY"
+  ],
+  "where": "GitHub repository Actions secrets (nfl-final-watch)"
+ },
+ "LESSONS_GENERATED": {
+  "status": "PENDING",
+  "reason": "no lesson in the ledger uses this game as evidence yet"
+ },
+ "LESSONS_VALIDATED": {
+  "status": "PENDING",
+  "reason": "no lesson from this game yet"
+ },
+ "LESSONS_PERSISTED": {
+  "status": "PENDING",
+  "reason": "no lesson from this game yet"
+ },
+ "LESSONS_RECALLED": {
+  "status": "PENDING",
+  "reason": "no lesson from this game yet"
+ },
+ "LESSONS_NUMERICALLY_APPLIED": {
+  "status": "PENDING",
+  "reason": "no lesson from this game yet"
+ },
+ "EFFECTIVENESS_MEASURED": {
+  "status": "PENDING",
+  "reason": "no lesson from this game yet"
+ }
+}

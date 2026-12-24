@@ -46,6 +46,7 @@ def kickoff_utc(gameday: str, gametime_et: str) -> datetime:
 
 
 def forecast(home, roof, site, gameday, gametime_et, *, offline=False, fetch=_get) -> dict:
+    roof = roof if isinstance(roof, str) else None        # a blank roof arrives as NaN
     if (roof or "").lower() in INDOOR:
         return {"status": "INDOOR", "roof": roof}
     if str(site) != "Home" or home not in STADIUM:

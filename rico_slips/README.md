@@ -1,5 +1,15 @@
 # rico_slips: learn Rico's slip style, grade it, build better slips (research only, 2026-12-06)
 
+**A slip needs an eligible pick.** `eligibility.py` is the only door: it reads the game's stored [full-intelligence run](../engines/intelligence/README.md), checks its receipts, and returns picks marked `ELIGIBLE`. Everything else is saved as `RESEARCH_CANDIDATES.md` with the reason in `SLIPS.md`. Today no pick can be eligible, because no probability has been calibrated.
+
+| Status | Reasons |
+|---|---|
+| BLOCKED | Missing evidence, stale price (over 6 hours), projection not certified, uncalibrated probability, missing simulation, player unavailable, exposure not checked |
+| REJECTED | Not enough work, unrealistic production, unsupported efficiency, fragile or conflicting game script, engines disagree, price worse than the estimate |
+| REVIEW_REQUIRED | Same player or same opportunity again, shared failure, contradictory volume, coaching conflict, history against it |
+
+`exposure.py` links each pick to the assumptions it needs and measures how often two picks fail together. To check your own open slips, pass `--owner-tickets FILE` to the game bundle with `{"tickets": {"slip 1": ["2026_16_HOU_PHI:00-0036912:receptions:under:4.5"]}}`; the pick ids are in the run's `slip_eligibility` stage.
+
 Rico sent 11 FanDuel "My Bets" screenshots (Dec 6, week 13). This package logs every slip and leg, grades them, and
 builds new slips in his style with better leg selection. **It recommends only; it never places bets.**
 Sample size is tiny (5 slips, 48 legs, one Sunday). Nothing here proves an edge; it describes one day of betting

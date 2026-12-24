@@ -1,4 +1,4 @@
-# Play-by-play log coverage (2026-12-21T12:09:31+00:00)
+# Play-by-play log coverage (2026-12-24T04:49:51+00:00)
 
 Written by `python -m postgame_review.pbp_log coverage`. Loader: `postgame_review.pbp_log.load_season(season)`.
 
@@ -33,7 +33,7 @@ Written by `python -m postgame_review.pbp_log coverage`. Loader: `postgame_revie
 | 12 | 16 | 16 | 16 | 0 | - | 16 | 16 | 16 |
 | 13 | 14 | 14 | 14 | 0 | - | 14 | 14 | 14 |
 | 14 | 15 | 15 | 15 | 0 | - | 15 | 15 | 15 |
-| 15 | 16 | 15 | 15 | 0 | - | 1 | 15 | 1 |
+| 15 | 16 | 16 | 16 | 0 | - | 16 | 16 | 15 |
 
 ESPN provisional = parsed from ESPN's play log the same night; no EPA, air yards or FTN charting until nflverse posts the game (usually overnight), then the nflverse file replaces it automatically.
 PFR adv = games with Pro Football Reference advanced stats (nflverse `pfr_advstats`: yards after contact, broken tackles, per-defender coverage allowed, missed tackles). Usually posted 1-2 days after the game.
@@ -53,4 +53,4 @@ Loader: `postgame_review.pfr_adv` (`offense_games`, `defense_games`, `team_defen
 | 2023 | 272 games, wk1-18 | 272 games, wk1-18 | 272 games, wk1-18 | 272 games, wk1-18 |
 | 2024 | 272 games, wk1-18 | 272 games, wk1-18 | 272 games, wk1-18 | 272 games, wk1-18 |
 | 2025 | 272 games, wk1-18 | 272 games, wk1-18 | 272 games, wk1-18 | 272 games, wk1-18 |
-| 2026 | 209 games, wk1-15 | 209 games, wk1-15 | 209 games, wk1-15 | 209 games, wk1-15 |
+| 2026 | 223 games, wk1-15 | 223 games, wk1-15 | 223 games, wk1-15 | 223 games, wk1-15 |

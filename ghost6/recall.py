@@ -31,6 +31,7 @@ from pathlib import Path
 
 from ghost6 import schedule
 from ghost6.core import ROOT, BlockedError, content_hash, git_last_commit_time, iso, parse_ts, utcnow
+from engines.lesson_ledger_union import is_disabled as lesson_is_disabled
 
 PROTECTED_ENTRYPOINTS = {
     "sim_v7.cli.run": "engines/sim_v7/cli.py (protected 100k sim)",
@@ -76,7 +77,8 @@ def _native_lessons(store, game, as_of):
             keep.append({"lesson_key": r["key"], "lesson_id": les["lesson_id"], "signal_id": les["signal_id"],
                          "engine": les["engine"], "status": les["status"], "weight": les.get("weight"),
                          "available_at": r["available_at"], "version": r["version"],
-                         "activation": "eligible_research" if les["status"] == "active" else "recall_only"})
+                         "activation": ("sign_flipped_disabled" if lesson_is_disabled(les)
+                                        else "eligible_research" if les["status"] == "active" else "recall_only")})
     return keep
 
 

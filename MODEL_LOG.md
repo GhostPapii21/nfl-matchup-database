@@ -3,6 +3,15 @@
 Every model version, its features, training window and scores. Champion = production; a challenger replaces it only if
 it beats it on out-of-sample CLV and log loss over a meaningful sample (CLAUDE.md).
 
+## Intelligence analyst 1 (2026-12-24), status: challenger, research only; market beats it
+- Code: `engines/intelligence/model.py`. Team volume first, then player shares that add up to the team, then efficiency from past games. Input: pinned play-by-play through 2026 week 15.
+- In use: the opportunity part only. Script, coaching, personnel, matchup and weather were tested and are switched off for numbers (HYPOTHESES.md H6 to H11).
+- Window: every week forecast from earlier weeks. Developed on 2025 weeks 5-18, scored on 2026 weeks 4-15. Closing spread, starting quarterback and active players are assumed known.
+- 2026 error (average miss): carries 3.7, targets 2.2, receptions 1.7, receiving yards 22.1, rushing yards 21.7, passing yards 58.7. The version in use was scored as its own forecast: error 1.8% lower than with no parts (0.1 to 3.6).
+- Against sim_v7.3.2 on the same games: better on rushing yards (CRPS lower by 1.22, interval 0.85 to 1.59). No clear difference on receiving yards, receptions or passing yards.
+- Against the market: worse. Brier +0.0101 in weeks 4-9 and +0.0220 in weeks 10-15, both intervals above zero. Return at closing prices +7.0% (1.5 to 12.6) in weeks 4-9, then -5.2% (-11.1 to 0.5) in weeks 10-15: no lasting edge. CLV is not measured because picks were priced at the close.
+- Decision: not promoted. sim_v7 stays as it is; this forecast is shown beside it.
+
 ## Game model v1.0 (2026-12-06), status: NOT champion (market beats it); no bets recommended
 - Code: model_v1/ (PR #214 branch). Features: data/model_v1/features/game_features.csv (nflverse schedules +
   play-by-play 2015-2026, hashes in team_epa_provenance.json).

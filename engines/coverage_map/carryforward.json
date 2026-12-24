@@ -1,0 +1,189 @@
+{
+ "seasons": [
+  2024,
+  2025,
+  2026
+ ],
+ "tests": {
+  "zone_leak": {
+   "label": "A zone that leaked",
+   "measure": "yards the next game over the average before the leak, against zones that did not leak",
+   "n": 13800,
+   "flagged": 1087,
+   "effect": 2.257,
+   "ci99": [
+    0.547,
+    3.984
+   ],
+   "by_season": {
+    "2024": 1.63,
+    "2025": 3.211,
+    "2026": 1.857
+   },
+   "repeats": true,
+   "verdict": "repeats"
+  },
+  "zone_leak_updated": {
+   "label": "The same leak once the season average includes it",
+   "measure": "yards the next game over the updated average, against zones that did not leak",
+   "n": 13800,
+   "flagged": 1087,
+   "effect": -1.758,
+   "ci99": [
+    -3.524,
+    -0.078
+   ],
+   "by_season": {
+    "2024": -2.214,
+    "2025": -0.686,
+    "2026": -2.523
+   },
+   "repeats": true,
+   "verdict": "goes the other way"
+  },
+  "open_not_paid": {
+   "label": "Open but not paid",
+   "measure": "yards the next game against his average before the finding, against receivers who also fell short but were not open",
+   "n": 901,
+   "flagged": 182,
+   "effect": 3.402,
+   "ci99": [
+    -4.271,
+    10.94
+   ],
+   "by_season": {
+    "2024": -1.541,
+    "2025": 9.32,
+    "2026": 2.755
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  },
+  "left_on_field": {
+   "label": "Catchable yards left on the field",
+   "measure": "yards the next game against his average before the finding, against receivers who left little",
+   "n": 3623,
+   "flagged": 194,
+   "effect": -5.956,
+   "ci99": [
+    -11.721,
+    0.201
+   ],
+   "by_season": {
+    "2024": 0.762,
+    "2025": -14.353,
+    "2026": -4.742
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  },
+  "defender_attacked": {
+   "label": "A defender who was attacked",
+   "measure": "yards allowed the next game against his average before the finding, against other defenders",
+   "n": 7361,
+   "flagged": 1025,
+   "effect": -1.41,
+   "ci99": [
+    -3.817,
+    1.055
+   ],
+   "by_season": {
+    "2024": -1.827,
+    "2025": -1.862,
+    "2026": -0.201
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  },
+  "blitz": {
+   "label": "The blitz gap",
+   "measure": "correlation with the same defense's gap in its next game",
+   "n": 798,
+   "flagged": null,
+   "effect": 0.075,
+   "ci99": [
+    -0.017,
+    0.157
+   ],
+   "by_season": {
+    "2024": 0.099,
+    "2025": 0.072,
+    "2026": 0.041
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  },
+  "play_action": {
+   "label": "The play-action gap",
+   "measure": "correlation with the same defense's gap in its next game",
+   "n": 458,
+   "flagged": null,
+   "effect": -0.052,
+   "ci99": [
+    -0.175,
+    0.066
+   ],
+   "by_season": {
+    "2024": 0.035,
+    "2025": -0.113,
+    "2026": -0.077
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  },
+  "motion": {
+   "label": "The motion gap",
+   "measure": "correlation with the same defense's gap in its next game",
+   "n": 1112,
+   "flagged": null,
+   "effect": 0.042,
+   "ci99": [
+    -0.037,
+    0.113
+   ],
+   "by_season": {
+    "2024": 0.055,
+    "2025": -0.038,
+    "2026": 0.108
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  },
+  "run_over_expected": {
+   "label": "Rush yards over expected allowed",
+   "measure": "correlation with the same defense's next game",
+   "n": 1118,
+   "flagged": null,
+   "effect": 0.037,
+   "ci99": [
+    -0.039,
+    0.113
+   ],
+   "by_season": {
+    "2024": 0.035,
+    "2025": 0.048,
+    "2026": 0.008
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  },
+  "qb_accuracy": {
+   "label": "Completions over expected allowed",
+   "measure": "correlation with the same defense's next game",
+   "n": 1401,
+   "flagged": null,
+   "effect": 0.048,
+   "ci99": [
+    -0.026,
+    0.119
+   ],
+   "by_season": {
+    "2024": -0.021,
+    "2025": 0.038,
+    "2026": 0.129
+   },
+   "repeats": false,
+   "verdict": "not proven to repeat"
+  }
+ }
+}

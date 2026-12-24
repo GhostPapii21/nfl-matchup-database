@@ -38,7 +38,9 @@ def test_legacy_artifact_never_reaches_simulation_from_protected_cli(tmp_path, m
         raise RuntimeError("simulation intercepted after protected gating")
 
     monkeypatch.setattr(cli.E, "run_cells", capture)
-    assert cli.main(["run", "--game", game_id, "--n", "20", "--as-of", when,
+    # game_config is stubbed here, so the manifest only has to be present and dated.
+    (tmp_path / f"{game_id}.input_manifest.json").write_text(json.dumps({"as_of": when}))
+    assert cli.main(["run", "--game", game_id, "--n", "20", "--as-of", when, "--input-manifest", str(tmp_path),
                      "--out", str(tmp_path)]) == 1
     assert used == [(None, False)]
 

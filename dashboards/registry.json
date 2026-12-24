@@ -1,0 +1,123 @@
+{
+ "schema": "ghost6-dashboard-registry/1",
+ "note": "One authoritative implementation per board. Both boards share one renderer file; it is referenced here, not copied. Hashes are checked by tools/ghost6_structure.py; refresh them with `python -m tools.ghost6_dashboards rehash` after a reviewed change.",
+ "boards": [
+  {
+   "id": "GHOST6_TACTICAL_V5",
+   "version": "V5",
+   "title": "GHOST6 Tactical Intelligence V5",
+   "renderer_component_id": "ghost6_tactical_intelligence_v5",
+   "receipt_key": "tactical_v5",
+   "renderer_kind": "tactical",
+   "canonical_source": "tools/ghost6_dual_board_render.py",
+   "renderer_entry_point": "tools.ghost6_dual_board_render:render(payload, 'tactical')",
+   "specification": "dashboards/tactical_v5/spec.json",
+   "readme": "dashboards/tactical_v5/README.md",
+   "visual_reference": "fixtures/ghost6_dual_board/tactical_v5_owner_reference.jpg",
+   "policy": "pregame/GHOST6_TACTICAL_V5.md"
+  },
+  {
+   "id": "GHOST6_RUSHING_V4",
+   "version": "V4",
+   "title": "GHOST6 Rushing Intelligence V4",
+   "renderer_component_id": "ghost6_rushing_intelligence_v4",
+   "receipt_key": "rushing_v4",
+   "renderer_kind": "rushing",
+   "canonical_source": "tools/ghost6_dual_board_render.py",
+   "renderer_entry_point": "tools.ghost6_dual_board_render:render(payload, 'rushing')",
+   "specification": "dashboards/rushing_v4/spec.json",
+   "readme": "dashboards/rushing_v4/README.md",
+   "visual_reference": "fixtures/ghost6_dual_board/rushing_v4_owner_reference.jpg",
+   "policy": "pregame/GHOST6_DUAL_BOARD_STANDARD.md"
+  }
+ ],
+ "shared": {
+  "data_schema": "dashboards/shared/payload.schema.json",
+  "data_schema_id": "ghost6-dual-board-data/1",
+  "data_adapter": "tools/dual_board_data.py",
+  "dependencies": [
+   "tools/dual_board_gate.py",
+   "tools/dual_board_attestation.py",
+   "tools/dual_board_pbp.py",
+   "tools/spatial_v4_gate.py",
+   "ghost6/dual_board_learning.py"
+  ],
+  "runtime_dependencies": [
+   "Python 3.12 standard library to render",
+   "any current browser to view; no network, no build step, no JavaScript package"
+  ],
+  "assets": "None external. CSS, JavaScript and data are embedded in each HTML file. Team logos appear only when the payload carries an embedded or https logo; otherwise the team code is shown.",
+  "fixtures": [
+   "fixtures/ghost6_dual_board/tactical_v5_owner_reference.jpg",
+   "fixtures/ghost6_dual_board/rushing_v4_owner_reference.jpg"
+  ],
+  "tests": [
+   "tools/tests/test_ghost6_dual_board_render.py",
+   "tests/test_dashboard_portability.py",
+   "tests/test_game_bundle.py"
+  ],
+  "build_command": "none (no build step)",
+  "render_command": "python -m tools.ghost6_game_bundle build --game-id <GAME_ID> --stage pregame --validate",
+  "test_command": "python -m pytest -q tools/tests/test_ghost6_dual_board_render.py tests/test_dashboard_portability.py tests/test_game_bundle.py",
+  "retrieval": [
+   "python -m tools.ghost6_game_bundle latest --game-id <GAME_ID>",
+   "python -m tools.ghost6_game_bundle fetch --game-id <GAME_ID>",
+   "docs/ghost6/05_dashboards/RETRIEVAL_GUIDE.md"
+  ]
+ },
+ "certification": {
+  "interaction": "TESTED: tests/test_dashboard_portability.py drives every control in Chromium at phone and desktop width",
+  "source_provenance": "RECONSTRUCTION: written from the owner's screenshots in PR #373. No original V5 or V4 source file was found in any branch of this repository.",
+  "visual": "OWNER_APPROVED: Rico approved both rendered designs on 2026-12-23; approval is visual only, not data or projection certification.",
+  "chatgpt_inline_rendering": "NOT_DEMONSTRATED",
+  "owner_visual_approval": {
+   "date": "2026-12-23",
+   "owner": "Rico",
+   "boards": [
+    "GHOST6_TACTICAL_V5",
+    "GHOST6_RUSHING_V4"
+   ],
+   "renderer_sha256": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+   "comparison_git_blobs": {
+    "tactical_v5": "3cdf412be2a87bfe91c3614f4814ee117bc134b7",
+    "rushing_v4": "59fdf8adf57b230b249464babb8ee9db4381247a"
+   },
+   "scope": "Reviewed rendered designs as shown; no renderer changes authorized by this record."
+  }
+ },
+ "integrity": {
+  "dashboards/rushing_v4/README.md": "388bab0e8f51acc674faa0f8f5806ab992b9a5e2f94d43ceac50756e9fc90963",
+  "dashboards/rushing_v4/spec.json": "3a8e1fbede11784c5f4f80ae0610732cf5325afe312fdde189e788eeac0250de",
+  "dashboards/shared/payload.schema.json": "d3b40bcedbc395f7eda86d8e0d12c48e9667c26758c9c7424176747cede0764e",
+  "dashboards/tactical_v5/README.md": "8dad98058df7e087c9a66261f67ad356a9dc11eed63b6da9dbf7fa1e3da321ec",
+  "dashboards/tactical_v5/spec.json": "a13210f8983c22f0edb18e5b62716c1e0f5651ce010bc123a941af2c673cb81c",
+  "fixtures/ghost6_dual_board/rushing_v4_owner_reference.jpg": "eb79e0d16c0c6213cfa5e27576528c098ca22dda35f6b75a1ec76d4496097a90",
+  "fixtures/ghost6_dual_board/tactical_v5_owner_reference.jpg": "fe2a3909a83988d786818d875af5d3e881e92e1bf2b015adeb4ec5db38121405",
+  "ghost6/dual_board_learning.py": "64e0dc19af9e16d38fdb54fccaf10d215ca4f1699f07ecab2db6cf00d0b2d4da",
+  "pregame/GHOST6_DUAL_BOARD_STANDARD.md": "d4513067b3f31b5a2ee5b90fdacc91502d161cd9e39fbc35880bd4219b459472",
+  "pregame/GHOST6_TACTICAL_V5.md": "464ad81042516fffa729934cdb71a964c55bd1520334aab471714e3f881583d5",
+  "tests/test_dashboard_portability.py": "8b16493fae044494cf78ff9364487377c016fda19a65b3b2706431c6c1fcf3b3",
+  "tests/test_game_bundle.py": "c031a03c3389304095a71a2d0740579252d08d72288a201965d40cd101c7a08d",
+  "tools/dual_board_attestation.py": "3c4de803cebdd11aee3012596d359ebf82674b1522187f3aee155d22e7ec21f2",
+  "tools/dual_board_data.py": "36d3d8f937191ea43c96bbe19b6071091cfed203d3c338c26910f52eef600b80",
+  "tools/dual_board_gate.py": "e85b239833e37a07706be9a66b83f05925526bf43a395970c4131a0206e75776",
+  "tools/dual_board_pbp.py": "9d34c06c9aa70e9487f5f8684ed05b7e28519e4130a1efbf93c0e4d13d8fd28a",
+  "tools/ghost6_dual_board_render.py": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+  "tools/spatial_v4_gate.py": "37b06aacf7f750021cc94b0a177e870b3439c6dc1a87f78827d6eb8e320f4b43",
+  "tools/tests/test_ghost6_dual_board_render.py": "21140b3168197c3d41450eeb2a4b7acf2073b6c8e31eb06ade7f6ea8beec47df"
+ },
+ "supplementary": [
+  {
+   "id": "GHOST6_DECISION_V1",
+   "version": "V1",
+   "title": "GHOST6 Projection & Slip Decision Intelligence V1",
+   "canonical_source": "engines/intelligence/board.py",
+   "renderer_entry_point": "engines.intelligence.board:render(run)",
+   "specification": "dashboards/decision_v1/spec.json",
+   "readme": "dashboards/decision_v1/README.md",
+   "file_in_run": "intelligence/decision_board.html",
+   "replaces": null,
+   "visual": "WAITING_FOR_OWNER_APPROVAL"
+  }
+ ]
+}

@@ -25,17 +25,23 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+from engines import input_manifest as IM
+from engines import market_contract as MC
+
 from . import data as D
 from . import engine as E
+from . import ensemble as ENS
 from . import defensive as DEF
 from . import matchup_intelligence as MI
 from . import advanced_sources as AS
 from . import calibration_gate as CG
 from . import book_pricing as BP
+from . import personnel_receipts as PR
+from . import starter_evidence as SE
+from .roster_input import load_snapshot
 from .qb_resolver import QBResolutionError, resolve_starting_qb
 
 CALIB_FILE = os.path.join(os.path.dirname(__file__), "calibration_v7.json")
-SOURCE_CUTOFF = "2026-11-24"   # first date NOT included (pbp through 2026-11-23, week 11)
 BOOK_MARKETS = {"receptions": "receptions", "receiving_yards": "rec_yds", "rushing_yards": "rush_yds",
                 "passing_yards": "pass_yds", "passing_tds": "pass_td", "passing_completions": "pass_cmp",
                 "passing_attempts": "pass_att", "rushing_attempts": "rush_att",
@@ -51,13 +57,12 @@ def norm(name: str) -> str:
 
 
 RESERVE_STATUSES = {"RES", "SUS", "PUP", "NON", "EXE"}
-ROSTER_2026 = "data/historical/nflverse/roster_weekly_2026_w1_12_pulled_20261201T1507Z.parquet"
 
 
-def _latest_roster(week: int, teams: set):
-    """Each team's latest published nflverse weekly roster up to `week` (the upcoming week's is usually not out)."""
+def _replay_roster(rel: str, week: int, teams: set):
+    """An archived replay's roster: each team's latest weekly rows up to `week`."""
     import pandas as pd
-    r = pd.read_parquet(os.path.join(D.REPO, ROSTER_2026))
+    r = pd.read_parquet(os.path.join(D.REPO, rel))
     r = r[r.team.map(lambda t: D.NV.get(t, t)).isin(teams) & (r.week <= week) & r.gsis_id.notna()]
     last = r.groupby("team").week.transform("max")
     return r[r.week == last]
@@ -67,7 +72,7 @@ def load_calib():
     return json.load(open(CALIB_FILE)) if os.path.exists(CALIB_FILE) else None
 
 
-def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str) -> dict | None:
+def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str, cutoff: str) -> dict | None:
     if not path:
         return None
     scenario = json.load(open(path))
@@ -77,7 +82,7 @@ def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str) -> dict |
         raise QBResolutionError("QB_SCENARIO_GAME_MISMATCH", f"scenario file is for {scenario.get('game_id')}")
     if scenario.get("as_of") != as_of:
         raise QBResolutionError("QB_SCENARIO_CUTOFF_MISMATCH", "scenario and run personnel cutoffs differ")
-    if scenario.get("source_cutoff") != SOURCE_CUTOFF:
+    if scenario.get("source_cutoff") != cutoff:
         raise QBResolutionError("QB_SCENARIO_PBP_CUTOFF_MISMATCH", "scenario and run play-by-play cutoffs differ")
     if not scenario.get("scenario_id") or not isinstance(scenario.get("team_qbs"), dict):
         raise QBResolutionError("QB_SCENARIO_CONFIG_INVALID", "scenario_id and team_qbs are required")
@@ -87,19 +92,52 @@ def _load_qb_scenario_file(path: str | None, game_id: str, as_of: str) -> dict |
     return scenario
 
 
+def _board_path(game_id: str) -> str:
+    return os.path.join(D.REPO, "dashboard", "data", f"{game_id}.json")
+
+
+def _read_board(game_id: str) -> tuple[dict, str]:
+    path = _board_path(game_id)
+    return json.load(open(path)), D.sha256_file(path)
+
+
 def game_config(game_id: str, as_of: str | None = None,
-                qb_scenario_file: str | None = None, *, _validate_board=None) -> tuple[dict, dict]:
-    path = os.path.join(D.REPO, "dashboard", "data", f"{game_id}.json")
-    b = json.load(open(path))
+                qb_scenario_file: str | None = None, *, roster_snapshot: str | None = None,
+                manifest: dict | None = None, replay: IM.ReplayInputs | None = None,
+                _validate_board=None) -> tuple[dict, dict]:
+    """Engine config for one board. Needs a current-week input manifest, or an explicitly labelled archived replay."""
+    b, board_file_sha256 = _read_board(game_id)
     if _validate_board is not None:
         _validate_board(b)
+    if (manifest is None) == (replay is None):
+        raise IM.InputManifestError("INPUT_MANIFEST_REQUIRED",
+                                    f"{game_id}: pass exactly one of a current-week manifest or a labelled replay")
+    if manifest is not None:
+        IM.validate(manifest, repo=D.REPO, game_id=game_id, as_of=as_of, board=b)
+        pinned = manifest["inputs"]["roster"]["path"]
+        if roster_snapshot not in (None, pinned):
+            raise IM.InputManifestError("ROSTER_NOT_IN_MANIFEST", f"{roster_snapshot} is not {pinned}")
+        roster_snapshot, cutoff = pinned, manifest["cutoff"]
+        D.use_pbp_2026(manifest["inputs"]["pbp_2026"]["path"])
+        input_receipt = manifest
+    else:
+        cutoff = replay.cutoff
+        D.use_pbp_2026(IM.registered("pbp_2026"))
+        input_receipt = {"schema": IM.SCHEMA, "mode": "ARCHIVED_REPLAY", "label": replay.label, "game_id": game_id,
+                         "cutoff": cutoff, "projection_ready": False}
     g = b["game"]
     home, away = D.NV.get(g["home"], g["home"]), D.NV.get(g["away"], g["away"])
-    hs, tot = b["market"].get("home_spread"), b["market"].get("total")
-    implied = None
-    if hs is not None and tot is not None:   # dashboard home_spread: negative = home favoured
-        implied = {home: (tot - hs) / 2, away: (tot + hs) / 2}
+    try:
+        kickoff = IM.board_kickoff(b)[0].isoformat()
+    except IM.InputManifestError:
+        if manifest is not None:
+            raise
+        kickoff = None   # old replay boards may have no clock
+    market_input = MC.resolve(b, as_of=as_of or datetime.now(timezone.utc).isoformat(), kickoff=kickoff)
+    hs, implied = market_input["home_spread"], market_input["implied"]   # negative spread = home favored
     fav = home if (hs is None or hs <= 0) else away
+    if roster_snapshot is not None and g.get("game_id") != game_id:
+        raise ValueError("roster snapshot cannot be bound to a different game")
     excl = set()
     pl = D.load_players()
     for side in b.get("sides", {}).values():
@@ -118,7 +156,44 @@ def game_config(game_id: str, as_of: str | None = None,
         for inj in side.get("offense_injuries", []) or []:
             listed[norm(inj.get("player"))] = str(inj.get("espn") or inj.get("game_status") or "").lower()
     returning = set()
-    ros = _latest_roster(int(game_id.split("_")[1]), {home, away})
+    source_manifest = b.get("sources") or {}
+    roster_source = source_manifest.get("rosters") or {}
+    official_exclusions = set()
+    if roster_snapshot is not None:
+        ros, roster_input = load_snapshot(roster_snapshot, repo=D.REPO, board=b, as_of=as_of,
+                                          teams={home, away}, team_aliases=D.NV)
+        for side in b.get("sides", {}).values():
+            team = D.NV.get(side.get("offense"), side.get("offense"))
+            if team not in {home, away}:
+                continue
+            same_team = ros[ros.team == team]
+            hard_names = {norm(i.get("player")) for i in side.get("offense_injuries", []) or []
+                          if {str(i.get("espn") or "").lower(), str(i.get("game_status") or "").lower()}
+                          & OUT_STATUSES}
+            hard_names |= {norm(n) for n in side.get("official_inactives") or []}
+            # Use current stable identities, even if the historical player dimension has an old team.
+            official_exclusions.update(same_team.loc[same_team.full_name.map(norm).isin(hard_names), "gsis_id"])
+        excl |= official_exclusions
+    else:
+        if not replay.roster_path:
+            raise IM.InputManifestError("ROSTER_REQUIRED", f"{replay.label} names no roster")
+        ros = _replay_roster(replay.roster_path, int(game_id.split("_")[1]), {home, away})
+        legacy = os.path.join(D.REPO, replay.roster_path)
+        with open(os.path.splitext(legacy)[0] + ".provenance.json", encoding="utf-8") as fp:
+            provenance = json.load(fp)
+        actual = D.sha256_file(legacy)
+        roster_input = {"mode": "ARCHIVED_REPLAY_ROSTER", "path": replay.roster_path, "sha256": actual,
+                        "url": provenance.get("source_url"),
+                        "retrieved_utc": provenance.get("pulled_utc"),
+                        "week_by_team": {k: int(v) for k, v in ros.groupby("team").week.max().items()},
+                        "membership_only": True,
+                        "board_sha256_matches": actual == roster_source.get("sha256")}
+    actives = None
+    if manifest is not None:
+        actives = PR.read_actives(game_id, (away, home), ros, as_of=as_of, kickoff=kickoff,
+                                  inactives_dir=os.path.join(D.REPO, PR.INACTIVES_DIR))
+        for row in actives.values():
+            excl.update(row.get("inactive_player_ids", ()))   # only a CONFIRMED official list has these
     for x in ros.itertuples(index=False):
         st = listed.get(norm(x.full_name))
         if x.status in RESERVE_STATUSES and (st is None or st in OUT_STATUSES):
@@ -135,12 +210,11 @@ def game_config(game_id: str, as_of: str | None = None,
     # cutoff. Reusing the historical PBP cutoff would reject current reports;
     # omitting an explicit as-of uses the execution timestamp, never game result.
     source_as_of = as_of or datetime.now(timezone.utc).isoformat()
-    qb_scenario = _load_qb_scenario_file(qb_scenario_file, game_id, source_as_of)
-    source_manifest = b.get("sources") or {}
-    roster_source = source_manifest.get("rosters") or {}
+    qb_scenario = _load_qb_scenario_file(qb_scenario_file, game_id, source_as_of, cutoff)
     if qb_scenario is not None:
         declared_roster = qb_scenario.get("roster_snapshot") or {}
-        if (declared_roster.get("sha256") != roster_source.get("sha256") or
+        if (declared_roster.get("sha256") != roster_input["sha256"]
+                or declared_roster.get("sha256") != roster_source.get("sha256") or
                 declared_roster.get("retrieved_utc") != roster_source.get("retrieved_utc")):
             raise QBResolutionError("QB_SCENARIO_ROSTER_HASH_MISMATCH",
                 "scenario roster snapshot does not match the game board source manifest")
@@ -172,6 +246,8 @@ def game_config(game_id: str, as_of: str | None = None,
     starter_qb_ids: dict[str, str] = {}
     starter_qb_names: dict[str, str] = {}
     qb_resolution: dict[str, dict] = {}
+    # A named scenario carries its own evidence, so the shared file applies only to normal runs.
+    filed_evidence, evidence_file = SE.load(D.REPO, game_id) if qb_scenario is None else ({}, None)
     for team in (away, home):
         name = starter_qbs.get(team)
         selected = (qb_scenario or {}).get("team_qbs", {}).get(team)
@@ -186,7 +262,10 @@ def game_config(game_id: str, as_of: str | None = None,
         # late-season return (for example a QB whose latest player-table team
         # remains the prior club). The team-filtered weekly roster is the
         # point-in-time identity source; retain its stable GSIS ID.
-        if qb_scenario is None and len(matches) == 1 and matches[0]["player_id"] not in excl:
+        filed = filed_evidence.get(team, [])
+        if (qb_scenario is None and len(matches) == 1 and matches[0]["player_id"] not in excl
+                and not SE.names_other_starter(filed, team=team, as_of=source_as_of,
+                                               listed_player_id=matches[0]["player_id"])):
             pid = matches[0]["player_id"]
             starter_qb_ids[team] = pid
             starter_qb_names[team] = matches[0]["player_name"] or str(name)
@@ -194,13 +273,13 @@ def game_config(game_id: str, as_of: str | None = None,
             receipt = {"status": "LISTED_QB_ELIGIBLE", "player_id": pid,
                        "player_name": starter_qb_names[team], "team_id": team,
                        "as_of": source_as_of,
-                       "roster_source": {k: roster_source.get(k) for k in ("url", "retrieved_utc", "sha256")},
+                       "roster_source": roster_input,
                        "depth_chart_source": {k: chart.get(k) for k in ("url", "retrieved_utc", "sha256")}}
             qb_resolution[team] = receipt | {"fingerprint": hashlib.sha256(
                 json.dumps(receipt, sort_keys=True).encode()).hexdigest()}
             continue
 
-        structured = list((g.get("qb_evidence") or {}).get(team, []))
+        structured = list((g.get("qb_evidence") or {}).get(team, [])) + list(filed)
         if qb_scenario is not None:
             structured += list((qb_scenario.get("team_evidence") or {}).get(team, []))
         # The weekly roster is candidate/roster-membership evidence only. It
@@ -209,8 +288,8 @@ def game_config(game_id: str, as_of: str | None = None,
         # current-roster members here; the packet's independent injury
         # exclusions remain hard exclusions for this run.
         roster_evidence = []
-        roster_url = str(roster_source.get("url") or "")
-        roster_observed = str(roster_source.get("retrieved_utc") or "")
+        roster_url = str(roster_input.get("url") or "")
+        roster_observed = str(roster_input.get("retrieved_utc") or "")
         if roster_url.startswith("https://") and roster_observed:
             for candidate in roster_qbs.get(team, []):
                 roster_status = str(candidate.get("roster_status") or "").upper()
@@ -245,7 +324,7 @@ def game_config(game_id: str, as_of: str | None = None,
             conditional_ids = {str(row.get("player_id")) for row in structured
                                if str(row.get("status", "")).casefold() == "scenario"
                                and row.get("condition") and row.get("probability") is None}
-            resolver_exclusions -= conditional_ids
+            resolver_exclusions -= conditional_ids - official_exclusions
         resolved = resolve_starting_qb(team_id=team, candidates=by_id.values(),
             evidence=structured, as_of=source_as_of,
             listed_name=(str(name) if name else None),
@@ -255,6 +334,8 @@ def game_config(game_id: str, as_of: str | None = None,
             if not selected_id or selected_mode not in {"confirmed", "expected", "conditional"}:
                 raise QBResolutionError("QB_SCENARIO_SELECTION_INVALID", f"{team}: selected QB id/mode missing")
             candidates_by_id = {str(c.get("player_id")): c for c in by_id.values()}
+            if selected_id in official_exclusions:
+                raise QBResolutionError("QB_SCENARIO_OFFICIALLY_OUT", f"{team}: selected QB is out")
             if selected_id not in candidates_by_id:
                 raise QBResolutionError("QB_SCENARIO_ID_NOT_ON_CURRENT_ROSTER",
                     f"{team}: selected QB {selected_id} is absent from the cutoff-valid weekly roster")
@@ -278,7 +359,7 @@ def game_config(game_id: str, as_of: str | None = None,
             receipt.update({"selected_player_id": selected_id, "selected_mode": selected_mode,
                             "selected_condition": (selected or {}).get("condition"),
                             "probability": None})
-            qb_resolution[team] = receipt
+            qb_resolution[team] = receipt | {"roster_source": roster_input}
             if selected_mode == "conditional":
                 excl.discard(selected_id)
         else:
@@ -288,10 +369,17 @@ def game_config(game_id: str, as_of: str | None = None,
             starter_qbs[team] = resolved.starter_name or (str(name) if name else "")
             starter_qb_ids[team] = str(resolved.starter_player_id)
             starter_qb_names[team] = resolved.starter_name or str(name)
-            qb_resolution[team] = resolved.to_dict()
+            qb_resolution[team] = resolved.to_dict() | {"roster_source": roster_input}
+            if filed:
+                qb_resolution[team]["evidence_file"] = evidence_file
 
-    cfg = dict(game_id=game_id, home=home, away=away, cutoff=SOURCE_CUTOFF, fav=fav, implied=implied,
-               returning=sorted(returning),
+    receipts = {"status": "NOT_EVALUATED_ARCHIVED_REPLAY"}
+    if manifest is not None:
+        receipts = PR.require_usable(PR.build(game_id, (away, home), ros, qb_resolution, as_of=as_of, kickoff=kickoff,
+                                              inactives_dir=None, actives=actives))
+    cfg = dict(game_id=game_id, home=home, away=away, cutoff=cutoff, fav=fav, implied=implied,
+               market_input=market_input, input_manifest=input_receipt, personnel_receipts=receipts,
+               returning=sorted(returning), roster_input=roster_input,
                starter_qbs=starter_qbs, starter_qb_ids=starter_qb_ids,
                starter_qb_names=starter_qb_names, qb_resolution=qb_resolution,
                qb_scenario_id=(qb_scenario or {}).get("scenario_id"),
@@ -302,15 +390,15 @@ def game_config(game_id: str, as_of: str | None = None,
                qb_injury_uncertainty=(qb_scenario or {}).get("injury_uncertainty", {}),
                qb_resolution_fingerprint=hashlib.sha256(
                    json.dumps(qb_resolution, sort_keys=True).encode()).hexdigest(),
-               exclude=sorted(excl), market_source=b["market"].get("source"), board_file=os.path.relpath(path, D.REPO),
-               board_sha256=D.sha256_file(path))
+               exclude=sorted(excl), market_source=market_input["label"], board_file=os.path.relpath(_board_path(game_id), D.REPO),
+               board_sha256=board_file_sha256)
     # Keep every downstream QB-specific diagnostic on the resolved branch.
     # Several profile builders consume board.game.listed_qbs instead of cfg;
     # leaving packet names here would make them disagree with MC/GR inputs.
     b["game"]["listed_qbs"] = dict(starter_qbs)
     b["game"]["listed_qb_ids"] = dict(starter_qb_ids)
     b["game"]["qb_scenario_id"] = (qb_scenario or {}).get("scenario_id")
-    cfg["defensive_profiles"] = {D.NV.get(t, t): p for t, p in DEF.profiles(b, cutoff=SOURCE_CUTOFF).items()}
+    cfg["defensive_profiles"] = {D.NV.get(t, t): p for t, p in DEF.profiles(b, cutoff=cutoff).items()}
     return cfg, b
 
 
@@ -324,7 +412,8 @@ def book_lines(board: dict, ctxs: dict) -> dict:
     for key, mk in board.get("books", {}).get("markets", {}).items():
         kind, _, who = key.partition("|")
         books = mk.get("books", {})
-        lines = [dict(book=bk, line=v["line"]) for bk, v in books.items() if v.get("line") is not None]
+        lines = [dict(book=bk, line=v["line"]) for bk, v in books.items()
+                 if bk in MC.APPROVED_BOOKS and v.get("line") is not None]
         if kind in ("spread", "total"):
             out[kind] = dict(sides=mk.get("sides"), lines=lines)
         elif kind in BOOK_MARKETS and norm(who) in name2id:
@@ -480,7 +569,11 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                   forecast_at: str | None = None, kickoff: str | None = None,
                   require_official_kickoff: bool = False, paired_archive_path=None, personnel: dict | None = None,
                   ghost6_recall_mode: str | None = None, ghost6_recall_receipt: dict | None = None,
-                  ghost6_recall_out_dir: str | None = None) -> dict:
+                  ghost6_recall_out_dir: str | None = None,
+                  roster_snapshot: str | None = None, manifest: dict | None = None,
+                  replay: IM.ReplayInputs | None = None) -> dict:
+    if require_lesson_recall and replay is not None:
+        raise IM.InputManifestError("REPLAY_NOT_ALLOWED_IN_PRODUCTION", replay.label)
     # Enforce Ghost6 recall at the shared callable boundary, not only in the CLI wrapper.
     from ghost6.core import BlockedError
     from ghost6.recall import allowed as ghost6_allowed, default_mode as ghost6_default_mode, guard as ghost6_guard
@@ -511,6 +604,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         config_options["_validate_board"] = lambda b: validate_operational_board(
             b, repo=D.REPO, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff,
             require_official=require_official_kickoff)
+    if manifest is not None and as_of is None:
+        as_of = manifest.get("as_of")
+    config_options |= {k: v for k, v in (("roster_snapshot", roster_snapshot), ("manifest", manifest),
+                                         ("replay", replay)) if v is not None}
     t0 = time.time()
     cfg, board = game_config(game_id, as_of=as_of, qb_scenario_file=qb_scenario_file, **config_options)
     scenario = (personnel or {}).get(game_id)
@@ -548,19 +645,20 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     from .weather_context import build_weather_context
     weather_context = build_weather_context(board)
     input_hash = D.context_hash(cfg, {t: c.game_ids for t, c in ctxs.items()}, E.ENGINE_VERSION,
-                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v1", "last_five_v1",
+                                (calib or {}).get("as_of"), "defense_v1", "opportunity_v6", "last_five_v1", "ensemble_v1",
                                 "game_trigger_v1", weather_context["forecast_sha256"])
     names = {gs: (nm, c.team, pos) for c in ctxs.values() for gs, nm, pos in zip(c.players.gsis, c.players.name, c.players.pos)}
     records = []
     residual_records = []
     unconditional_records = []
+    unconditional_draws = {}
     for method in methods:
         R = run["results"][method]
         if "cells" not in R:
             for s in list(scenarios) + ([E.RESIDUAL_SCENARIO] if include_residual else []):
                 records.append(dict(game_id=game_id, player_id=None, market="*", method=method, scenario=s, trial_count=0,
                                     seed=None, distribution=None, line_probabilities=[], calibration_status="MISSING",
-                                    input_hash=input_hash, source_cutoff=SOURCE_CUTOFF,
+                                    input_hash=input_hash, source_cutoff=cfg["cutoff"],
                                     execution_status=("REFUSED_INELIGIBLE_CALIBRATION_ARTIFACT"
                                                       if method == "bias" and bias_refused and calib
                                                       else R["execution_status"])))
@@ -575,7 +673,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 exact_scores = score_status
             is_res = bool(cell.get("is_residual"))
             common = dict(game_id=game_id, method=method, scenario=s, trial_count=cell["trial_count"], seed=R["seed"],
-                          input_hash=input_hash, source_cutoff=SOURCE_CUTOFF, execution_status=cell["execution_status"],
+                          input_hash=input_hash, source_cutoff=cfg["cutoff"], execution_status=cell["execution_status"],
                           scenario_acceptance_rate=cell["acceptance_rate"], raw_trials_generated=R["raw_trials"],
                           scenario_frequency=(R.get("scenario_frequency") or {}).get(s),
                           is_residual=is_res)
@@ -612,7 +710,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             for mk in (f"{cfg['home']}_points", f"{cfg['away']}_points", "total_points", "home_margin"):
                 unconditional_records.append(dict(game_id=game_id, player_id=None, market=mk,
                     method=method, scenario="unconditional", seed=R["seed"], input_hash=input_hash,
-                    source_cutoff=SOURCE_CUTOFF, trial_count=sum(c["trial_count"] for c in R["cells"].values()),
+                    source_cutoff=cfg["cutoff"], trial_count=sum(c["trial_count"] for c in R["cells"].values()),
                     execution_status=exact_scores, distribution=None, line_probabilities=[],
                     calibration_status="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED"))
         unconditional_components = {}
@@ -622,6 +720,8 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             pid = u.get("player_id")
             mk = u["market"]
             draws = u.pop("draws", None)
+            if draws is not None and pid is not None:
+                unconditional_draws.setdefault(method, {})[(pid, mk)] = draws
             if archive_unconditional and pid in skill_ids and mk in ("rush_yds", "rec_yds"):
                 unconditional_components.setdefault(pid, {})[mk] = draws
             lp = []
@@ -631,7 +731,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                 lp = E.line_probs(draws, lines["total"]["lines"])
             row = dict(game_id=game_id, method=method, scenario="unconditional",
                        trial_count=len(draws),
-                       seed=R["seed"], input_hash=input_hash, source_cutoff=SOURCE_CUTOFF,
+                       seed=R["seed"], input_hash=input_hash, source_cutoff=cfg["cutoff"],
                        execution_status="OK", distribution=u["distribution"],
                        line_probabilities=lp,
                        calibration_status="EXPERIMENTAL_UNVALIDATED_DEFENSE_CHANGED",
@@ -653,14 +753,20 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             archive_cells.append((method, "unconditional", R["seed"], {
                 gs: (parts["rush_yds"], parts["rec_yds"]) for gs, parts in unconditional_components.items()
             }))
+    ensemble_records = ENS.records(unconditional_draws, ctxs, lines, cfg["cutoff"],
+                                   dict(game_id=game_id, input_hash=input_hash, source_cutoff=cfg["cutoff"],
+                                        execution_status="OK"))
     # Actual sportsbook prices are measured per book/market/line; research
     # values must not be described as validated edges before a true holdout.
-    price_comparison=BP.evaluate(board,game_id,unconditional_records,
+    price_comparison=BP.evaluate(board,game_id,unconditional_records+ensemble_records,
                                  calibrated=calib_gate["eligible"])
-    matchup_report = MI.build(board)
+    matchup_report = MI.build(board, cutoff=cfg["cutoff"])
     meta = dict(engine=E.ENGINE_VERSION, matchup_intelligence=matchup_report,
                 matchup_intelligence_gate=matchup_report["gate"],
                 weather_execution=weather_context,
+                input_manifest=cfg.get("input_manifest"), market_input=cfg.get("market_input"),
+                personnel_receipts=cfg.get("personnel_receipts"),
+                gr_board_inputs=run.get("gr_board_inputs") or {"status": "OFF"},
                 not_original_sim_v6=True, game=cfg, fav=run["fav"],
                 methods={m: run["results"][m].get("seconds") for m in methods},
                 players={t: c.players.to_dict("records") for t, c in ctxs.items()},
@@ -707,7 +813,7 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
         qb_id=str(qb_rows.iloc[0].gsis) if len(qb_rows) else None
         receiver_ids=[str(row.gsis) for row in ctx.players.itertuples(index=False)
                       if row.role!="QB"]
-        advanced[team]=AS.team_intelligence(board,team,qb_id,receiver_ids)
+        advanced[team]=AS.team_intelligence(board,team,qb_id,receiver_ids,cutoff_week=IM.input_week(board))
         if team in matchup_report["sides"]:
             matchup_report["sides"][team]["advanced_sources"]=advanced[team]
     meta["advanced_scouting"]=advanced
@@ -744,11 +850,22 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     if paired_archive_path is not None:
         meta["paired_archive"] = paired_archive.write(
             paired_archive_path, game_id=game_id, forecast_at=forecast_at, kickoff=kickoff,
-            source_cutoff=SOURCE_CUTOFF, input_hash=input_hash, code_sha=code_sha, cells=archive_cells,
+            source_cutoff=cfg["cutoff"], input_hash=input_hash, code_sha=code_sha, cells=archive_cells,
         )
     meta["projection_ready"] = False
     return dict(meta=meta, records=records, residual_records=residual_records,
-                unconditional_records=unconditional_records)
+                unconditional_records=unconditional_records, ensemble_records=ensemble_records)
+
+
+def write_refusal(game_id: str, error: Exception, out_dir: str, as_of: str | None) -> str:
+    """A game that cannot run leaves its reason on disk, so a missing output is never mistaken for a skipped one."""
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"{game_id}.refusal.json")
+    with open(path, "w") as f:
+        json.dump({"schema": "sim-v7-refusal/1", "game_id": game_id, "status": "REFUSED", "as_of": as_of,
+                   "code": getattr(error, "code", type(error).__name__), "detail": str(error),
+                   "projection_ready": False}, f, indent=2)
+    return path
 
 
 def write(doc: dict, out_dir: str) -> str:
@@ -757,6 +874,8 @@ def write(doc: dict, out_dir: str) -> str:
     p = os.path.join(out_dir, f"{gid}.sim_v7.json")
     with open(p, "w") as f:
         json.dump(doc, f, default=float)
+    with open(os.path.join(out_dir, f"{gid}.personnel_receipts.json"), "w") as f:
+        json.dump(doc["meta"].get("personnel_receipts"), f, indent=2, default=str)
     # Always save bookmaker evidence beside the model output for provenance.
     price_path=os.path.join(out_dir, f"{gid}.fanduel_draftkings_prices.json")
     with open(price_path,"w") as f:
@@ -906,7 +1025,6 @@ def acceptance_receipt(doc: dict, n_required: int = 100_000) -> dict:
 
 
 def main(argv=None):
-    global SOURCE_CUTOFF
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     r = sp.add_parser("run")
@@ -915,10 +1033,14 @@ def main(argv=None):
     r.add_argument("--n", type=int, default=100_000)
     r.add_argument("--seed", type=int, default=20261129)
     r.add_argument("--out", required=True)
-    r.add_argument("--cutoff", help="first date NOT used by any input (default: the pinned SOURCE_CUTOFF)")
-    r.add_argument("--as-of", help="UTC/offset timestamp cutoff for personnel evidence (default: execution time)")
+    r.add_argument("--input-manifest", help="manifest file, or directory of <game_id>.input_manifest.json (required; "
+                                            "build with python3 -m tools.build_input_manifest)")
+    r.add_argument("--cutoff", help="first date NOT used by any input; must match the manifest")
+    r.add_argument("--as-of", help="UTC/offset forecast time; must match the manifest (default: the manifest's)")
+    r.add_argument("--roster-snapshot", help="archived nflverse parquet bound to board hash and pregame cutoff")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
     r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
+    r.add_argument("--intelligence-run", help="run folder holding the verified pre-projection chain; without it the result can never be certified")
     r.add_argument("--archive-paired-draws", action="store_true", help="write immutable paired Parquet draws")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
@@ -927,14 +1049,12 @@ def main(argv=None):
         # Pin as_of: it feeds input_hash, so two unpinned runs always differed by wall-clock time only.
         pinned = datetime.now(timezone.utc).isoformat()
         d1 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None,
-                           ghost6_recall_mode="audit", as_of=pinned)
+                           ghost6_recall_mode="audit", as_of=pinned, replay=IM.WEEK12_REPLAY)
         d2 = simulate_game(a.game, n=2000, seed=1, batch=10_000, log=lambda *_: None,
-                           ghost6_recall_mode="audit", as_of=pinned)
+                           ghost6_recall_mode="audit", as_of=pinned, replay=IM.WEEK12_REPLAY)
         same = json.dumps(d1["records"], default=float) == json.dumps(d2["records"], default=float)
         print(json.dumps(dict(deterministic=same, records=len(d1["records"])), indent=1))
         return 0 if same else 1
-    if getattr(a, "cutoff", None):
-        SOURCE_CUTOFF = a.cutoff
     games = list(a.game or [])
     if a.slate:
         for f in sorted(glob.glob(os.path.join(D.REPO, "dashboard", "data", "2026_*.json"))):
@@ -944,8 +1064,34 @@ def main(argv=None):
             except Exception:
                 pass
     games = list(dict.fromkeys(games))
+    chain = {"status": "NOT_SUPPLIED", "protected_certification": "BLOCKED", "why": "simulated outside the mandatory intelligence chain; research only"}
+    if a.intelligence_run:
+        from engines.intelligence.contract import IntelligenceGateError
+        from engines.intelligence.pipeline import require_ready_for_simulation
+        try:
+            if len(games) != 1:
+                raise IntelligenceGateError("one intelligence run covers one game")
+            chain = require_ready_for_simulation(a.intelligence_run, games[0], a.as_of)
+        except IntelligenceGateError as ex:
+            print(f"REFUSED INTELLIGENCE_GATE_BLOCKED {ex}", file=sys.stderr)
+            return 2
     if not games:
         print('No games selected', file=sys.stderr)
+        return 2
+    try:
+        manifests = {gid: IM.load(a.input_manifest, gid) for gid in games}
+        times = {m.get("as_of") for m in manifests.values()}
+        if a.as_of is None:
+            if len(times) != 1:
+                raise IM.InputManifestError("MANIFEST_AS_OF_MISMATCH", "the slate's manifests have different times")
+            a.as_of = times.pop()
+        if chain.get("evidence_cutoff", a.as_of) != a.as_of:
+            raise IM.InputManifestError("INTELLIGENCE_TIME_MISMATCH", f"chain cutoff {chain['evidence_cutoff']} is not {a.as_of}")
+        for gid, m in manifests.items():
+            if a.cutoff and a.cutoff != m.get("cutoff"):
+                raise IM.InputManifestError("MANIFEST_CUTOFF_MISMATCH", f"{gid}: {m.get('cutoff')} is not {a.cutoff}")
+    except IM.InputManifestError as ex:
+        print(f"REFUSED {ex}", file=sys.stderr)
         return 2
     # Mandatory Ghost6 recall: a receipt per game in <out>/ghost6_recall/; BLOCKED games are not simulated.
     from ghost6.recall import allowed, guard
@@ -969,18 +1115,21 @@ def main(argv=None):
             ghost6_receipts = guard("sim_v7.cli.run", [gid], a.as_of, out_dir=a.out)
             ghost6_receipt = ghost6_receipts[0]
             doc = simulate_game(gid, n=a.n, seed=a.seed, log=lambda m: print(m, flush=True),
-                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file,
+                                as_of=a.as_of, qb_scenario_file=a.qb_scenario_file, roster_snapshot=a.roster_snapshot,
+                                manifest=manifests[gid],
                                 ghost6_recall_receipt=ghost6_receipt, ghost6_recall_out_dir=a.out,
                                 lesson_recall=receipt, require_lesson_recall=True,
                                 forecast_at=forecast_at, kickoff=kickoff, require_official_kickoff=True,
                                 paired_archive_path=(os.path.join(a.out, f"{gid}.paired-draws.parquet")
                                                      if a.archive_paired_draws else None),
                                 personnel=pers)
+            doc["meta"]["intelligence_chain"] = chain
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:
             failed = True
             print(f"{gid}: FAILED {ex!r}", flush=True)
+            write_refusal(gid, ex, a.out, a.as_of)
     return 1 if failed else 0
 
 

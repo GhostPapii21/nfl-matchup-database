@@ -3,6 +3,11 @@
 Hits and misses swap when the claim is reversed. The flipped holdout Brier is
 known only as a ceiling: every row's shift is at most 0.03, and that ceiling
 is what has to beat the baseline. The old row stays. projection_ready stays false.
+
+Dec 23 2026 overhaul: sign-flip approval is OFF. A reversal scored on the same holdout
+that failed the original is not new evidence, so correct_misses no longer adds or
+activates any *_comes_back lesson. The 35 flipped lessons already in the live ledger
+are disabled through research/learning_memory/disabled_lessons.json.
 """
 from __future__ import annotations
 
@@ -23,7 +28,14 @@ def flipped_brier_ceiling(candidate_brier, max_shift=MAX_SHIFT):
     return 0.5 + 2.0 * (float(max_shift) ** 2) - float(candidate_brier)
 
 
+# Sign-flip approval is turned off. Do not turn it back on without a prospective,
+# only-future holdout for the reversed claim (Dec 23 2026 overhaul).
+SIGN_FLIP_APPROVAL_ENABLED = False
+
+
 def can_come_back(lesson):
+    if not SIGN_FLIP_APPROVAL_ENABLED:
+        return False
     if lesson.get("pregame_safe") is False:
         return False
     if str(lesson.get("signal_id", "")).endswith("_comes_back"):
@@ -100,7 +112,12 @@ def _body(lesson):
 
 
 def correct_misses(doc):
-    """Add the reversed call where the misses outnumbered the hits and the holdout still wins."""
+    """Add the reversed call where the misses outnumbered the hits and the holdout still wins.
+
+    Disabled: returns [] and leaves doc unchanged while sign-flip approval is off.
+    """
+    if not SIGN_FLIP_APPROVAL_ENABLED:
+        return []
     best = {}
     for lesson in current_lessons(doc):
         if not can_come_back(lesson):

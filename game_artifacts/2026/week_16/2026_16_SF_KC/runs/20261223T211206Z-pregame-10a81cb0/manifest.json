@@ -1,0 +1,228 @@
+{
+ "schema": "ghost6-game-bundle/1",
+ "run_id": "20261223T211206Z-pregame-10a81cb0",
+ "game_id": "2026_16_SF_KC",
+ "season": 2026,
+ "week": 16,
+ "away": "SF",
+ "home": "KC",
+ "stage": "pregame",
+ "created_at": "2026-12-23T21:12:06+00:00",
+ "evidence_cutoff": "2026-12-23T21:12:06+00:00",
+ "tested_commit": "6543e1d1d6d907eafdb2f50b39f5b16917bf6ff0",
+ "board_data_class": "PREGAME_BOARD",
+ "matchup_data": {
+  "file": "matchup_data.json",
+  "sha256": "1c603fd2244aa6ea9fe148e3a195ce2b7f40a53fe012299ee681220b51cbfde6",
+  "source_board_sha256": "a6949ba8d1a39c159288110d7917ccaeaee210dbac5e060721cb1a0601727afd",
+  "board_built_utc": "2026-12-23T20:35:23+00:00"
+ },
+ "dashboards": {
+  "registry": "dashboards/registry.json",
+  "GHOST6_TACTICAL_V5": "tactical_v5/tactical_v5.html",
+  "GHOST6_RUSHING_V4": "rushing_v4/rushing_v4.html",
+  "source_sha256": {
+   "tools/ghost6_dual_board_render.py": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+   "tools/dual_board_data.py": "8600dfbb4c349a4e41461bc7911438e5c51b9d01f0bcb9f2f1fde7217bb9524e",
+   "tools/dual_board_gate.py": "42e8243e9e55835858434ad588a525f64c99c10255743d28cfe0f75b05695e5d",
+   "tools/dual_board_attestation.py": "3c4de803cebdd11aee3012596d359ebf82674b1522187f3aee155d22e7ec21f2",
+   "tools/dual_board_pbp.py": "9d34c06c9aa70e9487f5f8684ed05b7e28519e4130a1efbf93c0e4d13d8fd28a",
+   "tools/spatial_v4_gate.py": "37b06aacf7f750021cc94b0a177e870b3439c6dc1a87f78827d6eb8e320f4b43",
+   "ghost6/dual_board_learning.py": "64e0dc19af9e16d38fdb54fccaf10d215ca4f1699f07ecab2db6cf00d0b2d4da"
+  },
+  "specifications": [
+   "dashboards/tactical_v5/spec.json",
+   "dashboards/rushing_v4/spec.json"
+  ],
+  "visual_certification": "NOT_CERTIFIED: the references are partly covered phone screenshots; only the owner can approve the match"
+ },
+ "components": {
+  "historical_lesson_recall": {
+   "status": "COMPLETE",
+   "evidence": "learning_recall/recall.json",
+   "missing": []
+  },
+  "team_matchup_injuries_coaching": {
+   "status": "PARTIAL",
+   "evidence": "pregame/packets/2026_16_SF_KC/packet.json",
+   "missing": [
+    "REQUIRED_DATA_MISSING:SF:active_roster",
+    "REQUIRED_DATA_MISSING:SF:quarterback_decision",
+    "REQUIRED_DATA_MISSING:KC:active_roster",
+    "REQUIRED_DATA_MISSING:KC:quarterback_decision",
+    "UNRESOLVED_QB:SF",
+    "UNRESOLVED_QB:KC"
+   ]
+  },
+  "tactical_intelligence_v5": {
+   "status": "PARTIAL",
+   "evidence": "tactical_v5/tactical_v5.html",
+   "missing": [
+    "REQUIRED_DATA_MISSING:SF:defensive_zones",
+    "REQUIRED_DATA_MISSING:SF:qb_zones",
+    "REQUIRED_DATA_MISSING:SF:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:SF:receiving_zones.00-0030279",
+    "REQUIRED_DATA_MISSING:SF:receiving_zones.00-0036887",
+    "REQUIRED_DATA_MISSING:KC:defensive_zones",
+    "REQUIRED_DATA_MISSING:KC:qb_zones",
+    "REQUIRED_DATA_MISSING:KC:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:KC:receiving_zones.00-0038997",
+    "REQUIRED_DATA_MISSING:KC:receiving_zones.00-0040081",
+    "owner visual approval",
+    "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+   ],
+   "note": "rendered and interactive; evidence or approval incomplete"
+  },
+  "rushing_intelligence_v4": {
+   "status": "PARTIAL",
+   "evidence": "rushing_v4/rushing_v4.html",
+   "missing": [
+    "REQUIRED_DATA_MISSING:SF:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:SF:rushing_lanes.00-0035719",
+    "REQUIRED_DATA_MISSING:SF:rushing_lanes.00-0037834",
+    "REQUIRED_DATA_MISSING:KC:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:KC:rushing_lanes.00-0033873",
+    "REQUIRED_DATA_MISSING:KC:rushing_lanes.00-0040547",
+    "owner visual approval",
+    "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+   ],
+   "note": "rendered and interactive; evidence or approval incomplete"
+  },
+  "weather": {
+   "status": "COMPLETE",
+   "evidence": "evidence/board.json.gz#weather",
+   "missing": []
+  },
+  "situational_football": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#phase_ledger",
+   "missing": [
+    "packet phase 4: PARTIAL",
+    "packet phase 6: PARTIAL",
+    "packet phase 7: PARTIAL",
+    "packet phase 8: PARTIAL",
+    "packet phase 9: PARTIAL",
+    "packet phase 10: PARTIAL",
+    "packet phase 11: PARTIAL",
+    "packet phase 13: PARTIAL",
+    "packet phase 14: PARTIAL_RESEARCH_ONLY",
+    "packet phase 15: PENDING"
+   ]
+  },
+  "opportunity_intelligence": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#sides/*/opportunity",
+   "missing": [
+    "REQUIRED_DATA_MISSING:SF:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:KC:conditioned_opportunity"
+   ]
+  },
+  "breakout_intelligence": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#sides/*/watch",
+   "missing": [
+    "validated breakout probabilities"
+   ]
+  },
+  "player_projections": {
+   "status": "PARTIAL",
+   "evidence": "projections/players.json",
+   "missing": [
+    "probability calibration for this engine version"
+   ]
+  },
+  "red_zone_touchdowns": {
+   "status": "PARTIAL",
+   "evidence": "projections/players.json",
+   "missing": [
+    "touchdown probability calibration"
+   ]
+  },
+  "three_simulation_methods": {
+   "status": "COMPLETE",
+   "evidence": "simulations/summary.json",
+   "missing": [],
+   "note": "mc, gr and sp each reached 100,000; outputs are uncalibrated"
+  },
+  "market_comparison": {
+   "status": "COMPLETE",
+   "evidence": "evidence/board.json.gz#books",
+   "missing": []
+  },
+  "postgame_learning": {
+   "status": "PENDING",
+   "evidence": null,
+   "missing": [],
+   "note": "game not played at this cutoff"
+  }
+ },
+ "breakdown_complete": false,
+ "blockers": [
+  "team_matchup_injuries_coaching: PARTIAL (REQUIRED_DATA_MISSING:SF:active_roster; REQUIRED_DATA_MISSING:SF:quarterback_decision; REQUIRED_DATA_MISSING:KC:active_roster)",
+  "tactical_intelligence_v5: PARTIAL (REQUIRED_DATA_MISSING:SF:defensive_zones; REQUIRED_DATA_MISSING:SF:qb_zones; REQUIRED_DATA_MISSING:SF:conditioned_opportunity)",
+  "rushing_intelligence_v4: PARTIAL (REQUIRED_DATA_MISSING:SF:conditioned_opportunity; REQUIRED_DATA_MISSING:SF:rushing_lanes.00-0035719; REQUIRED_DATA_MISSING:SF:rushing_lanes.00-0037834)",
+  "situational_football: PARTIAL (packet phase 4: PARTIAL; packet phase 6: PARTIAL; packet phase 7: PARTIAL)",
+  "opportunity_intelligence: PARTIAL (REQUIRED_DATA_MISSING:SF:conditioned_opportunity; REQUIRED_DATA_MISSING:KC:conditioned_opportunity)",
+  "breakout_intelligence: PARTIAL (validated breakout probabilities)",
+  "player_projections: PARTIAL (probability calibration for this engine version)",
+  "red_zone_touchdowns: PARTIAL (touchdown probability calibration)"
+ ],
+ "production_certified": false,
+ "projection_ready": false,
+ "files": {
+  "evidence/board.json.gz": {
+   "sha256": "81816437174cf4e881b2e86c8a2db8fcaea6d9928ace4140a870f05f0331a32f",
+   "bytes": 141520
+  },
+  "evidence/dual_board_receipt.json": {
+   "sha256": "2599abd960a82aa6998042aaefda933a6bb13a0c8d06874f134986c13cfa7f83",
+   "bytes": 2462
+  },
+  "learning_recall/lesson_application.json": {
+   "sha256": "c96269b5e8fe1c7558ea896e337b050c6f06a1b3415bb63be19bc21feff08840",
+   "bytes": 1166
+  },
+  "learning_recall/recall.json": {
+   "sha256": "256c49ae7a147357c76bf1cba969a189f6d0decedaf418b5e8897c12610df923",
+   "bytes": 14115
+  },
+  "matchup_data.json": {
+   "sha256": "1c603fd2244aa6ea9fe148e3a195ce2b7f40a53fe012299ee681220b51cbfde6",
+   "bytes": 791758
+  },
+  "projections/players.json": {
+   "sha256": "879a5bc48b524298381556684c25b210472ab9349927c2e0c582e3b7e14532f3",
+   "bytes": 62755
+  },
+  "rushing_v4/rushing_v4.html": {
+   "sha256": "634f1e56e80600826e76e627588257c5f7227fb060ef5b5f2995dc3d6d1d989b",
+   "bytes": 813522
+  },
+  "simulations/2026_16_SF_KC.sim_v7.json.gz": {
+   "sha256": "4faa4d9cee71d135412c435cd13cacb36be7210b11ad04a22a06dc813d11cd22",
+   "bytes": 162802
+  },
+  "simulations/2026_16_SF_KC.sim_v7.residual.json.gz": {
+   "sha256": "5095114d0fc32555de4dc5674ec839ea88ad9f43dc886fe56af84f4b55de342c",
+   "bytes": 123482
+  },
+  "simulations/2026_16_SF_KC.sp.json.gz": {
+   "sha256": "089310175db6aad5b4e3df6fb15afa37dccf2659a9427556c9b4ba2d0f1c0a77",
+   "bytes": 39538
+  },
+  "simulations/2026_16_SF_KC.sp_receipt.json.gz": {
+   "sha256": "a56f887ac3e50e01d370488ddce3b16988bee74b52422f2ccdd937e24ca697f5",
+   "bytes": 3673
+  },
+  "simulations/summary.json": {
+   "sha256": "750edc71a9d405b89a8f9a7717c12f7fff619008420d95ce283d7f0aa9059cfc",
+   "bytes": 1651
+  },
+  "tactical_v5/tactical_v5.html": {
+   "sha256": "b051c91fd283fcd15080d2ad962f315fed991ee585b0986d8619678e5d28024d",
+   "bytes": 813525
+  }
+ },
+ "retrieve": "python -m tools.ghost6_game_bundle fetch --game-id 2026_16_SF_KC",
+ "guide": "docs/ghost6/05_dashboards/RETRIEVAL_GUIDE.md"
+}
