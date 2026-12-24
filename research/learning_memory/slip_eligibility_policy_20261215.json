@@ -1,0 +1,46 @@
+{
+  "status": "proposed_policy_not_runtime_enforced",
+  "scope": "slip eligibility",
+  "default": "blocked_pending_evidence",
+  "states": {
+    "green": "eligible_for_further_calibrated_evaluation_not_automatic_selection",
+    "yellow": "research_only_excluded",
+    "red": "blocked"
+  },
+  "hard_gates": [
+    "verified availability and role",
+    "repeatable quarterback-specific opportunity or workload",
+    "current evidence of matchup access",
+    "game-script robustness",
+    "no unresolved material opportunity uncertainty",
+    "calibrated distribution and verified price before value claim"
+  ],
+  "user_exclusions": [
+    {
+      "player": "Michael Pittman Jr.",
+      "reason": "user reports persistent low opportunity under Rodgers and Rudolph",
+      "release": "user review after verified repeatable target and route evidence"
+    },
+    {
+      "player": "Brenton Strange",
+      "reason": "zero receiving production in late-game Week 14 snapshot and uncertain post-injury usage",
+      "release": "user review after verified restored routes and targets"
+    }
+  ],
+  "rules": [
+    "Never promote solely because of low alternative threshold or favorable positional matchup",
+    "Do not fill a leg quota with uncertain players",
+    "Check shared player and quarterback exposure across slips",
+    "No numerical model changes based solely on one game",
+    "Do not use loss recovery as an objective"
+  ],
+  "acceptance_tests": [
+    "yellow and red rejected at every slip entry point",
+    "missing evidence fails closed",
+    "manual exclusions survive restart and recall",
+    "lower threshold cannot bypass eligibility",
+    "empty eligible set returns no slip",
+    "audit reason codes preserved"
+  ],
+  "production_enforced": false
+}
