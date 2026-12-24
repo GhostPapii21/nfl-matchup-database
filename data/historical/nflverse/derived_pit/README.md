@@ -9,3 +9,6 @@ pos_rank == 1, first row per (season, team, dt). Output sha256 c1ab52498fad542f6
 Use (calibration/opportunity_fit.py): for a game, the QB1 of the latest snapshot with dt < 04:00 UTC on the game day
 (before midnight ET of game day, so no game-day information). 2024 has no dated snapshots, so the depth signal is
 unknown (not applied) for 2024 training games. Rows 16435. Research only.
+
+`depth_qb1_snapshots_2025_2026_pulled_<time>.csv`: the same table and rule from a later depth-chart pull (see its provenance file).
+The original stays as it is because `calibration/opportunity_fit.py` pins its hash; every row in it is unchanged in the later file.

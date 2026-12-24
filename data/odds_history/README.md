@@ -28,3 +28,7 @@ Leakage rules:
 - "Close" is the last quote this repo saved, not the market close. Check `close_lag_min`: only 18 of 58 played games
   have a Pinnacle spread within 60 minutes of kickoff.
 - nflverse's line in `results_2024_2026.csv` is a single consensus snapshot near the close. Never use it as a bet price.
+
+`clean/quotes_*_approved_2026_w14_15.csv.gz` (built 2026-12-23): Weeks 14 and 15 for FanDuel, DraftKings, Pinnacle and BetMGM, pre-kickoff
+quotes only, same columns. They come from `pregame/direct_lines` and `pregame/price_freezes` in git, with no Odds API rows. The main tables stop
+partway into Week 14, so use these in place of their Week 14 rows.

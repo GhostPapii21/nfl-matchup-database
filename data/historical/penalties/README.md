@@ -25,3 +25,8 @@ Margin alone: r=-0.14 with completions and -0.31 with attempts. Game script is t
     Drive killers vs. attempts: r=+0.08, partial +0.04.
 Conclusion: none of these correlations is meaningfully different from zero. With n=238, |r| needs to be about 0.13 to reach p<.05. Penalties don't predict lower completions. If anything, more pass plays create more flags. LAR Week 8 (2 Q1 offensive flags, 4 total, 3 drive killers, 17 completions, -8.75 vs. average, won by 15) is better explained by the 15-point win (game script) than by penalties.
 Sim use: model penalties as drive-level kill risk and field-position noise, not as a direct cut to completions.
+
+## Weeks 1-15 update (2026-12-23)
+Both CSV files now cover all 224 games of Weeks 1-15: 3,450 flags and 716 drive killers. The numbers and the validation above are still the
+Weeks 1-8 study and were not rerun. The Week 8 games that were missing (PHI@WSH, CHI@SEA) are in. Rebuild with
+`data/historical/refreshes/w1_15_2026-12-23/build.py --stage espn`.
