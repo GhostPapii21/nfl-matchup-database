@@ -58,6 +58,8 @@ stage --component ghost6_continuity_marker -- python -m ghost6 continuity-marker
 python -m ghost6 health >/dev/null 2>&1 || echo "GHOST6_HEALTH_FAILED"
 # What the finished games say about our saved pregame decisions. Observations only: nothing here changes a model.
 stage --component decision_learning --output research/learning_state/decision_learning -- python -m engines.intelligence.learn pending --season "${WEEK% *}" --write || echo "DECISION_LEARNING_FAILED"
+# Save today's player lines before kickoff, grade the finished ones and recheck every pattern. Changes no forecast.
+stage --component line_results --output research/learning_state/line_results/patterns.json -- python -m engines.intelligence.line_results update --write || echo "LINE_RESULTS_FAILED"
 stage --component learning_state_save --certifies -- bash tools/persist_learning_state.sh save || exit 7
 stage --component sim_engine_tests --certifies -- python -m pytest -q engines/sim_v7/tests || exit 2
 stage --component calibration_replay --certifies -- python -m tools.recalibrate_archived research/book_test_2026-12-02/scored_props.csv || exit 4

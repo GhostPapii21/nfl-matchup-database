@@ -50,6 +50,14 @@ A finished stage lists what it could not find. Research goes on; certification d
 
 `research/intelligence_pipeline/validation.json` holds a verdict for each part. Only `VALIDATED` parts are used, and only while the hash of `history.py` and `model.py` matches the tested code, and only if that exact combination was scored as its own forecast. Today that is **opportunity**. Script, coaching, personnel changes, matchup and weather are shown but change nothing. Numbers: [BACKTEST.md](../../research/intelligence_pipeline/BACKTEST.md).
 
+## Who beat their line, and why
+
+`line_results.py` keeps one row for every saved player line: the line, the result, what was known before kickoff (`pre_` columns) and what happened (`got_` columns). The daily job saves the coming lines, grades finished games and checks every pattern again. A pattern is learned on 2024 and 2025 and must repeat in 2026 to be called `HELD`. It changes no forecast. A game is graded once its play data is pinned in `engines/current_inputs.json`.
+
+Read [REPORT.md](../../research/learning_state/line_results/REPORT.md). All rows: `results.csv.gz` in the same folder.
+
+Limits: no saved lines for 2026 weeks 1 and 2, few for week 10, no snap counts for 2024 (a 2024 player who never touched the ball is left out, which lifts that season's rate a little), no wind for 2026.
+
 ## Files in a run
 
 | Path | Content |
@@ -64,4 +72,4 @@ The field list is `StageReceipt` in [contract.py](contract.py). The branch `data
 
 ## Code
 
-`contract.py` order, receipts, gate. `facts.py`, `history.py` numbers from past games. `model.py` forecast. `stages.py` steps 1 to 14. `decide.py` steps 15 to 23. `pipeline.py` runs and checks. `learn.py` postgame. `board.py` the board. Exposure and eligibility are in [rico_slips](../../rico_slips/README.md).
+`contract.py` order, receipts, gate. `facts.py`, `history.py` numbers from past games. `model.py` forecast. `stages.py` steps 1 to 14. `decide.py` steps 15 to 23. `pipeline.py` runs and checks. `learn.py` postgame. `line_results.py` lines against results. `board.py` the board. Exposure and eligibility are in [rico_slips](../../rico_slips/README.md).
