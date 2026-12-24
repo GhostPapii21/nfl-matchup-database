@@ -11,7 +11,10 @@ def _board():
 
 def test_sea_sf_route_data_is_measured_but_assignment_unknown():
     r=build(_board())
-    assert r["ngs_public_max_week"]<=9
+    # Weeks before the game only (Week 12 board -> at most Week 11). The old fixed NGS file stopped at Week 9;
+    # discovery now reads the newer archived pull, which reaches Week 11 for this board.
+    assert r["ngs_public_max_week"]<int(_board()["game"]["week"])
+    assert r["ngs_public_max_week"]==11
     assert not r["measured_receiver_defender_assignments_available"]
     sea=r["teams"]["SEA"]
     jsn=next(x for x in sea["receivers"] if x["player"]=="Jaxon Smith-Njigba")

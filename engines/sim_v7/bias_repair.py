@@ -40,6 +40,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
+from engines import input_manifest as IM
 from engines.asof import kickoff_utc
 from . import data as D
 from . import engine as E
@@ -61,11 +62,13 @@ SPLITS = {
     "late_validation": [(2025, range(9, 19))],
 }
 LATE_WEEK = 9
-PBP_2026_REPLAY = "data/historical/nflverse/pbp_2026_w1_14_pulled_20261216T0051ET.parquet"
+# The 2026 replay reads the registered current-week inputs (engines/current_inputs.json), the same files the live
+# engine reads, instead of a fixed Week 14 play-by-play and a Dec 21 roster that stopped at Week 15.
+PBP_2026_REPLAY = IM.registered("pbp_2026")
 ROSTERS = {
     2024: "data/historical/nflverse/raw_rosters_weekly/roster_weekly_2024_pulled_20261221T1145Z.parquet",
     2025: "data/historical/nflverse/raw_rosters_weekly/roster_weekly_2025_pulled_20261221T1145Z.parquet",
-    2026: "data/historical/nflverse/roster_weekly_2026_pulled_20261221T1109Z.parquet",
+    2026: IM.registered("roster_2026"),
 }
 LEGACY_WEIGHT = 0.20
 KS = (25, 100, 400, 1600)
