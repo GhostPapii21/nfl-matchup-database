@@ -239,11 +239,17 @@ def _issues(receipt, *words):
     return [i for i in receipt["issues"] if any(w in i for w in words)]
 
 
+def visually_approved(root=ROOT):
+    """The owner's recorded approval counts only for the exact renderer they looked at."""
+    a = json.loads((Path(root) / "dashboards/registry.json").read_text())["certification"].get("owner_visual_approval") or {}
+    return a.get("renderer_sha256") == sha((Path(root) / "tools/ghost6_dual_board_render.py").read_bytes())
+
+
 def assess(game_id, stage, board, receipt, sims, market, gates, root=ROOT):
     sides, wx = board.get("sides") or {}, board.get("weather") or {}
     packet = f"pregame/packets/{game_id}/packet.json"
     source = packet if (Path(root) / packet).is_file() else None
-    review = ["owner visual approval", *_issues(receipt, "SPATIAL")]
+    review = [*([] if visually_approved(root) else ["owner visual approval"]), *_issues(receipt, "SPATIAL")]
     c = {}
     c["historical_lesson_recall"] = (part("COMPLETE", evidence="learning_recall/recall.json") if receipt.get("recall_verified")
                                      else part("BLOCKED", missing=_issues(receipt, "RECALL") or ["recall receipt"]))

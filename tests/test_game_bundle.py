@@ -129,3 +129,12 @@ def test_a_scenario_the_engine_could_not_fill_is_named(tmp_path):
     _, m = make(tmp_path, sims="run", simulator=rare)
     c = m["components"]["three_simulation_methods"]
     assert c["status"] == "PARTIAL" and c["missing"] == ["100,000 trials for gr (underdog_chases: PARTIAL_SCENARIO_RARE)"]
+
+
+def test_owner_approval_is_tied_to_the_renderer_that_was_approved(tmp_path):
+    for f in ("dashboards/registry.json", "tools/ghost6_dual_board_render.py"):
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / f, tmp_path / f)
+    assert B.visually_approved(tmp_path)
+    (tmp_path / "tools/ghost6_dual_board_render.py").write_text("# changed\n")
+    assert not B.visually_approved(tmp_path)
