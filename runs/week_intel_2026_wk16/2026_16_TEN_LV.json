@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-24T14:13:37+00:00",
+ "generated_utc": "2026-12-24T19:58:25+00:00",
  "as_of_utc": "2026-12-27T21:05:00+00:00",
  "game": {
   "game_id": "2026_16_TEN_LV",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
-  "pulled_utc": "2026-12-24T12:07:55+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1929Z.csv",
+  "pulled_utc": "2026-12-24T19:29:33+00:00",
   "home_spread": -3.0,
   "away_spread": 3.0,
   "total": 51.5,
@@ -2843,7 +2843,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1746Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6017,6 +6017,79 @@
     ],
     "injury_redistribution": [
      {
+      "absent_player_id": "00-0038117",
+      "absent_name": "Wan'Dale Robinson",
+      "position": "WR",
+      "season_target_share": 0.199,
+      "season_carry_share": 0.005,
+      "games_with": 9,
+      "games_without": 5,
+      "games_without_ids": [
+       "2026_11_TEN_DAL",
+       "2026_12_TEN_JAX",
+       "2026_13_WAS_TEN",
+       "2026_14_TEN_DET",
+       "2026_15_IND_TEN"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0040522",
+        "name": "Xavier Restrepo",
+        "position": "WR",
+        "target_share_with": 0.011,
+        "target_share_without": 0.155,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0035261",
+        "name": "Tony Pollard",
+        "position": "RB",
+        "target_share_with": 0.111,
+        "target_share_without": 0.106,
+        "carry_share_with": 0.693,
+        "carry_share_without": 0.807
+       },
+       {
+        "player_id": "00-0039032",
+        "name": "Tyjae Spears",
+        "position": "RB",
+        "target_share_with": 0.066,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.107,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040584",
+        "name": "Gunnar Helm",
+        "position": "TE",
+        "target_share_with": 0.111,
+        "target_share_without": 0.155,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0041438",
+        "name": "Carnell Tate",
+        "position": "WR",
+        "target_share_with": 0.188,
+        "target_share_without": 0.23,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040705",
+        "name": "Chimere Dike",
+        "position": "WR",
+        "target_share_with": 0.059,
+        "target_share_without": 0.093,
+        "carry_share_with": 0.005,
+        "carry_share_without": 0.013
+       }
+      ],
+      "caveat": "descriptive, not a validated projection"
+     },
+     {
       "absent_player_id": "00-0040705",
       "absent_name": "Chimere Dike",
       "position": "WR",
@@ -6089,82 +6162,9 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
-     },
-     {
-      "absent_player_id": "00-0038117",
-      "absent_name": "Wan'Dale Robinson",
-      "position": "WR",
-      "season_target_share": 0.199,
-      "season_carry_share": 0.005,
-      "games_with": 9,
-      "games_without": 5,
-      "games_without_ids": [
-       "2026_11_TEN_DAL",
-       "2026_12_TEN_JAX",
-       "2026_13_WAS_TEN",
-       "2026_14_TEN_DET",
-       "2026_15_IND_TEN"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0040522",
-        "name": "Xavier Restrepo",
-        "position": "WR",
-        "target_share_with": 0.011,
-        "target_share_without": 0.155,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0035261",
-        "name": "Tony Pollard",
-        "position": "RB",
-        "target_share_with": 0.111,
-        "target_share_without": 0.106,
-        "carry_share_with": 0.693,
-        "carry_share_without": 0.807
-       },
-       {
-        "player_id": "00-0039032",
-        "name": "Tyjae Spears",
-        "position": "RB",
-        "target_share_with": 0.066,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.107,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040584",
-        "name": "Gunnar Helm",
-        "position": "TE",
-        "target_share_with": 0.111,
-        "target_share_without": 0.155,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0041438",
-        "name": "Carnell Tate",
-        "position": "WR",
-        "target_share_with": 0.188,
-        "target_share_without": 0.23,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040705",
-        "name": "Chimere Dike",
-        "position": "WR",
-        "target_share_with": 0.059,
-        "target_share_without": 0.093,
-        "carry_share_with": 0.005,
-        "carry_share_without": 0.013
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1746Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6554,10 +6554,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261224T1929Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-24T12:07:55+00:00",
-    "sha256": "c07acbd398148ba2f08eb2112616b6ee41c7316e12c87db1e4c7113ab0b1fe84",
+    "pulled_utc": "2026-12-24T19:29:33+00:00",
+    "sha256": "cacc2fa2afa70b4126bcf9c5202d35226be3b87276aa4e94facf88c78367bc25",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6634,8 +6634,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "d3236dc3161221e67ff1a9e54c03f85640b4ec753482ddcc5810eba8c077a7f1",
-  "as_of": "2026-12-24T14:13:22Z",
+  "receipt_id": "274f709e61dcffad0102dac9c2ef946ea2fc23b7c23643bff7fbf4d186f60b01",
+  "as_of": "2026-12-24T19:58:07Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

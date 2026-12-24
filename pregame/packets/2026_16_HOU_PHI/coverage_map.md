@@ -1,6 +1,6 @@
 # 2026_16_HOU_PHI: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Tanner McKee at quarterback for PHI, but Joe Milton III threw the most passes in their last game and the schedule file lists Joe Milton III. ESPN on 2026-12-24: Joe Milton will miss the rest of the season due to a high ankle sprain, and McKee is expected to start at quarterback for the Eagles for the rest of the year, Ian Rapoport of NFL Network reports.
 
@@ -32,20 +32,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Nolan Smith Jr. | WLB | 7 | 5 | 0.6 | 2.7 | 3.8 | 1 | 0 | 122.1 | 2 | too few throws | 2.5 |  |
-| Jeremiah Trotter Jr. | LILB | 7 | 19 | 2.0 | 15.6 | 5.7 | 0 | 0 | 87.4 | 3 | 15 of 66 | 17.1 |  |
-| Jihaad Campbell | RILB | 7 | 19 | 1.7 | 17.9 | 6.6 | 0 | 0 | 82.1 | 4 | 23 of 66 | 27.0 |  |
+| Jeremiah Trotter Jr. | LILB | 7 | 19 | 2.0 | 15.6 | 5.7 | 0 | 0 | 87.4 | 3 | 15 of 65 | 17.1 |  |
+| Jihaad Campbell | RILB | 7 | 19 | 1.7 | 17.9 | 6.6 | 0 | 0 | 82.1 | 4 | 23 of 65 | 27.0 |  |
 | Arnold Ebiketie | SLB | 7 | 3 | 0.4 | 3.9 | 9.0 | 0 | 0 | 104.2 | 3 | too few throws | 3.9 |  |
-| Jonathan Jones | LCB | 7 | 21 | 1.6 | 14.7 | 4.9 | 2 | 0 | 97.9 | 1 | 7 of 95 | 12.9 |  |
+| Jonathan Jones | LCB | 7 | 21 | 1.6 | 14.7 | 4.9 | 2 | 0 | 97.9 | 1 | 7 of 94 | 12.9 |  |
 | Marcus Epps | SS | 7 | 20 | 2.0 | 24.4 | 8.6 | 0 | 0 | 96.0 | 4 | 32 of 62 | 24.4 |  |
 | Andrew Mukuba | FS | 7 | 24 | 1.6 | 19.3 | 5.6 | 2 | 0 | 91.5 | 3 | 19 of 62 | 26.4 |  |
-| Quinyon Mitchell | RCB | 7 | 41 | 3.0 | 39.3 | 6.7 | 1 | 0 | 80.8 | 2 | 65 of 95 | 38.5 | *** |
-| Cooper DeJean | NB | 7 | 27 | 2.4 | 30.1 | 7.8 | 2 | 0 | 111.8 | 2 | 45 of 95 | 33.1 |  |
+| Quinyon Mitchell | RCB | 7 | 41 | 3.0 | 39.3 | 6.7 | 1 | 0 | 80.8 | 2 | 64 of 94 | 38.5 | *** |
+| Cooper DeJean | NB | 7 | 27 | 2.4 | 30.1 | 7.8 | 2 | 0 | 111.8 | 2 | 44 of 94 | 33.1 |  |
 
-- Cornerbacks: average 28.0 yards and 2.3 catches a man each game, 6.6 yards a target, rank 9 of 32 teams (3 men).
+- Cornerbacks: average 28.0 yards and 2.3 catches a man each game, 6.6 yards a target, rank 8 of 32 teams (3 men).
 - Linebackers: average 16.7 yards and 1.9 catches a man each game, 6.2 yards a target, rank 7 of 32 teams (2 men).
 - Safeties: average 21.9 yards and 1.8 catches a man each game, 7.0 yards a target, rank 10 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -168,20 +168,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Jake Hansen | WLB | 7 | 33 | 3.0 | 31.3 | 6.6 | 0 | 1 | 70.1 | 3 | 61 of 66 | 31.3 | weak |
+| Jake Hansen | WLB | 7 | 33 | 3.0 | 31.3 | 6.6 | 0 | 1 | 70.1 | 3 | 60 of 65 | 31.3 | weak |
 | Kenneth Murray Jr. | MLB | 2 | 1 | 0.5 | 2.5 | 5.0 | 0 | 0 | 87.5 | 1 | too few throws | 2.5 |  |
 | Wade Woodaz | SLB | 4 | 8 | 1.8 | 8.8 | 4.4 | 1 | 0 | 124.5 | 3 | too few throws | 8.8 |  |
-| Derek Stingley Jr. | LCB | 7 | 30 | 2.9 | 49.9 | 11.6 | 2 | 1 | 114.4 | 6 | 85 of 95 | 45.1 | *** weak |
+| Derek Stingley Jr. | LCB | 7 | 30 | 2.9 | 49.9 | 11.6 | 2 | 1 | 114.4 | 6 | 84 of 94 | 45.1 | *** weak |
 | Reed Blankenship | SS | 7 | 29 | 2.9 | 24.9 | 6.0 | 1 | 0 | 96.0 | 4 | 35 of 62 | 37.7 |  |
 | Calen Bullock | FS | 7 | 18 | 0.6 | 22.0 | 8.6 | 2 | 2 | 60.2 | 2 | 30 of 62 | 31.6 |  |
-| Kamari Lassiter | RCB | 7 | 39 | 1.9 | 13.4 | 2.4 | 0 | 2 | 21.0 | 2 | 5 of 95 | 34.5 |  |
-| Jalen Pitre | NB | 7 | 28 | 2.1 | 19.6 | 4.9 | 0 | 0 | 67.1 | 6 | 14 of 95 | 19.1 |  |
+| Kamari Lassiter | RCB | 7 | 39 | 1.9 | 13.4 | 2.4 | 0 | 2 | 21.0 | 2 | 5 of 94 | 34.5 |  |
+| Jalen Pitre | NB | 7 | 28 | 2.1 | 19.6 | 4.9 | 0 | 0 | 67.1 | 6 | 14 of 94 | 19.1 |  |
 
-- Cornerbacks: average 27.6 yards and 2.3 catches a man each game, 6.0 yards a target, rank 8 of 32 teams (3 men).
+- Cornerbacks: average 27.6 yards and 2.3 catches a man each game, 6.0 yards a target, rank 7 of 32 teams (3 men).
 - Linebackers: average 31.3 yards and 3.0 catches a man each game, 6.6 yards a target, rank 32 of 32 teams (1 men).
-- Safeties: average 23.4 yards and 1.7 catches a man each game, 7.0 yards a target, rank 15 of 32 teams (2 men).
+- Safeties: average 23.4 yards and 1.7 catches a man each game, 7.0 yards a target, rank 16 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
