@@ -183,7 +183,7 @@ def main() -> None:
     ap.add_argument("--batch", type=int, default=8000)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--setting", action="append", default=[], metavar="NAME=VALUE",
-                    help="engine switch for an ablation, set before the engine is imported, e.g. SIMV7_SHARE_GAUGE=0")
+                    help="engine switch for an ablation, set before the engine is imported, e.g. SIMV7_TARGET_GAUGE=0")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--neutral-coverage", action="store_true", help="ablation: ignore a checkout's coverage multiplier")
     a = ap.parse_args()
