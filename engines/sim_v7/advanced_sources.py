@@ -127,7 +127,9 @@ def personnel(offense, defense, required_season=2026):
 
 
 def sharp_2026(team):
-    path=Path(D.REPO)/SHARP_PUBLIC
+    from engines import source_discovery as SD
+    sharp_public_rel=SD.sharp_public_path(repo=D.REPO)   # newest dated snapshot, else the fixed file
+    path=Path(D.REPO)/sharp_public_rel
     if not path.is_file():return {"status":"MISSING_PUBLIC_CAPTURE"}
     try:
         obj=json.loads(path.read_text())
@@ -138,7 +140,7 @@ def sharp_2026(team):
         row=obj["teams"][team]
         if not row.get("line") or not row.get("personnel"):
             return {"status":"REJECTED_PUBLIC_TEAM_ROW"}
-        return {"status":"MEASURED_PUBLIC_2026","source":SHARP_PUBLIC,
+        return {"status":"MEASURED_PUBLIC_2026","source":sharp_public_rel,
                 "retrieved_utc":obj.get("retrieved_utc"),
                 "provider_urls":obj.get("sources"),
                 "season":2026,"as_of_week":"UNVERIFIED",

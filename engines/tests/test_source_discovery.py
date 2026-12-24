@@ -142,3 +142,12 @@ def test_sim_v7_ngs_readers_use_discovery(monkeypatch):
     CA._load_ngs_receiving.cache_clear()
     assert int(CA.load_ngs_receiving().query("season == 2026").week.max()) == 9
     CA._load_ngs_receiving.cache_clear()
+
+
+def test_sharp_public_scouting_newer_dated_snapshot_is_discovered(repo):
+    assert SD.sharp_public_path(repo=repo) == SD.SHARP_PUBLIC_BASELINE
+    doc = json.loads((repo / SD.SHARP_PUBLIC_BASELINE).read_text())
+    doc["retrieved_utc"] = "2026-12-24T04:31:10+00:00"
+    (repo / "data/coverage/sharp_public_team_scouting_2026_pulled_20261224T0431Z.json").write_text(json.dumps(doc))
+    assert SD.sharp_public_path(repo=repo) == "data/coverage/sharp_public_team_scouting_2026_pulled_20261224T0431Z.json"
+    assert SD.discover_sharp_public(repo=repo, as_of="2026-12-01T00:00:00+00:00")["path"] == SD.SHARP_PUBLIC_BASELINE

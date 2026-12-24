@@ -219,6 +219,44 @@ def discover_sharp_coverage(*, repo=ROOT, as_of=None) -> dict:
             "provenance": best.provenance, **best.extra, "candidates": sorted(c.path for c in ok), "rejected": rejected}
 
 
+SHARP_PUBLIC_BASELINE = "data/coverage/sharp_public_team_scouting_2026.json"
+
+
+def discover_sharp_public(*, repo=ROOT, as_of=None) -> dict:
+    """Newest Sharp public team scouting snapshot (fixed file or dated sharp_public_team_scouting_2026_pulled_*.json)."""
+    repo = Path(repo)
+    ok, rejected = [], []
+    for p in sorted(q for q in (repo / "data/coverage").glob("sharp_public_team_scouting_2026*.json") if q.is_file()):
+        digest = _sha(p)
+        status, pulled = _provenance(p, digest)
+        rel = _rel(repo, p)
+        if status is None:
+            rejected.append({"path": rel, "reason": "PROVENANCE_HASH_MISMATCH"})
+            continue
+        try:
+            doc = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            rejected.append({"path": rel, "reason": "UNREADABLE"})
+            continue
+        if doc.get("schema") != "sharp-public-team-scouting/1" or doc.get("season") != 2026:
+            rejected.append({"path": rel, "reason": "SCHEMA"})
+            continue
+        pulled = pulled or doc.get("retrieved_utc")
+        if not _before(pulled, as_of):
+            rejected.append({"path": rel, "reason": "PULLED_AFTER_AS_OF", "pulled_utc": pulled})
+            continue
+        ok.append(Candidate(rel, digest, pulled, status))
+    if not ok:
+        return {"status": "MISSING", "path": None, "rejected": rejected}
+    best = max(ok, key=lambda c: (_stamp_key(c.pulled_utc), c.path))
+    return {"status": "FOUND", "path": best.path, "sha256": best.sha256, "pulled_utc": best.pulled_utc,
+            "provenance": best.provenance, "candidates": sorted(c.path for c in ok), "rejected": rejected}
+
+
+def sharp_public_path(*, repo=ROOT) -> str:
+    return discover_sharp_public(repo=repo)["path"] or SHARP_PUBLIC_BASELINE
+
+
 def sharp_coverage_path(*, repo=ROOT) -> str:
     return discover_sharp_coverage(repo=repo)["path"] or SHARP_BASELINE
 
@@ -277,6 +315,7 @@ def report(repo=ROOT) -> dict:
     return {
         "ngs": {k: discover_ngs(k, repo=repo) for k in ("passing", "receiving", "rushing")},
         "sharp_coverage": discover_sharp_coverage(repo=repo),
+        "sharp_public": discover_sharp_public(repo=repo),
         "sharp_advanced": discover_sharp_advanced(repo=repo),
         "pfr": {k: discover_pfr(k, repo=repo) for k in ("def", "rec", "rush", "pass")},
     }
