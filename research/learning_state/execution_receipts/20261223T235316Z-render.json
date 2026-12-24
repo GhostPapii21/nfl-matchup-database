@@ -1,0 +1,296 @@
+{
+ "schema": "ghost6-execution-receipts/1",
+ "run_id": "20261223T235316Z-render",
+ "environment": "render",
+ "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+ "started_at": "2026-12-23T23:53:17Z",
+ "finished_at": "2026-12-24T00:03:21Z",
+ "certification": "BLOCKED",
+ "blockers": [
+  "game_bundles: FAILED (saved, but the breakdown is incomplete; each manifest lists what is missing)"
+ ],
+ "projection_ready": false,
+ "components": [
+  {
+   "component": "film_gamebook",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-23T23:53:17Z",
+   "seconds": 0.6,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_tests",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-23T23:53:20Z",
+   "seconds": 3.2,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_state_restore",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_memory/ledger.json",
+   "output_sha256": "4911da6f8b8eb16130b17ffaa395e4c8f79979d822872a3f2f607b0838c59c1a",
+   "recorded_at": "2026-12-23T23:53:22Z",
+   "seconds": 1.8,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 3,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "continuity_check",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_state/continuity.json",
+   "output_sha256": "27a5c4cb0147f74eeebccd38ab1a522ce18b4ac8c183aedffcbc72f6c305d50c",
+   "recorded_at": "2026-12-23T23:53:22Z",
+   "seconds": 0.4,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_cycle",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_memory/ledger.json",
+   "output_sha256": "4911da6f8b8eb16130b17ffaa395e4c8f79979d822872a3f2f607b0838c59c1a",
+   "recorded_at": "2026-12-23T23:53:28Z",
+   "seconds": 4.9,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "lesson_store",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": "research/learning_memory/ledger.json",
+   "input_sha256": "4911da6f8b8eb16130b17ffaa395e4c8f79979d822872a3f2f607b0838c59c1a",
+   "output_location": "learning/lessons_store/lessons_shadow.json",
+   "output_sha256": "8512481a4a4aeb7cb9894e37d81aebffcae64b85e1f8579ed9392cd3e2032cca",
+   "recorded_at": "2026-12-23T23:53:28Z",
+   "seconds": 0.4,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "lesson_application",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_state/lesson_application.json",
+   "output_sha256": "09501fb5155c3bfcd0d77bcaa7e352c7226346d388878106443bafdafba8d9fc",
+   "recorded_at": "2026-12-23T23:53:38Z",
+   "seconds": 9.2,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
+  },
+  {
+   "component": "ghost6_continuity_marker",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-23T23:53:39Z",
+   "seconds": 1.2,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_state_save",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-23T23:53:55Z",
+   "seconds": 3.8,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "sim_engine_tests",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-23T23:55:48Z",
+   "seconds": 112.6,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "calibration_replay",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-23T23:55:48Z",
+   "seconds": 0.1,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "game_boards",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "game_artifacts",
+   "output_sha256": "994e610070322ef85c2a8e0d849cf9593c070b5a00482b1d24b7092c757a53c8",
+   "recorded_at": "2026-12-24T00:01:26Z",
+   "seconds": 2.9,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
+  },
+  {
+   "component": "game_bundles",
+   "status": "FAILED",
+   "failure_reason": "saved, but the breakdown is incomplete; each manifest lists what is missing",
+   "exit_code": 4,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "game_artifacts",
+   "output_sha256": "655c1aa9d56f6218380050de65c77adc513fe0777a281972839836170995f53b",
+   "recorded_at": "2026-12-24T00:03:20Z",
+   "seconds": 108.1,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": true
+   },
+   "required_for_certification": true,
+   "certification_eligible": false
+  },
+  {
+   "component": "engine_audit",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-24T00:03:21Z",
+   "seconds": 0.7,
+   "tested_commit": "cf4c8b8c4523d4b522593f013f7a093778186264",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  }
+ ],
+ "exit_code": 0
+}
