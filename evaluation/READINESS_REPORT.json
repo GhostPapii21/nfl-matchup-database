@@ -1,6 +1,7 @@
 {
- "schema": "readiness-report/1",
- "evaluated_utc": "2026-12-23T23:41:32+00:00",
+ "schema": "readiness-report/2",
+ "graded_forecast": "FROZEN_SIM_V7",
+ "evaluated_utc": "2026-12-24T13:31:37+00:00",
  "report_only": true,
  "projection_ready_flag": false,
  "projection_ready_may_flip": false,
@@ -37,7 +38,7 @@
    ],
    "blockers": [
     "calibration_fitted_claim=False (known_flags/KNOWN_LIMITATIONS.json); no fitted calibration (NFL-45)",
-    "no market meets Rico's market-readiness rule (see market table)"
+    "no market meets Rico's market-readiness rule on frozen SIM V7 forecasts (see market table)"
    ]
   },
   {
@@ -95,40 +96,620 @@
   "ci_lower_above": 0.0,
   "min_weeks": 4
  },
- "holdout_first_week": 10,
- "spots_excluded": {
-  "no_real_price": 96,
-  "no_elected_scored_priced_lock": 3347,
-  "push_or_unknown": 6190,
-  "packet_not_bound_to_elected_lock": 407,
-  "result_not_reproduced_from_final": 22,
-  "duplicate_exact_wager": 13,
-  "unverified_pregame_timing": 2926
+ "pilot_rule": {
+  "min_spots": 30,
+  "min_edge_points": 2.0,
+  "ci90_lower_above": 0.0,
+  "min_weeks": 3
  },
+ "market_tiers": {
+  "full_live": [],
+  "pilot": [],
+  "fail": [
+   "main:receiving_yards",
+   "main:receptions",
+   "main:rushing_yards",
+   "main:rush_rec_yards",
+   "main:passing_yards",
+   "main:total",
+   "main:spread",
+   "alt:receiving_yards",
+   "alt:receptions",
+   "alt:rushing_yards",
+   "alt:rush_rec_yards",
+   "alt:passing_yards",
+   "alt:total",
+   "alt:spread",
+   "main:moneyline"
+  ]
+ },
+ "holdout_first_week": 10,
  "markets": [
   {
    "market": "ALL",
-   "spots": 694,
-   "independent_games": 7,
-   "wins": 331,
-   "hit_rate": 0.4769,
-   "mean_break_even": 0.5414,
-   "edge_points": -6.45,
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:receiving_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:receptions",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:rushing_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:rush_rec_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:passing_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:total",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:spread",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "alt:receiving_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "alt:receptions",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "alt:rushing_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "alt:rush_rec_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "alt:passing_yards",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "alt:total",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "alt:spread",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  },
+  {
+   "market": "main:moneyline",
+   "spots": 0,
+   "independent_games": 0,
+   "wins": 0,
+   "hit_rate": null,
+   "mean_break_even": null,
+   "edge_points": null,
+   "ci95_points": null,
+   "ci90_points": null,
+   "weeks": [],
+   "checks": {
+    "spots>=30": false,
+    "edge>=+3pts": false,
+    "ci_lower>0": false,
+    "weeks>=4": false
+   },
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "fail",
+   "evidence_source": "FROZEN_SIM_V7",
+   "unproven_results": 0,
+   "edge_points_if_unproven_lost": null
+  }
+ ],
+ "projection_accuracy": [
+  {
+   "market": "receiving_yards",
+   "n": 0,
+   "games": 0,
+   "mae": null,
+   "cover80": null,
+   "cover90": null,
+   "coverage_ok": false,
+   "paired_with_packet": 0,
+   "mae_minus_packet_ci95": null,
+   "beats_packet_baseline": false,
+   "crps_and_l5_l10_season": "unknown: a snapshot stores percentiles and one packet baseline"
+  },
+  {
+   "market": "receptions",
+   "n": 0,
+   "games": 0,
+   "mae": null,
+   "cover80": null,
+   "cover90": null,
+   "coverage_ok": false,
+   "paired_with_packet": 0,
+   "mae_minus_packet_ci95": null,
+   "beats_packet_baseline": false,
+   "crps_and_l5_l10_season": "unknown: a snapshot stores percentiles and one packet baseline"
+  },
+  {
+   "market": "rushing_yards",
+   "n": 0,
+   "games": 0,
+   "mae": null,
+   "cover80": null,
+   "cover90": null,
+   "coverage_ok": false,
+   "paired_with_packet": 0,
+   "mae_minus_packet_ci95": null,
+   "beats_packet_baseline": false,
+   "crps_and_l5_l10_season": "unknown: a snapshot stores percentiles and one packet baseline"
+  },
+  {
+   "market": "rush_rec_yards",
+   "n": 0,
+   "games": 0,
+   "mae": null,
+   "cover80": null,
+   "cover90": null,
+   "coverage_ok": false,
+   "paired_with_packet": 0,
+   "mae_minus_packet_ci95": null,
+   "beats_packet_baseline": false,
+   "crps_and_l5_l10_season": "unknown: a snapshot stores percentiles and one packet baseline"
+  },
+  {
+   "market": "passing_yards",
+   "n": 0,
+   "games": 0,
+   "mae": null,
+   "cover80": null,
+   "cover90": null,
+   "coverage_ok": false,
+   "paired_with_packet": 0,
+   "mae_minus_packet_ci95": null,
+   "beats_packet_baseline": false,
+   "crps_and_l5_l10_season": "unknown: a snapshot stores percentiles and one packet baseline"
+  }
+ ],
+ "frozen_simv7": {
+  "snapshots": 0,
+  "elected_games": [],
+  "integrity_failures": [],
+  "not_elected": {},
+  "played_games_without_a_counted_snapshot": [],
+  "unsettled_games": [],
+  "exclusions": {},
+  "picks_with_unproven_result": 0,
+  "unproven_results": [],
+  "error": null,
+  "blocked": []
+ },
+ "packet_baseline_reference": [
+  {
+   "market": "ALL",
+   "spots": 1665,
+   "independent_games": 36,
+   "wins": 820,
+   "hit_rate": 0.4925,
+   "mean_break_even": 0.5362,
+   "edge_points": -4.37,
    "ci95_points": [
-    -15.29,
-    3.16
+    -8.88,
+    0.19
+   ],
+   "ci90_points": [
+    -8.16,
+    -0.52
    ],
    "weeks": [
+    10,
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": true,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": true
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "prop:carries",
@@ -139,6 +720,7 @@
    "mean_break_even": null,
    "edge_points": null,
    "ci95_points": null,
+   "ci90_points": null,
    "weeks": [],
    "checks": {
     "spots>=30": false,
@@ -146,7 +728,15 @@
     "ci_lower>0": false,
     "weeks>=4": false
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "prop:passing_yards",
@@ -157,6 +747,7 @@
    "mean_break_even": null,
    "edge_points": null,
    "ci95_points": null,
+   "ci90_points": null,
    "weeks": [],
    "checks": {
     "spots>=30": false,
@@ -164,155 +755,272 @@
     "ci_lower>0": false,
     "weeks>=4": false
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": false
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "prop:receiving_yards",
-   "spots": 313,
-   "independent_games": 7,
-   "wins": 165,
-   "hit_rate": 0.5272,
-   "mean_break_even": 0.5368,
-   "edge_points": -0.96,
+   "spots": 667,
+   "independent_games": 35,
+   "wins": 330,
+   "hit_rate": 0.4948,
+   "mean_break_even": 0.5311,
+   "edge_points": -3.64,
    "ci95_points": [
-    -12.56,
-    8.98
+    -10.52,
+    3.1
+   ],
+   "ci90_points": [
+    -9.39,
+    2.02
    ],
    "weeks": [
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": true,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": true
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "prop:receptions",
-   "spots": 225,
-   "independent_games": 7,
-   "wins": 99,
-   "hit_rate": 0.44,
-   "mean_break_even": 0.5432,
-   "edge_points": -10.32,
+   "spots": 608,
+   "independent_games": 35,
+   "wins": 293,
+   "hit_rate": 0.4819,
+   "mean_break_even": 0.5455,
+   "edge_points": -6.36,
    "ci95_points": [
-    -22.32,
-    2.49
+    -12.52,
+    0.2
+   ],
+   "ci90_points": [
+    -11.62,
+    -0.85
    ],
    "weeks": [
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": true,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": true
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "prop:rushing_yards",
-   "spots": 127,
-   "independent_games": 7,
-   "wins": 51,
-   "hit_rate": 0.4016,
-   "mean_break_even": 0.5435,
-   "edge_points": -14.19,
+   "spots": 315,
+   "independent_games": 35,
+   "wins": 158,
+   "hit_rate": 0.5016,
+   "mean_break_even": 0.5301,
+   "edge_points": -2.85,
    "ci95_points": [
-    -32.26,
-    2.7
+    -12.79,
+    7.0
+   ],
+   "ci90_points": [
+    -11.23,
+    5.43
    ],
    "weeks": [
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ],
    "checks": {
     "spots>=30": true,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": true,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": true
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "team:moneyline",
-   "spots": 9,
-   "independent_games": 7,
-   "wins": 6,
-   "hit_rate": 0.6667,
-   "mean_break_even": 0.6644,
-   "edge_points": 0.23,
+   "spots": 24,
+   "independent_games": 22,
+   "wins": 13,
+   "hit_rate": 0.5417,
+   "mean_break_even": 0.555,
+   "edge_points": -1.33,
    "ci95_points": [
-    -19.73,
-    16.75
+    -18.71,
+    15.94
+   ],
+   "ci90_points": [
+    -15.98,
+    13.22
    ],
    "weeks": [
+    10,
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ],
    "checks": {
     "spots>=30": false,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": true
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "team:spread",
-   "spots": 10,
-   "independent_games": 7,
-   "wins": 6,
-   "hit_rate": 0.6,
-   "mean_break_even": 0.5275,
-   "edge_points": 7.25,
+   "spots": 33,
+   "independent_games": 26,
+   "wins": 18,
+   "hit_rate": 0.5455,
+   "mean_break_even": 0.5195,
+   "edge_points": 2.6,
    "ci95_points": [
-    -12.28,
-    33.56
+    -10.31,
+    15.85
+   ],
+   "ci90_points": [
+    -8.11,
+    13.7
    ],
    "weeks": [
+    10,
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ],
    "checks": {
-    "spots>=30": false,
-    "edge>=+3pts": true,
+    "spots>=30": true,
+    "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": true,
+    "edge>=+2pts": true,
+    "ci90_lower>0": false,
+    "weeks>=3": true
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   },
   {
    "market": "team:total",
-   "spots": 10,
-   "independent_games": 7,
-   "wins": 4,
-   "hit_rate": 0.4,
-   "mean_break_even": 0.5246,
-   "edge_points": -12.46,
+   "spots": 18,
+   "independent_games": 16,
+   "wins": 8,
+   "hit_rate": 0.4444,
+   "mean_break_even": 0.5217,
+   "edge_points": -7.73,
    "ci95_points": [
-    -37.85,
-    7.7
+    -28.4,
+    12.54
+   ],
+   "ci90_points": [
+    -24.37,
+    9.07
    ],
    "weeks": [
+    10,
     11,
-    12
+    12,
+    13,
+    14,
+    15
    ],
    "checks": {
     "spots>=30": false,
     "edge>=+3pts": false,
     "ci_lower>0": false,
-    "weeks>=4": false
+    "weeks>=4": true
    },
-   "live": false
+   "live": false,
+   "pilot_checks": {
+    "spots>=30": false,
+    "edge>=+2pts": false,
+    "ci90_lower>0": false,
+    "weeks>=3": true
+   },
+   "tier": "reference_only",
+   "evidence_source": "PACKET_BASELINE"
   }
  ],
+ "spots_excluded": {
+  "no_real_price": 96,
+  "result_not_reproduced_from_final": 78,
+  "push_or_unknown": 6190,
+  "duplicate_exact_wager": 41,
+  "unapproved_book": 2151,
+  "no_elected_scored_priced_lock": 3296,
+  "cited_packet_committed_after_kickoff": 178
+ },
  "market_evidence": {
-  "binding": "ELECTED_LOCK_EXACT_PACKET_SELECTION_PRICE_AND_FINAL",
+  "applies_to": "packet_baseline_reference",
+  "binding": "ELECTED_SCORED_PREKICKOFF_LOCK_APPROVED_BOOK_QUOTE_STRICTLY_PREKICKOFF_AND_FINAL",
+  "approved_books": [
+   "FanDuel",
+   "DraftKings",
+   "Pinnacle",
+   "BetMGM"
+  ],
   "bootstrap": "WHOLE_GAME_SPOT_WEIGHTED",
   "error": null,
   "legacy_unjoined_spots_research_only": 7409,
