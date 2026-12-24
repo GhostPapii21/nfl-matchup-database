@@ -12,6 +12,7 @@ import pytest
 from engines import source_discovery as SD
 
 ROOT = Path(__file__).resolve().parents[2]
+BASE_COMMIT = "b6ec8029d"   # origin/main this loader audit started from
 
 
 def _sha(p: Path) -> str:
@@ -40,10 +41,18 @@ def _prov(path: Path, pulled: str, sha: str | None = None):
 @pytest.fixture
 def repo(tmp_path):
     """A copy of today's real NGS / Sharp / PFR archive layout, so tests start from origin/main's data."""
-    for rel in ["data/ngs/nflverse_ngs_raw", "data/ngs_snapshots", "data/historical/nflverse/charting",
-                "data/coverage", "data/historical/nflverse/pfr_advstats"]:
-        shutil.copytree(ROOT / rel, tmp_path / rel)
-    shutil.copytree(ROOT / "data_packages/sharp_advanced_2026_w1_10", tmp_path / "data_packages/sharp_advanced_2026_w1_10")
+    """...but only the files that were on main when this loader was written, so a later data refresh that lands on
+    main (new dated NGS / Sharp files) cannot change what these tests start from."""
+    import subprocess
+    names = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", BASE_COMMIT],
+                           capture_output=True, text=True, check=True).stdout.splitlines()
+    keep = ("data/ngs/nflverse_ngs_raw/", "data/ngs_snapshots/", "data/historical/nflverse/charting/", "data/coverage/",
+            "data/historical/nflverse/pfr_advstats/", "data_packages/sharp_advanced_2026_w1_10/")
+    for rel in names:
+        if rel.startswith(keep):
+            dst = tmp_path / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / rel, dst)
     return tmp_path
 
 
@@ -77,7 +86,7 @@ def test_tampered_file_is_rejected_not_used(repo):
     bad = _ngs(repo / "data/ngs/nflverse_ngs_raw/ngs_receiving_pulled_20261224T0200Z.parquet", range(1, 16))
     _prov(bad, "2026-12-24T02:00:00+00:00", sha="0" * 64)
     got = SD.discover_ngs("receiving", repo=repo)
-    assert got["latest_week"] == 13
+    assert got["latest_week"] == 13 and not got["path"].endswith("20261224T0200Z.parquet")
     assert {"path": "data/ngs/nflverse_ngs_raw/ngs_receiving_pulled_20261224T0200Z.parquet",
             "reason": "PROVENANCE_HASH_MISMATCH"} in got["rejected"]
 
