@@ -150,7 +150,8 @@ def test_sim_v7_ngs_readers_use_discovery(monkeypatch):
     assert int(CA.load_ngs_receiving().query("season == 2026").week.max()) >= int(base[base.season == 2026].week.max())
     monkeypatch.setattr(SD, "ngs_path", lambda kind, **kw: SD.NGS_BASELINE[kind])
     CA._load_ngs_receiving.cache_clear()
-    assert int(CA.load_ngs_receiving().query("season == 2026").week.max()) == 9
+    forced = pd.read_csv(ROOT / SD.NGS_BASELINE["receiving"])
+    assert int(CA.load_ngs_receiving().query("season == 2026").week.max()) == int(forced[forced.season == 2026].week.max())
     CA._load_ngs_receiving.cache_clear()
 
 
