@@ -1,0 +1,38 @@
+case,expected,got,pass,reasons,archetype
+game total under + same-game player over,REJECT,REJECT,True,conflict_total_under_vs_player_over;insufficient_positive_correlation,unclassified_pair
+team total under + same-team player over,REJECT,REJECT,True,conflict_team_total_under_vs_player_over;insufficient_positive_correlation,unclassified_pair
+opposing RB rush overs,REJECT,REJECT,True,conflict_opposing_rb_rush_overs;insufficient_positive_correlation,unclassified_pair
+RB rush over + own pass volume over,REJECT,REJECT,True,conflict_rb_rush_over_vs_own_pass_volume;insufficient_positive_correlation,unclassified_pair
+same-player redundant stack (rec yds + receptions),REJECT,REJECT,True,conflict_same_player_redundant_stack;insufficient_positive_correlation,unclassified_pair
+passing yards leg (standing ban),REJECT,REJECT,True,banned_passing_yards_leg,qb_wr1_stack
+passing yards ban with manual rho=0.6,REJECT,REJECT,True,banned_passing_yards_leg,qb_wr1_stack
+same-player stack with manual rho=0.6,REJECT,REJECT,True,conflict_same_player_redundant_stack,custom_positive_pair
+negative correlation override rho=-0.2,REJECT,REJECT,True,negative_correlation_rejected,zone_beater_duo
+insufficient positive correlation (unclassified pair),REJECT,REJECT,True,insufficient_positive_correlation,unclassified_pair
+zone-beater duo (completions + slot receptions),ALLOW,ALLOW,True,,zone_beater_duo
+case-different game ids 'g1' vs 'G1' treated as same game,ALLOW,ALLOW,True,,zone_beater_duo
+unapproved leg book BetRivers,REJECT,REJECT,True,unapproved book,
+unapproved SGP quote book BetRivers,REJECT,REJECT,True,unapproved_sgp_book,
+unapproved leg book Circa,REJECT,REJECT,True,unapproved book,
+unapproved SGP quote book Circa,REJECT,REJECT,True,unapproved_sgp_book,
+unapproved leg book bet365,REJECT,REJECT,True,unapproved book,
+unapproved SGP quote book bet365,REJECT,REJECT,True,unapproved_sgp_book,
+unapproved leg book Kalshi,REJECT,REJECT,True,unapproved book,
+unapproved SGP quote book Kalshi,REJECT,REJECT,True,unapproved_sgp_book,
+unapproved leg book Polymarket,REJECT,REJECT,True,unapproved book,
+unapproved SGP quote book Polymarket,REJECT,REJECT,True,unapproved_sgp_book,
+3rd player prop in same game as a pod (7-leg extra),REJECT,REJECT,True,extra_leg_shares_game_with_pod_not_jointly_priced:G1;extra_leg_must_be_spread_ml_or_total_only:rec_yards;exceeds_max_2_player_props_in_game:G1:3,
+7-leg extra = game total over in distinct game,ALLOW,ALLOW,True,,
+7-leg extra = spread in distinct game,ALLOW,ALLOW,True,,
+7-leg extra = moneyline in distinct game,ALLOW,ALLOW,True,,
+7-leg extra = player prop in distinct game,REJECT,REJECT,True,extra_leg_must_be_spread_ml_or_total_only:receptions,
+8-leg extras = spread + ML in two distinct games,ALLOW,ALLOW,True,,
+8-leg extras both in the same game,REJECT,REJECT,True,extra_legs_must_be_from_distinct_games:G4,
+7-leg extra game line sharing pod game,REJECT,REJECT,True,extra_leg_shares_game_with_pod_not_jointly_priced:G2,
+extra game-total under on same game as pod with player overs,REJECT,REJECT,True,extra_leg_shares_game_with_pod_not_jointly_priced:G1,
+overlapping pod games ('G1' and 'g1') in 6-leg,REJECT,REJECT,True,overlapping_pod_game:G1;exceeds_max_2_player_props_in_game:G1:4,
+5-leg +1 = single player prop from distinct 3rd game,ALLOW,ALLOW,True,,
+"5-leg +1 = game line, strict player-prop mode",REJECT,REJECT,True,five_leg_plus_one_must_be_player_prop:total,
+"5-leg +1 = game line, default mode (Rico's call pending; flagged)",ALLOW,ALLOW,True,,
+5-leg +1 from a pod game,REJECT,REJECT,True,five_leg_extra_must_be_from_distinct_3rd_game:G1;exceeds_max_2_player_props_in_game:G1:3,
+6-leg with three distinct pods,ALLOW,ALLOW,True,,

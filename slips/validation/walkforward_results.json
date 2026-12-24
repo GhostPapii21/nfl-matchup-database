@@ -1,0 +1,525 @@
+{
+  "unmatched_quote_players": 653,
+  "pairs": {
+    "zone_beater_proxy: QB completions over (synthetic prior-median line) + top pass-catcher receptions over": {
+      "full_sample_descriptive": {
+        "n": 126,
+        "hit_a": 0.4603,
+        "hit_b": 0.3333,
+        "joint": 0.2222,
+        "indep": 0.1534,
+        "lift": 1.4483,
+        "phi": 0.2927
+      },
+      "walk_forward": [
+        {
+          "week": 8,
+          "train_n": 37,
+          "train_phi": 0.2419,
+          "train_lift": 1.2055,
+          "test_n": 22,
+          "test_joint_hit": 0.4545,
+          "pred_joint": 0.3305,
+          "pred_indep": 0.2915,
+          "brier_joint": 0.26332115909090914,
+          "brier_indep": 0.27453283217008956,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 9,
+          "train_n": 59,
+          "train_phi": 0.387,
+          "train_lift": 1.3265,
+          "test_n": 16,
+          "test_joint_hit": 0.25,
+          "pred_joint": 0.358,
+          "pred_indep": 0.2939,
+          "brier_joint": 0.199164,
+          "brier_indep": 0.18942554818660598,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 11,
+          "train_n": 75,
+          "train_phi": 0.3629,
+          "train_lift": 1.3349,
+          "test_n": 18,
+          "test_joint_hit": 0.0556,
+          "pred_joint": 0.3265,
+          "pred_indep": 0.2697,
+          "brier_joint": 0.12588002777777776,
+          "brier_indep": 0.09832222024691359,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 12,
+          "train_n": 93,
+          "train_phi": 0.3123,
+          "train_lift": 1.3478,
+          "test_n": 17,
+          "test_joint_hit": 0.0,
+          "pred_joint": 0.2655,
+          "pred_indep": 0.2234,
+          "brier_joint": 0.07049025,
+          "brier_indep": 0.04989792086782843,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 13,
+          "train_n": 110,
+          "train_phi": 0.2907,
+          "train_lift": 1.3836,
+          "test_n": 15,
+          "test_joint_hit": 0.0,
+          "pred_joint": 0.221,
+          "pred_indep": 0.184,
+          "brier_joint": 0.04884100000000001,
+          "brier_indep": 0.03384383580356532,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        }
+      ],
+      "aggregate": {
+        "heldout_n": 88,
+        "brier_joint_weighted": 0.14973,
+        "brier_indep_weighted": 0.13859
+      }
+    },
+    "shootout_pass_stack: game total over + top pass-catcher receptions over": {
+      "full_sample_descriptive": {
+        "n": 173,
+        "hit_a": 0.5318,
+        "hit_b": 0.3006,
+        "joint": 0.1561,
+        "indep": 0.1598,
+        "lift": 0.9764,
+        "phi": -0.0165
+      },
+      "walk_forward": [
+        {
+          "week": 8,
+          "train_n": 49,
+          "train_phi": -0.1005,
+          "train_lift": 0.9074,
+          "test_n": 25,
+          "test_joint_hit": 0.36,
+          "pred_joint": 0.258,
+          "pred_indep": 0.2699,
+          "brier_joint": 0.24080399999999996,
+          "brier_indep": 0.23852025421172385,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 9,
+          "train_n": 74,
+          "train_phi": -0.0634,
+          "train_lift": 0.9476,
+          "test_n": 22,
+          "test_joint_hit": 0.2273,
+          "pred_joint": 0.2958,
+          "pred_indep": 0.2995,
+          "brier_joint": 0.18031582181818182,
+          "brier_indep": 0.1808349782309864,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 11,
+          "train_n": 97,
+          "train_phi": -0.0762,
+          "train_lift": 0.9341,
+          "test_n": 23,
+          "test_joint_hit": 0.0,
+          "pred_joint": 0.2812,
+          "pred_indep": 0.287,
+          "brier_joint": 0.0791015625,
+          "brier_indep": 0.08234563658096354,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 12,
+          "train_n": 120,
+          "train_phi": -0.084,
+          "train_lift": 0.9131,
+          "test_n": 28,
+          "test_joint_hit": 0.0,
+          "pred_joint": 0.2289,
+          "pred_indep": 0.2373,
+          "brier_joint": 0.052395210000000005,
+          "brier_indep": 0.05630733506944446,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 13,
+          "train_n": 148,
+          "train_phi": -0.0646,
+          "train_lift": 0.9201,
+          "test_n": 22,
+          "test_joint_hit": 0.0455,
+          "pred_joint": 0.1873,
+          "pred_indep": 0.1909,
+          "brier_joint": 0.06352274977272726,
+          "brier_indep": 0.06454980130866798,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        }
+      ],
+      "aggregate": {
+        "heldout_n": 120,
+        "brier_joint_weighted": 0.12226,
+        "brier_indep_weighted": 0.1236
+      }
+    },
+    "favorite_rb_script: favored team spread cover + RB1 rush yards over": {
+      "full_sample_descriptive": {
+        "n": 114,
+        "hit_a": 0.5,
+        "hit_b": 0.4474,
+        "joint": 0.2544,
+        "indep": 0.2237,
+        "lift": 1.1373,
+        "phi": 0.1235
+      },
+      "walk_forward": [
+        {
+          "week": 6,
+          "train_n": 34,
+          "train_phi": 0.276,
+          "train_lift": 1.3949,
+          "test_n": 10,
+          "test_joint_hit": 0.1,
+          "pred_joint": 0.209,
+          "pred_indep": 0.1687,
+          "brier_joint": 0.101881,
+          "brier_indep": 0.09471764586151984,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 7,
+          "train_n": 44,
+          "train_phi": 0.1994,
+          "train_lift": 1.3026,
+          "test_n": 12,
+          "test_joint_hit": 0.4167,
+          "pred_joint": 0.181,
+          "pred_indep": 0.157,
+          "brier_joint": 0.29859433333333324,
+          "brier_indep": 0.3104694579149876,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 8,
+          "train_n": 56,
+          "train_phi": 0.2067,
+          "train_lift": 1.2564,
+          "test_n": 9,
+          "test_joint_hit": 0.3333,
+          "pred_joint": 0.223,
+          "pred_indep": 0.199,
+          "brier_joint": 0.2343956666666667,
+          "brier_indep": 0.24027315007635705,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 9,
+          "train_n": 65,
+          "train_phi": 0.1964,
+          "train_lift": 1.2291,
+          "test_n": 9,
+          "test_joint_hit": 0.3333,
+          "pred_joint": 0.2335,
+          "pred_indep": 0.2128,
+          "brier_joint": 0.23218891666666666,
+          "brier_indep": 0.2367550716011344,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 11,
+          "train_n": 75,
+          "train_phi": 0.1729,
+          "train_lift": 1.1924,
+          "test_n": 10,
+          "test_joint_hit": 0.1,
+          "pred_joint": 0.2405,
+          "pred_indep": 0.2236,
+          "brier_joint": 0.10974024999999998,
+          "brier_indep": 0.10528794864197533,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 12,
+          "train_n": 85,
+          "train_phi": 0.129,
+          "train_lift": 1.1486,
+          "test_n": 14,
+          "test_joint_hit": 0.2143,
+          "pred_joint": 0.2235,
+          "pred_indep": 0.2151,
+          "brier_joint": 0.16845225000000003,
+          "brier_indep": 0.16836798820484838,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 13,
+          "train_n": 99,
+          "train_phi": 0.0904,
+          "train_lift": 1.102,
+          "test_n": 13,
+          "test_joint_hit": 0.3077,
+          "pred_joint": 0.221,
+          "pred_indep": 0.22,
+          "brier_joint": 0.22053330769230772,
+          "brier_indep": 0.22071162961548296,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        }
+      ],
+      "aggregate": {
+        "heldout_n": 77,
+        "brier_joint_weighted": 0.19641,
+        "brier_indep_weighted": 0.19799
+      }
+    },
+    "conflict: game total under + top pass-catcher receiving yards over": {
+      "full_sample_descriptive": {
+        "n": 246,
+        "hit_a": 0.4675,
+        "hit_b": 0.5569,
+        "joint": 0.2358,
+        "indep": 0.2603,
+        "lift": 0.9056,
+        "phi": -0.0991
+      },
+      "walk_forward": [
+        {
+          "week": 5,
+          "train_n": 49,
+          "train_phi": -0.2576,
+          "train_lift": 0.7424,
+          "test_n": 24,
+          "test_joint_hit": 0.3333,
+          "pred_joint": 0.2113,
+          "pred_indep": 0.2474,
+          "brier_joint": 0.2371143566666666,
+          "brier_indep": 0.22960728971101232,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 6,
+          "train_n": 73,
+          "train_phi": -0.116,
+          "train_lift": 0.8902,
+          "test_n": 25,
+          "test_joint_hit": 0.28,
+          "pred_joint": 0.2498,
+          "pred_indep": 0.2616,
+          "brier_joint": 0.20250902250000002,
+          "brier_indep": 0.20193901868781236,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 7,
+          "train_n": 98,
+          "train_phi": -0.0581,
+          "train_lift": 0.9442,
+          "test_n": 24,
+          "test_joint_hit": 0.125,
+          "pred_joint": 0.2565,
+          "pred_indep": 0.2594,
+          "brier_joint": 0.12665410249999998,
+          "brier_indep": 0.12743059127279502,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 8,
+          "train_n": 122,
+          "train_phi": -0.0783,
+          "train_lift": 0.9191,
+          "test_n": 25,
+          "test_joint_hit": 0.16,
+          "pred_joint": 0.2349,
+          "pred_indep": 0.2408,
+          "brier_joint": 0.1400025225,
+          "brier_indep": 0.14092791041006467,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 9,
+          "train_n": 147,
+          "train_phi": -0.112,
+          "train_lift": 0.8833,
+          "test_n": 22,
+          "test_joint_hit": 0.2727,
+          "pred_joint": 0.2271,
+          "pred_indep": 0.2387,
+          "brier_joint": 0.20043352068181822,
+          "brier_indep": 0.19950203032648836,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 11,
+          "train_n": 170,
+          "train_phi": -0.0891,
+          "train_lift": 0.9076,
+          "test_n": 23,
+          "test_joint_hit": 0.1739,
+          "pred_joint": 0.2318,
+          "pred_indep": 0.2398,
+          "brier_joint": 0.147012410326087,
+          "brier_indep": 0.14800738476082295,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 12,
+          "train_n": 193,
+          "train_phi": -0.085,
+          "train_lift": 0.9095,
+          "test_n": 28,
+          "test_joint_hit": 0.2143,
+          "pred_joint": 0.2261,
+          "pred_indep": 0.2336,
+          "brier_joint": 0.16850574535714283,
+          "brier_indep": 0.16873897291043002,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 13,
+          "train_n": 221,
+          "train_phi": -0.1248,
+          "train_lift": 0.8729,
+          "test_n": 22,
+          "test_joint_hit": 0.3636,
+          "pred_joint": 0.2293,
+          "pred_indep": 0.2436,
+          "brier_joint": 0.24945121727272726,
+          "brier_indep": 0.2458022248897822,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        }
+      ],
+      "aggregate": {
+        "heldout_n": 193,
+        "brier_joint_weighted": 0.18285,
+        "brier_indep_weighted": 0.18169
+      }
+    },
+    "conflict: RB1 rush over + opposing RB1 rush over": {
+      "full_sample_descriptive": {
+        "n": 168,
+        "hit_a": 0.494,
+        "hit_b": 0.494,
+        "joint": 0.1905,
+        "indep": 0.2441,
+        "lift": 0.7804,
+        "phi": -0.2145
+      },
+      "walk_forward": [
+        {
+          "week": 5,
+          "train_n": 34,
+          "train_phi": -0.5509,
+          "train_lift": 0.3022,
+          "test_n": 16,
+          "test_joint_hit": 0.125,
+          "pred_joint": 0.1087,
+          "pred_indep": 0.1946,
+          "brier_joint": 0.10964069,
+          "brier_indep": 0.11422426695082673,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 6,
+          "train_n": 50,
+          "train_phi": -0.5298,
+          "train_lift": 0.3781,
+          "test_n": 8,
+          "test_joint_hit": 0.25,
+          "pred_joint": 0.1285,
+          "pred_indep": 0.2116,
+          "brier_joint": 0.2022501025,
+          "brier_indep": 0.18897456,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 7,
+          "train_n": 58,
+          "train_phi": -0.3942,
+          "train_lift": 0.5148,
+          "test_n": 22,
+          "test_joint_hit": 0.0909,
+          "pred_joint": 0.1422,
+          "pred_indep": 0.201,
+          "brier_joint": 0.08528051704545456,
+          "brier_indep": 0.09475390454944552,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 8,
+          "train_n": 80,
+          "train_phi": -0.4141,
+          "train_lift": 0.4938,
+          "test_n": 14,
+          "test_joint_hit": 0.0,
+          "pred_joint": 0.1406,
+          "pred_indep": 0.2025,
+          "brier_joint": 0.019768360000000006,
+          "brier_indep": 0.041006250000000015,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 9,
+          "train_n": 94,
+          "train_phi": -0.3926,
+          "train_lift": 0.47,
+          "test_n": 14,
+          "test_joint_hit": 0.2857,
+          "pred_joint": 0.1234,
+          "pred_indep": 0.1811,
+          "brier_joint": 0.23042756000000006,
+          "brier_indep": 0.21503050828820286,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 11,
+          "train_n": 110,
+          "train_phi": -0.3933,
+          "train_lift": 0.528,
+          "test_n": 18,
+          "test_joint_hit": 0.3333,
+          "pred_joint": 0.1477,
+          "pred_indep": 0.2066,
+          "brier_joint": 0.2566633958333333,
+          "brier_indep": 0.23828062746169434,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 12,
+          "train_n": 128,
+          "train_phi": -0.3176,
+          "train_lift": 0.64,
+          "test_n": 20,
+          "test_joint_hit": 0.5,
+          "pred_joint": 0.1729,
+          "pred_indep": 0.2197,
+          "brier_joint": 0.35699441,
+          "brier_indep": 0.3285531997680664,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        },
+        {
+          "week": 13,
+          "train_n": 148,
+          "train_phi": -0.2432,
+          "train_lift": 0.7568,
+          "test_n": 16,
+          "test_joint_hit": 0.125,
+          "pred_joint": 0.215,
+          "pred_indep": 0.25,
+          "brier_joint": 0.1174660025,
+          "brier_indep": 0.125,
+          "rho_source": "walk_forward_prior_weeks_phi"
+        }
+      ],
+      "aggregate": {
+        "heldout_n": 128,
+        "brier_joint_weighted": 0.17493,
+        "brier_indep_weighted": 0.17085
+      }
+    }
+  },
+  "maxrss_mb": 455
+}
