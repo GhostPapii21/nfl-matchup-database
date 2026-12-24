@@ -1023,6 +1023,33 @@
    "output": "research/learning_state/decision_learning/"
   },
   {
+   "id": "line_results",
+   "category": "07_learning_memory",
+   "path": "engines/intelligence/line_results.py",
+   "status": "ACTIVE",
+   "purpose": "Who beat their line, in what conditions, and which patterns repeat",
+   "inputs": "saved pregame lines, pinned play data",
+   "output": "research/learning_state/line_results"
+  },
+  {
+   "id": "daily_brain",
+   "category": "07_learning_memory",
+   "path": "engines/intelligence/brain.py",
+   "status": "ACTIVE",
+   "purpose": "Daily loop: grade, find misses, test one idea, freeze the coming projections. Research only",
+   "inputs": "line results, pinned play data, boards, saved lines",
+   "output": "research/learning_state/brain"
+  },
+  {
+   "id": "player_availability",
+   "category": "07_learning_memory",
+   "path": "engines/intelligence/availability.py",
+   "status": "ACTIVE",
+   "purpose": "Who can play: live rosters, depth charts, injury reports and game-day inactives, strongest source first",
+   "inputs": "ESPN, NFL.com, CBS, Sleeper, dated beat reports",
+   "output": "research/learning_state/availability"
+  },
+  {
    "id": "decision_board",
    "category": "05_dashboards",
    "path": "engines/intelligence/board.py",
@@ -1048,6 +1075,15 @@
    "purpose": "What picks have in common and what fails together",
    "inputs": "picks, owner tickets",
    "output": "stage 20"
+  },
+  {
+   "id": "slip_coach",
+   "category": "07_learning_memory",
+   "path": "rico_slips/coach.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Checks tickets for repeated mistakes, and splits settled losses into bad picks and bad luck",
+   "inputs": "owner slips, frozen forecasts, saved FanDuel prices, player status",
+   "output": "rico_slips/out/LESSONS.md"
   }
  ],
  "entry_points": [
