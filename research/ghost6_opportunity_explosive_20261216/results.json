@@ -1,0 +1,931 @@
+{
+  "research_only": true,
+  "projection_ready": false,
+  "production_weight": 0.0,
+  "mode": "cached_proxy",
+  "limitations": [
+    "historical candidate eligibility uses same-game offensive snaps",
+    "historical QB identity uses actual-game passer",
+    "cached features include retrospective absence/weather/market context",
+    "weeks 9-14 already examined, not an untouched holdout",
+    "not equivalent to champion + defensive-injury model",
+    "no production, no memory write"
+  ],
+  "promotion": "not_evaluated_on_untouched_holdout",
+  "feature_sets": {
+    "existing_volume_efficiency": [
+      "tgt_share_l7",
+      "air_share_l7",
+      "carry_share_l7",
+      "rz_tgt_share_l7",
+      "rz_carry_share_l7",
+      "ez_tgt_share_l7",
+      "snap_pct_l3",
+      "ppr_l7",
+      "ppr_szn",
+      "ppr_max_l7",
+      "tgt_pg_l7",
+      "car_pg_l7",
+      "expl_rate_l7",
+      "is_rb",
+      "is_te",
+      "exp_opps",
+      "exp_targets",
+      "exp_carries",
+      "team_plays_pred",
+      "implied_tt",
+      "wp_pre",
+      "inherit_tgt",
+      "inherit_car",
+      "exp_eff",
+      "damp_eff",
+      "def_fit",
+      "opp_pos_ppr_rel",
+      "opp_press_x_deep"
+    ],
+    "plus_explosive_opportunity": [
+      "tgt_share_l7",
+      "air_share_l7",
+      "carry_share_l7",
+      "rz_tgt_share_l7",
+      "rz_carry_share_l7",
+      "ez_tgt_share_l7",
+      "snap_pct_l3",
+      "ppr_l7",
+      "ppr_szn",
+      "ppr_max_l7",
+      "tgt_pg_l7",
+      "car_pg_l7",
+      "expl_rate_l7",
+      "is_rb",
+      "is_te",
+      "exp_opps",
+      "exp_targets",
+      "exp_carries",
+      "team_plays_pred",
+      "implied_tt",
+      "wp_pre",
+      "inherit_tgt",
+      "inherit_car",
+      "exp_eff",
+      "damp_eff",
+      "def_fit",
+      "opp_pos_ppr_rel",
+      "opp_press_x_deep",
+      "ox_expected_20"
+    ],
+    "plus_positional_zone": [
+      "tgt_share_l7",
+      "air_share_l7",
+      "carry_share_l7",
+      "rz_tgt_share_l7",
+      "rz_carry_share_l7",
+      "ez_tgt_share_l7",
+      "snap_pct_l3",
+      "ppr_l7",
+      "ppr_szn",
+      "ppr_max_l7",
+      "tgt_pg_l7",
+      "car_pg_l7",
+      "expl_rate_l7",
+      "is_rb",
+      "is_te",
+      "exp_opps",
+      "exp_targets",
+      "exp_carries",
+      "team_plays_pred",
+      "implied_tt",
+      "wp_pre",
+      "inherit_tgt",
+      "inherit_car",
+      "exp_eff",
+      "damp_eff",
+      "def_fit",
+      "opp_pos_ppr_rel",
+      "opp_press_x_deep",
+      "ox_expected_20",
+      "ox_pos_ypt",
+      "ox_zone_overlap"
+    ],
+    "plus_qb_and_rush": [
+      "tgt_share_l7",
+      "air_share_l7",
+      "carry_share_l7",
+      "rz_tgt_share_l7",
+      "rz_carry_share_l7",
+      "ez_tgt_share_l7",
+      "snap_pct_l3",
+      "ppr_l7",
+      "ppr_szn",
+      "ppr_max_l7",
+      "tgt_pg_l7",
+      "car_pg_l7",
+      "expl_rate_l7",
+      "is_rb",
+      "is_te",
+      "exp_opps",
+      "exp_targets",
+      "exp_carries",
+      "team_plays_pred",
+      "implied_tt",
+      "wp_pre",
+      "inherit_tgt",
+      "inherit_car",
+      "exp_eff",
+      "damp_eff",
+      "def_fit",
+      "opp_pos_ppr_rel",
+      "opp_press_x_deep",
+      "ox_expected_20",
+      "ox_pos_ypt",
+      "ox_zone_overlap",
+      "ox_qb_pressure",
+      "ox_rush_ypc",
+      "ox_rush_expected_yards"
+    ]
+  },
+  "2025": {
+    "input_sha256": {
+      "features_2025.parquet": "b3058cdb5a1ac496b24c35294ace42407a0190ab02262d0af85e6e019c861fa3",
+      "volume_efficiency_2025.parquet": "df1f195745f587cfb6f41d65fef018dc0cbf3a91b9b86514c0f97ae8292727a9"
+    },
+    "row_count": 4855,
+    "coverage": {
+      "ox_expected_20": 3957,
+      "ox_pos_ypt": 4545,
+      "ox_zone_overlap": 3957,
+      "ox_qb_pressure": 4855,
+      "ox_rush_ypc": 3707,
+      "ox_rush_expected_yards": 3707
+    },
+    "ablation": {
+      "existing_volume_efficiency": {
+        "hits": 29,
+        "calls": 100,
+        "mean_weekly_rmse": 5.616722380739144,
+        "mean_weekly_brier": 0.04097033284919382,
+        "position_picks": {
+          "RB": {
+            "hits": 14,
+            "calls": 48
+          },
+          "TE": {
+            "hits": 0,
+            "calls": 1
+          },
+          "WR": {
+            "hits": 15,
+            "calls": 51
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.754962952421197,
+            "brier": 0.04339211903848211,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.708918830450004,
+            "brier": 0.03853619543972054,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 11,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.718122550318881,
+            "brier": 0.034807700546779105,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 12,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.554404382701956,
+            "brier": 0.03916338292602837,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 13,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 5.250469251372817,
+            "brier": 0.0406806606354761,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.446038817701808,
+            "brier": 0.04184830291661666,
+            "wr_missed_outside20": 8,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 15,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 6.075396796735617,
+            "brier": 0.057802543637595016,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 7
+          },
+          {
+            "week": 16,
+            "hits": 6,
+            "calls": 10,
+            "rmse": 5.443415800545304,
+            "brier": 0.04177095178647504,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 6
+          },
+          {
+            "week": 17,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.612484975248474,
+            "brier": 0.041380555511029864,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 18,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.603009449895386,
+            "brier": 0.03032091605373531,
+            "wr_missed_outside20": 2,
+            "rb_missed_outside20": 3
+          }
+        ]
+      },
+      "plus_explosive_opportunity": {
+        "hits": 28,
+        "calls": 100,
+        "mean_weekly_rmse": 5.618481566496749,
+        "mean_weekly_brier": 0.04100670833824664,
+        "position_picks": {
+          "RB": {
+            "hits": 13,
+            "calls": 48
+          },
+          "TE": {
+            "hits": 0,
+            "calls": 1
+          },
+          "WR": {
+            "hits": 15,
+            "calls": 51
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.770078161490726,
+            "brier": 0.04355837369994047,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.703113552081453,
+            "brier": 0.038731590106243094,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 11,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.717539460756561,
+            "brier": 0.03492560537926986,
+            "wr_missed_outside20": 2,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 12,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.5656744714814925,
+            "brier": 0.03906296046392765,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 13,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 5.245502782983957,
+            "brier": 0.040725255367561275,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.4520322138389705,
+            "brier": 0.04193587013405687,
+            "wr_missed_outside20": 9,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 15,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 6.0796716337301415,
+            "brier": 0.05770882240451401,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 7
+          },
+          {
+            "week": 16,
+            "hits": 6,
+            "calls": 10,
+            "rmse": 5.445746547503039,
+            "brier": 0.041913309581151144,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 6
+          },
+          {
+            "week": 17,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.610023680867087,
+            "brier": 0.04129433928594158,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 18,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.595433160234058,
+            "brier": 0.030210956959860518,
+            "wr_missed_outside20": 2,
+            "rb_missed_outside20": 3
+          }
+        ]
+      },
+      "plus_positional_zone": {
+        "hits": 27,
+        "calls": 100,
+        "mean_weekly_rmse": 5.622482192756544,
+        "mean_weekly_brier": 0.041020629392652955,
+        "position_picks": {
+          "RB": {
+            "hits": 13,
+            "calls": 49
+          },
+          "TE": {
+            "hits": 0,
+            "calls": 1
+          },
+          "WR": {
+            "hits": 14,
+            "calls": 50
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.773823205651648,
+            "brier": 0.04344206280254681,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 5.738822304510731,
+            "brier": 0.0394272081844463,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 11,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.712987614777946,
+            "brier": 0.03523872752207111,
+            "wr_missed_outside20": 2,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 12,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.553376084177509,
+            "brier": 0.03861300421643507,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 13,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 5.252424643446233,
+            "brier": 0.040905612789798276,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 5.4554473480666035,
+            "brier": 0.04163317736002881,
+            "wr_missed_outside20": 8,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 15,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 6.085420449502495,
+            "brier": 0.05788199914646194,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 6
+          },
+          {
+            "week": 16,
+            "hits": 6,
+            "calls": 10,
+            "rmse": 5.433580883108143,
+            "brier": 0.04161559748278423,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 6
+          },
+          {
+            "week": 17,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.62302010264555,
+            "brier": 0.041469400336003014,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 18,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.595919291678585,
+            "brier": 0.029979504085953936,
+            "wr_missed_outside20": 2,
+            "rb_missed_outside20": 3
+          }
+        ]
+      },
+      "plus_qb_and_rush": {
+        "hits": 27,
+        "calls": 100,
+        "mean_weekly_rmse": 5.621487920592971,
+        "mean_weekly_brier": 0.041233330693651433,
+        "position_picks": {
+          "RB": {
+            "hits": 10,
+            "calls": 42
+          },
+          "TE": {
+            "hits": 0,
+            "calls": 1
+          },
+          "WR": {
+            "hits": 17,
+            "calls": 57
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.764499992351941,
+            "brier": 0.04325153928192302,
+            "wr_missed_outside20": 5,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 0,
+            "calls": 10,
+            "rmse": 5.741074248878768,
+            "brier": 0.03900734346200328,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 11,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.711726732824911,
+            "brier": 0.03595506448059547,
+            "wr_missed_outside20": 2,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 12,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.546645666245833,
+            "brier": 0.039212007165252104,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 13,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 5.249325455346823,
+            "brier": 0.041383586310766676,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 1,
+            "calls": 10,
+            "rmse": 5.440313004254725,
+            "brier": 0.04117535201324713,
+            "wr_missed_outside20": 8,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 15,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 6.079381666277591,
+            "brier": 0.05842025721305333,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 7
+          },
+          {
+            "week": 16,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.455994810818469,
+            "brier": 0.042002834899696445,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 6
+          },
+          {
+            "week": 17,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.627957257102614,
+            "brier": 0.04204704863333782,
+            "wr_missed_outside20": 6,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 18,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.597960371828033,
+            "brier": 0.029878273476639055,
+            "wr_missed_outside20": 2,
+            "rb_missed_outside20": 3
+          }
+        ]
+      }
+    }
+  },
+  "2026": {
+    "input_sha256": {
+      "features_2026.parquet": "05b2dd8dd44b431c5c05197615cce6b03e17e6b7813e8339c8aa905200c16d07",
+      "volume_efficiency_2026.parquet": "0c2869d00619ad2f8ac6f95b56d8b7368e2aeeb14d525992bf28fa5911ac5894"
+    },
+    "row_count": 3563,
+    "coverage": {
+      "ox_expected_20": 2807,
+      "ox_pos_ypt": 3269,
+      "ox_zone_overlap": 2807,
+      "ox_qb_pressure": 3563,
+      "ox_rush_ypc": 2474,
+      "ox_rush_expected_yards": 2474
+    },
+    "ablation": {
+      "existing_volume_efficiency": {
+        "hits": 29,
+        "calls": 60,
+        "mean_weekly_rmse": 5.568233314475236,
+        "mean_weekly_brier": 0.03920581667087908,
+        "position_picks": {
+          "RB": {
+            "hits": 16,
+            "calls": 31
+          },
+          "WR": {
+            "hits": 13,
+            "calls": 29
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 3,
+            "calls": 10,
+            "rmse": 5.303272233937013,
+            "brier": 0.032927836310455066,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 6,
+            "calls": 10,
+            "rmse": 6.161309921526697,
+            "brier": 0.03780454436596702,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 11,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.399673397791813,
+            "brier": 0.0411870242187301,
+            "wr_missed_outside20": 5,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 12,
+            "hits": 8,
+            "calls": 10,
+            "rmse": 5.704594960003488,
+            "brier": 0.036393866874266725,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 13,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.43277986358063,
+            "brier": 0.0477313098529333,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.4077695100117795,
+            "brier": 0.039190318402922225,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          }
+        ]
+      },
+      "plus_explosive_opportunity": {
+        "hits": 29,
+        "calls": 60,
+        "mean_weekly_rmse": 5.565978037364466,
+        "mean_weekly_brier": 0.03920590160894676,
+        "position_picks": {
+          "RB": {
+            "hits": 17,
+            "calls": 31
+          },
+          "WR": {
+            "hits": 12,
+            "calls": 29
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.302168494638305,
+            "brier": 0.03279587161057411,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 6,
+            "calls": 10,
+            "rmse": 6.164585016844235,
+            "brier": 0.03797135060671071,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 11,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.397445199256636,
+            "brier": 0.04105814039746852,
+            "wr_missed_outside20": 5,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 12,
+            "hits": 7,
+            "calls": 10,
+            "rmse": 5.6987585434885455,
+            "brier": 0.036567248220825285,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 13,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.429077343045371,
+            "brier": 0.047658473182594356,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.403833626913697,
+            "brier": 0.03918432563550758,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          }
+        ]
+      },
+      "plus_positional_zone": {
+        "hits": 30,
+        "calls": 60,
+        "mean_weekly_rmse": 5.5652035005822045,
+        "mean_weekly_brier": 0.03921223058813719,
+        "position_picks": {
+          "RB": {
+            "hits": 18,
+            "calls": 33
+          },
+          "WR": {
+            "hits": 12,
+            "calls": 27
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.303669371171597,
+            "brier": 0.033178134859764445,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 7,
+            "calls": 10,
+            "rmse": 6.15625281344316,
+            "brier": 0.037884746336615316,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 11,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.387963995037826,
+            "brier": 0.04164544668557664,
+            "wr_missed_outside20": 5,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 12,
+            "hits": 7,
+            "calls": 10,
+            "rmse": 5.708814526009092,
+            "brier": 0.03626833314960482,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 13,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.421868847963939,
+            "brier": 0.04752701246708967,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.41265144986761,
+            "brier": 0.03876971003017224,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          }
+        ]
+      },
+      "plus_qb_and_rush": {
+        "hits": 30,
+        "calls": 60,
+        "mean_weekly_rmse": 5.567559748639256,
+        "mean_weekly_brier": 0.03920803313135587,
+        "position_picks": {
+          "RB": {
+            "hits": 18,
+            "calls": 36
+          },
+          "WR": {
+            "hits": 12,
+            "calls": 24
+          }
+        },
+        "weeks": [
+          {
+            "week": 9,
+            "hits": 4,
+            "calls": 10,
+            "rmse": 5.316818305393626,
+            "brier": 0.03314551421718623,
+            "wr_missed_outside20": 3,
+            "rb_missed_outside20": 1
+          },
+          {
+            "week": 10,
+            "hits": 7,
+            "calls": 10,
+            "rmse": 6.153888929135952,
+            "brier": 0.037203585400229514,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 11,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.394169460254713,
+            "brier": 0.041541776823780394,
+            "wr_missed_outside20": 5,
+            "rb_missed_outside20": 3
+          },
+          {
+            "week": 12,
+            "hits": 7,
+            "calls": 10,
+            "rmse": 5.70717617457377,
+            "brier": 0.036931039004479076,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 4
+          },
+          {
+            "week": 13,
+            "hits": 2,
+            "calls": 10,
+            "rmse": 5.425312784901133,
+            "brier": 0.04767033087682174,
+            "wr_missed_outside20": 7,
+            "rb_missed_outside20": 2
+          },
+          {
+            "week": 14,
+            "hits": 5,
+            "calls": 10,
+            "rmse": 5.4079928375763355,
+            "brier": 0.03875595246563824,
+            "wr_missed_outside20": 4,
+            "rb_missed_outside20": 1
+          }
+        ]
+      }
+    }
+  },
+  "frozen_reference": {
+    "hits": 31,
+    "calls": 60,
+    "reference_rows": 1826,
+    "shared_rows": 1826,
+    "cache_rows": 1826,
+    "note": "frozen retrospective champion reference only",
+    "sha256": "ddd048fb9da14588b92a24faf7f0a95c171835759443b2793c128048482bb442"
+  },
+  "live": {
+    "rows": 344,
+    "input_sha256": "eb2aea0c2829b0354b7e44bac4204320d38f1f84b88e3ae8e5831aa90bea1101",
+    "note": "draft research input, no authenticated active roster or price lock"
+  }
+}
