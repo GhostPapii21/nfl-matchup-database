@@ -138,6 +138,8 @@ def test_an_unproven_or_stale_validation_applies_nothing(tmp_path, monkeypatch):
     f = tmp_path / "research/intelligence_pipeline/validation.json"
     f.write_text(json.dumps(real | {"model_code_sha256": "0" * 64}))
     assert stages.validation(tmp_path)["applied"] == []
+    f.write_text(json.dumps(real | {"components": real["components"] | {"coaching": "VALIDATED"}}))      # a combination nobody scored
+    assert stages.validation(tmp_path)["applied"] == []
     f.unlink()
     assert stages.validation(tmp_path)["applied"] == []
 

@@ -1,4 +1,4 @@
-# Known limitations, December 23, 2026
+# Known limitations, December 24, 2026
 
 **Needs the owner**
 
@@ -17,7 +17,12 @@
 **Missing evidence**
 
 9. 136 of 224 finished games have no original forecast that can be proven. They are not reconstructed.
-10. No engine for coaching tendencies, and no blocker-level line grades.
+10. No blocker-level line grades. Coaching tendencies are measured since December 24, but testing did not prove they improve a forecast, so they change no number.
 11. No lessons on game script, coaching, quarterback decisions, opportunity redistribution, personnel changes, breakouts, successful projections, simulation calibration or slip construction.
 12. Reviewed spatial and game-state opportunity evidence does not exist, so no breakdown can be certified.
 13. **Game Randomness cannot always fill a rare script.** For BUF at DEN on December 23 the "underdog chases" script came up too rarely to accept 100,000 games. The engine leaves that cell empty and the bundle says `PARTIAL_SCENARIO_RARE`.
+14. **No pick can be eligible for a slip yet.** The gate needs calibrated probabilities and complete evidence. Neither exists, so the slip step abstains for every game.
+15. **Decision stages 16 to 23 are not computed again by `audit --deep`.** They are protected by their hashes and by the write-once copy on `data/learning-state`.
+16. **Exposure only sees tickets it is given** with `--owner-tickets`. Sportsbook accounts are not read. Same-game parlay prices and pressure-conditioned chances are not available.
+17. **Postgame decision learning starts with Week 16.** No earlier game has a full-intelligence run saved before kickoff. It needs the week's play data to be pinned first.
+18. **The decision board's design** is waiting for the owner's approval.

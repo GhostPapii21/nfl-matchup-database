@@ -29,6 +29,8 @@ MK = {"rec_yds": "rec_yds", "receptions": "receptions", "rush_yds": "rush_yds", 
 BARS = {"targets": (4, 6, 8), "receptions": (3, 5, 6), "rec_yds": (25, 50, 75), "carries": (8, 12, 16), "rush_yds": (25, 50, 75), "rush_rec_yds": (40, 60, 90), "pass_att": (28, 33, 38), "pass_yds": (200, 240, 280)}
 Q = np.arange(1, 100) / 100
 VARIANTS = {"full": M.COMPONENTS, **{f"no_{c}": tuple(x for x in M.COMPONENTS if x != c) for c in M.COMPONENTS}}
+LIVE = ("opportunity",)                      # what the pipeline applies; it is scored as its own forecast, not assumed
+VARIANTS |= {"live": LIVE, "none": ()}
 
 
 def crps_q(q, y):
@@ -126,6 +128,19 @@ def score_rows(d):
     return out
 
 
+def live_check(s):
+    """The exact combination the pipeline uses, against using none of the parts, on the same rows."""
+    a, b = (s[s.variant == v].set_index(["game_id", "player_id", "market"]) for v in ("live", "none"))
+    b = b.reindex(a.index)
+    d = (b.crps - a.crps) / a.index.get_level_values("market").map(SCALE)
+    out = {str(y): interval(d[k], a[k].index.get_level_values(0)) for y in (2025, 2026) for k in [(a.season == y).to_numpy()]}
+    return {"components": list(LIVE), "relative_crps_gain_over_none": out, "accuracy_2026": accuracy(a[a.season == 2026].reset_index()), "status": "VALIDATED" if out["2025"][0] > 0 and out["2026"][1] > 0 else "NOT_PROVEN"}
+
+
+def accuracy(x):
+    return {m: {"rows": len(z), **{c: round(float(z[c].mean()), 4) for c in ("mae", "bias", "crps", "brier")}, "coverage_p10_p90": round(float(z.in80.mean()), 4)} for m, z in x.groupby("market")}
+
+
 def interval(diff, games, n=2000, seed=7):
     """Mean and 95% interval, resampling whole games."""
     g = pd.DataFrame({"d": np.asarray(diff, float), "g": np.asarray(games)}).groupby("g").d.agg(["sum", "count"]).to_numpy(float)
@@ -156,13 +171,13 @@ def ablation(s):
 
 # --- against the existing simulator, same players and games -----------------------------------------------------
 
-def against_simulator(d):
-    """The challenger's full forecast against sim_v7.3.2's archived walk-forward replay, on shared rows."""
+def against_simulator(d, which="live"):
+    """The live forecast against sim_v7.3.2's archived walk-forward replay, on shared rows."""
     b = pd.read_csv(SIM)
     b = b.assign(market=b.mk.map({v: k for k, v in MK.items()})).copy()
     b = b.dropna(subset=["market"]).rename(columns={"gid": "game_id", "pid": "player_id"})
     k = ["game_id", "player_id", "market"]
-    x = d[d.variant == "full"].merge(b[k + ["actual", *[f"q{i:02d}" for i in range(100)]]], on=k, suffixes=("", "_sim"))
+    x = d[d.variant == which].merge(b[k + ["actual", *[f"q{i:02d}" for i in range(100)]]], on=k, suffixes=("", "_sim"))
     x = x[(x.actual - x.actual_sim).abs() < .5]
     if not len(x):
         return {}
@@ -328,13 +343,14 @@ def decisions(d):
         r["existing_slip_generator_rules"] = summary(existing_slip_rule(x))
         full = pick(x, "full")
         r["new_forecast"] = summary(full)
+        r["live_forecast"] = summary(pick(x, "live"))
         for comp in ("script", "coaching", "opportunity", "matchup", "personnel", "weather"):
             r[f"new_forecast_without_{comp}"] = summary(pick(x, f"no_{comp}"))
         r["new_forecast_resilience_only"] = summary(resilient(full))
         r["new_forecast_exposure_only"] = summary(unexposed(full))
         r["new_pipeline_all_gates"] = summary(unexposed(resilient(full)))
         r["gate_quality"], r["pick_stability_without"] = gate_quality(full), stability(x, full)
-        for name, col in (("existing_model", "sim"), ("new_forecast", "full")):
+        for name, col in (("existing_model", "sim"), ("new_forecast", "full"), ("live_forecast", "live")):
             z = x.dropna(subset=[col]).drop_duplicates(["game_id", "player_id", "market"])
             fair = z.be_over / (z.be_over + z.be_under)
             r[f"brier_all_lines_{name}"] = {"rows": len(z), "model": round(float(((z[col] - z.over) ** 2).mean()), 4), "market": round(float(((fair - z.over) ** 2).mean()), 4),
@@ -355,10 +371,10 @@ def report(d):
     s = score_rows(relevant(d))
     full = s[s.variant == "full"]
     acc = {str(y): {m: {"rows": len(z), **{c: round(float(z[c].mean()), 4) for c in ("mae", "bias", "crps", "brier")}, "coverage_p10_p90": round(float(z.in80.mean()), 4)} for m, z in x.groupby("market")} for y, x in full.groupby("season")}
-    ab = ablation(s[~s.variant.str.contains(r"\|")])
+    ab = ablation(s[~s.variant.str.contains(r"\|") & ~s.variant.isin(["live", "none"])])
     return {"schema": "ghost6-intelligence-validation/1", "model": M.VERSION, "model_code_sha256": code_hash(), "development": "2025 weeks 5-18", "held_out": "2026 weeks 4-15",
             "assumptions": ["closing spread and total", "starting quarterback and active players known"], "rule": "VALIDATED: removal raises error in 2025, and in 2026 with a 95% interval above zero",
-            "components": {c: ab[c]["verdict"] for c in ab}, "accuracy": acc, "ablation": ab, "against_simulator": against_simulator(d), **_dec(d),
+            "components": {c: ab[c]["verdict"] for c in ab}, "live": live_check(s), "accuracy": acc, "ablation": ab, "against_simulator": against_simulator(d), **_dec(d),
             "inputs": {f: _sha(H.ROOT / f) for f in H.pbp_files().values()}, "projection_ready": False}
 
 
@@ -370,8 +386,8 @@ def markdown(v):
            "## Which parts improve the forecast", "", "| Part | Verdict | Extra error when removed, 2025 | 2026 |", "|---|---|---|---|"]
     for k, a in v["ablation"].items():
         out.append(f"| {k} | {a['verdict']} | {_rel(a, '2025')} | {_rel(a, '2026')} |")
-    out += ["", "Only a VALIDATED part may change a number. The others are shown as context.", "", "## Accuracy on unseen 2026 games", "", "| Market | Forecasts | Average miss | Bias | Inside the 8-in-10 range |", "|---|---|---|---|---|"]
-    for m, a in v["accuracy"]["2026"].items():
+    out += ["", "Only a VALIDATED part may change a number. The others are shown as context.", "", f"**The live forecast** uses only {', '.join(v['live']['components'])}. Scored as its own forecast, its error is {_iv(v['live']['relative_crps_gain_over_none']['2025'])} lower than with no parts in 2025 and {_iv(v['live']['relative_crps_gain_over_none']['2026'])} lower in 2026: {v['live']['status']}.", "", "## Accuracy of the live forecast on unseen 2026 games", "", "| Market | Forecasts | Average miss | Bias | Inside the 8-in-10 range |", "|---|---|---|---|---|"]
+    for m, a in v["live"]["accuracy_2026"].items():
         out.append(f"| {m} | {a['rows']} | {a['mae']:.2f} | {a['bias']:+.2f} | {a['coverage_p10_p90']:.0%} |")
     out += ["", "## Decisions at real closing prices", "", "Return per $1 at the best closing price of the approved books, with a 3-point edge required.", "", "| Method | Weeks 4-9 picks | Return % | Weeks 10-15 picks | Return % |", "|---|---|---|---|---|"]
     a, b = v["decisions"]["2026_w04_09"], v["decisions"]["2026_w10_15"]
@@ -379,7 +395,7 @@ def markdown(v):
         out.append(f"| {k.replace('_', ' ')} | {a[k]['picks']} | {iv(a[k]['roi'], 100)} | {b[k].get('picks')} | {iv(b[k]['roi'], 100) if 'roi' in b[k] else 'none'} |")
     out += ["", "## Chance estimates against the market", "", "Brier score, model minus market. Above zero means worse than the market.", ""]
     for lab, r in (("Weeks 4-9", a), ("Weeks 10-15", b)):
-        out.append(f"- {lab}: existing {iv(r['brier_all_lines_existing_model']['model_minus_market'], 1, 4)}, new {iv(r['brier_all_lines_new_forecast']['model_minus_market'], 1, 4)}")
+        out.append(f"- {lab}: existing {iv(r['brier_all_lines_existing_model']['model_minus_market'], 1, 4)}, all parts {iv(r['brier_all_lines_new_forecast']['model_minus_market'], 1, 4)}, live {iv(r['brier_all_lines_live_forecast']['model_minus_market'], 1, 4)}")
     out += ["", "## Do the gates help", "", "| Weeks | Accepted: won minus break-even, points | Turned away: won minus break-even, points | Average picks on one team and pool, before and after |", "|---|---|---|---|"]
     for lab, r in (("4-9", a), ("10-15", b)):
         g = r["gate_quality"]
@@ -390,6 +406,10 @@ def markdown(v):
     out += ["", "## Decision weights", "", f"Fitted on {w['train']}, tested on {w['test']}. Log loss against the price alone: {iv(w['log_loss_change_vs_price'], 1, 4)}. Status: {w['status']}.", "The decision score keeps equal weights and is labelled a research baseline.",
             "Not testable on past picks: " + ", ".join(x.replace("_", " ") for x in w["not_testable_on_past_picks"]) + "."]
     return "\n".join(out) + "\n"
+
+
+def _iv(r):
+    return f"{r[0] * 100:.2f}% [{r[1] * 100:.2f}, {r[2] * 100:.2f}]"
 
 
 def _rel(a, year):
@@ -415,6 +435,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.rows and Path(a.rows).is_file():
         d = pd.read_parquet(a.rows)
+        more = {k: v for k, v in VARIANTS.items() if k not in set(d.variant)}
+        if more:                                 # same seeds, so added variants line up with the stored ones
+            d = pd.concat([d, parallel(variants=more, n=a.n)], ignore_index=True)
+            d.to_parquet(a.rows)
     else:
         d = parallel(n=a.n)
         if a.rows:

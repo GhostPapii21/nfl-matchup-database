@@ -18,18 +18,20 @@ Assumed known: closing spread and total and starting quarterback and active play
 
 Only a VALIDATED part may change a number. The others are shown as context.
 
-## Accuracy on unseen 2026 games
+**The live forecast** uses only opportunity. Scored as its own forecast, its error is 3.12% [1.47, 4.63] lower than with no parts in 2025 and 1.84% [0.11, 3.62] lower in 2026: VALIDATED.
+
+## Accuracy of the live forecast on unseen 2026 games
 
 | Market | Forecasts | Average miss | Bias | Inside the 8-in-10 range |
 |---|---|---|---|---|
-| carries | 745 | 3.68 | -0.22 | 79% |
-| pass_att | 348 | 6.41 | +0.72 | 79% |
-| pass_yds | 348 | 58.77 | -0.98 | 87% |
-| rec_yds | 2040 | 22.08 | -4.06 | 85% |
-| receptions | 1635 | 1.71 | -0.43 | 88% |
-| rush_rec_yds | 1684 | 27.13 | -5.60 | 81% |
-| rush_yds | 819 | 21.72 | +0.58 | 78% |
-| targets | 1692 | 2.23 | -0.61 | 86% |
+| carries | 745 | 3.71 | -0.21 | 80% |
+| pass_att | 348 | 6.50 | +0.65 | 79% |
+| pass_yds | 348 | 58.73 | +0.44 | 87% |
+| rec_yds | 2040 | 22.10 | -4.05 | 85% |
+| receptions | 1635 | 1.71 | -0.44 | 88% |
+| rush_rec_yds | 1684 | 27.21 | -5.65 | 80% |
+| rush_yds | 819 | 21.75 | +0.60 | 78% |
+| targets | 1692 | 2.24 | -0.63 | 86% |
 
 ## Decisions at real closing prices
 
@@ -40,6 +42,7 @@ Return per $1 at the best closing price of the approved books, with a 3-point ed
 | existing model | 1416 | +0.2 [-5.7, 6.4] | 1658 | -5.9 [-11.6, 0.5] |
 | existing slip generator rules | 39 | -34.0 [-64.0, -4.0] | 49 | -4.3 [-29.6, 21.2] |
 | new forecast | 1508 | +5.5 [-0.3, 11.3] | 1847 | -6.0 [-12.1, 0.3] |
+| live forecast | 1468 | +7.0 [1.5, 12.6] | 1833 | -5.2 [-11.1, 0.5] |
 | new forecast without script | 1486 | +6.2 [0.0, 12.2] | 1860 | -6.6 [-12.3, -0.7] |
 | new forecast without coaching | 1509 | +5.7 [-0.1, 11.3] | 1867 | -6.5 [-12.7, -0.2] |
 | new forecast without opportunity | 1323 | -0.5 [-6.9, 5.9] | 1669 | -4.5 [-9.7, 0.7] |
@@ -54,8 +57,8 @@ Return per $1 at the best closing price of the approved books, with a 3-point ed
 
 Brier score, model minus market. Above zero means worse than the market.
 
-- Weeks 4-9: existing +0.0226 [0.0142, 0.0315], new +0.0095 [0.0010, 0.0177]
-- Weeks 10-15: existing +0.0306 [0.0226, 0.0387], new +0.0225 [0.0146, 0.0301]
+- Weeks 4-9: existing +0.0226 [0.0142, 0.0315], all parts +0.0095 [0.0010, 0.0177], live +0.0101 [0.0025, 0.0179]
+- Weeks 10-15: existing +0.0306 [0.0226, 0.0387], all parts +0.0225 [0.0146, 0.0301], live +0.0220 [0.0142, 0.0298]
 
 ## Do the gates help
 

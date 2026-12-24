@@ -36,7 +36,9 @@ def validation(root=ROOT):
     d = json.loads(raw)
     same = d.get("model_code_sha256") == code_hash()
     comp = d["components"] if same else {c: "STALE_VALIDATION" for c in M.COMPONENTS}
-    return {"status": "OK" if same else "MODEL_CODE_CHANGED_SINCE_VALIDATION", "sha256": digest(raw), "components": comp, "applied": [c for c, v in comp.items() if v == "VALIDATED"]}
+    use, live = [c for c, v in comp.items() if v == "VALIDATED"], d.get("live") or {}
+    scored = live.get("status") == "VALIDATED" and set(live.get("components") or []) == set(use)      # the exact combination in use must have been scored too
+    return {"status": "MODEL_CODE_CHANGED_SINCE_VALIDATION" if not same else "OK" if scored else "COMBINATION_NOT_VALIDATED", "sha256": digest(raw), "components": comp, "applied": use if scored else []}
 
 
 def _utc(v):

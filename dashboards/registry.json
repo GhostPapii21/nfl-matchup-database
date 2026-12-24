@@ -105,5 +105,19 @@
   "tools/ghost6_dual_board_render.py": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
   "tools/spatial_v4_gate.py": "37b06aacf7f750021cc94b0a177e870b3439c6dc1a87f78827d6eb8e320f4b43",
   "tools/tests/test_ghost6_dual_board_render.py": "21140b3168197c3d41450eeb2a4b7acf2073b6c8e31eb06ade7f6ea8beec47df"
- }
+ },
+ "supplementary": [
+  {
+   "id": "GHOST6_DECISION_V1",
+   "version": "V1",
+   "title": "GHOST6 Projection & Slip Decision Intelligence V1",
+   "canonical_source": "engines/intelligence/board.py",
+   "renderer_entry_point": "engines.intelligence.board:render(run)",
+   "specification": "dashboards/decision_v1/spec.json",
+   "readme": "dashboards/decision_v1/README.md",
+   "file_in_run": "intelligence/decision_board.html",
+   "replaces": null,
+   "visual": "WAITING_FOR_OWNER_APPROVAL"
+  }
+ ]
 }

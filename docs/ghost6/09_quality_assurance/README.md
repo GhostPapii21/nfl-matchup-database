@@ -17,6 +17,10 @@
 
 Add a test with every fix, and a row in the defect list.
 
+| Intelligence chain and gates | `python -m pytest -q engines/intelligence/tests` |
+|---|---|
+| Which parts may change a number | `python -m engines.intelligence.backtest run` |
+
 <!-- generated: python -m tools.ghost6_inventory docs -->
 ### Components
 
@@ -25,6 +29,9 @@ Add a test with every fix, and a row in the defect list.
 | `offline_suite` | ACTIVE | [scripts/test_offline.sh](../../../scripts/test_offline.sh) | Every offline test suite; CI runs it |  |  | [conftest.py](../../../conftest.py) |
 | `structure_validator` | ACTIVE | [tools/ghost6_structure.py](../../../tools/ghost6_structure.py) | Checks placement, registry, links, artifacts and entry points | registry, map | violations | [tests/test_repository_structure.py](../../../tests/test_repository_structure.py) |
 | `walk_forward_harness` | ACTIVE | [wf_backtest](../../../wf_backtest) | CLV, log loss, Brier, calibration, ROI interval, drawdown | picks | report | none found |
+| `intelligence_contract` | ACTIVE | [engines/intelligence/contract.py](../../../engines/intelligence/contract.py) | Stage order, receipts and the certification gate | stage outputs | receipts | [engines/intelligence/tests/conftest.py](../../../engines/intelligence/tests/conftest.py), [engines/intelligence/tests/test_board.py](../../../engines/intelligence/tests/test_board.py), [engines/intelligence/tests/test_contract.py](../../../engines/intelligence/tests/test_contract.py) and 3 more |
+| `intelligence_backtest` | ACTIVE | [engines/intelligence/backtest.py](../../../engines/intelligence/backtest.py) | Decides which parts may change a number | pinned play data, closing prices | research/intelligence_pipeline/validation.json | none found |
+| `slip_eligibility` | ACTIVE | [rico_slips/eligibility.py](../../../rico_slips/eligibility.py) | The only door into a slip | a checked full run | status and reason codes | [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py), [engines/intelligence/tests/test_slip_gates.py](../../../engines/intelligence/tests/test_slip_gates.py) |
 
 ### Entry points
 

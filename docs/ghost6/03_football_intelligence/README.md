@@ -29,6 +29,12 @@ Blocker-level line grades and coordinator tendencies are not available from any 
 | `player_archetypes` | RESEARCH_ONLY | [engines/player_tier_study.py](../../../engines/player_tier_study.py) | Players grouped by what they had already done | game books | ledger study | [tests/test_player_tier_study.py](../../../tests/test_player_tier_study.py) |
 | `defense_rankings` | RESEARCH_ONLY | [engines/defense_rankings.py](../../../engines/defense_rankings.py) | 32 defenses by what they allow | game books | ledger study | [tests/test_defense_rankings.py](../../../tests/test_defense_rankings.py) |
 
+### Components
+
+| Component | Status | Authoritative file | What it does | Inputs | Output | Tests |
+|---|---|---|---|---|---|---|
+| `intelligence_stages` | ACTIVE | [engines/intelligence/stages.py](../../../engines/intelligence/stages.py) | The fourteen stages before a projection | pinned play data, frozen board | stage files | [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py) |
+
 ### Where files of this category live
 
 | Path | Default status | Holds |
