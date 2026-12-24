@@ -1,0 +1,51 @@
+{
+ "file": "data/odds_history/clean/quotes_game_lines_approved_2026_w14_15.csv.gz",
+ "pulled_utc": "2026-12-24T04:46:33+00:00",
+ "pulled_et": "2026-12-23T23:46:33-05:00",
+ "sha256": "f48d98a0475adc16af19b83a00b4e17bf97db76b07436a7770eb5ab5461aaab7",
+ "bytes": 1567635,
+ "season": 2026,
+ "source": "git history of pregame/direct_lines and pregame/price_freezes; no Odds API rows and no new book pull",
+ "source_commit": "b6ec8029d7b6ceb3543cde573f9db3ebc1fcf0a6",
+ "books": [
+  "fanduel",
+  "draftkings",
+  "pinnacle",
+  "betmgm"
+ ],
+ "rows": 312634,
+ "rows_by_week": {
+  "14": 139058,
+  "15": 173576
+ },
+ "last_quote_utc": "2026-12-22T00:47:19Z",
+ "games_by_week_market_book": {
+  "w14 moneyline betmgm": 15,
+  "w14 moneyline draftkings": 15,
+  "w14 moneyline fanduel": 15,
+  "w14 moneyline pinnacle": 15,
+  "w14 spread betmgm": 15,
+  "w14 spread draftkings": 15,
+  "w14 spread fanduel": 15,
+  "w14 spread pinnacle": 15,
+  "w14 total betmgm": 15,
+  "w14 total draftkings": 15,
+  "w14 total fanduel": 15,
+  "w14 total pinnacle": 15,
+  "w15 moneyline betmgm": 16,
+  "w15 moneyline draftkings": 16,
+  "w15 moneyline fanduel": 16,
+  "w15 moneyline pinnacle": 16,
+  "w15 spread betmgm": 16,
+  "w15 spread draftkings": 16,
+  "w15 spread fanduel": 16,
+  "w15 spread pinnacle": 16,
+  "w15 total betmgm": 16,
+  "w15 total draftkings": 16,
+  "w15 total fanduel": 16,
+  "w15 total pinnacle": 16
+ },
+ "note": "Same columns as the main table, pre-kickoff quotes only. The main table was built 2026-12-08 and stops partway into Week 14, so use this file in place of its Week 14 rows, not added to them.",
+ "written_by": "python data/historical/refreshes/w1_15_2026-12-23/build.py",
+ "research_only": true
+}

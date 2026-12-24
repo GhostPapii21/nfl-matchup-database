@@ -1,0 +1,41 @@
+{
+ "file": "data/historical/weather/game_weather_observed_2026_w1_15.csv",
+ "pulled_utc": "2026-12-24T04:46:13+00:00",
+ "pulled_et": "2026-12-23T23:46:13-05:00",
+ "sha256": "4cd38607f9a5811e4ac482ddeafda5e004612c2129b2f085a808f52aee20b046",
+ "bytes": 32600,
+ "season": 2026,
+ "source_files": {
+  "data/gamebooks/2026/combined/game_meta.csv": "6ebb9c7c4dd2e8dadb019d8f440e1009a67c4b689d9bc557be2fe6ba265b524e",
+  "data/historical/nflverse/pbp_2026_w1_15_pulled_20261222T1406ET.parquet": "29e7e73953cf86a4b6566ca5145c01c244dbfb4acef5721154ba55bc30305c9a"
+ },
+ "publisher": "National Football League game books, as parsed in data/gamebooks; nflverse play-by-play (CC-BY 4.0) as the check",
+ "rows": 224,
+ "games_by_week": {
+  "1": 16,
+  "2": 16,
+  "3": 16,
+  "4": 16,
+  "5": 15,
+  "6": 14,
+  "7": 14,
+  "8": 14,
+  "9": 15,
+  "10": 14,
+  "11": 13,
+  "12": 16,
+  "13": 14,
+  "14": 15,
+  "15": 16
+ },
+ "status_counts": {
+  "PRINTED": 202,
+  "NOT_PRINTED_INDOOR": 22
+ },
+ "wind_values": 202,
+ "temp_agrees": "202 of 202",
+ "wind_agrees": "202 of 202",
+ "note": "Observed on game day, so it is known only after kickoff. Use it for grading and research, never as a pregame input. pulled_* is the build time; the game book pull times are in data/gamebooks.",
+ "written_by": "python data/historical/refreshes/w1_15_2026-12-23/build.py",
+ "research_only": true
+}
