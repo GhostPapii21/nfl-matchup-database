@@ -1,6 +1,6 @@
-# Ghost6 health (2026-12-23T20:41:35Z)
+# Ghost6 health (2026-12-24T01:29:33Z)
 
-Deployment: ghost6 0.1.0, ghost6-graphql/v1, git 5519046491, target github_actions.
+Deployment: ghost6 0.1.0, ghost6-graphql/v1, git a62d8efef1, target github_actions.
 
 ## Games
 
@@ -13,8 +13,8 @@ Deployment: ghost6 0.1.0, ghost6-graphql/v1, git 5519046491, target github_actio
 ## Learning memory
 
 - Lessons persisted 54, recall receipts 7107, applications 206, weeks graded [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] (evidence `research/learning_memory/ledger.json`)
-- Lessons fully verified on all 14 fields: 0 of 54; missing: {'source_plays': 54, 'original_forecast': 54, 'recall_status': 38, 'source_game': 1, 'application_history': 2}
-- Ghost6 memory ok=True records={'continuity_marker': 45, 'external_evidence': 3, 'external_lesson': 122, 'lesson_version': 107, 'postgame_experience': 586, 'recall_receipt': 102}
+- Lessons fully verified on all 14 fields: 0 of 107; missing: {'source_plays': 107, 'original_forecast': 107, 'recall_status': 91, 'source_game': 1, 'application_history': 39}
+- Ghost6 memory ok=True records={'continuity_marker': 46, 'external_evidence': 3, 'external_lesson': 122, 'lesson_version': 107, 'postgame_experience': 586, 'recall_receipt': 102}
 
 ## Continuity
 
@@ -27,18 +27,18 @@ Deployment: ghost6 0.1.0, ghost6-graphql/v1, git 5519046491, target github_actio
 
 ## Stale data
 
-- `research/learning_memory/ledger.json` last commit 2026-12-13T14:37:40Z (246.1 h) STALE
-- `research/positional_memory_2026.json` last commit 2026-12-13T14:45:08Z (245.9 h) STALE
-- `data/historical/pbp_log/coverage.json` last commit 2026-12-23T19:41:59Z (1.0 h)
-- `dashboard/data` last commit 2026-12-23T20:39:20Z (0.0 h)
-- `data/odds_history` last commit 2026-12-12T19:01:50Z (265.7 h) STALE
+- `research/learning_memory/ledger.json` last commit 2026-12-13T14:37:40Z (250.9 h) STALE
+- `research/positional_memory_2026.json` last commit 2026-12-13T14:45:08Z (250.7 h) STALE
+- `data/historical/pbp_log/coverage.json` last commit 2026-12-23T19:41:59Z (5.8 h)
+- `dashboard/data` last commit 2026-12-23T20:39:20Z (4.8 h)
+- `data/odds_history` last commit 2026-12-12T19:01:50Z (270.5 h) STALE
 
 ## GraphQL probes
 
-- schemaVersion: ok (1.0 ms)
-- game: ok (1.8 ms)
-- relevantLessons: ok (224.9 ms)
-- learningStatus: ok (134.7 ms)
+- schemaVersion: ok (1.2 ms)
+- game: ok (2.0 ms)
+- relevantLessons: ok (242.1 ms)
+- learningStatus: ok (134.2 ms)
 
 ## Orphaned intelligence
 
