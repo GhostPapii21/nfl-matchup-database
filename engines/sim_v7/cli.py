@@ -1040,6 +1040,7 @@ def main(argv=None):
     r.add_argument("--roster-snapshot", help="archived nflverse parquet bound to board hash and pregame cutoff")
     r.add_argument("--qb-scenario-file", help="locked per-configuration QB evidence and conditional selection JSON")
     r.add_argument("--personnel", help="opt-in research scenario JSON {game_id: {label, exclude_add, workload, starter_qbs, evidence}}")
+    r.add_argument("--intelligence-run", help="run folder holding the verified pre-projection chain; without it the result can never be certified")
     r.add_argument("--archive-paired-draws", action="store_true", help="write immutable paired Parquet draws")
     s = sp.add_parser("smoke")
     s.add_argument("--game", default="2026_12_NO_CIN")
@@ -1063,6 +1064,17 @@ def main(argv=None):
             except Exception:
                 pass
     games = list(dict.fromkeys(games))
+    chain = {"status": "NOT_SUPPLIED", "protected_certification": "BLOCKED", "why": "simulated outside the mandatory intelligence chain; research only"}
+    if a.intelligence_run:
+        from engines.intelligence.contract import IntelligenceGateError
+        from engines.intelligence.pipeline import require_ready_for_simulation
+        try:
+            if len(games) != 1:
+                raise IntelligenceGateError("one intelligence run covers one game")
+            chain = require_ready_for_simulation(a.intelligence_run, games[0], a.as_of)
+        except IntelligenceGateError as ex:
+            print(f"REFUSED INTELLIGENCE_GATE_BLOCKED {ex}", file=sys.stderr)
+            return 2
     if not games:
         print('No games selected', file=sys.stderr)
         return 2
@@ -1073,6 +1085,8 @@ def main(argv=None):
             if len(times) != 1:
                 raise IM.InputManifestError("MANIFEST_AS_OF_MISMATCH", "the slate's manifests have different times")
             a.as_of = times.pop()
+        if chain.get("evidence_cutoff", a.as_of) != a.as_of:
+            raise IM.InputManifestError("INTELLIGENCE_TIME_MISMATCH", f"chain cutoff {chain['evidence_cutoff']} is not {a.as_of}")
         for gid, m in manifests.items():
             if a.cutoff and a.cutoff != m.get("cutoff"):
                 raise IM.InputManifestError("MANIFEST_CUTOFF_MISMATCH", f"{gid}: {m.get('cutoff')} is not {a.cutoff}")
@@ -1109,6 +1123,7 @@ def main(argv=None):
                                 paired_archive_path=(os.path.join(a.out, f"{gid}.paired-draws.parquet")
                                                      if a.archive_paired_draws else None),
                                 personnel=pers)
+            doc["meta"]["intelligence_chain"] = chain
             p = write(doc, a.out)
             print(f"{gid}: {len(doc['records'])} records -> {p} ({time.time()-t0:.1f}s)", flush=True)
         except Exception as ex:

@@ -542,7 +542,7 @@ def assess_game(g, sim, lessons, slip, layers) -> dict:
             rows.append({"player": p["name"], "player_id": pid, "team": p["team"], "pos": p["pos"], "market": mk,
                          "baseline": dict(p["median"]), "baseline_ref": base,
                          "overlay": ov["overlay_median"], "shift_pct": ov["shift_pct"], "lessons_fired": ov["fired"], "why": ov["why"],
-                         "store_lessons": so, "book_line": line, "slip_eligible": mk not in SLIP_BANNED,
+                         "store_lessons": so, "book_line": line, "slip_eligible": False, "market_banned_on_slips": mk in SLIP_BANNED,
                          "sources": {"baseline": "%s (%s, cutoff %s, file %s)" % (sim["source"], sim["engine"], sim["source_cutoff"], sim["pulled"]),
                                      "lessons": "closed_loop lesson tables as of ord %s" % lessons.get("groups_ord", "unknown"),
                                      "line": line.get("source") if isinstance(line, dict) else "unknown"}})
@@ -687,7 +687,7 @@ def render_md(doc: dict) -> str:
                 continue
             bl = r["baseline"]
             line = r["book_line"]["line"] if isinstance(r["book_line"], dict) else "unknown"
-            tag = "" if r["slip_eligible"] else " (never on slips)"
+            tag = " (never on slips)" if r["market_banned_on_slips"] else ""
             L.append("| %s | %s | %s%s | %s | %s | %s | %s | %s | %+.1f%% | %s | %s |" % (
                 r["player"], r["team"], r["market"], tag, fmt(bl.get("mc")), fmt(bl.get("bias")), fmt(bl.get("gr")),
                 fmt(r["baseline_ref"]), fmt(r["overlay"]), 100 * r["shift_pct"], fmt(line), r["why"]))
@@ -698,7 +698,7 @@ def render_md(doc: dict) -> str:
 
 
 def slip_guardrails(slip: dict) -> list:
-    g = ["Passing yards never go on a slip.", "RB with carry share under 50% = don't play.",
+    g = ["Nothing here is a slip. A slip needs a pick marked ELIGIBLE by the full intelligence chain (rico_slips/eligibility.py).", "Passing yards never go on a slip.", "RB with carry share under 50% = don't play.",
          "Weather is a flag only; it never changes a number."]
     r = slip.get("rules") or {}
     if r:

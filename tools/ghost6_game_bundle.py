@@ -1,6 +1,6 @@
 """One command for a full game breakdown: both permanent boards, recall, projections, simulations and evidence.
 
-    python -m tools.ghost6_game_bundle --game-id 2026_16_HOU_PHI --stage pregame --validate     # build
+    python -m tools.ghost6_game_bundle --game-id 2026_16_HOU_PHI --stage pregame --full-intelligence --validate   # full breakdown
     python -m tools.ghost6_game_bundle build --date 2026-12-27 --sims skip                      # a whole slate
     python -m tools.ghost6_game_bundle build --game-id 2026_15_NE_KC --stage postgame
     python -m tools.ghost6_game_bundle latest --game-id 2026_16_HOU_PHI                         # newest manifest here
@@ -148,7 +148,7 @@ def _tail(p):
     return (why or lines or [f"exit {p.returncode}"])[-1][:300]
 
 
-def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200):
+def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200, chain=None):
     """mc and gr (sim_v7) and sp (spatial). `bias` is mc recalibrated, so it is stored but never counted."""
     out = Path(out)
     result = {"trials_required": N_REQUIRED, "trials_requested": n, "independent_methods": {}, "derived_methods": {},
@@ -171,6 +171,7 @@ def simulate(game_id, board, forecast_at, n, out, root=ROOT, timeout=1200):
     qb = qb_scenario(game_id, board, forecast_at, et, out, root)
     cmd = [sys.executable, "-m", "engines.sim_v7.cli", "run", "--game", game_id, "--n", str(n), "--cutoff", et,
            "--as-of", forecast_at, "--input-manifest", str(manifest), "--roster-snapshot", snap, "--out", str(out)]
+    cmd += ["--intelligence-run", str(chain)] if chain else []
     try:
         p = subprocess.run(cmd + (["--qb-scenario-file", str(qb)] if qb else []), cwd=root, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -301,9 +302,37 @@ def _gz(path, raw):
     path.write_bytes(gzip.compress(raw, mtime=0))
 
 
+def place_boards(game_id, board_path, scratch, run, forecast, root=ROOT):
+    """Render both canonical boards and put them, the recall and the frozen board into the run folder."""
+    from tools.dual_board_gate import prepare
+    raw = Path(board_path).read_bytes()
+    receipt = prepare({"game_id": game_id, "path": str(board_path), "board": json.loads(raw)}, scratch, as_of=forecast, repo=str(root))
+    receipt = {k: v for k, v in receipt.items() if k != "artifact_dir"}
+    flat, run = Path(scratch) / game_id, Path(run)
+    for d in ("tactical_v5", "rushing_v4", "projections", "simulations", "evidence", "learning_recall"):
+        (run / d).mkdir(parents=True, exist_ok=True)
+    _gz(run / "evidence/board.json.gz", raw)
+    (run / "evidence/dual_board_receipt.json").write_text(json.dumps(receipt, indent=1) + "\n")
+    for name, dest in (("payload.json", "matchup_data.json"), ("tactical_v5.html", "tactical_v5/tactical_v5.html"),
+                       ("rushing_v4.html", "rushing_v4/rushing_v4.html"), ("recall.json", "learning_recall/recall.json")):
+        if (flat / name).is_file():
+            shutil.copy(flat / name, run / dest)
+    return receipt
+
+
+def intelligence(cmd, run, root=ROOT, timeout=900, **flags):
+    """One part of the mandatory chain, in its own process. A refusal or crash stops the build; nothing is skipped."""
+    argv = [sys.executable, "-m", "engines.intelligence.pipeline", cmd, "--run", str(run), "--root", str(root)]
+    for k, v in flags.items():
+        argv += [f"--{k.replace('_', '-')}", str(v)] if v is not None else []
+    p = subprocess.run(argv, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    if p.returncode:
+        raise ValueError("FULL_INTELLIGENCE_BLOCKED: " + _tail(p))
+
+
 def build(game_id, stage="pregame", *, n=N_REQUIRED, sims="run", market=False, as_of=None, root=ROOT, store_root=None,
-          board_raw=None, simulator=simulate):
-    """Write one immutable run and return (directory, manifest)."""
+          board_raw=None, simulator=simulate, full=False, owner_tickets=None):
+    """Write one immutable run and return (directory, manifest). `full` runs the mandatory intelligence chain in order."""
     root = Path(root)
     season, week, away, home = parse_game(game_id)
     store_root = Path(store_root or root)
@@ -325,22 +354,18 @@ def build(game_id, stage="pregame", *, n=N_REQUIRED, sims="run", market=False, a
         src.mkdir()
         (src / f"{game_id}.json").write_bytes(board_raw)
         # Simulations first: they need most of a 2 GB machine, and the board code below loads the learning ledger.
-        result, sd = None, work / "sims"
+        result, sd, run = None, work / "sims", work / "run"
+        if full:                                   # boards, fourteen stages and the analyst forecast come before any simulation
+            if stage != "pregame":
+                raise ValueError("full intelligence is a pregame run; grade it with engines.intelligence.learn")
+            chain_id = f"{created:%Y%m%dT%H%M%SZ}-{sha(board_raw + forecast.encode())[:12]}"
+            intelligence("before", run, root, game_id=game_id, run_id=chain_id, cutoff=forecast, board=src / f"{game_id}.json", boards_dir=work / "boards", owner_tickets=owner_tickets)
+            from engines.intelligence import pipeline
+            pipeline.require_ready_for_simulation(run, game_id, forecast)
         if sims == "run":
             sd.mkdir()
-            result = simulator(game_id, board, forecast, n, sd, root)
-        from tools.dual_board_gate import prepare
-        receipt = prepare({"game_id": game_id, "path": str(src / f"{game_id}.json"), "board": board}, work / "boards", as_of=forecast, repo=str(root))
-        receipt = {k: v for k, v in receipt.items() if k != "artifact_dir"}
-        flat, run = work / "boards" / game_id, work / "run"
-        for d in ("tactical_v5", "rushing_v4", "projections", "simulations", "evidence", "learning_recall"):
-            (run / d).mkdir(parents=True)
-        _gz(run / "evidence/board.json.gz", board_raw)
-        (run / "evidence/dual_board_receipt.json").write_text(json.dumps(receipt, indent=1) + "\n")
-        for name, dest in (("payload.json", "matchup_data.json"), ("tactical_v5.html", "tactical_v5/tactical_v5.html"),
-                           ("rushing_v4.html", "rushing_v4/rushing_v4.html"), ("recall.json", "learning_recall/recall.json")):
-            if (flat / name).is_file():
-                shutil.copy(flat / name, run / dest)
+            result = simulator(game_id, board, forecast, n, sd, root, **({"chain": run} if full else {}))
+        receipt = json.loads((run / "evidence/dual_board_receipt.json").read_text()) if full else place_boards(game_id, src / f"{game_id}.json", work / "boards", run, forecast, root)
         if result:
             result["dual_board_evidence_gate_open"] = bool(receipt.get("simulation_ready"))
             (run / "simulations/summary.json").write_text(json.dumps(result, indent=1) + "\n")
@@ -360,6 +385,11 @@ def build(game_id, stage="pregame", *, n=N_REQUIRED, sims="run", market=False, a
                 except (KeyError, ValueError) as exc:
                     applied = {"game_id": game_id, "status": "FAILED", "reason": f"{type(exc).__name__}: {exc}"}
                 (run / "learning_recall/lesson_application.json").write_text(json.dumps(applied, indent=1) + "\n")
+        if full:                                   # reconciliation, certification, pricing, exposure, eligibility, slip step
+            sd.mkdir(exist_ok=True)
+            if result:
+                (sd / "result.json").write_text(json.dumps(result))
+            intelligence("after", run, root, sims=sd)
         gates = None
         if stage == "postgame":
             from postgame_review import learning_gates as L
@@ -373,6 +403,9 @@ def build(game_id, stage="pregame", *, n=N_REQUIRED, sims="run", market=False, a
                     if v["status"] in ("PARTIAL", "BLOCKED") or (v["status"] == "PENDING" and stage == "postgame")]
         for d in [d for d in run.iterdir() if d.is_dir() and not any(d.iterdir())]:
             d.rmdir()
+        chain = pipeline.summary(run) if full else None
+        if full:
+            blockers += [f"mandatory intelligence {k}: {'; '.join(v[:2])}" for k, v in chain["blocked_by"].items()]
         files = {p.relative_to(run).as_posix(): {"sha256": sha(p.read_bytes()), "bytes": p.stat().st_size} for p in sorted(run.rglob("*")) if p.is_file()}
         key = sha(json.dumps(files, sort_keys=True).encode())[:8]
         run_id = f"{created:%Y%m%dT%H%M%SZ}-{stage}-{key}"
@@ -385,7 +418,8 @@ def build(game_id, stage="pregame", *, n=N_REQUIRED, sims="run", market=False, a
                                    "source_sha256": G.source_version(root), "specifications": [b["specification"] for b in G.load(root)["boards"]],
                                    "visual_certification": G.load(root)["certification"]["visual"]},
                     "components": parts, "breakdown_complete": not blockers, "blockers": blockers,
-                    "production_certified": False, "projection_ready": False, "files": files,
+                    "production_certified": False, "projection_ready": False,
+                    "intelligence": chain or {"status": "NOT_RUN", "protected_certification": "BLOCKED", "why": "built without --full-intelligence"}, "files": files,
                     "retrieve": f"python -m tools.ghost6_game_bundle fetch --game-id {game_id}", "guide": "docs/ghost6/05_dashboards/RETRIEVAL_GUIDE.md"}
         (run / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
         dest = game_dir(game_id, store_root) / "runs" / run_id
@@ -403,6 +437,9 @@ def verify(run, root=ROOT):
     run, bad = Path(run), []
     m = json.loads((run / "manifest.json").read_text())
     here = {p.relative_to(run).as_posix() for p in run.rglob("*") if p.is_file()} - {"manifest.json"}
+    if "stages_recorded" in (m.get("intelligence") or {}):
+        from engines.intelligence.pipeline import audit
+        bad += audit(run)
     bad += ["missing: " + f for f in sorted(set(m["files"]) - here)] + ["not in manifest: " + f for f in sorted(here - set(m["files"]))]
     bad += ["changed: " + f for f in sorted(here & set(m["files"])) if sha((run / f).read_bytes()) != m["files"][f]["sha256"]]
     if m["run_id"] != run.name or m["game_id"] != run.parent.parent.name:
@@ -479,6 +516,8 @@ def main(argv=None):
     ap.add_argument("--validate", action="store_true", help="re-check the stored run; exit 4 unless the breakdown is complete")
     ap.add_argument("--sims", choices=["run", "skip"], default="run")
     ap.add_argument("--market", action="store_true", help="include the sportsbook comparison")
+    ap.add_argument("--full-intelligence", action="store_true", help="run every mandatory stage in order, then projections, simulations and slip decisions")
+    ap.add_argument("--owner-tickets", help='your tickets, for the exposure check: {"tickets": {"name": ["pick id", ...]}}')
     ap.add_argument("--n", type=int, default=N_REQUIRED)
     ap.add_argument("--as-of")
     ap.add_argument("--days", type=int, default=0)
@@ -509,7 +548,7 @@ def main(argv=None):
     ids = list(dict.fromkeys(ids))
     if a.cmd == "build" and len(ids) > 1:      # one process per game, so memory is returned between games
         flags = ["--stage", a.stage, "--sims", a.sims, "--n", str(a.n), *(["--validate"] if a.validate else []),
-                 *(["--market"] if a.market else []), *(["--as-of", a.as_of] if a.as_of else [])]
+                 *(["--market"] if a.market else []), *(["--full-intelligence"] if a.full_intelligence else []), *(["--as-of", a.as_of] if a.as_of else [])]
         codes = [subprocess.run([sys.executable, "-m", "tools.ghost6_game_bundle", "build", "--game-id", g, *flags], cwd=ROOT).returncode for g in ids]
         return 1 if any(c not in (0, 4) for c in codes) else max(codes)
     failed = incomplete = 0
@@ -517,11 +556,14 @@ def main(argv=None):
         try:
             parse_game(gid)
             if a.cmd == "build":
-                run, m = build(gid, a.stage, n=a.n, sims=a.sims, market=a.market, as_of=a.as_of)
+                run, m = build(gid, a.stage, n=a.n, sims=a.sims, market=a.market or a.full_intelligence, as_of=a.as_of, full=a.full_intelligence, owner_tickets=a.owner_tickets)
                 bad = verify(run) if a.validate else []
                 incomplete += not m["breakdown_complete"]
                 print(f"GAME_BUNDLE {gid} run={m['run_id']} complete={m['breakdown_complete']} boards={bool(m['dashboards']['GHOST6_TACTICAL_V5'])} "
                       f"sims={m['components']['three_simulation_methods']['status']} path={run.relative_to(ROOT)}")
+                if a.full_intelligence:
+                    i = m["intelligence"]
+                    print(f"INTELLIGENCE {gid} stages={i['stages_recorded']}/{i['stages_required']} certification={i['protected_certification']} forecasts={i.get('certification_counts')} picks={i.get('pick_status_counts')} slip={i.get('slip_result')}")
                 for b in m["blockers"]:
                     print("  " + b[:260])
             elif a.cmd == "fetch":
