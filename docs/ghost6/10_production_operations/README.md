@@ -81,6 +81,7 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 | `.gitignore` | ACTIVE | Git configuration |
 | `requirements*.txt` | ACTIVE | Pinned dependencies |
 | `scripts/` | by use | Workflow helper scripts |
+| `.claude/agents/` | by use | Helper roles for the daily model session: news scout, idea researcher, skeptic |
 | `.github/` | by use | GitHub Actions workflows |
 | `tools/` | by use | Command-line tools and Render scripts |
 | `phase15/` | by use | Official inactives and phase status |

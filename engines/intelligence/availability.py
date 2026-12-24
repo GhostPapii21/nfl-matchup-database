@@ -198,12 +198,17 @@ def _ids(root):
 def beat_reports(root=H.ROOT, now=None, hours=48):
     """Dated reports a session found by reading the news: {(team, plain name): (level, text)}. Each needs a link and a time; old ones are ignored.
 
-    reports.json is a list of {"team", "player", "status", "source_url", "reported_at", "says"}.
+    reports.json is a list of {"team", "player", "status", "source_url", "reported_at", "says"}. Status "Starter" names the
+    starting quarterback and settles it unless he is injured or inactive. It stays good for a week, until the next game.
     """
     f, now, out = Path(root) / STORE / "reports.json", now or datetime.now(timezone.utc), {}
     for r in sorted(json.loads(f.read_text()) if f.is_file() else [], key=lambda r: r["reported_at"]):
         age = now - datetime.fromisoformat(r["reported_at"].replace("Z", "+00:00"))
-        if r.get("source_url", "").startswith("https://") and timedelta(0) <= age <= timedelta(hours=hours):
+        start = r["status"] == "Starter"
+        if r.get("source_url", "").startswith("https://") and timedelta(0) <= age <= (timedelta(days=6) if start else timedelta(hours=hours)):
+            if start:
+                out[r["team"], "starter"] = L._norm(r["player"])
+                continue
             out[r["team"], L._norm(r["player"])] = (level(r["status"]), f"{r['status']} ({r['source_url']})")
     return out
 
@@ -256,16 +261,30 @@ def resolve(snap, root=H.ROOT):
             b = beat.get((team, n))
             if b and b[0]:
                 says.append(("beat_report", *b))
+            named = r["pos"] == "QB" and beat.get((team, "starter")) == n
+            if named:
+                says = [x for x in says if x[1] != "SQUAD"]                                # the team has named him, so he will be signed or called up
             st, why = decide(says)
-            players[pid] = {"player": r["player"], "pos": r["pos"], "status": st, "why": why, "news": comment} | ({"practice": practice, "plays": PLAYED.get(practice, PLAYED[""])} if st == "QUESTIONABLE" else {})
+            players[pid] = {"player": r["player"], "pos": r["pos"], "status": st, "why": why, "news": comment, "since": (i or {}).get("date")} | ({"practice": practice, "plays": PLAYED.get(practice, PLAYED[""])} if st == "QUESTIONABLE" else {})
         can = lambda p: p in players and players[p]["status"] not in ("OUT", "SQUAD")
         order = {slot: [p for p in (gs.get(e) for e in v) if can(p)] for slot, v in (raw.get(f"depth:{team}") or {}).items()}
         sq = sorted((x["order"], gs[e]) for e, x in sl_id.items() if e in gs and x["pos"] == "QB" and x["order"])
         sq += sorted((x["order"], p) for (t, n), x in sl_name.items() if t == team and x["pos"] == "QB" and x["order"] and not x["espn_id"] for p in [by_name.get(n)] if p)
         second = next((p for _, p in sorted(sq) if can(p)), None)
         first = next(iter(order.get("qb") or []), None)
-        out[team] = {"players": players, "order": order, "qb": first or second, "agree": first is None or second is None or first == second}
+        lead = next((p for p, v in players.items() if v["pos"] == "QB" and L._norm(v["player"]) == beat.get((team, "starter")) and can(p)), None)
+        if lead:
+            first = second = lead
+        out[team] = {"players": players, "order": order, "qb": first or second, "agree": first is not None and first == second, "named": lead is not None}
     return out
+
+
+def blind(snap):
+    """Why the injury news cannot be trusted this run, or None. It takes one official list and one more; silence is not health."""
+    got = [k for k in ("espn_injuries", "nfl_com", "cbs", "sleeper") if snap["raw"].get(k)]
+    if len(got) >= 2 and {"espn_injuries", "nfl_com"} & set(got):
+        return None
+    return f"only {', '.join(got) or 'no source'} could be read"
 
 
 def record(snap, teams, root=H.ROOT):

@@ -5,7 +5,7 @@ usage, who else is in or out, the expected game script, the defense, and the boo
 earlier forecasts of the same size missed. Finished and coming games go through the same code (`frame`), so a number is
 built the same way in the test and on game day.
 
-Known simplification: in the test, who played and who started at quarterback are taken as known. That is true about
+Known simplification: in the test, who played and which quarterback threw first are taken as known. That is true about
 90 minutes before kickoff, not on Tuesday.
 """
 from __future__ import annotations
@@ -114,7 +114,9 @@ def frame(hist, snap, lines, coming=None):
         g[f"sum_{c}"] = g.groupby(["game_id", "team"])[c].transform("sum")
         k = g.groupby(["game_id", "team", "pos"])[c]
         g[f"same_{c}"], g[f"rank_{c}"] = k.transform("sum") - g[c].fillna(0), k.rank(ascending=False)
-    q = g[g.pass_att > 0].sort_values(["pass_att", "player_id"]).drop_duplicates(["game_id", "team"], keep="last")
+    w = d[(d.pass_attempt == 1) & (d.passer_player_id.map(hist.pos) == "QB")].sort_values("game_seconds_remaining", ascending=False, kind="stable").drop_duplicates(["game_id", "posteam"])
+    first = set(zip(w.game_id, w.posteam, w.passer_player_id))              # the starter. Who threw most is only known after the game
+    q = g[[t in first for t in zip(g.game_id, g.team, g.player_id)]]
     if coming is not None and coming.get("qbs"):
         want = pd.Series(list(zip(g.game_id, g.team, g.player_id))).isin([(a, b, i) for (a, b), i in coming["qbs"].items()])
         q = pd.concat([q, g[want.to_numpy()]])

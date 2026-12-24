@@ -273,13 +273,312 @@
     "no clear gain in 2025",
     "no clear gain in 2026"
    ]
+  },
+  {
+   "name": "no_defense",
+   "question": "Do defense rankings against his position earn their place once the book's line is known?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:41:07+00:00",
+   "gain_2025": [
+    0.0005,
+    -0.0009,
+    0.002
+   ],
+   "gain_2026_99": [
+    -0.0005,
+    -0.0022,
+    0.0011
+   ],
+   "range_holds": [
+    0.826,
+    0.812
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0269,
+    -0.0151,
+    0.0669
+   ]
+  },
+  {
+   "name": "air_yards",
+   "question": "Does knowing how deep his targets are improve yards?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:41:43+00:00",
+   "gain_2025": [
+    0.0009,
+    0.0,
+    0.0018
+   ],
+   "gain_2026_99": [
+    0.0006,
+    -0.0006,
+    0.0017
+   ],
+   "range_holds": [
+    0.828,
+    0.813
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0345,
+    -0.0081,
+    0.0778
+   ]
+  },
+  {
+   "name": "red_zone",
+   "question": "Does red-zone usage say anything recent usage does not?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:42:27+00:00",
+   "gain_2025": [
+    0.0006,
+    -0.0003,
+    0.0015
+   ],
+   "gain_2026_99": [
+    0.0004,
+    -0.0006,
+    0.0015
+   ],
+   "range_holds": [
+    0.827,
+    0.812
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0219,
+    -0.0221,
+    0.0654
+   ]
+  },
+  {
+   "name": "only_since_2024",
+   "question": "Does 2023 hurt, because it has no snap counts?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:43:06+00:00",
+   "gain_2025": [
+    0.0052,
+    0.0028,
+    0.0079
+   ],
+   "gain_2026_99": [
+    -0.0037,
+    -0.0078,
+    0.0001
+   ],
+   "range_holds": [
+    0.826,
+    0.811
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.024,
+    -0.0193,
+    0.0676
+   ]
+  },
+  {
+   "name": "ridge_only",
+   "question": "Are the trees needed at all?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:43:37+00:00",
+   "gain_2025": [
+    -0.006,
+    -0.0088,
+    -0.0034
+   ],
+   "gain_2026_99": [
+    -0.0061,
+    -0.0095,
+    -0.0025
+   ],
+   "range_holds": [
+    0.824,
+    0.81
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0375,
+    -0.002,
+    0.0762
+   ]
+  },
+  {
+   "name": "more_trees",
+   "question": "Is the model too simple to find how things combine?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:43:42+00:00",
+   "gain_2025": [
+    0.0002,
+    -0.0016,
+    0.0021
+   ],
+   "gain_2026_99": [
+    0.0008,
+    -0.0017,
+    0.0031
+   ],
+   "range_holds": [
+    0.825,
+    0.811
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0253,
+    -0.0182,
+    0.068
+   ]
+  },
+  {
+   "name": "tighter_neighbors",
+   "question": "Should the range be learned from fewer, more similar players?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:45:23+00:00",
+   "gain_2025": [
+    -0.0015,
+    -0.0025,
+    -0.0005
+   ],
+   "gain_2026_99": [
+    -0.0013,
+    -0.0026,
+    -0.0
+   ],
+   "range_holds": [
+    0.824,
+    0.809
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.029,
+    -0.0138,
+    0.0677
+   ]
+  },
+  {
+   "name": "wider_neighbors",
+   "question": "Is the range too noisy?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:46:12+00:00",
+   "gain_2025": [
+    0.0,
+    -0.0008,
+    0.0008
+   ],
+   "gain_2026_99": [
+    0.0,
+    -0.0009,
+    0.0009
+   ],
+   "range_holds": [
+    0.826,
+    0.814
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0167,
+    -0.0285,
+    0.0627
+   ]
+  },
+  {
+   "name": "stronger_ridge",
+   "question": "Does the regression chase noise?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:46:53+00:00",
+   "gain_2025": [
+    0.0,
+    -0.0007,
+    0.0008
+   ],
+   "gain_2026_99": [
+    -0.0001,
+    -0.0012,
+    0.0009
+   ],
+   "range_holds": [
+    0.826,
+    0.814
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.019,
+    -0.0283,
+    0.062
+   ]
+  },
+  {
+   "name": "no_qb",
+   "question": "Does the quarterback group matter after team volume?",
+   "against": "4555787110e875b6",
+   "at": "2026-12-24T15:47:34+00:00",
+   "gain_2025": [
+    -0.0003,
+    -0.0013,
+    0.0006
+   ],
+   "gain_2026_99": [
+    0.0001,
+    -0.0012,
+    0.0014
+   ],
+   "range_holds": [
+    0.826,
+    0.812
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0057,
+    -0.0389,
+    0.0508
+   ]
   }
  ],
  "forward": {
   "games": 0,
   "note": "no frozen game has finished in the pinned play data yet"
  },
- "at": "2026-12-24T15:31:22+00:00",
+ "at": "2026-12-24T15:48:32+00:00",
  "contract": {
   "beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)",
   "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
@@ -288,12 +587,12 @@
  "accuracy": {
   "seasons": {
    "2025": {
-    "forecasts": 11277,
-    "range_holds": 0.824
+    "forecasts": 11291,
+    "range_holds": 0.826
    },
    "2026": {
-    "forecasts": 12210,
-    "range_holds": 0.815
+    "forecasts": 12217,
+    "range_holds": 0.814
    }
   },
   "markets": {
@@ -303,23 +602,23 @@
     "last_8_games_average_miss": 4.07
    },
    "pass_att": {
-    "forecasts": 421,
-    "average_miss": 6.18,
-    "last_8_games_average_miss": 7.01
+    "forecasts": 424,
+    "average_miss": 6.56,
+    "last_8_games_average_miss": 7.35
    },
    "pass_yds": {
-    "forecasts": 421,
-    "average_miss": 53.51,
-    "last_8_games_average_miss": 60.61
+    "forecasts": 425,
+    "average_miss": 56.45,
+    "last_8_games_average_miss": 62.72
    },
    "rec_yds": {
     "forecasts": 2420,
-    "average_miss": 21.54,
+    "average_miss": 21.52,
     "last_8_games_average_miss": 23.08
    },
    "receptions": {
     "forecasts": 2226,
-    "average_miss": 1.56,
+    "average_miss": 1.57,
     "last_8_games_average_miss": 1.68
    },
    "rush_rec_yds": {
@@ -329,7 +628,7 @@
    },
    "rush_yds": {
     "forecasts": 1083,
-    "average_miss": 20.49,
+    "average_miss": 20.51,
     "last_8_games_average_miss": 22.94
    },
    "targets": {
@@ -340,107 +639,133 @@
   },
   "breakouts": {
    "how_often": 0.136,
-   "our_top_tenth": 0.305,
-   "we_said": 0.285
+   "our_top_tenth": 0.298,
+   "we_said": 0.282
   }
  },
  "profit": {
   "rule": "our chance beats the price by 2% or more, one book, last saved price before kickoff",
   "2025": {
-   "picks": 1110,
+   "picks": 1062,
    "said": 0.555,
-   "hit": 0.559,
+   "hit": 0.545,
    "price_needs": 0.535,
    "overs": 0.0,
    "return": [
-    0.0416,
-    -0.0166,
-    0.0992
+    0.0155,
+    -0.046,
+    0.0772
    ]
   },
   "2026": {
-   "picks": 943,
-   "said": 0.564,
-   "hit": 0.556,
-   "price_needs": 0.543,
-   "overs": 0.003,
+   "picks": 844,
+   "said": 0.565,
+   "hit": 0.562,
+   "price_needs": 0.545,
+   "overs": 0.002,
    "return": [
-    0.0243,
-    -0.0392,
-    0.0903
+    0.0312,
+    -0.0344,
+    0.0965
    ]
   },
   "together": {
-   "picks": 2053,
-   "said": 0.56,
-   "hit": 0.557,
-   "price_needs": 0.539,
+   "picks": 1906,
+   "said": 0.559,
+   "hit": 0.552,
+   "price_needs": 0.54,
    "overs": 0.001,
    "return": [
-    0.0337,
-    -0.0095,
-    0.077
+    0.0225,
+    -0.0235,
+    0.0679
    ]
+  },
+  "by_price_time": {
+   "last two hours": {
+    "picks": 1747,
+    "said": 0.558,
+    "hit": 0.556,
+    "price_needs": 0.538,
+    "overs": 0.001,
+    "return": [
+     0.0305,
+     -0.0148,
+     0.0769
+    ]
+   },
+   "earlier": {
+    "picks": 159,
+    "said": 0.574,
+    "hit": 0.516,
+    "price_needs": 0.554,
+    "overs": 0.0,
+    "return": [
+     -0.0656,
+     -0.2175,
+     0.1038
+    ]
+   }
   },
   "by_market": {
    "pass_yds": {
-    "picks": 27,
-    "said": 0.555,
-    "hit": 0.556,
+    "picks": 33,
+    "said": 0.558,
+    "hit": 0.606,
     "price_needs": 0.531,
     "overs": 0.0,
     "return": [
-     0.0466,
-     -0.3214,
-     0.4132
+     0.1417,
+     -0.1765,
+     0.4405
     ]
    },
    "rec_yds": {
-    "picks": 817,
-    "said": 0.548,
-    "hit": 0.547,
-    "price_needs": 0.53,
-    "overs": 0.001,
+    "picks": 743,
+    "said": 0.547,
+    "hit": 0.544,
+    "price_needs": 0.529,
+    "overs": 0.0,
     "return": [
-     0.0334,
-     -0.0322,
-     0.1037
+     0.0271,
+     -0.0444,
+     0.0955
     ]
    },
    "receptions": {
-    "picks": 569,
-    "said": 0.583,
-    "hit": 0.576,
-    "price_needs": 0.562,
+    "picks": 537,
+    "said": 0.585,
+    "hit": 0.574,
+    "price_needs": 0.565,
     "overs": 0.002,
     "return": [
-     0.0212,
-     -0.0589,
-     0.0972
+     0.0088,
+     -0.0686,
+     0.086
     ]
    },
    "rush_rec_yds": {
-    "picks": 134,
-    "said": 0.556,
-    "hit": 0.552,
+    "picks": 118,
+    "said": 0.553,
+    "hit": 0.585,
     "price_needs": 0.53,
     "overs": 0.0,
     "return": [
-     0.0416,
-     -0.1088,
-     0.1878
+     0.103,
+     -0.0502,
+     0.2578
     ]
    },
    "rush_yds": {
-    "picks": 506,
-    "said": 0.552,
-    "hit": 0.553,
+    "picks": 475,
+    "said": 0.55,
+    "hit": 0.531,
     "price_needs": 0.529,
     "overs": 0.002,
     "return": [
-     0.0454,
-     -0.0333,
-     0.1263
+     0.0024,
+     -0.0851,
+     0.0867
     ]
    }
   },
@@ -454,22 +779,22 @@
   {
    "where": "rush + rec yards, RB",
    "forecasts": 1585,
-   "lean": -0.059,
-   "error_against_average": 0.038,
+   "lean": -0.062,
+   "error_against_average": 0.035,
    "question": "Why do we project rush + rec yards, RB too low?"
   },
   {
    "where": "carries, RB",
    "forecasts": 1603,
-   "lean": -0.053,
-   "error_against_average": 0.007,
+   "lean": -0.052,
+   "error_against_average": 0.003,
    "question": "Why do we project carries, RB too low?"
   }
  ],
  "chance_weights": [
-  -0.0447,
+  -0.047,
   1.3093,
-  0.1945
+  0.1779
  ],
  "projection_ready": false,
  "through": 202615,
@@ -509,7 +834,7 @@
    "PHI: the schedule feed lists Joe Milton III. We use Tanner McKee",
    "HOU: out: David Montgomery (espn_roster: injured reserve; cbs: IR; sleeper: IR)",
    "HOU: Jawhar Jordan is on the practice squad but has a betting line, so he may be called up. This team's picks wait until that is settled",
-   "HOU: Tank Dell is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time"
+   "HOU: Tank Dell is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable; beat_report: Questionable (https://www.rotoballer.com/player-news/tank-dell-abdomen-questionable-expected-to-play-thursday/2029574)), players like this suit up 68% of the time"
   ],
   "2026_16_JAX_DAL": [
    "DAL: no line yet for Kendre Miller. This team's picks wait until that is settled",
@@ -526,7 +851,7 @@
    "MIA: the schedule feed lists Kyle McCord. We use Malik Willis"
   ],
   "2026_16_LA_SEA": [
-   "SEA: Zach Charbonnet is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time",
+   "SEA: Zach Charbonnet is unclear (only beat_report says Doubtful (https://www.fox13seattle.com/sports/seahawks-charbonnet-unlikely-face-rams))",
    "SEA: left out Zach Charbonnet (questionable, and no line anywhere while teammates have lines)",
    "SEA: no line yet for Emanuel Wilson. This team's picks wait until that is settled"
   ],
@@ -545,11 +870,9 @@
    "SF: left out Deebo Samuel Sr. (questionable, and no line anywhere while teammates have lines)"
   ],
   "2026_16_TB_ATL": [
-   "ATL: Daniel Jones is on the practice squad but has a betting line, so he may be called up. This team's picks wait until that is settled",
    "ATL: Kyle Pitts is questionable (espn_injuries: Questionable; cbs: Questionable for Week 16 vs; sleeper: Questionable), players like this suit up 68% of the time",
    "ATL: Drake London is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time",
    "ATL: Bijan Robinson is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time",
-   "ATL: the schedule feed lists Daniel Jones. We use Andy Dalton",
    "TB: out: Bucky Irving (espn_injuries: Doubtful; cbs: Did Not Practice on Wednesday; sleeper: Doubtful)"
   ],
   "2026_16_TEN_LV": [
@@ -583,9 +906,9 @@
   "2026_16_WAS_MIN"
  ],
  "news": {
-  "at": "2026-12-24T15:30:58+00:00",
+  "at": "2026-12-24T15:40:16+00:00",
   "teams": 32,
   "problems": {},
-  "changed": 0
+  "changed": 2
  }
 }

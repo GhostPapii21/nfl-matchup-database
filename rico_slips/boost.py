@@ -10,6 +10,7 @@ Research only. It places no bets.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 from math import prod
 
 from betmath.odds import american_to_decimal
@@ -33,11 +34,16 @@ def together(chances):
     return prod(chances)
 
 
-def cheap_legs(doc, book="fanduel", sharp="pinnacle", low=.35, high=.7):
+def cheap_legs(doc, kickoff_utc, book="fanduel", sharp="pinnacle", low=.35, high=.7):
     """Every spread, total and moneyline (game, half, quarter) the book sells, against the sharp book's no-vig chance for the same number, best first.
 
-    `ret` is the expected return of the leg alone. Above zero is rare. The legs closest to zero are the ones worth a boost.
+    `ret` is the expected return of the leg alone. The best of about 50 legs always looks a little
+    better than it is, so read +2% as "costs nothing", not as profit. A gap above 6% is almost always a stale or live price
+    and is left out.
     """
+    t = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00"))
+    if t(doc["retrieved_utc"]) >= t(kickoff_utc):
+        raise ValueError("these prices were saved after kickoff")
     rows = {}
     for r in doc["rows"]:
         if r.get("american") is None or not r["market"].endswith(("spread", "total", "moneyline")):
@@ -57,7 +63,7 @@ def cheap_legs(doc, book="fanduel", sharp="pinnacle", low=.35, high=.7):
                 pair = (s, line), (home if s == away else away, None if line is None else -line)
             if s and all(p in other for p in pair):
                 fair = (1 / other[pair[0]]) / (1 / other[pair[0]] + 1 / other[pair[1]])
-                if low <= fair <= high:
+                if low <= fair <= high and fair * d - 1 <= .06:
                     out.append({"market": market, "side": s, "line": line, "decimal": round(d, 3), "fair": round(fair, 4), "ret": round(fair * d - 1, 4)})
     return sorted(out, key=lambda r: -r["ret"])
 

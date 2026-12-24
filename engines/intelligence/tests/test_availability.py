@@ -94,3 +94,26 @@ def test_two_depth_charts_that_disagree_are_flagged(root):
 def test_all_teams_have_an_id():
     assert len(V.TEAM_ID) == 32 == len(set(V.TEAM_ID.values()))
     assert B.GOAL == .02
+
+
+def test_a_named_starter_beats_the_practice_squad_but_not_injured_reserve(root):
+    f = root / V.STORE / "reports.json"
+    f.parent.mkdir(parents=True)
+    name = lambda p: f.write_text(json.dumps([dict(team="PHI", player=p, status="Starter", source_url="https://team.example/a", reported_at="2026-12-21T10:00:00Z")]))
+    name("Backup Passer")
+    t = V.resolve(snap({"4": "practiceSquad"}), root)["PHI"]
+    assert t["qb"] == "g4" and t["agree"] and t["named"] and t["players"]["g4"]["status"] == "ACTIVE"
+    name("Hurt Passer")
+    t = V.resolve(snap(), root)["PHI"]
+    assert t["qb"] == "g4" and not t["named"]
+
+
+@pytest.mark.parametrize("got,ok", [(["espn_injuries", "cbs"], True), (["espn_injuries", "nfl_com"], True), (["cbs", "sleeper"], False), (["espn_injuries"], False), ([], False)])
+def test_missing_injury_pages_are_not_read_as_health(got, ok):
+    assert (V.blind({"raw": {k: [1] for k in got}}) is None) == ok
+
+
+def test_a_pick_waits_for_a_price_newer_than_the_news_and_counts_only_near_kickoff():
+    c = {"wait": {("g", "BB")}, "since": {("g", "AA"): datetime(2026, 12, 27, 15, tzinfo=timezone.utc)}, "kicks": {"g": "2026-12-27T18:00:00Z"}}
+    r = lambda edge, team, at: B.read(edge, ("g", team), f"2026-12-27T{at}:00:00+00:00", c)
+    assert [r(.01, "AA", 17), r(.05, "AA", 14), r(.05, "AA", 17), r(.05, "BB", 17), r(.05, "CC", 10)] == ["PASS", "WAIT", "VALUE", "WAIT", "EARLY"]

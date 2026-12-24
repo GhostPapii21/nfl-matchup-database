@@ -141,3 +141,13 @@ def test_every_idea_in_the_list_can_be_run():
     for i in ideas:
         c = B.apply(M.DEFAULT, i["change"])
         assert c != M.DEFAULT and set(c) == set(M.DEFAULT) and set(c["groups"]) <= set(M.GROUPS)
+
+
+def test_the_quarterback_is_the_starter_not_whoever_threw_most(real):
+    h, _, _, x = real
+    w = h.plays[(h.plays.pass_attempt == 1) & (h.plays.passer_player_id.map(h.pos) == "QB")]
+    first = w.groupby(["game_id", "posteam"]).passer_player_id.first()
+    q = x.dropna(subset=["qb"]).drop_duplicates(["game_id", "team"])
+    assert np.mean([first[g, t] == i for g, t, i in zip(q.game_id, q.team, q.qb)]) > .995
+    most = w.groupby(["game_id", "posteam"]).passer_player_id.agg(lambda v: v.value_counts().index[0])
+    assert any(most[k] != first[k] for k in first.index)

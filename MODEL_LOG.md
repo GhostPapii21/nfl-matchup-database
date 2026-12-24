@@ -5,10 +5,11 @@ it beats it on out-of-sample CLV and log loss over a meaningful sample (CLAUDE.m
 
 ## Learner 1 (2026-12-24), status: best player forecast so far, research only; no bets recommended
 - Code: `engines/intelligence/learner.py`, run daily by `brain.py`. Average of boosted trees and a ridge regression, with the range learned from earlier misses. Inputs: usage, recent form, snaps, teammates in or out, game script, team and defense volume, quarterback, book line.
-- Window: 2025 weeks 5 to 18 and 2026 weeks 4 to 15, each block of three weeks from earlier weeks, data from 2023 on. Who played and who started at quarterback are taken as known.
-- Against analyst 1 on the same player games: error lower by 4.6% (3.3 to 5.9) in 2025 and 5.7% (4.4 to 7.1) in 2026.
-- 2026 average miss: targets 2.04, receptions 1.56, receiving yards 21.5, carries 3.44, rushing yards 20.5, passing yards 53.5. The 80% range held 82% and 82%.
-- Against the market: level, not better. Brier -0.0006 (-0.0015 to 0.0003). Return on a 2% edge +3.4% (-0.9 to 7.7), 2,053 picks at closing prices, so CLV is not measured.
+- Window: 2025 weeks 5 to 18 and 2026 weeks 4 to 15, each block of three weeks from earlier weeks, data from 2023 on. Who played and which quarterback threw first are taken as known.
+- Corrected the same day: the first version took the passer who threw most as the starter, which is only known after the game. All numbers here are from the corrected version.
+- Against analyst 1 on the same player games: error lower by 4.5% (3.3 to 5.8) in 2025 and 5.5% (4.2 to 6.9) in 2026.
+- 2026 average miss: targets 2.04, receptions 1.57, receiving yards 21.5, carries 3.44, rushing yards 20.5, passing yards 56.5. The 80% range held 83% and 81%.
+- Against the market: level, not better. Brier -0.0006 (-0.0015 to 0.0003). Return on a 2% edge +2.3% (-2.4 to 6.8), 1,906 picks at closing prices, so CLV is not measured.
 - 2026 was looked at many times while building, so the clean test is the frozen projections from week 16 on (`research/learning_state/brain/frozen/`).
 - Decision: leads the player forecast inside the daily loop. The 23-step run and sim_v7 keep their own numbers. projection_ready stays false.
 

@@ -35,6 +35,7 @@ GOAL = 0.02                     # the owner's first target: 2 to 3 cents back on
 CONTRACT = {"beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)", "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
             "profit": "95% interval of the return above zero, on frozen forecasts, over at least 1,000 picks"}
 MIN_EDGE = 0.02                 # the +2% starting point in CLAUDE.md, not tuned
+LATE = timedelta(hours=2)       # the return was measured on prices this close to kickoff, so only these count as VALUE
 MY_BOOKS = ("fanduel", "draftkings", "betmgm")
 NAMES = {"targets": "Targets", "receptions": "Receptions", "rec_yds": "Receiving yards", "carries": "Carries", "rush_yds": "Rushing yards", "rush_rec_yds": "Rush + rec yards", "pass_att": "Pass attempts", "pass_yds": "Passing yards"}
 
@@ -128,14 +129,23 @@ def priced(d, results):
     return p
 
 
-def profit(p):
+def profit(p, kicks=None):
     def row(z):
         return {"picks": len(z), "said": round(float(z.said.mean()), 3), "hit": round(float(z.won.mean()), 3), "price_needs": round(float(z.needs.mean()), 3), "overs": round(float((z.side == "OVER").mean()), 3),
                 "return": interval(z.ret, z.game_id)} if len(z) > 20 else {"picks": len(z)}
     pick = p[p.edge >= MIN_EDGE]
     y = (p.result == "OVER") * 1.0
-    return {"rule": f"our chance beats the price by {MIN_EDGE:.0%} or more, one book, last saved price before kickoff", **{str(s): row(z) for s, z in pick.groupby("season")}, "together": row(pick),
+    return {"rule": f"our chance beats the price by {MIN_EDGE:.0%} or more, one book, last saved price before kickoff", **{str(s): row(z) for s, z in pick.groupby("season")}, "together": row(pick), "by_price_time": by_time(pick, kicks, row),
             "by_market": {m: row(z) for m, z in pick.groupby("market")}, "chance_error_minus_book": interval((p.p - y) ** 2 - (p.fair_over - y) ** 2, p.game_id)}
+
+
+def by_time(pick, kicks, row):
+    """The same picks split by how close to kickoff the price was."""
+    if not kicks:
+        return {}
+    k = pick[pick.game_id.isin(kicks)]
+    late = pd.to_datetime(k.game_id.map(kicks), utc=True) - pd.to_datetime(k.snapshot_utc, utc=True, format="ISO8601") <= LATE
+    return {"last two hours": row(k[late]), "earlier": row(k[~late])}
 
 
 # -- question ---------------------------------------------------------------------------------------------------------
@@ -177,7 +187,7 @@ def judge(champion, idea):
     return {"gain_2025": a, "gain_2026_99": b, "range_holds": hold, "verdict": "REJECTED" if why else "ACCEPTED", "why": why or ["beats the champion in both seasons"]}
 
 
-def test_next(x, state, champion_scores, root=ROOT, write=False, limit=1, ideas=None, jobs=None):
+def test_next(x, state, champion_scores, root=ROOT, write=False, limit=1, ideas=None, jobs=None, results=None):
     done = {(t["name"], t["against"]) for t in state["tests"]}
     for idea in ideas if ideas is not None else json.loads(IDEAS.read_text()):
         if limit <= 0:
@@ -193,7 +203,7 @@ def test_next(x, state, champion_scores, root=ROOT, write=False, limit=1, ideas=
                 t |= {"verdict": "BLOCKED", "why": [f"no data for {', '.join(missing)}"]}
             else:
                 s = measure(x, cfg, root, jobs=jobs)
-                t |= judge(champion_scores, s)
+                t |= judge(champion_scores, s) | ({"return_together": profit(priced(s, results))["together"].get("return")} if results is not None else {})
                 if t["verdict"] == "ACCEPTED":
                     state["champion"] = {"name": idea["name"], "settings": cfg, "since": t["at"], "replaced": base["name"]}
                     champion_scores = s
@@ -237,7 +247,7 @@ def regulars(hist, team, season):
 def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7, avail=None):
     """Teams, likely players and quarterbacks for games that have not kicked off. A game without a board or line is named, not guessed."""
     now = now or datetime.now(timezone.utc)
-    teams, players, qbs, skipped, notes, wait = [], [], {}, {}, {}, set()
+    teams, players, qbs, skipped, notes, wait, since = [], [], {}, {}, {}, set(), {}
     pin = json.loads((Path(root) / "engines/current_inputs.json").read_text())["inputs"]["roster_2026"]["path"]
     name = pd.read_parquet(Path(root) / pin, columns=["gsis_id", "full_name"]).dropna().drop_duplicates("gsis_id", keep="last").set_index("gsis_id").full_name.to_dict()
     for g, ko in sorted(kicks.items()):
@@ -268,7 +278,17 @@ def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7, ava
                 if lost:
                     say("out: " + "; ".join(f"{name.get(i, i)} ({who_is[i]['why'] if i in who_is else 'no longer on the roster'})" for i in lost))
                 for i in sorted(gone & lined):
-                    say(f"{name.get(i, i)} still has a betting line but is out")
+                    say(f"{name.get(i, i)} still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices")
+                    wait.add((g, tm))
+                new = max((datetime.fromisoformat(who_is[i]["since"].replace("Z", "+00:00")) for i in regulars(hist, tm, season) & gone if who_is.get(i, {}).get("since")), default=None)
+                if new:
+                    since[g, tm] = new
+                if avail.get("blind"):
+                    say(f"injury news is not reliable right now ({avail['blind']}). This team's picks wait")
+                    wait.add((g, tm))
+                if not live["order"]:
+                    say("the depth chart could not be read. This team's picks wait")
+                    wait.add((g, tm))
                 for i in sorted((lined - gone) & {i for i, v in st.items() if v == "SQUAD"}):
                     say(f"{name.get(i, i)} is on the practice squad but has a betting line, so he may be called up. This team's picks wait until that is settled")
                     wait.add((g, tm))
@@ -296,8 +316,13 @@ def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7, ava
             if live:
                 can = [i for i in (qb, live["qb"], listed_id) if i and st.get(i) in ("ACTIVE", "QUESTIONABLE", "CHECK")]
                 pick = live["qb"] if live["agree"] and live["qb"] else next(iter(can), None)
-                if not live["agree"]:
-                    say("the depth charts name different quarterbacks. This team's picks wait")
+                paid = {i for i in lined if hist.pos.get(i) == "QB"} - {i for i, v in st.items() if v == "OUT"}
+                if not live["named"] and paid and pick not in paid:
+                    say(f"{name.get(pick, pick)} leads the depth chart but the books have a line on {', '.join(sorted(name.get(i, i) for i in paid))}. We use the books' man, and this team's picks wait for a team announcement")
+                    pick = sorted(paid)[0]
+                    wait.add((g, tm))
+                elif not live["agree"]:
+                    say("no second source confirms the quarterback. This team's picks wait")
                     wait.add((g, tm))
                 if qb and pick != qb:
                     say(f"our dated report named {name.get(qb, qb)} at quarterback, the current depth charts name {name.get(pick, pick)}")
@@ -314,7 +339,7 @@ def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7, ava
             qbs[g, tm] = qb
             teams.append(dict(game_id=g, season=season, week=week, team=tm, opp=opp, home=tm == home, spread=s * margin, total=float(b["market"]["total"]), indoor=(b["game"].get("roof") in ("dome", "closed")), tgt=0, car=0))
             players += [dict(game_id=g, team=tm, player_id=i) for i in who]
-    c = None if not teams else {"teams": pd.DataFrame(teams), "players": pd.DataFrame(players), "qbs": {k: v for k, v in qbs.items() if v}, "wait": wait, "names": name}
+    c = None if not teams else {"teams": pd.DataFrame(teams), "players": pd.DataFrame(players), "qbs": {k: v for k, v in qbs.items() if v}, "wait": wait, "names": name, "since": since}
     return c, skipped, notes
 
 
@@ -343,6 +368,16 @@ def reasons(r):
     return o
 
 
+def read(edge, team, price_time, coming):
+    """PASS, WAIT (something is unsettled or the price is older than the news), EARLY (price not from the last two hours) or VALUE."""
+    at = datetime.fromisoformat(price_time.replace("Z", "+00:00"))
+    if edge < MIN_EDGE:
+        return "PASS"
+    if team in coming["wait"] or (team in coming["since"] and at < coming["since"][team]):
+        return "WAIT"
+    return "VALUE" if datetime.fromisoformat(coming["kicks"][team[0]].replace("Z", "+00:00")) - at <= LATE else "EARLY"
+
+
 def project(x, coming, cfg, weights, lines, prices):
     ids = set(coming["teams"].game_id)
     now, out = x[x.game_id.isin(ids)], []
@@ -369,7 +404,7 @@ def project(x, coming, cfg, weights, lines, prices):
             side = "OVER" if p / need["OVER"] >= (1 - p) / need["UNDER"] else "UNDER"
             said = p if side == "OVER" else 1 - p
             o |= {"line": float(z.line), "chance_over": round(p, 3), "side": side, "chance": round(said, 3), "price": quote[side][0], "book": quote[side][1], "price_needs": round(need[side], 3), "edge": round(said / need[side] - 1, 3),
-                  "price_time": z.snapshot_utc, "read": "PASS" if said / need[side] - 1 < MIN_EDGE else "WAIT" if (r["game_id"], r["team"]) in coming["wait"] else "VALUE"}
+                  "price_time": z.snapshot_utc, "read": read(said / need[side] - 1, (r["game_id"], r["team"]), z.snapshot_utc, coming)}
         rows.append(o)
     return rows
 
@@ -406,9 +441,11 @@ def grade(hist, snap, root=ROOT):
         return {"games": 0, "note": "no frozen game has finished in the pinned play data yet"}
     d = pd.DataFrame(rows)
     v = d[(d.read == "VALUE") & d.won.notna()]
+    early = d[(d.read == "EARLY") & d.won.notna()]
     ret = np.where(v.won == True, 1 / v.price_needs.astype(float) - 1, -1.0)                                                 # noqa: E712
     return {"games": int(d.game_id.nunique()), "forecasts": len(d), "range_holds": round(float(((d.actual >= d.low) & (d.actual <= d.high)).mean()), 3),
             "average_miss": {m: round(float((g.actual - g.projection).abs().mean()), 2) for m, g in d.groupby("market")},
+            "early_picks": len(early), "early_hit": round(float((early.won == True).mean()), 3) if len(early) else None,                     # noqa: E712
             "value_picks": len(v), "hit": round(float((v.won == True).mean()), 3) if len(v) else None, "said": round(float(v.chance.mean()), 3) if len(v) else None,                     # noqa: E712
             "return": interval(ret, v.game_id) if len(v) > 20 else None}
 
@@ -437,9 +474,9 @@ def report(state, rows):
     o += L._table(["Idea", "Question", "2025", "2026", "Verdict"], [(q["name"], q["question"], _pct(q["gain_2025"][0]) if "gain_2025" in q else "", _pct(q["gain_2026_99"][0]) if "gain_2026_99" in q else "", f"{q['verdict']}: {'; '.join(q['why'])}") for q in state["tests"][-20:]]) if state["tests"] else ["None yet.", ""]
     o += [f"Left to test: {state['ideas_left']}." if state["ideas_left"] else "EXHAUSTED: every idea in the list has been tested. New ones are needed.", "", "## Coming games", "", f"Player status read {state['news']['at']} from ESPN, NFL.com, CBS and Sleeper for {state['news']['teams']} teams." + (f" Could not read: {', '.join(state['news']['problems'])}." if state["news"]["problems"] else "") if state.get("news") else "Player status comes from the boards.", ""]
     o += [f"- {g}: {n}" for g, v in sorted({**state["notes"], **{g: [n] for g, n in state["skipped"].items()}}.items()) for n in v]
-    v = sorted((r for r in rows if r.get("read") == "VALUE" and r["player"]), key=lambda r: -r["edge"])[:20]
-    o += ["", "### Where our number and the price disagree most", ""]
-    o += L._table(["Player", "Pick", "Projection (80% range)", "Chance", "Price", "Needs", "Why"], [(f"{r['player']} ({r['team']})", f"{r['side'].lower()} {r['line']:g} {NAMES[r['market']].lower()}", f"{r['projection']:g} ({r['low']:g} to {r['high']:g})", _pct(r["chance"]), f"{r['price']:+d} {r['book']}", _pct(r["price_needs"]), "; ".join(r["why"])) for r in v]) if v else ["None.", ""]
+    v = sorted((r for r in rows if r.get("read") in ("VALUE", "EARLY") and r["player"]), key=lambda r: -r["edge"])[:20]
+    o += ["", "### Where our number and the price disagree most", "", "EARLY picks use a price from more than two hours before kickoff. Nothing shows an edge that early, so treat them as a watch list.", ""]
+    o += L._table(["Read", "Player", "Pick", "Projection (80% range)", "Chance", "Price", "Needs", "Why"], [(r["read"], f"{r['player']} ({r['team']})", f"{r['side'].lower()} {r['line']:g} {NAMES[r['market']].lower()}", f"{r['projection']:g} ({r['low']:g} to {r['high']:g})", _pct(r["chance"]), f"{r['price']:+d} {r['book']}", _pct(r["price_needs"]), "; ".join(r["why"])) for r in v]) if v else ["None.", ""]
     u = sorted((r for r in rows if r.get("breakout_chance") and r["player"]), key=lambda r: -r["breakout_chance"])[:15]
     o += ["### Most likely breakouts", ""]
     o += L._table(["Player", "Breakout means", "Chance", "Projection", "Why"], [(f"{r['player']} ({r['team']})", f"{r['breakout_is']}+ {NAMES[r['market']].lower()}", _pct(r["breakout_chance"]), f"{r['projection']:g}", "; ".join(r["why"])) for r in u]) if u else ["None.", ""]
@@ -467,20 +504,25 @@ def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None, live=T
         if nxt:
             news = V.fetch({t for g in nxt for t in g.split("_")[2:]}, int(min(nxt, key=nxt.get)[5:7]), nxt, now=clock)
             avail = V.resolve(news, root)
-            state["news"] = {"at": news["at"], "teams": len(avail), "problems": news["problems"], "changed": len(V.record(news, avail, root)) if write else None}
+            teams_read = len(avail)
+            state["news"] = {"at": news["at"], "teams": teams_read, "problems": news["problems"], "changed": len(V.record(news, avail, root)) if write else None}
+            avail["blind"] = V.blind(news)
     coming, skipped, notes = coming_games(hist, kicks, ids, lines, snap, root, now, avail=avail)
+    if coming:
+        coming["kicks"] = kicks
     known = pd.concat([results[[*M.KEY, "line", "fair_over"]], lines.rename(columns={"fair": "fair_over"}).dropna(subset=["player_id"])[[*M.KEY, "line", "fair_over"]]]).drop_duplicates(M.KEY)
     x = M.frame(hist, snap, known, coming)
     past = x if coming is None else x[~x.game_id.isin(coming["teams"].game_id)]
     state["forward"] = grade(hist, snap, root)
     best = measure(past, state["champion"]["settings"], root, write, jobs)
-    best = test_next(past, state, best, root, write, ideas, jobs=jobs)
+    best = test_next(past, state, best, root, write, ideas, jobs=jobs, results=results)
     p = priced(best, results)
+    ko = pd.read_csv(root / "data/historical/line_results/closing_lines.csv.gz", usecols=["game_id", "kickoff_utc"]).drop_duplicates("game_id").set_index("game_id").kickoff_utc.to_dict() | kicks
     weights = M.fit_chance(p)
     rows = project(x, coming, state["champion"]["settings"], weights, lines, best_prices(quotes, ids, slate)) if coming else []
     done = {(t["name"], t["against"]) for t in state["tests"]}
     against = key(state["champion"]["settings"], root)
-    state |= {"at": _now(), "contract": CONTRACT, "accuracy": accuracy(best), "profit": profit(p), "questions": questions(best), "chance_weights": [round(float(w), 4) for w in weights], "projection_ready": False, "through": int(best.k.max()),
+    state |= {"at": _now(), "contract": CONTRACT, "accuracy": accuracy(best), "profit": profit(p, ko), "questions": questions(best), "chance_weights": [round(float(w), 4) for w in weights], "projection_ready": False, "through": int(best.k.max()),
               "ideas_left": sum((i["name"], against) not in done for i in json.loads(IDEAS.read_text())), "skipped": skipped, "notes": notes, "projected": len(rows)}
     if write:
         f.parent.mkdir(parents=True, exist_ok=True)
