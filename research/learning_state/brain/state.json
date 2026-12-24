@@ -1,0 +1,536 @@
+{
+ "schema": "ghost6-brain/1",
+ "champion": {
+  "name": "first",
+  "settings": {
+   "groups": [
+    "usage",
+    "recent",
+    "snaps",
+    "teammates",
+    "script",
+    "team",
+    "defense",
+    "qb",
+    "book"
+   ],
+   "trees": 90,
+   "leaves": 8,
+   "ridge": 300,
+   "near": 500,
+   "blend": 0.5,
+   "since": 2023
+  },
+  "since": "2026-12-24T13:34:16+00:00",
+  "replaced": null
+ },
+ "tests": [
+  {
+   "name": "no_defense",
+   "question": "Do defense rankings against his position earn their place once the book's line is known?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:35:11+00:00",
+   "gain_2025": [
+    0.0003,
+    -0.001,
+    0.0017
+   ],
+   "gain_2026_99": [
+    -0.001,
+    -0.0029,
+    0.0008
+   ],
+   "range_holds": [
+    0.825,
+    0.813
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "air_yards",
+   "question": "Does knowing how deep his targets are improve yards?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:36:13+00:00",
+   "gain_2025": [
+    0.0005,
+    -0.0004,
+    0.0013
+   ],
+   "gain_2026_99": [
+    0.0002,
+    -0.001,
+    0.0014
+   ],
+   "range_holds": [
+    0.825,
+    0.815
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "red_zone",
+   "question": "Does red-zone usage say anything recent usage does not?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:36:58+00:00",
+   "gain_2025": [
+    0.0003,
+    -0.0004,
+    0.0011
+   ],
+   "gain_2026_99": [
+    0.0001,
+    -0.0008,
+    0.0013
+   ],
+   "range_holds": [
+    0.826,
+    0.815
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "only_since_2024",
+   "question": "Does 2023 hurt, because it has no snap counts?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:37:38+00:00",
+   "gain_2025": [
+    0.0045,
+    0.0019,
+    0.007
+   ],
+   "gain_2026_99": [
+    -0.0044,
+    -0.0085,
+    -0.0006
+   ],
+   "range_holds": [
+    0.825,
+    0.812
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "ridge_only",
+   "question": "Are the trees needed at all?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:38:10+00:00",
+   "gain_2025": [
+    -0.0059,
+    -0.0087,
+    -0.0033
+   ],
+   "gain_2026_99": [
+    -0.0066,
+    -0.0101,
+    -0.0029
+   ],
+   "range_holds": [
+    0.822,
+    0.812
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "more_trees",
+   "question": "Is the model too simple to find how things combine?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:38:14+00:00",
+   "gain_2025": [
+    -0.0001,
+    -0.0019,
+    0.0018
+   ],
+   "gain_2026_99": [
+    0.0001,
+    -0.0025,
+    0.0025
+   ],
+   "range_holds": [
+    0.825,
+    0.814
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "tighter_neighbors",
+   "question": "Should the range be learned from fewer, more similar players?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:39:48+00:00",
+   "gain_2025": [
+    -0.0017,
+    -0.0026,
+    -0.0008
+   ],
+   "gain_2026_99": [
+    -0.0012,
+    -0.0025,
+    -0.0001
+   ],
+   "range_holds": [
+    0.823,
+    0.812
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "wider_neighbors",
+   "question": "Is the range too noisy?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:40:31+00:00",
+   "gain_2025": [
+    -0.0001,
+    -0.0008,
+    0.0006
+   ],
+   "gain_2026_99": [
+    -0.0004,
+    -0.0012,
+    0.0004
+   ],
+   "range_holds": [
+    0.825,
+    0.816
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "stronger_ridge",
+   "question": "Does the regression chase noise?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:41:11+00:00",
+   "gain_2025": [
+    -0.0003,
+    -0.0011,
+    0.0004
+   ],
+   "gain_2026_99": [
+    -0.0007,
+    -0.0016,
+    0.0002
+   ],
+   "range_holds": [
+    0.825,
+    0.815
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  },
+  {
+   "name": "no_qb",
+   "question": "Does the quarterback group matter after team volume?",
+   "against": "f6b0a45ab7867421",
+   "at": "2026-12-24T13:41:56+00:00",
+   "gain_2025": [
+    -0.0005,
+    -0.0016,
+    0.0006
+   ],
+   "gain_2026_99": [
+    -0.0004,
+    -0.0017,
+    0.001
+   ],
+   "range_holds": [
+    0.825,
+    0.813
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ]
+  }
+ ],
+ "forward": {
+  "games": 0,
+  "note": "no frozen game has finished in the pinned play data yet"
+ },
+ "at": "2026-12-24T13:43:43+00:00",
+ "contract": {
+  "beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)",
+  "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
+  "profit": "95% interval of the return above zero, on frozen forecasts, over at least 1,000 picks"
+ },
+ "accuracy": {
+  "seasons": {
+   "2025": {
+    "forecasts": 11277,
+    "range_holds": 0.824
+   },
+   "2026": {
+    "forecasts": 12210,
+    "range_holds": 0.815
+   }
+  },
+  "markets": {
+   "carries": {
+    "forecasts": 996,
+    "average_miss": 3.44,
+    "last_8_games_average_miss": 4.07
+   },
+   "pass_att": {
+    "forecasts": 421,
+    "average_miss": 6.18,
+    "last_8_games_average_miss": 7.01
+   },
+   "pass_yds": {
+    "forecasts": 421,
+    "average_miss": 53.51,
+    "last_8_games_average_miss": 60.61
+   },
+   "rec_yds": {
+    "forecasts": 2420,
+    "average_miss": 21.54,
+    "last_8_games_average_miss": 23.08
+   },
+   "receptions": {
+    "forecasts": 2226,
+    "average_miss": 1.56,
+    "last_8_games_average_miss": 1.68
+   },
+   "rush_rec_yds": {
+    "forecasts": 2378,
+    "average_miss": 25.27,
+    "last_8_games_average_miss": 27.04
+   },
+   "rush_yds": {
+    "forecasts": 1083,
+    "average_miss": 20.49,
+    "last_8_games_average_miss": 22.94
+   },
+   "targets": {
+    "forecasts": 2265,
+    "average_miss": 2.04,
+    "last_8_games_average_miss": 2.21
+   }
+  },
+  "breakouts": {
+   "how_often": 0.136,
+   "our_top_tenth": 0.305,
+   "we_said": 0.285
+  }
+ },
+ "profit": {
+  "rule": "our chance beats the price by 2% or more, one book, last saved price before kickoff",
+  "2025": {
+   "picks": 1110,
+   "said": 0.555,
+   "hit": 0.559,
+   "price_needs": 0.535,
+   "overs": 0.0,
+   "return": [
+    0.0416,
+    -0.0166,
+    0.0992
+   ]
+  },
+  "2026": {
+   "picks": 943,
+   "said": 0.564,
+   "hit": 0.556,
+   "price_needs": 0.543,
+   "overs": 0.003,
+   "return": [
+    0.0243,
+    -0.0392,
+    0.0903
+   ]
+  },
+  "together": {
+   "picks": 2053,
+   "said": 0.56,
+   "hit": 0.557,
+   "price_needs": 0.539,
+   "overs": 0.001,
+   "return": [
+    0.0337,
+    -0.0095,
+    0.077
+   ]
+  },
+  "by_market": {
+   "pass_yds": {
+    "picks": 27,
+    "said": 0.555,
+    "hit": 0.556,
+    "price_needs": 0.531,
+    "overs": 0.0,
+    "return": [
+     0.0466,
+     -0.3214,
+     0.4132
+    ]
+   },
+   "rec_yds": {
+    "picks": 817,
+    "said": 0.548,
+    "hit": 0.547,
+    "price_needs": 0.53,
+    "overs": 0.001,
+    "return": [
+     0.0334,
+     -0.0322,
+     0.1037
+    ]
+   },
+   "receptions": {
+    "picks": 569,
+    "said": 0.583,
+    "hit": 0.576,
+    "price_needs": 0.562,
+    "overs": 0.002,
+    "return": [
+     0.0212,
+     -0.0589,
+     0.0972
+    ]
+   },
+   "rush_rec_yds": {
+    "picks": 134,
+    "said": 0.556,
+    "hit": 0.552,
+    "price_needs": 0.53,
+    "overs": 0.0,
+    "return": [
+     0.0416,
+     -0.1088,
+     0.1878
+    ]
+   },
+   "rush_yds": {
+    "picks": 506,
+    "said": 0.552,
+    "hit": 0.553,
+    "price_needs": 0.529,
+    "overs": 0.002,
+    "return": [
+     0.0454,
+     -0.0333,
+     0.1263
+    ]
+   }
+  },
+  "chance_error_minus_book": [
+   -0.0006,
+   -0.0015,
+   0.0003
+  ]
+ },
+ "questions": [
+  {
+   "where": "rush + rec yards, RB",
+   "forecasts": 1585,
+   "lean": -0.059,
+   "error_against_average": 0.038,
+   "question": "Why do we project rush + rec yards, RB too low?"
+  },
+  {
+   "where": "carries, RB",
+   "forecasts": 1603,
+   "lean": -0.053,
+   "error_against_average": 0.007,
+   "question": "Why do we project carries, RB too low?"
+  }
+ ],
+ "chance_weights": [
+  -0.0447,
+  1.3093,
+  0.1945
+ ],
+ "projection_ready": false,
+ "through": 202615,
+ "ideas_left": 0,
+ "skipped": {},
+ "notes": {
+  "2026_16_ARI_NO": [
+   "ARI: no line yet for Bam Knight, Tyler Allgeier. This team's picks wait until that is settled"
+  ],
+  "2026_16_BUF_DEN": [
+   "DEN: left out Tyler Badie (a regular with no line anywhere while teammates have lines)"
+  ],
+  "2026_16_CAR_PIT": [
+   "CAR: no line yet for Tommy Tremble. This team's picks wait until that is settled"
+  ],
+  "2026_16_CIN_IND": [
+   "CIN: left out Chase Brown (a regular with no line anywhere while teammates have lines)"
+  ],
+  "2026_16_CLE_BAL": [
+   "BAL: no line yet for Ja'Kobi Lane. This team's picks wait until that is settled",
+   "CLE: no line yet for Dylan Sampson. This team's picks wait until that is settled"
+  ],
+  "2026_16_HOU_PHI": [
+   "PHI: left out Saquon Barkley (a regular with no line anywhere while teammates have lines)",
+   "PHI schedule feed lists Joe Milton III; a dated report names Tanner McKee, and we use the report"
+  ],
+  "2026_16_JAX_DAL": [
+   "DAL: no line yet for Kendre Miller. This team's picks wait until that is settled",
+   "JAX: no line yet for Ameer Abdullah. This team's picks wait until that is settled"
+  ],
+  "2026_16_LAC_MIA": [
+   "MIA: left out Jaylen Wright, Ollie Gordon II (a regular with no line anywhere while teammates have lines)",
+   "MIA: no line yet for Kaytron Allen. This team's picks wait until that is settled"
+  ],
+  "2026_16_LA_SEA": [
+   "SEA: left out Emanuel Wilson, Zach Charbonnet (a regular with no line anywhere while teammates have lines)"
+  ],
+  "2026_16_NE_NYJ": [
+   "NE: no line yet for Rhamondre Stevenson. This team's picks wait until that is settled"
+  ],
+  "2026_16_SF_KC": [
+   "SF: left out Deebo Samuel Sr. (a regular with no line anywhere while teammates have lines)"
+  ]
+ },
+ "projected": 904,
+ "frozen": [
+  "2026_16_ARI_NO",
+  "2026_16_BUF_DEN",
+  "2026_16_CAR_PIT",
+  "2026_16_CIN_IND",
+  "2026_16_CLE_BAL",
+  "2026_16_GB_CHI",
+  "2026_16_HOU_PHI",
+  "2026_16_JAX_DAL",
+  "2026_16_LAC_MIA",
+  "2026_16_LA_SEA",
+  "2026_16_NE_NYJ",
+  "2026_16_NYG_DET",
+  "2026_16_SF_KC",
+  "2026_16_TB_ATL",
+  "2026_16_TEN_LV",
+  "2026_16_WAS_MIN"
+ ]
+}

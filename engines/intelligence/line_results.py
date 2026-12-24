@@ -156,14 +156,19 @@ def environment(hist):
     return p, t.merge(led, on=["game_id", "team"], how="left")
 
 
+def match(lines, teams, ids):
+    """Adds player_id and team to each line, or None when the name does not belong to exactly one player of the two teams."""
+    who = [next(((ids[s, x, _norm(n)], x) for x in teams.get(g, ()) if (s, x, _norm(n)) in ids), (None, None)) for g, s, n in zip(lines.game_id, lines.season, lines.player)]
+    return lines.assign(player_id=[w[0] for w in who], team=[w[1] for w in who])
+
+
 def grade(lines, hist, ids, snaps):
     """One row per line in a finished game. Returns (rows, counts of lines left out and why)."""
     p, t = environment(hist)
     teams = t.groupby("game_id").team.apply(list).to_dict()
     lines = lines[lines.game_id.isin(teams)].copy()
     out = {"lines": len(lines)}
-    lines["player_id"], lines["team"] = zip(*[next(((ids[s, x, _norm(n)], x) for x in teams[g] if (s, x, _norm(n)) in ids), (None, None))
-                                             for g, s, n in zip(lines.game_id, lines.season, lines.player)]) if len(lines) else ((), ())
+    lines = match(lines, teams, ids)
     out["player_not_matched"] = int(lines.player_id.isna().sum())
     d = lines[lines.player_id.notna()].drop_duplicates(["game_id", "player_id", "market"])
     d = d.merge(p.drop(columns=["season", "week", "name", "opp"]), on=["game_id", "team", "player_id"], how="left")
