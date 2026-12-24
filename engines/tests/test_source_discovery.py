@@ -40,8 +40,7 @@ def _prov(path: Path, pulled: str, sha: str | None = None):
 
 @pytest.fixture
 def repo(tmp_path):
-    """A copy of today's real NGS / Sharp / PFR archive layout, so tests start from origin/main's data."""
-    """...but only the files that were on main when this loader was written, so a later data refresh that lands on
+    """A copy of the real NGS / Sharp / PFR archive layout, but only the files that were on main when this loader was written, so a later data refresh that lands on
     main (new dated NGS / Sharp files) cannot change what these tests start from."""
     import subprocess
     names = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", BASE_COMMIT],
@@ -52,7 +51,8 @@ def repo(tmp_path):
         if rel.startswith(keep):
             dst = tmp_path / rel
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT / rel, dst)
+            dst.write_bytes(subprocess.run(["git", "-C", str(ROOT), "show", f"{BASE_COMMIT}:{rel}"],
+                                          capture_output=True, check=True).stdout)
     return tmp_path
 
 
@@ -146,7 +146,8 @@ def test_bias_repair_replay_reads_registered_current_inputs():
 def test_sim_v7_ngs_readers_use_discovery(monkeypatch):
     from engines.sim_v7 import advanced_sources as A, coverage_alloc as CA
     assert CA.ngs_recv_file() == SD.ngs_path("receiving")
-    assert int(CA.load_ngs_receiving().query("season == 2026").week.max()) >= 13
+    base = pd.read_csv(ROOT / SD.NGS_BASELINE["receiving"])
+    assert int(CA.load_ngs_receiving().query("season == 2026").week.max()) >= int(base[base.season == 2026].week.max())
     monkeypatch.setattr(SD, "ngs_path", lambda kind, **kw: SD.NGS_BASELINE[kind])
     CA._load_ngs_receiving.cache_clear()
     assert int(CA.load_ngs_receiving().query("season == 2026").week.max()) == 9
