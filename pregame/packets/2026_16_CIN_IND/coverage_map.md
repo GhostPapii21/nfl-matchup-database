@@ -1,6 +1,6 @@
 # 2026_16_CIN_IND: coverage map
 
-Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T22:38+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Indianapolis Colts defense vs Cincinnati Bengals offense
 
@@ -32,17 +32,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Austin Ajiake | WLB | 7 | 18 | 1.7 | 11.3 | 4.4 | 0 | 0 | 75.9 | 1 | 10 of 65 | 11.3 |  |
 | Bryce Boettcher | MLB | 7 | 27 | 2.4 | 27.6 | 7.1 | 1 | 0 | 96.7 | 3 | 52 of 65 | 29.4 | weak |
 | West Weeks | SLB | 1 | 1 | 1.0 | 12.0 | 12.0 | 0 | 0 | 116.7 | 0 | too few throws | 12.0 |  |
-| Cam Taylor-Britt | LCB | 7 | 12 | 0.7 | 7.3 | 4.2 | 2 | 0 | 94.1 | 1 | 2 of 94 | 7.3 |  |
+| Cam Taylor-Britt | LCB | 7 | 12 | 0.7 | 7.3 | 4.2 | 2 | 0 | 94.1 | 1 | 2 of 93 | 7.3 |  |
 | A.J. Haulcy | SS | 7 | 20 | 1.9 | 24.4 | 8.6 | 3 | 3 | 91.9 | 5 | 32 of 62 | 29.9 |  |
 | Cam Bynum | FS | 7 | 13 | 1.1 | 18.9 | 10.2 | 4 | 0 | 135.3 | 3 | 18 of 62 | 24.6 |  |
-| Charvarius Ward | RCB | 7 | 33 | 2.6 | 37.0 | 7.8 | 1 | 0 | 90.3 | 1 | 58 of 94 | 33.6 | *** |
-| Kapena Gushiken | NB | 7 | 13 | 1.4 | 8.0 | 4.3 | 0 | 0 | 84.1 | 2 | 4 of 94 | 8.0 |  |
+| Charvarius Ward | RCB | 7 | 33 | 2.6 | 37.0 | 7.8 | 1 | 0 | 90.3 | 1 | 58 of 93 | 33.6 | *** |
+| Kapena Gushiken | NB | 7 | 13 | 1.4 | 8.0 | 4.3 | 0 | 0 | 84.1 | 2 | 4 of 93 | 8.0 |  |
 
 - Cornerbacks: average 17.4 yards and 1.6 catches a man each game, 6.3 yards a target, rank 1 of 32 teams (3 men).
 - Linebackers: average 19.4 yards and 2.1 catches a man each game, 6.0 yards a target, rank 12 of 32 teams (2 men).
 - Safeties: average 21.6 yards and 1.5 catches a man each game, 9.2 yards a target, rank 9 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -99,9 +99,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 - IND Arden Key (LDE): did not play a snap in the last game.
 - IND Cam Taylor-Britt (LCB): bigger role, 100% of snaps last game against 53% before.
 - IND Kapena Gushiken (NB): bigger role, 76% of snaps last game against 36% before.
-- CIN Chase Brown (RB1): questionable (ESPN 2026-12-24: Head coach Zac Taylor said that Brown (ankle) will be listed as questionable for Saturday's game against the Colts, Geoff Hobson of the Bengals' official site reports.).
-- CIN Samaje Perine (RB2): questionable (ESPN 2026-12-23: Perine (hip) was listed as a limited participant for Tuesday's practice walkthrough, Charlie Goldsmith of Fox 19 Now Cincinnati reports.).
-- CIN Joe Burrow (QB): questionable (ESPN 2026-12-23: The Bengals listed Burrow (ribs) as a limited participant in Wednesday's practice, Ben Baby of ESPN.com reports.).
+- CIN Chase Brown (RB1): questionable (ESPN 2026-12-24: Brown (ankle) is listed as questionable for Saturday's game against the Colts.).
 
 ### Joe Burrow, last 7 games (measured)
 
@@ -180,17 +178,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Demetrius Knight Jr. | WLB | 7 | 26 | 2.7 | 20.7 | 5.6 | 0 | 0 | 86.2 | 4 | 33 of 65 | 27.9 |  |
 | Barrett Carter | MLB | 7 | 24 | 2.1 | 23.4 | 6.8 | 1 | 1 | 79.2 | 2 | 41 of 65 | 31.6 |  |
-| Dax Hill | LCB | 7 | 35 | 3.3 | 41.4 | 8.3 | 2 | 0 | 110.4 | 4 | 70 of 94 | 43.7 |  |
+| Dax Hill | LCB | 7 | 35 | 3.3 | 41.4 | 8.3 | 2 | 0 | 110.4 | 4 | 70 of 93 | 43.7 | weak |
 | Jordan Battle | SS | 7 | 27 | 1.7 | 19.3 | 5.0 | 1 | 1 | 56.9 | 4 | 19 of 62 | 31.4 |  |
 | Bryan Cook | FS | 7 | 27 | 1.4 | 17.4 | 4.5 | 0 | 2 | 20.9 | 3 | 11 of 62 | 17.6 |  |
-| DJ Turner II | RCB | 7 | 28 | 2.7 | 41.0 | 10.2 | 3 | 0 | 137.1 | 3 | 68 of 94 | 31.0 |  |
-| Josh Newton | NB | 7 | 37 | 3.3 | 44.3 | 8.4 | 2 | 0 | 106.8 | 3 | 75 of 94 | 42.2 | *** weak |
+| DJ Turner II | RCB | 7 | 28 | 2.7 | 41.0 | 10.2 | 3 | 0 | 137.1 | 3 | 68 of 93 | 31.0 |  |
+| Josh Newton | NB | 7 | 37 | 3.3 | 44.3 | 8.4 | 2 | 0 | 106.8 | 3 | 74 of 93 | 42.2 | *** weak |
 
 - Cornerbacks: average 42.2 yards and 3.1 catches a man each game, 8.9 yards a target, rank 29 of 32 teams (3 men).
 - Linebackers: average 22.1 yards and 2.4 catches a man each game, 6.2 yards a target, rank 19 of 32 teams (2 men).
 - Safeties: average 18.4 yards and 1.6 catches a man each game, 4.8 yards a target, rank 6 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -209,6 +207,18 @@ Personnel: 11 62%, 12 28%, 13 10%.
 
 Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.
 
+**Dax Hill (LCB)**: 34 yards a game in 3 against offenses where a top-12 receiver led the way, 47 in the other 4.
+
+| Week | Opponent | He allowed | Their top producers |
+|---|---|---|---|
+| 15 | CAR | 66 yards, 4 of 4, 1 TD | Tetairoa McMillan (WR9) 171 yards; John Metchie III (WR99) 83 yards |
+| 14 | KC | 80 yards, 5 of 6, 1 TD | Cyrus Allen (WR118) 38 yards; Rashee Rice (WR42) 25 yards |
+| 13 | CLE | 48 yards, 3 of 3 | KC Concepcion (WR37) 84 yards; Denzel Boston (WR50) 19 yards |
+| 12 | NO | 38 yards, 3 of 11 | Chris Olave (WR5) 129 yards; Jordyn Tyson (WR70) 38 yards |
+| 11 | WAS | 46 yards, 4 of 6 | Antonio Williams (WR51) 122 yards; Stefon Diggs (WR39) 45 yards |
+| 10 | PIT | 15 yards, 3 of 4 | DK Metcalf (WR41) 54 yards; Brandon Smith (WR) 15 yards |
+| 9 | ATL | -3 yards, 1 of 1 | Drake London (WR12) 68 yards; Jahan Dotson (WR54) 16 yards |
+
 **Josh Newton (NB)**: 44 yards a game in 3 against offenses where a top-12 receiver led the way, 44 in the other 4.
 
 | Week | Opponent | He allowed | Their top producers |
@@ -223,15 +233,14 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw CIN's weak defenders (estimated coverage)
 
-- **Laquon Treadwell (WR)**: 24% likely near Josh Newton (CB), who allows 44.3 yards a game against 33.2 for the average, 75 of 94. All his likely coverage gives up 14% more than average.
+- **Laquon Treadwell (WR)**: 24% likely near Josh Newton (CB), who allows 44.3 yards a game against 33.1 for the average, 74 of 93. All his likely coverage gives up 14% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- CIN Boye Mafe (LDE): questionable (ESPN 2026-12-24: Mafe (heel) was limited during Wednesday's practice, Paul Dehner Jr. of The Athletic reports.).
+- CIN Jonathan Allen (RDT): questionable (ESPN 2026-12-24).
 - CIN Dax Hill (LCB): smaller role, 58% of snaps last game against 94% before.
-- IND Anthony Gould (SLOT): questionable (ESPN 2026-12-23: Gould was a limited participant in Thursday's practice due to a knee injury.).
 - IND Drew Ogletree (TE2): did not play a snap in the last game.
 - IND Anthony Richardson Sr. (QB): bigger role, 100% of snaps last game against 57% before.
 
