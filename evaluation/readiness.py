@@ -6,9 +6,11 @@ market-readiness rule. REPORT ONLY: it never writes known_flags, never sets proj
 
 Market rule (Rico): a market goes live only with 30+ real-price graded spots on games the model never saw,
 at least +3 points over break-even, a 95% CI on the edge above zero, and at least 4 distinct weeks.
-  * spot      = a grading/results/<game>.jsonl row of kind flagged_prop or team_market with result win/loss
-                (pushes and 'unknown' excluded) joined to the selected protocol LOCK, exact
-                pregame packet/selection/quote, and reproducible final result
+  * spot      = one SIM V7 pick from a snapshot frozen 60 to 90 minutes before kickoff, after both official inactive
+                lists, committed before kickoff, priced at an approved book inside that snapshot and settled from the
+                saved official ESPN final (evaluation/frozen_simv7.py). Pushes and unproven results are not spots.
+  * packet baseline = the older table built from grading/results rows. It shows how the packet's baseline side did.
+                It is kept for reference and cannot earn a tier, NFL-49 P3 or projection_ready.
   * never saw = weeks >= HOLDOUT_FIRST_WEEK (the protocol says weeks 1-9 of 2026 were seen during development)
   * edge      = mean(win - break_even), in points; CI = percentile bootstrap, 20,000 resamples, seed 0
 Every number in the report is computed from committed files and cites them; missing data is 'unknown', never 0.
@@ -23,6 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "grading" / "results"
 HOLDOUT_FIRST_WEEK = 10
 RULE = {"min_spots": 30, "min_edge_points": 3.0, "ci_lower_above": 0.0, "min_weeks": 4}
+# Pilot tier (Rico, 2026-12-21, refs NFL-49): capped small-stake tier below full live sizing.
+PILOT_RULE = {"min_spots": 30, "min_edge_points": 2.0, "ci90_lower_above": 0.0, "min_weeks": 3}
+TIERS = ("full_live", "pilot", "fail")
 
 
 def _utc(s):
@@ -75,12 +80,16 @@ def spots(results_dir: Path = RESULTS):
     return out, excluded
 
 
-def _game_boot_ci(clusters, n=20000, seed=0):
-    """Resample whole games; keep the spot-weighted denominator for each draw."""
+def _game_boot_ci(clusters, n=20000, seed=0, alphas=(0.025,)):
+    """Resample whole games; keep the spot-weighted denominator for each draw.
+
+    Returns (low, high) for a single alpha, or a list of (low, high) for several alphas,
+    all from the same seeded resamples so the 90% and 95% intervals are consistent.
+    """
     totals = [(math.fsum(v), len(v)) for _, v in sorted(clusters.items())]
     k = len(totals)
     if k < 2:
-        return None, None
+        return (None, None) if len(alphas) == 1 else [(None, None)] * len(alphas)
     rng = random.Random(seed)
     means = []
     for _ in range(n):
@@ -91,7 +100,8 @@ def _game_boot_ci(clusters, n=20000, seed=0):
             denominator += count
         means.append(numerator / denominator)
     means.sort()
-    return means[int(0.025 * n)], means[int(0.975 * n) - 1]
+    out = [(means[int(a * n)], means[int((1 - a) * n) - 1]) for a in alphas]
+    return out[0] if len(alphas) == 1 else out
 
 def market_table(sp):
     by = {}
@@ -106,18 +116,27 @@ def market_table(sp):
         by_game = {}
         for spot, delta in zip(ss, diffs):
             by_game.setdefault(spot["game_id"], []).append(delta)
-        lo, hi = _game_boot_ci(by_game)
+        (lo, hi), (lo90, hi90) = _game_boot_ci(by_game, alphas=(0.025, 0.05))
         weeks = sorted({s["week"] for s in ss})
         checks = {"spots>=30": n >= RULE["min_spots"],
                   "edge>=+3pts": edge is not None and edge >= RULE["min_edge_points"],
                   "ci_lower>0": lo is not None and lo > RULE["ci_lower_above"],
                   "weeks>=4": len(weeks) >= RULE["min_weeks"]}
+        pilot_checks = {"spots>=30": n >= PILOT_RULE["min_spots"],
+                        "edge>=+2pts": edge is not None and edge >= PILOT_RULE["min_edge_points"],
+                        "ci90_lower>0": lo90 is not None and lo90 > PILOT_RULE["ci90_lower_above"],
+                        "weeks>=3": len(weeks) >= PILOT_RULE["min_weeks"]}
+        live = m != "ALL" and all(checks.values())
+        pilot = m != "ALL" and all(pilot_checks.values())
+        tier = "full_live" if live else "pilot" if pilot else "fail"
         rows.append({"market": m, "spots": n, "independent_games": len(by_game), "wins": sum(s["win"] for s in ss),
                      "hit_rate": None if not n else round(sum(s["win"] for s in ss) / n, 4),
                      "mean_break_even": None if not n else round(sum(s["break_even"] for s in ss) / n, 4),
                      "edge_points": None if edge is None else round(edge, 2),
                      "ci95_points": None if lo is None else [round(100 * lo, 2), round(100 * hi, 2)],
-                     "weeks": weeks, "checks": checks, "live": m != "ALL" and all(checks.values())})
+                     "ci90_points": None if lo90 is None else [round(100 * lo90, 2), round(100 * hi90, 2)],
+                     "weeks": weeks, "checks": checks, "live": live,
+                     "pilot_checks": pilot_checks, "tier": tier})
     return rows
 
 
@@ -163,9 +182,11 @@ def pillars(root: Path = ROOT, market_rows=None, evidence=None):
     p3_fail = []
     if f.get("calibration_fitted_claim") is not True:
         p3_fail.append(f"calibration_fitted_claim={f.get('calibration_fitted_claim')!r} ({src}); no fitted calibration (NFL-45)")
-    live = [r["market"] for r in (market_rows or []) if r["live"] and r["market"] != "ALL"]
+    # Only frozen SIM V7 rows can earn this. Packet-baseline or unlabelled rows are ignored, whatever they show.
+    live = [r["market"] for r in (market_rows or [])
+            if r["live"] and r["market"] != "ALL" and r.get("evidence_source") == "FROZEN_SIM_V7"]
     if not live:
-        p3_fail.append("no market meets Rico's market-readiness rule (see market table)")
+        p3_fail.append("no market meets Rico's market-readiness rule on frozen SIM V7 forecasts (see market table)")
     p.append({"pillar": "NFL-49 P3 calibration evidence", "pass": not p3_fail, "evidence": [f"markets passing rule: {live or 'none'}"],
               "blockers": p3_fail})
     p4_fail = []
@@ -361,6 +382,39 @@ def evidence_boundary(root: Path = ROOT, now: datetime | None = None) -> dict:
     }
 
 
+def frozen_simv7_table(root: Path = ROOT, now: datetime | None = None):
+    """Rico's rule on frozen SIM V7 picks only. Every market is listed; with no evidence it is 0 spots and FAIL.
+
+    A broken, changed or deleted snapshot, or a frozen game left unsettled for 36 hours, blocks every tier: both are
+    ways to lose the losing games.
+    """
+    from evaluation import frozen_simv7 as S
+    try:
+        sp, accuracy, report = S.collect(root, HOLDOUT_FIRST_WEEK, now)
+        accuracy, error = S.accuracy_table(accuracy, _game_boot_ci), None
+    except (OSError, TypeError, ValueError, KeyError, AttributeError) as exc:
+        sp, accuracy, error = [], [], f"{type(exc).__name__}: {exc}"
+        report = {"snapshots": "unknown", "elected_games": [], "integrity_failures": [], "not_elected": {},
+                  "played_games_without_a_counted_snapshot": [], "unsettled_games": [], "exclusions": {}, "picks_with_unproven_result": "unknown", "unproven_results": []}
+    blocked = [f"evidence error: {error}"] if error else []
+    blocked += [f"{x['snapshot']}: {', '.join(x['problems'])}" for x in report["integrity_failures"]]
+    blocked += [f"{x['game_id']}: frozen, played, not settled after 36 hours" for x in report["unsettled_games"] if x["overdue"]]
+    rows = {r["market"]: r for r in market_table(sp)}
+    empty = market_table([])[0]
+    out = []
+    for m in ("ALL", *S.MARKETS):
+        r = {**rows.get(m, {**empty, "market": m}), "evidence_source": S.SOURCE}
+        lost = [u["break_even"] for u in report["unproven_results"] if m in ("ALL", u["market"])]
+        n = r["spots"] + len(lost)
+        r["unproven_results"] = len(lost)
+        r["edge_points_if_unproven_lost"] = None if not n else round(
+            100 * (r["wins"] - math.fsum(s["break_even"] for s in sp if m in ("ALL", s["market"])) - math.fsum(lost)) / n, 2)
+        if blocked:
+            r.update(live=False, tier="fail")
+        out.append(r)
+    return out, accuracy, {**report, "error": error, "blocked": blocked}
+
+
 def evaluate(root: Path = ROOT, results_dir: Path | None = None):
     from evaluation.market_evidence import collect
     results = results_dir or root / "grading" / "results"
@@ -379,17 +433,30 @@ def evaluate(root: Path = ROOT, results_dir: Path | None = None):
     for m in sorted({s["market"] for s in legacy} - strict_market_names):
         mt.append({**market_table([])[0], "market": m})
     mt.sort(key=lambda r: r["market"])
+    # The packet baseline keeps its numbers and loses its verdict: it is a different model from SIM V7.
+    packet_rows = [{**r, "evidence_source": "PACKET_BASELINE", "live": False, "tier": "reference_only"} for r in mt]
+    mt, accuracy, frozen = frozen_simv7_table(root)
     pl = pillars(root, mt, eb)
+    if frozen["blocked"]:
+        p3 = next(p for p in pl if "P3" in p["pillar"])
+        p3["pass"], p3["blockers"] = False, p3["blockers"] + ["frozen SIM V7 evidence blocked: " + "; ".join(frozen["blocked"])]
     c56 = nfl56_criteria(root)
     gate49 = all(p["pass"] for p in pl)
     gate56 = all(c["pass"] for c in c56)
     flags = _flags(root)
-    return {"schema": "readiness-report/1", "evaluated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    return {"schema": "readiness-report/2", "graded_forecast": "FROZEN_SIM_V7", "evaluated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "report_only": True, "projection_ready_flag": flags.get("projection_ready"),
             "projection_ready_may_flip": gate49 and gate56,
             "nfl49_pass": gate49, "nfl56_pass": gate56, "nfl49_pillars": pl, "nfl56_criteria": c56,
-            "market_rule": RULE, "holdout_first_week": HOLDOUT_FIRST_WEEK, "spots_excluded": excl, "markets": mt,
-            "market_evidence": {"binding": "ELECTED_LOCK_EXACT_PACKET_SELECTION_PRICE_AND_FINAL",
+            "market_rule": RULE, "pilot_rule": PILOT_RULE,
+            "market_tiers": {t: [m["market"] for m in mt if m["market"] != "ALL" and m.get("tier") == t]
+                             for t in TIERS},
+            "holdout_first_week": HOLDOUT_FIRST_WEEK, "markets": mt,
+            "projection_accuracy": accuracy, "frozen_simv7": frozen,
+            "packet_baseline_reference": packet_rows, "spots_excluded": excl,
+            "market_evidence": {"applies_to": "packet_baseline_reference",
+                                "binding": "ELECTED_SCORED_PREKICKOFF_LOCK_APPROVED_BOOK_QUOTE_STRICTLY_PREKICKOFF_AND_FINAL",
+                                "approved_books": ["FanDuel", "DraftKings", "Pinnacle", "BetMGM"],
                                 "bootstrap": "WHOLE_GAME_SPOT_WEIGHTED", "error": market_evidence_error,
                                 "legacy_unjoined_spots_research_only": len(legacy),
                                 "legacy_unjoined_excluded": legacy_excluded},
@@ -429,17 +496,54 @@ def render(r: dict) -> str:
     L += ["", f"## NFL-56: {yn(r['nfl56_pass'])}", "", "| Criterion | Result | Evidence | Note |", "| --- | --- | --- | --- |"]
     for c in r["nfl56_criteria"]:
         L.append(f"| {c['criterion']} | {yn(c['pass'])} | {c['evidence']} | {c['note']} |")
-    L += ["", "## Market readiness (Rico's rule: 30+ real-price graded spots on unseen games, >= +3 pts over break-even, "
-          "CI > 0, >= 4 weeks)", "", f"Unseen = week >= {r['holdout_first_week']}. Exact selected-lock exclusions: {r['spots_excluded']}.",
-          f"Loose price grading rows (research only, no gate credit): {market_evidence.get('legacy_unjoined_spots_research_only', 'unknown')}. "
-          f"Exact evidence error: {market_evidence.get('error')}.", "",
-          "| Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 95% CI (pts) | Weeks | Live |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
-    for m in r["markets"]:
+    L += ["", "## Market readiness", "",
+          "- **Full live** (Rico's rule, unchanged): 30+ real-price graded spots on unseen games, >= +3 pts over "
+          "break-even, game-clustered 95% CI > 0, >= 4 weeks.",
+          "- **Pilot** (capped small-stake tier below full live sizing, added 2026-12-21): 30+ real-price graded "
+          "spots on unseen games, >= +2 pts over break-even, game-clustered 90% CI > 0, >= 3 weeks.",
+          "- **Fail**: clears neither tier. Pilot never flips NFL-49 P3 or projection_ready; only full live counts there.",
+          "- What is graded: SIM V7's own picks, from snapshots frozen 60 to 90 minutes before kickoff after both official "
+          "inactive lists and committed before kickoff. One spot per game, market and player. Prices: FanDuel, "
+          "DraftKings, Pinnacle and BetMGM, from the snapshot. Results: saved official ESPN finals.", ""]
+    fz = r.get("frozen_simv7") or {}
+    if fz:
+        L += [f"Snapshots stored: **{fz['snapshots']}**. Games that count: **{len(fz['elected_games'])}**. Stored but not counted: "
+              f"{fz['not_elected'] or 'none'}. Waiting for a final: {len(fz['unsettled_games'])}. "
+              f"Played since the first counted snapshot without one of their own: {fz['played_games_without_a_counted_snapshot'] or 'none'}. "
+              f"Picks with an unproven result: {fz['picks_with_unproven_result']}. Other exclusions: {fz['exclusions'] or 'none'}.",
+              f"Blocked: {'; '.join(fz['blocked']) or 'no'}. Unseen = week >= {r['holdout_first_week']}.", ""]
+    L += _market_rows(r["markets"])
+    if r.get("projection_accuracy"):
+        L += ["", "### Frozen SIM V7 projection accuracy", "",
+              "The 80% and 90% ranges should hold at least 75% and 85% of results. CRPS and the last-5, last-10 and season baselines "
+              "are unknown: a snapshot stores percentiles and one packet baseline.", "",
+              "| Market | Results | Games | MAE | In 80% range | In 90% range | MAE minus packet baseline, 95% CI |",
+              "| --- | --- | --- | --- | --- | --- | --- |"]
+        show = lambda v: "unknown" if v is None else v
+        L += [f"| {a['market']} | {a['n']} | {a['games']} | {show(a['mae'])} | {show(a['cover80'])} | {show(a['cover90'])} | "
+              f"{show(a['mae_minus_packet_ci95'])} |" for a in r["projection_accuracy"]]
+    if r.get("packet_baseline_reference"):
+        L += ["", "## Packet baseline (reference only, no readiness credit)", "",
+              "How the packet's baseline side did on listed lines. This is not SIM V7 and says nothing for or against it.",
+              f"Exclusions: {r['spots_excluded']}. Loose rows not joined to a lock: "
+              f"{market_evidence.get('legacy_unjoined_spots_research_only', 'unknown')}. Evidence error: {market_evidence.get('error')}.", ""]
+        L += _market_rows(r["packet_baseline_reference"])
+    return "\n".join(L) + "\n"
+
+
+def _market_rows(rows):
+    L = ["| Market | Spots | Games | Hit | Mean BE | Edge (pts) | Game-clustered 90% CI (pts) | "
+         "Game-clustered 95% CI (pts) | Weeks | Tier | Live |",
+         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    tier_label = {"full_live": "FULL LIVE", "pilot": "PILOT", "fail": "FAIL", "reference_only": "REFERENCE ONLY"}
+    for m in rows:
         L.append(f"| {m['market']} | {m['spots']} | {m['independent_games']} | {m['hit_rate'] if m['hit_rate'] is not None else 'unknown'} | "
                  f"{m['mean_break_even'] if m['mean_break_even'] is not None else 'unknown'} | "
-                 f"{m['edge_points'] if m['edge_points'] is not None else 'unknown'} | {m['ci95_points'] or 'unknown'} | "
-                 f"{','.join(map(str, m['weeks'])) or '-'} | {'YES' if m['live'] else 'no'} |")
-    return "\n".join(L) + "\n"
+                 f"{m['edge_points'] if m['edge_points'] is not None else 'unknown'} | {m.get('ci90_points') or 'unknown'} | "
+                 f"{m['ci95_points'] or 'unknown'} | "
+                 f"{','.join(map(str, m['weeks'])) or '-'} | {tier_label.get(m.get('tier'), 'FAIL')} | "
+                 f"{'YES' if m['live'] else 'no'} |")
+    return L
 
 
 def main(argv=None):

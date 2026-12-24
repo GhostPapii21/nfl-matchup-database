@@ -84,7 +84,10 @@ def test_no_wrong_quote_late_source_wrong_line_or_incorrect_result(tmp_path):
     loc = tmp_path/elected[0]["lock"]/"LOCK.json"
     lock = json.loads(loc.read_bytes()); lock["code_commit"] = later
     _dump(loc, lock)
-    assert _collect(tmp_path, res, [row], elected)[1] == {"packet_not_bound_to_elected_lock": 1}
+    # The LOCK no longer binds its packet, and the packet the row cites was committed after kickoff.
+    # Its own pregame timestamps are not proof.
+    exact, excluded = _collect(tmp_path, res, [row], elected)
+    assert not exact and excluded == {"cited_packet_committed_after_kickoff": 1}
 
 
 def test_one_game_not_independent_no_matter_how_many_book_prices():
@@ -125,3 +128,46 @@ def test_official_player_final_is_reproduced_but_pregame_box_and_wrong_stat_refu
     box["retrieved_utc"] = PRICE
     _dump(p, box)
     assert M._verified_result(tmp_path, score, row, {}) is None
+
+
+def _refresh_after_lock(root, retrieved, generated, commit_date, price=-110):
+    """Commit a later packet refresh (different bytes) and point the grading row at it."""
+    packet_rel = f"pregame/packets/{GAME}/packet.json"
+    p = json.loads((root/packet_rel).read_text())
+    p["generated_utc"] = generated
+    p["books"]["retrieved_utc"] = retrieved
+    p["books"]["markets"]["spread"]["books"]["fanduel"]["prices"] = {"LA": price, "KC": -110}
+    p["refresh_marker"] = retrieved
+    _dump(root/packet_rel, p)
+    _git(root, "add", packet_rel)
+    _git(root, "commit", "-qm", "Post-lock pregame refresh", date=commit_date)
+    return _git(root, "rev-parse", "HEAD"), packet_rel
+
+
+def test_quote_pulled_after_lock_but_before_kickoff_counts_when_cited_packet_is_pregame(tmp_path):
+    res, row, elected, _, _ = _inputs(tmp_path)
+    ref, rel = _refresh_after_lock(tmp_path, "2026-12-03T22:30:00Z", "2026-12-03T22:31:00Z", "2026-12-03T22:32:00Z")
+    late = dict(row, packet={"source": f"git:{ref}:{rel}"},
+                bet_price=dict(row["bet_price"], pulled_utc="2026-12-03T22:30:00Z"),
+                bet_line=dict(row["bet_line"], pulled_utc="2026-12-03T22:30:00Z"))
+    exact, excluded = _collect(tmp_path, res, [late], elected)
+    assert len(exact) == 1 and not excluded
+    assert exact[0]["quote_after_lock"] is True
+    assert exact[0]["binding"] == "cited_packet_committed_before_kickoff"
+
+
+def test_post_kickoff_quote_unapproved_book_and_post_kickoff_packet_stay_excluded(tmp_path):
+    res, row, elected, _, _ = _inputs(tmp_path)
+    ref, rel = _refresh_after_lock(tmp_path, "2026-12-04T01:20:00Z", "2026-12-04T01:21:00Z", "2026-12-04T01:22:00Z")
+    after_ko = dict(row, packet={"source": f"git:{ref}:{rel}"},
+                    bet_price=dict(row["bet_price"], pulled_utc="2026-12-04T01:20:00Z"),
+                    bet_line=dict(row["bet_line"], pulled_utc="2026-12-04T01:20:00Z"))
+    exact, excluded = _collect(tmp_path, res, [after_ko], elected)
+    assert not exact and excluded == {"quote_at_or_after_kickoff": 1}
+    exact, excluded = _collect(tmp_path, res, [dict(row, book="bovada"), dict(row, book="betrivers")], elected)
+    assert not exact and excluded == {"unapproved_book": 2}
+    # Pulled before kickoff, but the cited packet itself was generated after kickoff: no pre-kickoff proof.
+    pre = dict(after_ko, bet_price=dict(row["bet_price"], pulled_utc="2026-12-03T23:00:00Z"),
+               bet_line=dict(row["bet_line"], pulled_utc="2026-12-03T23:00:00Z"))
+    exact, excluded = _collect(tmp_path, res, [pre], elected)
+    assert not exact and excluded == {"unverified_pregame_timing": 1}
