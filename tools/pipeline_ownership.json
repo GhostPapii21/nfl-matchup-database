@@ -1,0 +1,265 @@
+{
+  "schema": "tools-pipeline-ownership/1",
+  "purpose": "One canonical weekly pipeline and the per-bot file/branch ownership map, so bots stop colliding on files and branches. Enforced by: python3 -m tools.weekly_pipeline check-ownership --bot NAME [--branch B] --paths ...",
+  "updated": "2026-12-24",
+  "projection_ready": false,
+  "stages": [
+    {
+      "order": 1,
+      "id": "data_refresh",
+      "owner": "einstein",
+      "title": "Data feeds + current-week input manifest build",
+      "commands": [
+        [
+          "python3",
+          "-m",
+          "tools.build_input_manifest",
+          "slate",
+          "--slate",
+          "{slate}",
+          "--as-of",
+          "{as_of}",
+          "--out",
+          "{out}/input_manifests"
+        ]
+      ],
+      "optional_network_commands": [
+        [
+          "python3",
+          "-m",
+          "tools.refresh_ngs",
+          "verify"
+        ],
+        [
+          "python3",
+          "-m",
+          "tools.capture_market_books",
+          "--slate",
+          "{slate}",
+          "--out",
+          "{out}/market_books"
+        ]
+      ],
+      "outputs": [
+        "{out}/input_manifests/<game_id>.input_manifest.json"
+      ],
+      "fail_closed": "A game whose manifest checks fail is refused (exit 1); nothing falls back to an older week pin."
+    },
+    {
+      "order": 2,
+      "id": "injury_weather_lock",
+      "owner": "einstein",
+      "title": "Pregame inactives/QB receipts + hourly rain-intensity weather lock (flags only)",
+      "commands": [
+        [
+          "python3",
+          "-m",
+          "tools.weather_hourly",
+          "slate",
+          "--slate",
+          "{slate}",
+          "--out",
+          "{out}/weather_hourly.json"
+        ]
+      ],
+      "optional_network_commands": [
+        [
+          "python3",
+          "-m",
+          "phase15.official_inactives",
+          "--slate"
+        ]
+      ],
+      "reads_only": [
+        "phase15/inactives/",
+        "pregame/qb_evidence/"
+      ],
+      "outputs": [
+        "{out}/weather_hourly.json"
+      ],
+      "fail_closed": "Weather is flags only (flags_only=true, model_multiplier_applied=false). Both providers failing gives WEATHER_UNAVAILABLE; weather is never invented and never changes a projection."
+    },
+    {
+      "order": 3,
+      "id": "primary_sim",
+      "owner": "blitz",
+      "title": "Single primary sim: tools/sunday_sim_orchestrator.py -> engines.sim_v7.cli run --input-manifest",
+      "commands": [
+        [
+          "python3",
+          "tools/sunday_sim_orchestrator.py",
+          "--slate",
+          "{slate}",
+          "--as-of",
+          "{as_of}",
+          "--n",
+          "{n}",
+          "--out",
+          "{out}/primary_sim",
+          "--input-manifest",
+          "{out}/input_manifests"
+        ]
+      ],
+      "outputs": [
+        "{out}/primary_sim/baseline/",
+        "{out}/primary_sim/sunday_run_summary.json"
+      ],
+      "fail_closed": "Runs only after stage 1 wrote manifests; the orchestrator stops if manifests refuse."
+    },
+    {
+      "order": 4,
+      "id": "correlated_pod_builder",
+      "owner": "ghost6",
+      "title": "Correlated 2-leg pod / board artifact step (research only)",
+      "commands": [
+        [
+          "python3",
+          "-m",
+          "slips.pod_pricer"
+        ]
+      ],
+      "optional_when_missing": true,
+      "outputs": [],
+      "fail_closed": "slips/pod_pricer.py lives on research/correlated-2leg-pods-20261221, not on main; when absent the stage is SKIPPED_NOT_ON_BRANCH. Research only, projection_ready=false."
+    },
+    {
+      "order": 5,
+      "id": "postgame_auto_grade",
+      "owner": "betguru",
+      "title": "Postgame grading + learning cycle",
+      "commands": [
+        [
+          "python3",
+          "-m",
+          "grading.grade",
+          "--game",
+          "{game_id}"
+        ],
+        [
+          "python3",
+          "-m",
+          "tools.run_learning_cycle",
+          "--ledger",
+          "research/learning_memory/ledger.json"
+        ]
+      ],
+      "per_game": true,
+      "outputs": [
+        "grading/results/<game_id>.jsonl (only with --write, which the pipeline never passes)"
+      ],
+      "fail_closed": "grading.grade refuses (exit 2) a game that is not final. Pipeline runs it without --write."
+    }
+  ],
+  "bots": {
+    "ghost6": {
+      "role": "Chief of Staff: validation, dashboards, boards, slips/pods",
+      "branch_prefixes": [
+        "ghost6/"
+      ],
+      "exclusive_paths": [
+        "ghost6/",
+        "dashboards/",
+        "dashboard/",
+        "docs/ghost6/",
+        "slips/",
+        "analytics/"
+      ],
+      "shared_paths": [
+        "README.md",
+        "docs/"
+      ]
+    },
+    "blitz": {
+      "role": "sim_v7 engine, rules config, PFF defender data",
+      "branch_prefixes": [
+        "blitz/"
+      ],
+      "exclusive_paths": [
+        "engines/sim_v7/",
+        "config/",
+        "data/pff_defender_grades_2026_w1_15/",
+        "data/pff_captures_w9_15/"
+      ],
+      "shared_paths": []
+    },
+    "betguru": {
+      "role": "evaluation, calibration, grading, learning loop",
+      "branch_prefixes": [
+        "betguru/"
+      ],
+      "exclusive_paths": [
+        "evaluation/",
+        "calibration/",
+        "market_calibration/",
+        "grading/",
+        "research/learning_memory/",
+        "learning/"
+      ],
+      "shared_paths": []
+    },
+    "einstein": {
+      "role": "tools/, weekly pipeline, hourly weather flags, app/web",
+      "branch_prefixes": [
+        "einstein/",
+        "feat/phase-a-pipeline-weather-"
+      ],
+      "exclusive_paths": [
+        "tools/"
+      ],
+      "shared_paths": []
+    },
+    "topshotta": {
+      "role": "NGS data and sources",
+      "branch_prefixes": [
+        "topshotta/"
+      ],
+      "exclusive_paths": [
+        "data/ngs/",
+        "data/ngs_snapshots/",
+        "pregame/ngs_charts/"
+      ],
+      "shared_paths": []
+    },
+    "college_dropout": {
+      "role": "Sharp / PFR data, opportunity and share gauges (research)",
+      "branch_prefixes": [
+        "college-dropout/",
+        "collegedropout/",
+        "cd/"
+      ],
+      "exclusive_paths": [
+        "data_ingest/import_sharp_advanced_boxscores.py",
+        "data_ingest/publish_sharp_snapshot.py",
+        "data_packages/sharp_advanced_2026_w1_10/",
+        "data_packages/sharp_advanced_2026_w1_15/",
+        "data/scouting/"
+      ],
+      "shared_paths": [
+        "research/"
+      ]
+    }
+  },
+  "shared_branch_prefixes": [
+    "feat/",
+    "fix/",
+    "research/",
+    "audit/",
+    "data/",
+    "docs/"
+  ],
+  "protected_paths": [
+    "pregame/*.py",
+    "evaluation/PRISTINE_EVALUATION_PROTOCOL.json",
+    "PROTOCOL_FREEZE.json",
+    "**/PROTOCOL_FREEZE.json",
+    "known_flags/KNOWN_LIMITATIONS.json",
+    "**/projection_ready*",
+    ".github/workflows/*",
+    ".env*",
+    "**/.env*",
+    "**/*secret*",
+    "**/*SECRET*",
+    "pipeline/hooks.py"
+  ],
+  "protected_note": "Protected paths need Rico's explicit OK regardless of bot. pipeline/hooks.py holds REQUIRED_BOOKS."
+}
