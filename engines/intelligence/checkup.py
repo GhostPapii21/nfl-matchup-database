@@ -71,10 +71,10 @@ def check_pins(root, kicks, now):
 
 
 def pushed_late(root, files):
-    """Frozen files whose last commit is after kickoff. files: {game: kickoff}. A shallow clone has no true dates, so it says nothing."""
+    """Frozen files whose last commit is after kickoff. files: {game: kickoff}. None when the clone is shallow and has no true dates."""
     late, shallow = [], subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=root, capture_output=True, text=True)
     if shallow.stdout.strip() != "false":
-        return late
+        return None
     for g, k in files.items():
         r = subprocess.run(["git", "log", "-1", "--format=%cI", "--", f"{B.STORE}/frozen/{g}.json"], cwd=root, capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.strip() and when(r.stdout.strip()) >= when(k):
@@ -99,9 +99,15 @@ def check_frozen(root, kicks, now, late=pushed_late):
             started[g] = d["kickoff_utc"]
         elif now - when(d["made_at"]) > timedelta(hours=24):
             old.append(g)
-    bad += [f"{g} was last committed after kickoff" for g in late(root, started)]
+    moved = late(root, started)
+    bad += [f"{g} was last committed after kickoff" for g in moved or []]
     due = [g for g, k in kicks.items() if now < when(k) < now + timedelta(days=7) and g not in seen]
     out = [("FAIL", "; ".join(bad))] if bad else [("OK", f"{len(seen)} frozen projection files are sane and were made before kickoff")]
+    if moved is None and started:
+        out.append(("TODO", "this clone is shallow, so nobody checked whether a projection was changed after kickoff. Run git fetch --unshallow"))
+    for g, k in sorted(kicks.items(), key=lambda v: when(v[1]), reverse=True):      # the soonest ends up first
+        if g in seen and now < when(k) < now + timedelta(hours=24) and when(seen[g]["made_at"]) < when(k) - B.LATE:
+            out.insert(0, ("TODO", f"{g} kicks off in {(when(k) - now).total_seconds() / 3600:.1f} hours. Update the lines, run brain.py and push between {when(k) - B.LATE:%H:%M} and {when(k):%H:%M} UTC. Only a price from those two hours counts toward proof"))
     if due:
         out.append(("TODO", f"no projection yet for {names(due)}"))
     if old:
@@ -122,7 +128,7 @@ def check_state(root, now):
     out.append(("OK", f"profit: {'NOT PROVEN' if not proven(f) else 'proven on frozen picks'}. Past weeks {t['return'][0]:+.1%} ({t['return'][1]:.1%} to {t['return'][2]:.1%}, {t['picks']:,} picks); frozen picks graded: {f.get('value_picks', 0)} of the 1,000 needed"))
     if not s["ideas_left"]:
         ask = s["questions"][0]["question"] if s["questions"] else "no miss repeats in both seasons"
-        out.append(("TODO", f"no untested ideas left. Largest repeating miss: {ask}"))
+        out.append(("TODO", f"no untested ideas left. Largest lean, clear in 2026 and only the same direction in 2025: {ask} Check that it is clear in both seasons first"))
     return out
 
 

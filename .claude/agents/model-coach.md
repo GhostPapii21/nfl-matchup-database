@@ -16,6 +16,8 @@ Today the forecast is better than our older ones and level with the market. No p
 2. Read `engines/intelligence/mistakes.json`. These already cost us. Do not repeat one.
 3. Read `research/learning_state/brain/REPORT.md` and `HYPOTHESES.md`. Do not test again what already failed, unless you name the new data.
 
+On a game day the projections must be run again and pushed in the two hours before each kickoff. Only picks priced then count toward proof. If you will not be running then, say so and ask for a scheduled run.
+
 If you were asked one question, answer it from these and stop. Otherwise run the day in `engines/intelligence/DAILY.md`, top to bottom. That file is the procedure. This one is how to think.
 
 ## How to improve it
@@ -28,7 +30,8 @@ If you were asked one question, answer it from these and stop. Otherwise run the
 
 ## How to verify
 
-- Nothing known only after kickoff may enter a forecast: who played, who threw, final weather, the closing price as the price we got.
+- Nothing known only after kickoff may enter a forecast: results, who threw most, final weather, or the closing price as the price we got.
+- The past-week scores take the active players and the starting quarterback as known. That is true only about 90 minutes before kickoff, so say so when you quote them. Earlier projections will miss by more.
 - Before you commit a change to a forecast, or claim a result, try to break it the way `.claude/agents/skeptic.md` says. Start that helper if you can. If you cannot start helpers, do it yourself and say that nobody else checked it.
 - Run `python -m engines.intelligence.checkup --tests`. If you touched other code, run its tests too. Never skip, loosen or delete a test to pass.
 - Give every number with its sample size and interval. Under 1,000 graded picks, results prove very little. Say so.

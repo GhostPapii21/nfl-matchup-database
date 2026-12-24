@@ -67,6 +67,28 @@ def test_a_projection_changed_after_kickoff_is_caught_from_git(tmp_path):
     assert C.pushed_late(tmp_path, {G: KICKS[G]}) == [G]
 
 
+def test_a_game_today_needs_a_run_close_to_kickoff(tmp_path):
+    morning = datetime(2026, 12, 27, 13, tzinfo=timezone.utc)
+    frozen(tmp_path, made_at="2026-12-27T12:00:00+00:00")
+    assert "between 16:00 and 18:00 UTC" in C.check_frozen(tmp_path, KICKS, morning, late=lambda *a: [])[0][1]
+    frozen(tmp_path, made_at="2026-12-27T16:30:00+00:00")
+    assert not any("kicks off" in t for _, t in C.check_frozen(tmp_path, KICKS, morning + timedelta(hours=4), late=lambda *a: []))
+
+
+def test_the_soonest_kickoff_is_the_first_job(tmp_path):
+    late = "2026_16_EE_FF"
+    kicks = KICKS | {late: "2026-12-27T21:00:00Z"}
+    frozen(tmp_path, made_at="2026-12-27T12:00:00+00:00")
+    frozen(tmp_path, made_at="2026-12-27T12:00:00+00:00").with_name(f"{late}.json").write_text((tmp_path / B.STORE / f"frozen/{G}.json").read_text().replace(KICKS[G], kicks[late]))
+    out = C.check_frozen(tmp_path, kicks, datetime(2026, 12, 27, 13, tzinfo=timezone.utc), late=lambda *a: [])
+    assert [t.split()[0] for _, t in out[:2]] == [G, late]
+
+
+def test_a_check_that_could_not_run_is_said_out_loud(tmp_path):
+    frozen(tmp_path)
+    assert any(a == "TODO" and "shallow" in t for a, t in C.check_frozen(tmp_path, KICKS, NOW, late=lambda *a: None))
+
+
 def test_profit_is_proven_only_by_enough_frozen_picks():
     assert not C.proven({"games": 0})
     assert not C.proven({"return": [.05, .01, .09], "value_picks": 999})
