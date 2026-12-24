@@ -1041,6 +1041,15 @@
    "output": "research/learning_state/brain"
   },
   {
+   "id": "model_checkup",
+   "category": "09_quality_assurance",
+   "path": "engines/intelligence/checkup.py",
+   "status": "ACTIVE",
+   "purpose": "Is the model healthy and what is the next job. Checks pins, frozen projections, rules and past mistakes; runs the tests with --tests. Read-only",
+   "inputs": "pinned play data, frozen projections, brain state, engines/intelligence/mistakes.json",
+   "output": "printed list, exit 1 on a failure"
+  },
+  {
    "id": "player_availability",
    "category": "07_learning_memory",
    "path": "engines/intelligence/availability.py",
