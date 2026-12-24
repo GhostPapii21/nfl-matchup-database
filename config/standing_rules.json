@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "rules_version": "2026.12.24-1",
+  "updated_at_et": "2026-12-24 08:00 AM ET",
+  "owner": "Rico Thibodeaux",
+  "projection_ready": false,
+  "rb_carry_share_min": 0.50,
+  "rb_carry_share_history": [
+    {"value": 0.60, "until": "2026-11-23", "note": "original do-not-play line"},
+    {"value": 0.50, "from": "2026-11-23", "by": "Rico", "note": "Rico lowered the RB carry-share do-not-play line from 0.60 to 0.50 on Nov 23, 2026"}
+  ],
+  "passing_yards": {
+    "ban_main_lines": true,
+    "allow_alt_lines": true,
+    "note": "Default per Dec 23, 2026 (Rico listed passing yards alts among bet markets; passing_yards_alt reached Pilot in PR #386). Rico has not yet confirmed main-lines-only vs all passing yards; flip the booleans here once he does."
+  },
+  "approved_books": ["FanDuel", "DraftKings", "Pinnacle", "BetMGM"],
+  "correlation_rules": {
+    "forbid_game_total_under_with_same_game_over": true,
+    "prioritize_same_script_correlation": true,
+    "limit_unders_per_slip": true,
+    "pod_max_player_props_per_game": 2
+  },
+  "weather_rules": {
+    "allowed_sources": ["NWS", "Open-Meteo"],
+    "forbidden_sources": ["PFF"],
+    "judge_by_hourly_precip_intensity_and_wind": true,
+    "flag_only_keep_players_visible": true,
+    "wind_sustained_flag_mph": 15,
+    "wind_gust_flag_mph": 20
+  },
+  "visibility_rules": {
+    "keep_discussed_and_cut_players_visible": true
+  },
+  "pff_rules": {
+    "matchups_only_never_weather": true,
+    "require_second_public_source": true,
+    "ignore_pff_edge_pct": true
+  }
+}
