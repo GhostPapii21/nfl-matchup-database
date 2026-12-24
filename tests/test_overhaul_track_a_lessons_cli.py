@@ -134,10 +134,13 @@ def test_shadow_store_overlay_never_fires_a_sign_flipped_lesson(tmp_path):
     if live_store.returncode:
         pytest.skip("learning-state store not available")
     store = tmp_path / "store.json"
-    store.write_text(live_store.stdout)
-    lessons = json.loads(live_store.stdout)["lessons"]
+    doc = json.loads(live_store.stdout)
+    lessons = doc["lessons"]
     flip = next(x for x in lessons if x.get("source_kind") == "ledger"
-                and x["condition"]["signal_id"].endswith("_comes_back") and x["status"] == "shadow_eligible")
+                and x["condition"]["signal_id"].endswith("_comes_back"))
+    # Production has quarantined these since 2026-12-24. Mark this copy eligible so the loader's own guard is what is tested.
+    flip["status"] = "shadow_eligible"
+    store.write_text(json.dumps(doc))
     sig = flip["condition"]["signal_id"]
     base = {"market": flip["scope"].get("market"), "engine": flip["scope"]["engine"],
             "subject_role": flip["scope"]["subject_role"], "subject_id": flip["scope"]["subject_id"],
