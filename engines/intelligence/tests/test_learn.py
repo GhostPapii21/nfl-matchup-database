@@ -88,3 +88,10 @@ def test_records_are_write_once_and_only_originals_are_totalled(full_run, tmp_pa
         learn.save(r | {"brier": 0}, tmp_path)
     assert learn.summary(2026, tmp_path)["games"] == int(r["counts_toward_learning"])
     assert "learning_state/decision_learning" in learn.STORE        # inside a folder the production job already saves
+
+
+def test_wind_is_read_from_the_text_when_the_column_is_empty():
+    from engines.intelligence.history import wind_mph
+    assert wind_mph("Cloudy Temp: 41° F, Humidity: 80%, Wind: NW 18 mph") == 18
+    assert wind_mph("Temp: 60° F, Wind: From W 10-15 mph, gusts 25 mph") == 10
+    assert wind_mph("Sunny, Wind: mph") != wind_mph("Sunny, Wind: mph") and wind_mph(None) != wind_mph(None)
