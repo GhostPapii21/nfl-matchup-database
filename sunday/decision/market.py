@@ -8,6 +8,7 @@ arithmetic. It is not an edge claim.
 from __future__ import annotations
 
 import math
+from datetime import datetime
 from typing import Any
 
 from core.period_engine_v0.market import american_to_implied, novig_two_way
@@ -67,10 +68,20 @@ def quote_is_reference(quote: dict) -> bool:
     return bool(quote.get("reference_only")) or book in REFERENCE_BOOKS
 
 
+def _parse_aware_timestamp(value: Any) -> datetime | None:
+    if not isinstance(value, str) or "T" not in value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed if parsed.utcoffset() is not None else None
+    except (ValueError, OverflowError):
+        return None
+
+
 def _before_kickoff(timestamp: str | None, kickoff_utc: str | None) -> bool:
-    if not timestamp or not kickoff_utc:
-        return bool(timestamp) and not kickoff_utc
-    return str(timestamp) < str(kickoff_utc)
+    quote_time = _parse_aware_timestamp(timestamp)
+    kickoff = _parse_aware_timestamp(kickoff_utc)
+    return quote_time is not None and kickoff is not None and quote_time < kickoff
 
 
 def model_views(thesis: dict) -> list[dict]:
@@ -155,7 +166,14 @@ def _matching_quotes(thesis: dict, lines: list[dict], kickoff_utc: str | None) -
         if not same_line(quote.get("line"), thesis.get("line")):
             continue
         timestamp = quote.get("timestamp_utc")
-        if timestamp and kickoff_utc and not _before_kickoff(str(timestamp), kickoff_utc):
+        if not timestamp:
+            # Preserve missing-timestamp snapshots for diagnostics only.
+            kept.append(quote)
+            continue
+        if _parse_aware_timestamp(timestamp) is None or _parse_aware_timestamp(kickoff_utc) is None:
+            rejected.append(dict(quote, reject_reason="TIMESTAMP_OR_KICKOFF_UNVERIFIED"))
+            continue
+        if not _before_kickoff(timestamp, kickoff_utc):
             rejected.append(dict(quote, reject_reason="POST_KICKOFF_EXCLUDED"))
             continue
         kept.append(quote)
@@ -258,7 +276,11 @@ def compare_thesis(thesis: dict, lines: list[dict], kickoff_utc: str | None) -> 
     probability = agreed["threshold_probability"]
     quotes, rejected = _matching_quotes(thesis, lines, kickoff_utc)
     if not quotes:
-        status = "NOT_COMPUTED_MISSING_LINE" if not rejected else "NOT_COMPUTED_POST_KICKOFF_EXCLUDED"
+        status = "NOT_COMPUTED_MISSING_LINE"
+        if rejected:
+            status = ("NOT_COMPUTED_TIMESTAMP_UNVERIFIED"
+                      if any(q["reject_reason"] == "TIMESTAMP_OR_KICKOFF_UNVERIFIED" for q in rejected)
+                      else "NOT_COMPUTED_POST_KICKOFF_EXCLUDED")
         snapshots = [missing_snapshot(thesis, probability, status)]
         missing = True
     else:
