@@ -40,3 +40,17 @@ def test_a_book_that_is_not_approved_stops_the_run():
     with pytest.raises(SystemExit):
         S.books({}, pd.DataFrame({"book": ["fanduel", "caesars"]}))
     assert set(S.APPROVED) == {"fanduel", "draftkings", "pinnacle", "betmgm"}
+
+
+def test_rmse_change_and_interval_coverage():
+    a = pd.DataFrame({"gid": ["a", "a", "b"], "se": [9.0, 9.0, 9.0]})
+    got = S.paired_rmse(a, a.assign(se=4.0))
+    assert got == {"diff": -1.0, "lo": -1.0, "hi": -1.0}
+    q = (np.arange(200) + 0.5) / 2                       # uniform on 0 to 100
+    rows = {("g", "p", "rec_yds"): dict(actual=v, grid={"mc": q}, told={}) for v in [93.0]}
+    one = S.score_rows(rows, list(rows), "mc").iloc[0]
+    assert not one.in80 and one.in90 and one.se == pytest.approx((50 - 93) ** 2)
+
+
+def test_total_and_rush_plus_receiving_are_scored():
+    assert {"total", "rush_rec_yds"} <= set(S.EVENTS) and "rush_rec_yds" in S.FLOOR
