@@ -391,7 +391,7 @@ def project(x, coming, cfg, weights, lines, prices):
     for r in pd.concat(out, ignore_index=True).to_dict("records"):
         q = np.array([r[c] for c in M.QC])
         o = {"game_id": r["game_id"], "player_id": r["player_id"], "player": names.get(r["player_id"]) or coming["names"].get(r["player_id"]), "team": r["team"], "pos": r["pos"], "market": r["market"], "usual": round(r["usual"], 1),
-             "projection": round(q[49], 1), "low": round(q[9], 1), "high": round(q[89], 1), "three_in_four": round(q[24], 1), "why": reasons(r)}
+             "projection": round(q[49], 1), "low": round(q[9], 1), "high": round(q[89], 1), "three_in_four": round(q[24], 1), "why": reasons(r), "q": [round(float(v), 1) for v in q[4:95:5]]}
         if r["market"] in ("rec_yds", "rush_yds"):
             bar = max(1.5 * r["usual"], 60)
             o |= {"breakout_is": round(bar), "breakout_chance": round(float((q >= bar).mean()), 2)}

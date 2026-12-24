@@ -1075,6 +1075,15 @@
    "purpose": "What picks have in common and what fails together",
    "inputs": "picks, owner tickets",
    "output": "stage 20"
+  },
+  {
+   "id": "slip_coach",
+   "category": "07_learning_memory",
+   "path": "rico_slips/coach.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Checks tickets for repeated mistakes, and splits settled losses into bad picks and bad luck",
+   "inputs": "owner slips, frozen forecasts, saved FanDuel prices, player status",
+   "output": "rico_slips/out/LESSONS.md"
   }
  ],
  "entry_points": [

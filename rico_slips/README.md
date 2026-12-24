@@ -23,6 +23,8 @@ and applies rules that were tested elsewhere in this repo.
 | `prices.py` | Last FanDuel/Pinnacle snapshot before kickoff from `pregame/direct_lines` git history; FanDuel ladders and main lines. |
 | `td_model.py` | Usage-based anytime / 2+ / 1st-half TD model, fit on 2024, scored on 2025 (`data/td_validation.json`). |
 | `boost.py` | What a profit boost does to a ticket, and which game, half and quarter legs cost least against Pinnacle. |
+| `coach.py` | `before FILE` checks tickets for repeated mistakes. `after` grades the saved slips and splits losses into bad picks and bad luck -> `out/LESSONS.md`. |
+| `data/slips_2026-12-24.csv` | 28 slips from Nov 16 to Dec 3 (22 NFL, 6 NBA), no money amounts. |
 | `analyze.py` | Grades the log -> `out/legs_graded.csv`, `out/summary.json`. |
 | `generate.py` | Slip generator in Rico's style -> `out/SLIPS.md`, `out/candidate_legs.csv`. |
 | `data/reads_w13/` | Copies of the week-13 engine reads used (parlay reads Sat/1 PM/late; post-game-loop live reads). |

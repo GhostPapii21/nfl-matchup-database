@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-24T15:48:32+00:00 by `python -m engines.intelligence.brain run`. Champion: **first**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-24T19:55:51+00:00 by `python -m engines.intelligence.brain run`. Champion: **first**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -69,7 +69,7 @@ EXHAUSTED: every idea in the list has been tested. New ones are needed.
 
 ## Coming games
 
-Player status read 2026-12-24T15:40:16+00:00 from ESPN, NFL.com, CBS and Sleeper for 32 teams.
+Player status read 2026-12-24T19:55:26+00:00 from ESPN, NFL.com, CBS and Sleeper for 32 teams.
 
 - 2026_16_ARI_NO: ARI: Kedon Slovis is questionable (espn_injuries: Questionable; cbs: Did Not Practice on Wednesday; sleeper: Questionable), players like this suit up 50% of the time
 - 2026_16_ARI_NO: ARI: no line yet for Bam Knight, Tyler Allgeier. This team's picks wait until that is settled
@@ -85,15 +85,13 @@ Player status read 2026-12-24T15:40:16+00:00 from ESPN, NFL.com, CBS and Sleeper
 - 2026_16_CLE_BAL: CLE: Quinshon Judkins is questionable (espn_injuries: Questionable; cbs: Full Practice on Wednesday; sleeper: Questionable), players like this suit up 87% of the time
 - 2026_16_CLE_BAL: CLE: KC Concepcion is questionable (espn_injuries: Questionable; cbs: Questionable for Week 16 at Baltimore; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_CLE_BAL: CLE: no line yet for Dylan Sampson. This team's picks wait until that is settled
-- 2026_16_GB_CHI: GB: Josh Jacobs is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
-- 2026_16_GB_CHI: GB: Christian Watson is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_HOU_PHI: PHI: out: Saquon Barkley (espn_roster: injured reserve; espn_injuries: Injured Reserve; nfl_com: Out; cbs: IR; sleeper: IR); Joe Milton III (espn_roster: injured reserve; espn_injuries: Injured Reserve; nfl_com: Out; cbs: IR; sleeper: IR)
 - 2026_16_HOU_PHI: PHI: the schedule feed lists Joe Milton III. We use Tanner McKee
 - 2026_16_HOU_PHI: HOU: out: David Montgomery (espn_roster: injured reserve; cbs: IR; sleeper: IR)
 - 2026_16_HOU_PHI: HOU: Jawhar Jordan is on the practice squad but has a betting line, so he may be called up. This team's picks wait until that is settled
 - 2026_16_HOU_PHI: HOU: Tank Dell is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable; beat_report: Questionable (https://www.rotoballer.com/player-news/tank-dell-abdomen-questionable-expected-to-play-thursday/2029574)), players like this suit up 68% of the time
 - 2026_16_JAX_DAL: DAL: no line yet for Kendre Miller. This team's picks wait until that is settled
-- 2026_16_JAX_DAL: JAX: Trevor Lawrence is questionable (espn_injuries: Questionable; cbs: Full Practice on Wednesday; sleeper: Questionable), players like this suit up 87% of the time
+- 2026_16_JAX_DAL: JAX: Trevor Lawrence is questionable (cbs: Full Practice on Wednesday; sleeper: Questionable), players like this suit up 87% of the time
 - 2026_16_JAX_DAL: JAX: Quinn Ewers is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_JAX_DAL: JAX: Bhayshul Tuten is questionable (espn_injuries: Questionable; cbs: Limited Practice on Wednesday; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_JAX_DAL: JAX: no line yet for Ameer Abdullah. This team's picks wait until that is settled
@@ -142,14 +140,14 @@ EARLY picks use a price from more than two hours before kickoff. Nothing shows a
 | EARLY | Xavier Worthy (KC) | under 1.5 receptions | 1 (0 to 3.9) | 64.9% | -159 draftkings | 61.4% | usual 4.5 targets, lately 3.1; snap share down 20 points last game; team is an underdog by 3, expected to score 22 |
 | EARLY | Adonai Mitchell (NYJ) | under 2.5 receptions | 2 (0 to 4.1) | 62.7% | -147 draftkings | 59.5% | usual 5.2 targets, lately 4.5; snap share down 9 points last game; team is favored by 3, expected to score 22 |
 | EARLY | Tyrone Tracy (NYG) | under 23.5 rushing yards | 10 (0 to 42.4) | 56.0% | -114 fanduel | 53.3% | usual 8.2 carries, lately 6.9; team is an underdog by 6, expected to score 22 |
-| EARLY | Sean Tucker (TB) | under 75.5 rushing yards | 57.2 (24.3 to 105.8) | 55.1% | -110 draftkings | 52.4% | usual 5.9 carries, lately 8.6; snap share up 42 points last game; teammates who had 61% of the carries are out or new; team is favored by 3, expected to score 23 |
 | EARLY | Travis Etienne (NO) | under 2.5 receptions | 2 (0 to 4.1) | 59.9% | -133 draftkings | 57.1% | usual 3.3 targets, lately 3.2; snap share down 8 points last game; team is favored by 6.5, expected to score 26 |
 | EARLY | Colby Parkinson (LA) | under 4.5 receptions | 3.1 (1 to 6.9) | 66.6% | -174 fanduel | 63.5% | usual 4.3 targets, lately 5.9; snap share up 18 points last game; teammates who had 26% of the targets are out or new; team is an underdog by 3.5, expected to score 18 |
-| EARLY | Jalen McMillan (TB) | under 2.5 receptions | 2 (0 to 4.1) | 53.7% | -105 betmgm | 51.2% | usual 3.9 targets, lately 4.0; team is favored by 3, expected to score 23 |
-| EARLY | Cade Otton (TB) | under 3.5 receptions | 3 (1 to 6.2) | 63.7% | -155 betmgm | 60.8% | usual 4.8 targets, lately 4.8; team is favored by 3, expected to score 23 |
 | EARLY | Breece Hall (NYJ) | under 2.5 receptions | 2 (0 to 4) | 62.5% | -150 betmgm | 60.0% | usual 3.4 targets, lately 3.5; snap share down 17 points last game; team is favored by 3, expected to score 22 |
 | EARLY | Jordyn Tyson (NO) | under 3.5 receptions | 3 (1 to 6) | 51.5% | +102 draftkings | 49.5% | usual 5.4 targets, lately 5.0; team is favored by 6.5, expected to score 26 |
 | EARLY | Josh Jacobs (GB) | under 3.5 receptions | 2 (0 to 5) | 68.5% | -194 fanduel | 66.0% | usual 3.0 targets, lately 2.9; team is an underdog by 3.5, expected to score 22 |
+| EARLY | Josh Downs (KC) | under 3.5 receptions | 3 (1 to 5.9) | 62.4% | -150 betmgm | 60.0% | usual 5.7 targets, lately 4.9; snap share down 19 points last game; team is an underdog by 3, expected to score 22 |
+| EARLY | Tank Bigsby (PHI) | under 55.5 rushing yards | 38.9 (12.9 to 83.7) | 55.1% | -113 fanduel | 53.1% | usual 6.4 carries, lately 5.5; teammates who had 47% of the carries are out or new; team is an underdog by 7, expected to score 14; different starting quarterback than last game |
+| EARLY | Jahmyr Gibbs (DET) | under 151.5 rush + rec yards | 123.2 (63.8 to 199.5) | 55.4% | -115 fanduel | 53.5% | usual 5.4 targets, lately 4.8; snap share up 14 points last game; team is favored by 6, expected to score 28 |
 
 ### Most likely breakouts
 

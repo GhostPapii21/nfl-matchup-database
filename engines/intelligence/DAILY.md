@@ -36,6 +36,10 @@ Stop after one question. Do not retry an idea that failed unless its data change
 
 The owner bets FanDuel tickets that mix sides, totals, halves, quarters and props, often with a 30% or 50% profit boost. `rico_slips/boost.py` gives the hit rate a boosted ticket needs, and `cheap_legs()` ranks game, half and quarter legs by how close FanDuel is to Pinnacle. Use the price the book shows for a same-game parlay. Ask for the boost's own terms: top stake, lowest odds, number of legs.
 
+## Learn from the owner's slips
+
+When the owner sends slips, type each leg into a new `rico_slips/data/slips_<date>.csv` (no stakes, returns or bet ids: the repository is public) and run `python -m rico_slips.coach after`. It says which losing legs were bad picks and which were bad luck, from pregame facts only. Before suggesting or reviewing a ticket run `python -m rico_slips.coach before FILE`. STOP means a leg we would not take. FIX means too many legs, a repeated player or a wasted boost. OK means no known mistake, not a good bet.
+
 ## Honest limits
 
 - 2026 weeks 4 to 15 were looked at many times while this was built. The clean score is the frozen projections in `research/learning_state/brain/frozen/`, from week 16 on.
