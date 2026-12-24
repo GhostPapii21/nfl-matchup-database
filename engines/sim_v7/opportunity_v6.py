@@ -13,10 +13,13 @@ Half-lives, other buckets and concentrations were set on 2025 only.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pandas as pd
 
 from . import opportunity as OP
+from . import share_gauge as SG
 
 HALF_LIFE = {"target": 4.0, "carry": 2.5}     # games
 OTHER = {"target": 0.074, "carry": 0.043}     # 2025 share that went to players the engine does not model
@@ -26,6 +29,11 @@ OTHER_RUSHER_CAP = 0.5                        # non-backs keep at most this much
 VOLUME = {"db": (15, 65), "skr": (6, 48)}     # stat: engineering limits
 STAT = {"target": "tgt", "carry": "car"}
 BACKS = ("RB", "FB")
+# The share gauge replaces the recency-weighted share and the board's share, which is a window average of the same games.
+# Switches and the board weight exist for the walk-forward ablation.
+TARGET_GAUGE = os.environ.get("SIMV7_TARGET_GAUGE", "1") == "1"
+CARRY_GAUGE = os.environ.get("SIMV7_CARRY_GAUGE", "1") == "1"
+GAUGE_BOARD_WEIGHT = float(os.environ.get("SIMV7_GAUGE_BOARD_WEIGHT", "0") or 0)
 
 
 def fit_volume(team_games: pd.DataFrame) -> dict:
@@ -101,6 +109,17 @@ def means(ctx, ids: list, kind: str, priors: dict, workload: dict | None) -> np.
     """Expected share per player; sums to at most one, and the remainder is the other bucket."""
     if not ids:
         return np.zeros(0)
+    gauge = SG.shares(ctx, ids, kind) if (TARGET_GAUGE if kind == "target" else CARRY_GAUGE) else None
+    if gauge is not None:
+        out = gauge
+        if GAUGE_BOARD_WEIGHT and priors:
+            total = out.sum()
+            out = conserve([m for m, _ in OP.allocate_means([(m, 0.0) for m in out], ids, priors, reserve=0.0, cap=1.0,
+                                                            weight=GAUGE_BOARD_WEIGHT)], 1.0 - total)
+        if workload:
+            out = np.array([m for m, _ in OP.apply_workload([(m, 0.0) for m in out], ids, workload, kind)])
+            out = np.maximum(out, 0.0)           # a large boost can ask teammates for more than they have
+        return out * min(1.0, 1.0 / max(out.sum(), 1e-12))
     raw = raw_shares(ctx, ids, kind)
     if kind == "carry":
         pos = ctx.players.set_index("gsis").pos
@@ -117,10 +136,38 @@ def means(ctx, ids: list, kind: str, priors: dict, workload: dict | None) -> np.
     return out * min(1.0, 1.0 / max(out.sum(), 1e-12))
 
 
-def draw_shares(rng, mean, kind: str, n: int) -> np.ndarray:
-    """Joint Dirichlet shares, last column is other. Every row sums to one and a zero mean stays zero."""
+def _shapes(m: np.ndarray, kappa: np.ndarray) -> np.ndarray:
+    """Gamma shapes whose normalised draws give each share about m(1-m)/kappa of variance. Equal kappa: Dirichlet."""
+    want = m * (1 - m) / kappa
+    v = m / kappa
+    for _ in range(50):
+        v = np.maximum((want - m ** 2 * (v.sum() - v)) / (1 - m) ** 2, 0.2 * m / kappa)
+    return m ** 2 / v
+
+
+def draw_shares(rng, mean, kind: str, n: int, kappa=None) -> np.ndarray:
+    """Joint shares, last column is other. Every row sums to one and a zero mean stays zero.
+
+    kappa: one concentration per player, lower means a wider range. None is the constant Dirichlet.
+    """
     mean = np.asarray(mean, dtype=float)
-    alpha = np.append(mean, max(1.0 - mean.sum(), 0.0)) * CONCENTRATION[kind]
+    full = np.append(mean, max(1.0 - mean.sum(), 0.0))
+    if kappa is not None and mean.sum() > 0 and full.max() < 0.999:
+        kappa = np.asarray(kappa, dtype=float)
+        full_k = np.append(kappa, float((kappa * mean).sum() / mean.sum()))
+        out = np.zeros((n, len(full)))
+        live = full > 1e-6
+        m = full[live] / full[live].sum()
+        shape = _shapes(m, full_k[live])
+        out[:, live] = rng.standard_gamma(shape, (n, live.sum())) + 1e-300
+        scale = m / shape
+        for _ in range(8):                      # uneven shapes shift the normalised mean slightly; bring it back
+            p = out[:, live] * scale
+            p /= p.sum(1, keepdims=True)
+            scale = scale * m / p.mean(0)
+        out[:, live] = p
+        return out
+    alpha = full * CONCENTRATION[kind]
     out = np.zeros((n, len(alpha)))
     live = alpha > 1e-9
     out[:, live] = rng.dirichlet(alpha[live], n)

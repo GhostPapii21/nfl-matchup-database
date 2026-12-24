@@ -36,14 +36,17 @@ def told_script(draws, margin, actual_margin: float, need: int = 150) -> float |
 
 
 def mixture(cli, result, home, away, ctxs) -> dict:
-    """The CLI's unconditional mixture for every player market plus points, margin and anytime touchdown."""
+    """The CLI's unconditional mixture for every player market plus points, margin, total, rush+rec yards and anytime touchdown."""
     def series(X):
         out = {("points", home): X[f"{home}|pts"], ("points", away): X[f"{away}|pts"],
-               ("margin", home): X[f"{home}|pts"] - X[f"{away}|pts"]}
+               ("margin", home): X[f"{home}|pts"] - X[f"{away}|pts"],
+               ("total", home): X[f"{home}|pts"] + X[f"{away}|pts"]}
         for ctx in ctxs.values():
             out.update(cli._player_series(X, ctx))
             for pid, role in zip(ctx.players.gsis, ctx.players.role):
                 rush = X[f"{pid}|rushtd"]
+                if role != "QB":   # same draw, so the pair stays joint
+                    out[(pid, "rush_rec_yds")] = X[f"{pid}|rushyds"] + X[f"{pid}|recyds"]
                 out[(pid, "any_td")] = ((rush + (0 if role == "QB" else X[f"{pid}|rectd"])) > 0).astype(float)
         return out
     rows = cli._unconditional_from_cells(result, series)
@@ -107,6 +110,8 @@ def forecast(gid: str, cfg: dict) -> dict:
         margin = mix.pop(("margin", home))
         rows.append(dict(method=method, market="margin", pid=home, role="TEAM", actual=real_margin, played=True,
                          q=np.quantile(margin, LEVELS)))
+        rows.append(dict(method=method, market="total", pid=home, role="TEAM", actual=float(final["home_pts"] + final["away_pts"]),
+                         played=True, q=np.quantile(mix.pop(("total", home)), LEVELS)))
         for t in (home, away):
             pts = float(final["home_pts"] if t == home else final["away_pts"])
             rows.append(dict(method=method, market="points", pid=t, role="TEAM", actual=pts, played=True,
@@ -121,11 +126,13 @@ def forecast(gid: str, cfg: dict) -> dict:
                     x = mix[(pid, market)]
                     if market == "any_td":
                         a = float(got["rushtd"] + (0 if role == "QB" else got["rectd"]) > 0)
+                    elif market == "rush_rec_yds":
+                        a = got["rushyds"] + got["recyds"]
                     elif market in stat_of:
                         a = got[stat_of[market]]
                     else:
                         continue
-                    yards = market in ("pass_yds", "rec_yds", "rush_yds")
+                    yards = market in ("pass_yds", "rec_yds", "rush_yds", "rush_rec_yds")
                     rows.append(dict(method=method, market=market, pid=pid, name=name, team=t, role=role, pos=pos, actual=a,
                                      played=did or (gid, pid) in snaps, q=np.quantile(x, LEVELS), mean=float(x.mean()),
                                      told=told_script(x, margin, real_margin) if yards else None))
@@ -175,9 +182,16 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=4000, help="accepted draws per scenario")
     ap.add_argument("--batch", type=int, default=8000)
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--setting", action="append", default=[], metavar="NAME=VALUE",
+                    help="engine switch for an ablation, set before the engine is imported, e.g. SIMV7_SHARE_GAUGE=0")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--neutral-coverage", action="store_true", help="ablation: ignore a checkout's coverage multiplier")
     a = ap.parse_args()
+    for item in a.setting:
+        name, _, value = item.partition("=")
+        if not name.startswith("SIMV7_"):
+            raise SystemExit("--setting only takes SIMV7_ switches")
+        os.environ[name] = value
     import pandas as pd
     cfg = dict(vars(a), root=os.path.abspath(a.root), out=os.path.abspath(a.out), methods=a.methods.split(","),
                boards=a.boards and os.path.abspath(a.boards))

@@ -39,6 +39,7 @@ import numpy as np
 from . import data as D
 from . import calibration_gate as CG
 from . import opportunity_v6 as O6
+from . import share_gauge as SG
 from . import scoring as SCORE
 
 METHODS = ("mc", "bias", "gr")
@@ -73,10 +74,16 @@ SCORING_DECOUPLED = os.environ.get("SIMV7_SCORING_DECOUPLED", "1") == "1"
 # Conserved team volume and shares (opportunity_v6.py). RB_V3, when switched on, still supplies its own back shares.
 # Both switches exist so the walk-forward benchmark can measure each change on its own.
 OPPORTUNITY_V6 = os.environ.get("SIMV7_OPPORTUNITY_V6", "1") == "1"
-_VERSION = "sim_v7.4.0" if GR_BOARD_INPUTS else "sim_v7.4.0-gr-board-off"
+# Share, range and rushing-defense gauges (share_gauge.py). The share switches live in opportunity_v6.py.
+RANGE_GAUGE = os.environ.get("SIMV7_RANGE_GAUGE", "1") == "1"
+RUSH_DEFENSE_GAUGE = os.environ.get("SIMV7_RUSH_DEFENSE_GAUGE", "1") == "1"
+_GAUGES_OFF = [n for n, on in (("target", O6.TARGET_GAUGE), ("carry", O6.CARRY_GAUGE), ("range", RANGE_GAUGE),
+                               ("rush-defense", RUSH_DEFENSE_GAUGE)) if not on]
+_VERSION = "sim_v7.5.0" if GR_BOARD_INPUTS else "sim_v7.5.0-gr-board-off"
 ENGINE_VERSION = (f"{_VERSION}-joint-td-capacity" if TD_CAPACITY else f"{_VERSION}-td-capacity-off") + (
     "+gr-board-inputs" if GR_BOARD_INPUTS else "") + (
     "" if SCORING_DECOUPLED else "-scoring-coupled") + ("" if OPPORTUNITY_V6 else "-opportunity-v5") + (
+    "".join(f"-{n}-gauge-off" for n in _GAUGES_OFF)) + (
     "+target-fill" if TARGET_FILL_RESERVE else "") + (f"+env-rho{ENV_RHO:g}" if ENV_RHO > 0 else "")
 
 
@@ -386,7 +393,8 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
         means = OP.apply_workload(means, rec_ids, P.get("workload"), "target")
         if v6:
             pv = O6.draw_shares(rng, O6.means(ctx, rec_ids, "target", opportunity.get("receivers") or {},
-                                              P.get("workload")), "target", n)
+                                              P.get("workload")), "target", n,
+                                SG.kappas(ctx, rec_ids, "target") if RANGE_GAUGE and O6.TARGET_GAUGE else None)
             T = rng.multinomial(PA_i - untargeted, pv)
         else:
             sh = np.column_stack([_beta(rng, m, v, n) for m, v in means]) if rec_ids else np.zeros((n, 0))
@@ -419,7 +427,9 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             shr = dd_players * (1 - 1e-9)
         elif v6:
             shr = O6.draw_shares(rng, O6.means(ctx, rush_ids, "carry", opportunity.get("rushers") or {},
-                                               P.get("workload")), "carry", n)[:, :-1] * (1 - 1e-9)
+                                               P.get("workload")), "carry", n,
+                                 SG.kappas(ctx, rush_ids, "carry") if RANGE_GAUGE and O6.CARRY_GAUGE else None
+                                 )[:, :-1] * (1 - 1e-9)
         else:
             shr = np.column_stack([_beta(rng, m, v, n) for m, v in rush_means]) if rush_ids else np.zeros((n, 0))
             tot = shr.sum(1, keepdims=True)
@@ -505,7 +515,10 @@ def mc_batch(ctxs: dict, plans: dict, n: int, rng) -> dict:
             y_v = ((ys.var() if k > 1 else lg["ypc_var"]) * k + lg["ypc_var"] * 60) / (k + 60)
             out[f"{g}|car"] = C[:, i]
             rb_f = float(P.get("lesson_rb_rush_factor", 1.0)) if posmap.get(g, "") in ("RB", "FB") else 1.0
-            rush_factor, applied = yard_multiplier(a_ypc, shared, g, "rush_yards", applied)
+            gauged = RUSH_DEFENSE_GAUGE and rb_mask[i] and not RB_V3 and ctx.rush_gauge
+            if gauged:                          # own rate plus shrunk defense residual, in place of the raw allowance
+                y_m = SG.rush_mean(ctx.rush_gauge, g, o)
+            rush_factor, applied = yard_multiplier(1.0 if gauged else a_ypc, shared, g, "rush_yards", applied)
             if RB_V3 and rb_mask[i]:
                 out[f"{g}|rushyds"] = _rb_v3_rush_yards(rng, C[:, i], ys, lg, rush_factor * e) * rb_f
             else:
