@@ -1,6 +1,6 @@
 # 2026_16_CAR_PIT: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Will Howard at quarterback for PIT, but Mason Rudolph threw the most passes in their last game. ESPN on 2026-12-23: The Steelers are expecting Howard to start at quarterback for their next three games in place of the injured Mason Rudolph (hamstring), Ian Rapoport of NFL Network reports.
 
@@ -32,20 +32,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T.J. Watt | WLB | 7 | 1 | 0.0 | 0.0 | 0.0 | 0 | 0 | 39.6 | 1 | too few throws | 0.0 |  |
-| Payton Wilson | LILB | 7 | 34 | 3.3 | 28.0 | 5.8 | 1 | 1 | 80.0 | 6 | 54 of 66 | 30.9 | weak |
-| Patrick Queen | RILB | 7 | 33 | 2.4 | 17.3 | 3.7 | 0 | 0 | 60.3 | 2 | 21 of 66 | 20.3 |  |
+| Payton Wilson | LILB | 7 | 34 | 3.3 | 28.0 | 5.8 | 1 | 1 | 80.0 | 6 | 54 of 65 | 30.9 | weak |
+| Patrick Queen | RILB | 7 | 33 | 2.4 | 17.3 | 3.7 | 0 | 0 | 60.3 | 2 | 21 of 65 | 20.3 |  |
 | Alex Highsmith | SLB | 7 | 7 | 0.7 | 4.3 | 4.3 | 1 | 0 | 119.0 | 1 | too few throws | 3.4 |  |
-| Daylen Everette | LCB | 7 | 27 | 2.4 | 25.7 | 6.7 | 0 | 0 | 82.3 | 2 | 32 of 95 | 36.7 |  |
+| Daylen Everette | LCB | 7 | 27 | 2.4 | 25.7 | 6.7 | 0 | 0 | 82.3 | 2 | 31 of 94 | 36.7 |  |
 | Robert Spears-Jennings | SS | 7 | 21 | 1.7 | 21.7 | 7.2 | 0 | 0 | 79.9 | 3 | 29 of 62 | 17.8 |  |
 | Jaquan Brisker | FS | 7 | 29 | 2.1 | 30.3 | 7.3 | 1 | 1 | 72.8 | 3 | 47 of 62 | 31.7 | weak |
-| Jamel Dean | RCB | 7 | 57 | 5.1 | 46.4 | 5.7 | 0 | 1 | 71.2 | 1 | 82 of 95 | 43.8 | *** weak |
-| Jalen Ramsey | NB | 7 | 35 | 3.6 | 26.6 | 5.3 | 3 | 0 | 112.3 | 2 | 34 of 95 | 26.0 |  |
+| Jamel Dean | RCB | 7 | 57 | 5.1 | 46.4 | 5.7 | 0 | 1 | 71.2 | 1 | 81 of 94 | 43.8 | *** weak |
+| Jalen Ramsey | NB | 7 | 35 | 3.6 | 26.6 | 5.3 | 3 | 0 | 112.3 | 2 | 33 of 94 | 26.0 |  |
 
 - Cornerbacks: average 32.9 yards and 3.7 catches a man each game, 5.8 yards a target, rank 15 of 32 teams (3 men).
 - Linebackers: average 22.6 yards and 2.9 catches a man each game, 4.7 yards a target, rank 22 of 32 teams (2 men).
 - Safeties: average 26.0 yards and 1.9 catches a man each game, 7.3 yards a target, rank 23 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -188,20 +188,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Patrick Jones II | WLB | 7 | 2 | 0.1 | 0.6 | 2.0 | 0 | 0 | 56.2 | 2 | too few throws | 0.6 |  |
-| Tyrel Dodson | LILB | 7 | 41 | 4.6 | 27.1 | 4.6 | 0 | 2 | 65.7 | 8 | 50 of 66 | 25.6 | weak |
-| Bobby Okereke | RILB | 7 | 18 | 2.3 | 11.0 | 4.3 | 1 | 0 | 103.0 | 4 | 9 of 66 | 11.3 |  |
+| Tyrel Dodson | LILB | 7 | 41 | 4.6 | 27.1 | 4.6 | 0 | 2 | 65.7 | 8 | 50 of 65 | 25.6 | weak |
+| Bobby Okereke | RILB | 7 | 18 | 2.3 | 11.0 | 4.3 | 1 | 0 | 103.0 | 4 | 9 of 65 | 11.3 |  |
 | Jaelan Phillips | SLB | 7 | 4 | 0.6 | 3.1 | 5.5 | 0 | 0 | 89.6 | 2 | too few throws | 2.0 |  |
-| Will Lee III | LCB | 7 | 47 | 3.7 | 58.6 | 8.7 | 2 | 0 | 98.7 | 6 | 92 of 95 | 54.7 | *** weak |
+| Will Lee III | LCB | 7 | 47 | 3.7 | 58.6 | 8.7 | 2 | 0 | 98.7 | 6 | 91 of 94 | 54.7 | *** weak |
 | Tre'von Moehrig | SS | 7 | 25 | 2.4 | 29.6 | 8.3 | 2 | 1 | 103.2 | 4 | 46 of 62 | 22.7 |  |
 | Zakee Wheatley | FS | 7 | 21 | 2.3 | 51.7 | 17.2 | 3 | 2 | 117.7 | 11 | 61 of 62 | 45.6 | *** weak |
-| Mike Jackson | RCB | 7 | 33 | 2.9 | 29.6 | 6.3 | 1 | 1 | 76.2 | 3 | 43 of 95 | 28.2 |  |
-| Chau Smith-Wade | NB | 7 | 27 | 2.4 | 23.7 | 6.1 | 0 | 2 | 49.3 | 3 | 24 of 95 | 18.4 |  |
+| Mike Jackson | RCB | 7 | 33 | 2.9 | 29.6 | 6.3 | 1 | 1 | 76.2 | 3 | 42 of 94 | 28.2 |  |
+| Chau Smith-Wade | NB | 7 | 27 | 2.4 | 23.7 | 6.1 | 0 | 2 | 49.3 | 3 | 23 of 94 | 18.4 |  |
 
 - Cornerbacks: average 37.3 yards and 3.0 catches a man each game, 7.3 yards a target, rank 25 of 32 teams (3 men).
 - Linebackers: average 19.1 yards and 3.4 catches a man each game, 4.5 yards a target, rank 10 of 32 teams (2 men).
 - Safeties: average 40.6 yards and 2.4 catches a man each game, 12.4 yards a target, rank 32 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -260,9 +260,9 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw CAR's weak defenders (estimated coverage)
 
-- **DK Metcalf (WR)**: 28% likely near Will Lee III (CB), who allows 58.6 yards a game against 33.1 for the average, 92 of 95. All his likely coverage gives up 27% more than average.
-- **Pat Freiermuth (TE)**: 16% likely near Zakee Wheatley (S), who allows 51.7 yards a game against 25.0 for the average, 61 of 62. All his likely coverage gives up 27% more than average.
-- **Jaylen Warren (RB)**: 35% likely near Tyrel Dodson (LB), who allows 27.1 yards a game against 21.2 for the average, 50 of 66. All his likely coverage gives up 12% more than average.
+- **DK Metcalf (WR)**: 28% likely near Will Lee III (CB), who allows 58.6 yards a game against 33.2 for the average, 91 of 94. All his likely coverage gives up 27% more than average.
+- **Pat Freiermuth (TE)**: 16% likely near Zakee Wheatley (S), who allows 51.7 yards a game against 24.9 for the average, 61 of 62. All his likely coverage gives up 27% more than average.
+- **Rico Dowdle (RB)**: 35% likely near Tyrel Dodson (LB), who allows 27.1 yards a game against 21.1 for the average, 50 of 65. All his likely coverage gives up 13% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
@@ -270,7 +270,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 - Tyrel Dodson is drawn ahead of Jackson Kuwatch, who is higher on the depth chart: 90% of snaps last game against 10%, and a gap that wide over the last two.
 - CAR Patrick Jones II (WLB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
-- PIT Pat Freiermuth (TE1): questionable (ESPN 2026-12-23: Freiermuth didn't participate in Wednesday's practice due to a knee injury.).
+- PIT Pat Freiermuth (TE1): questionable (ESPN 2026-12-24: Freiermuth (knee) didn't participate in team practice Thursday but did work off to the side, Nick Farabaugh of PennLive.com reports.).
 - PIT Will Howard (QB): no snaps for this team yet.
 
 ### Will Howard, last 0 games (measured)

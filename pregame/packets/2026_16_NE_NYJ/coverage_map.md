@@ -1,6 +1,6 @@
 # 2026_16_NE_NYJ: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## New York Jets defense vs New England Patriots offense
 
@@ -29,19 +29,19 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Demario Davis | WLB | 7 | 17 | 2.3 | 19.7 | 8.1 | 0 | 0 | 100.5 | 2 | 29 of 66 | 22.6 |  |
-| Jamien Sherwood | MLB | 7 | 29 | 3.1 | 28.3 | 6.8 | 2 | 0 | 116.7 | 2 | 55 of 66 | 29.8 | weak |
-| Azareye'h Thomas | LCB | 7 | 35 | 2.4 | 43.4 | 8.7 | 2 | 3 | 62.1 | 3 | 75 of 95 | 37.0 | weak |
+| Demario Davis | WLB | 7 | 17 | 2.3 | 19.7 | 8.1 | 0 | 0 | 100.5 | 2 | 29 of 65 | 22.6 |  |
+| Jamien Sherwood | MLB | 7 | 29 | 3.1 | 28.3 | 6.8 | 2 | 0 | 116.7 | 2 | 55 of 65 | 29.8 | weak |
+| Azareye'h Thomas | LCB | 7 | 35 | 2.4 | 43.4 | 8.7 | 2 | 3 | 62.1 | 3 | 74 of 94 | 37.0 | weak |
 | Dane Belton | SS | 7 | 27 | 1.4 | 21.3 | 5.5 | 0 | 0 | 55.9 | 1 | 27 of 62 | 22.0 |  |
 | Minkah Fitzpatrick | FS | 7 | 26 | 2.1 | 30.3 | 8.2 | 3 | 2 | 90.5 | 2 | 47 of 62 | 32.1 | weak |
-| Brandon Stephens | RCB | 7 | 43 | 3.7 | 45.0 | 7.3 | 3 | 1 | 96.6 | 2 | 81 of 95 | 41.6 | *** weak |
-| D'Angelo Ponds | NB | 7 | 23 | 1.9 | 17.4 | 5.3 | 1 | 0 | 85.8 | 0 | 10 of 95 | 15.5 |  |
+| Brandon Stephens | RCB | 7 | 43 | 3.7 | 45.0 | 7.3 | 3 | 1 | 96.6 | 2 | 80 of 94 | 41.6 | *** weak |
+| D'Angelo Ponds | NB | 7 | 23 | 1.9 | 17.4 | 5.3 | 1 | 0 | 85.8 | 0 | 10 of 94 | 15.5 |  |
 
 - Cornerbacks: average 35.3 yards and 2.7 catches a man each game, 7.3 yards a target, rank 21 of 32 teams (3 men).
 - Linebackers: average 24.0 yards and 2.7 catches a man each game, 7.3 yards a target, rank 26 of 32 teams (2 men).
-- Safeties: average 25.8 yards and 1.8 catches a man each game, 6.8 yards a target, rank 20 of 32 teams (2 men).
+- Safeties: average 25.8 yards and 1.8 catches a man each game, 6.8 yards a target, rank 21 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -111,20 +111,20 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw NYJ's weak defenders (estimated coverage)
 
-- **Mack Hollins (WR)**: 26% likely near Brandon Stephens (CB), who allows 45.0 yards a game against 33.1 for the average, 81 of 95. All his likely coverage gives up 15% more than average.
-- **Hunter Henry (TE)**: 22% likely near Jamien Sherwood (LB), who allows 28.3 yards a game against 21.2 for the average, 55 of 66. All his likely coverage gives up 12% more than average.
-- **Rhamondre Stevenson (RB)**: 40% likely near Jamien Sherwood (LB), who allows 28.3 yards a game against 21.2 for the average, 55 of 66. All his likely coverage gives up 15% more than average.
+- **Mack Hollins (WR)**: 26% likely near Brandon Stephens (CB), who allows 45.0 yards a game against 33.2 for the average, 80 of 94. All his likely coverage gives up 15% more than average.
+- **Hunter Henry (TE)**: 22% likely near Jamien Sherwood (LB), who allows 28.3 yards a game against 21.1 for the average, 55 of 65. All his likely coverage gives up 12% more than average.
+- **Rhamondre Stevenson (RB)**: 40% likely near Jamien Sherwood (LB), who allows 28.3 yards a game against 21.1 for the average, 55 of 65. All his likely coverage gives up 16% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- NYJ David Bailey (LDE): questionable (ESPN 2026-12-23: Bailey (hamstring) was limited in practice Wednesday, Rich Cimini of ESPN.com reports.).
+- NYJ David Bailey (LDE): questionable (ESPN 2026-12-24: Bailey (hamstring) will be a limited practice participant Thursday, though head coach Aaron Glenn is optimistic about the rookie's likelihood of playing Sunday versus New England, Rich Cimini of...).
 - NYJ Demario Davis (WLB): smaller role, 61% of snaps last game against 89% before.
 - NYJ Trevin Wallace (SLB): no snaps for this team yet.
 - NYJ D'Angelo Ponds (NB): bigger role, 72% of snaps last game against 48% before.
 - NE DeMario Douglas (SLOT): questionable (ESPN 2026-12-23: The Patriots listed Douglas (ankle/hip) as a limited participant in Wednesday's walkthrough practice.).
-- NE Rhamondre Stevenson (RB1): questionable (ESPN 2026-12-23: Stevenson (knee) was listed as a limited participant in Wednesday's practice.).
+- NE Rhamondre Stevenson (RB1): questionable (ESPN 2026-12-24: Stevenson (knee) wasn't spotted at practice Thursday, though he may just be getting a rest day, Mark Daniels of MassLive.com reports.).
 - NE Jack Westover (FB): no snaps for this team yet.
 - NE Tommy DeVito (QB): questionable (ESPN 2026-12-23: DeVito (chest/ribs) was listed as a limited participant in Wednesday's practice.).
 
@@ -202,20 +202,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Elijah Ponder | WLB | 7 | 7 | 0.6 | 8.1 | 8.1 | 1 | 0 | 123.2 | 1 | too few throws | 6.1 |  |
-| Christian Elliss | LILB | 7 | 33 | 3.3 | 33.7 | 7.2 | 2 | 0 | 110.2 | 1 | 63 of 66 | 33.6 | weak |
-| Robert Spillane | RILB | 7 | 26 | 2.0 | 12.9 | 3.5 | 0 | 0 | 61.4 | 2 | 11 of 66 | 17.0 |  |
+| Christian Elliss | LILB | 7 | 33 | 3.3 | 33.7 | 7.2 | 2 | 0 | 110.2 | 1 | 62 of 65 | 33.6 | weak |
+| Robert Spillane | RILB | 7 | 26 | 2.0 | 12.9 | 3.5 | 0 | 0 | 61.4 | 2 | 11 of 65 | 17.0 |  |
 | Dre'Mont Jones | SLB | 7 | 3 | 0.1 | 7.1 | 16.7 | 0 | 0 | 81.9 | 3 | too few throws | 5.5 |  |
-| Carlton Davis III | LCB | 7 | 40 | 4.4 | 46.6 | 8.2 | 0 | 0 | 100.6 | 5 | 83 of 95 | 46.6 | *** weak |
-| Craig Woodson | SS | 7 | 16 | 1.1 | 13.3 | 5.8 | 0 | 1 | 41.9 | 5 | 5 of 62 | 23.2 |  |
+| Carlton Davis III | LCB | 7 | 40 | 4.4 | 46.6 | 8.2 | 0 | 0 | 100.6 | 5 | 82 of 94 | 46.6 | *** weak |
+| Craig Woodson | SS | 7 | 16 | 1.1 | 13.3 | 5.8 | 0 | 1 | 41.9 | 5 | 6 of 62 | 23.2 |  |
 | Kevin Byard | FS | 7 | 19 | 1.1 | 19.9 | 7.3 | 2 | 2 | 63.2 | 5 | 22 of 62 | 22.7 |  |
-| Christian Gonzalez | RCB | 7 | 41 | 3.4 | 62.6 | 10.7 | 3 | 2 | 99.4 | 3 | 94 of 95 | 48.8 | *** weak |
-| Marcus Jones | NB | 7 | 31 | 2.0 | 16.7 | 3.8 | 0 | 1 | 42.0 | 2 | 9 of 95 | 30.1 |  |
+| Christian Gonzalez | RCB | 7 | 41 | 3.4 | 62.6 | 10.7 | 3 | 2 | 99.4 | 3 | 93 of 94 | 48.8 | *** weak |
+| Marcus Jones | NB | 7 | 31 | 2.0 | 16.7 | 3.8 | 0 | 1 | 42.0 | 2 | 9 of 94 | 30.1 |  |
 
 - Cornerbacks: average 42.0 yards and 3.3 catches a man each game, 7.9 yards a target, rank 28 of 32 teams (3 men).
 - Linebackers: average 23.3 yards and 2.6 catches a man each game, 5.5 yards a target, rank 23 of 32 teams (2 men).
 - Safeties: average 16.6 yards and 1.1 catches a man each game, 6.6 yards a target, rank 2 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -274,15 +274,15 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw NE's weak defenders (estimated coverage)
 
-- **Garrett Wilson (WR)**: 24% likely near Christian Gonzalez (CB), who allows 62.6 yards a game against 33.1 for the average, 94 of 95. All his likely coverage gives up 18% more than average.
-- **Breece Hall (RB)**: 36% likely near Christian Elliss (LB), who allows 33.7 yards a game against 21.2 for the average, 63 of 66. All his likely coverage gives up 14% more than average.
+- **Garrett Wilson (WR)**: 24% likely near Christian Gonzalez (CB), who allows 62.6 yards a game against 33.2 for the average, 93 of 94. All his likely coverage gives up 18% more than average.
+- **Breece Hall (RB)**: 36% likely near Christian Elliss (LB), who allows 33.7 yards a game against 21.1 for the average, 62 of 65. All his likely coverage gives up 15% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
 - NYJ Adonai Mitchell (Z): smaller role, 54% of snaps last game against 74% before.
-- NYJ Jeremy Ruckert (TE3): questionable (ESPN 2026-12-23: Ruckert brought in both of his targets for 49 yards during the Jets' 35-14 win over the Cardinals on Sunday.).
+- NYJ Jeremy Ruckert (TE3): questionable (ESPN 2026-12-24: Jets head coach Aaron Glenn said that Ruckert (elbow) will be a limited participant in practice for the second straight day Thursday, Zack Rosenblatt of The Athletic reports.).
 
 ### Geno Smith, last 7 games (measured)
 

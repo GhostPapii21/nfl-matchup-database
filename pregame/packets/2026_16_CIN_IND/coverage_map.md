@@ -1,6 +1,6 @@
 # 2026_16_CIN_IND: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Indianapolis Colts defense vs Cincinnati Bengals offense
 
@@ -29,20 +29,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Austin Ajiake | WLB | 7 | 18 | 1.7 | 11.3 | 4.4 | 0 | 0 | 75.9 | 1 | 10 of 66 | 11.3 |  |
-| Bryce Boettcher | MLB | 7 | 27 | 2.4 | 27.6 | 7.1 | 1 | 0 | 96.7 | 3 | 52 of 66 | 29.4 | weak |
+| Austin Ajiake | WLB | 7 | 18 | 1.7 | 11.3 | 4.4 | 0 | 0 | 75.9 | 1 | 10 of 65 | 11.3 |  |
+| Bryce Boettcher | MLB | 7 | 27 | 2.4 | 27.6 | 7.1 | 1 | 0 | 96.7 | 3 | 52 of 65 | 29.4 | weak |
 | West Weeks | SLB | 1 | 1 | 1.0 | 12.0 | 12.0 | 0 | 0 | 116.7 | 0 | too few throws | 12.0 |  |
-| Cam Taylor-Britt | LCB | 7 | 12 | 0.7 | 7.3 | 4.2 | 2 | 0 | 94.1 | 1 | 2 of 95 | 7.3 |  |
+| Cam Taylor-Britt | LCB | 7 | 12 | 0.7 | 7.3 | 4.2 | 2 | 0 | 94.1 | 1 | 2 of 94 | 7.3 |  |
 | A.J. Haulcy | SS | 7 | 20 | 1.9 | 24.4 | 8.6 | 3 | 3 | 91.9 | 5 | 32 of 62 | 29.9 |  |
 | Cam Bynum | FS | 7 | 13 | 1.1 | 18.9 | 10.2 | 4 | 0 | 135.3 | 3 | 18 of 62 | 24.6 |  |
-| Charvarius Ward | RCB | 7 | 33 | 2.6 | 37.0 | 7.8 | 1 | 0 | 90.3 | 1 | 59 of 95 | 33.6 | *** |
-| Justin Walley | NB | 7 | 29 | 2.4 | 21.3 | 5.1 | 1 | 0 | 83.8 | 0 | 16 of 95 | 32.5 |  |
+| Charvarius Ward | RCB | 7 | 33 | 2.6 | 37.0 | 7.8 | 1 | 0 | 90.3 | 1 | 58 of 94 | 33.6 | *** |
+| Kapena Gushiken | NB | 7 | 13 | 1.4 | 8.0 | 4.3 | 0 | 0 | 84.1 | 2 | 4 of 94 | 8.0 |  |
 
-- Cornerbacks: average 21.9 yards and 1.9 catches a man each game, 6.2 yards a target, rank 1 of 32 teams (3 men).
+- Cornerbacks: average 17.4 yards and 1.6 catches a man each game, 6.3 yards a target, rank 1 of 32 teams (3 men).
 - Linebackers: average 19.4 yards and 2.1 catches a man each game, 6.0 yards a target, rank 12 of 32 teams (2 men).
 - Safeties: average 21.6 yards and 1.5 catches a man each game, 9.2 yards a target, rank 9 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -98,8 +98,8 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 - IND Arden Key (LDE): did not play a snap in the last game.
 - IND Cam Taylor-Britt (LCB): bigger role, 100% of snaps last game against 53% before.
-- IND Justin Walley (NB): smaller role, 24% of snaps last game against 92% before; questionable (ESPN 2026-12-20: Walley (concussion) has been ruled out for the remainder of Sunday's game against the Titans, James Boyd of The Athletic reports.).
-- CIN Chase Brown (RB1): questionable (ESPN 2026-12-23: Brown (ankle) expressed some optimism Wednesday that he'll be able to play Saturday against the Colts, Paul Dehner Jr. of The Athletic reports.).
+- IND Kapena Gushiken (NB): bigger role, 76% of snaps last game against 36% before.
+- CIN Chase Brown (RB1): questionable (ESPN 2026-12-24: Head coach Zac Taylor said that Brown (ankle) will be listed as questionable for Saturday's game against the Colts, Geoff Hobson of the Bengals' official site reports.).
 - CIN Samaje Perine (RB2): questionable (ESPN 2026-12-23: Perine (hip) was listed as a limited participant for Tuesday's practice walkthrough, Charlie Goldsmith of Fox 19 Now Cincinnati reports.).
 - CIN Joe Burrow (QB): questionable (ESPN 2026-12-23: The Bengals listed Burrow (ribs) as a limited participant in Wednesday's practice, Ben Baby of ESPN.com reports.).
 
@@ -127,9 +127,9 @@ Splits (FTN): blitzed +0.21 EPA on 79; not blitzed +0.13 EPA on 181; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Andrei Iosivas (X) | 2025, 57 targets: hitch 21% (7 for 50 yards), dig 18% (7 for 129 yards), slant 14% (4 for 33 yards), drag 11% (4 for 23 yards) | Justin Walley (NB) 29%, Charvarius Ward (RCB) 27%, A.J. Haulcy (SS) 11% |
-| Tee Higgins (Z) | 2025, 97 targets: go 28% (12 for 347 yards), hitch 21% (15 for 125 yards), dig 15% (11 for 140 yards), deep out 8% (5 for 72 yards) | Justin Walley (NB) 29%, Charvarius Ward (RCB) 28%, A.J. Haulcy (SS) 11% |
-| Ja'Marr Chase (SLOT) | 2025, 183 targets: deep out 15% (18 for 224 yards), hitch 15% (19 for 211 yards), screen 12% (19 for 110 yards), drag 11% (17 for 126 yards) | Justin Walley (NB) 27%, Charvarius Ward (RCB) 26%, A.J. Haulcy (SS) 11% |
+| Andrei Iosivas (X) | 2025, 57 targets: hitch 21% (7 for 50 yards), dig 18% (7 for 129 yards), slant 14% (4 for 33 yards), drag 11% (4 for 23 yards) | Charvarius Ward (RCB) 37%, Kapena Gushiken (NB) 16%, Cam Taylor-Britt (LCB) 14% |
+| Tee Higgins (Z) | 2025, 97 targets: go 28% (12 for 347 yards), hitch 21% (15 for 125 yards), dig 15% (11 for 140 yards), deep out 8% (5 for 72 yards) | Charvarius Ward (RCB) 39%, Kapena Gushiken (NB) 15%, Cam Taylor-Britt (LCB) 13% |
+| Ja'Marr Chase (SLOT) | 2025, 183 targets: deep out 15% (18 for 224 yards), hitch 15% (19 for 211 yards), screen 12% (19 for 110 yards), drag 11% (17 for 126 yards) | Charvarius Ward (RCB) 35%, Kapena Gushiken (NB) 14%, Cam Taylor-Britt (LCB) 13% |
 | Mike Gesicki (TE1) | 2025, 42 targets: hitch 24% (9 for 69 yards), post 19% (6 for 98 yards), quick out 14% (5 for 37 yards), deep out 12% (3 for 40 yards) | A.J. Haulcy (SS) 20%, Bryce Boettcher (MLB) 17%, Cam Bynum (FS) 17% |
 | Drew Sample (TE2) | 2025, 19 targets: quick out 63% (8 for 34 yards), hitch 21% (4 for 34 yards), drag 11% (2 for 32 yards), swing 5% (1 for 6 yards) | Bryce Boettcher (MLB) 22%, A.J. Haulcy (SS) 17%, Austin Ajiake (WLB) 16% |
 | Jack Endries (TE3) | none charted | Bryce Boettcher (MLB) 20%, A.J. Haulcy (SS) 18%, Austin Ajiake (WLB) 15% |
@@ -178,19 +178,19 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Demetrius Knight Jr. | WLB | 7 | 26 | 2.7 | 20.7 | 5.6 | 0 | 0 | 86.2 | 4 | 33 of 66 | 27.9 |  |
-| Barrett Carter | MLB | 7 | 24 | 2.1 | 23.4 | 6.8 | 1 | 1 | 79.2 | 2 | 41 of 66 | 31.6 |  |
-| Dax Hill | LCB | 7 | 35 | 3.3 | 41.4 | 8.3 | 2 | 0 | 110.4 | 4 | 71 of 95 | 43.7 |  |
+| Demetrius Knight Jr. | WLB | 7 | 26 | 2.7 | 20.7 | 5.6 | 0 | 0 | 86.2 | 4 | 33 of 65 | 27.9 |  |
+| Barrett Carter | MLB | 7 | 24 | 2.1 | 23.4 | 6.8 | 1 | 1 | 79.2 | 2 | 41 of 65 | 31.6 |  |
+| Dax Hill | LCB | 7 | 35 | 3.3 | 41.4 | 8.3 | 2 | 0 | 110.4 | 4 | 70 of 94 | 43.7 |  |
 | Jordan Battle | SS | 7 | 27 | 1.7 | 19.3 | 5.0 | 1 | 1 | 56.9 | 4 | 19 of 62 | 31.4 |  |
-| Bryan Cook | FS | 7 | 27 | 1.4 | 17.4 | 4.5 | 0 | 2 | 20.9 | 3 | 10 of 62 | 17.6 |  |
-| DJ Turner II | RCB | 7 | 28 | 2.7 | 41.0 | 10.2 | 3 | 0 | 137.1 | 3 | 69 of 95 | 31.0 |  |
-| Josh Newton | NB | 7 | 37 | 3.3 | 44.3 | 8.4 | 2 | 0 | 106.8 | 3 | 76 of 95 | 42.2 | *** weak |
+| Bryan Cook | FS | 7 | 27 | 1.4 | 17.4 | 4.5 | 0 | 2 | 20.9 | 3 | 11 of 62 | 17.6 |  |
+| DJ Turner II | RCB | 7 | 28 | 2.7 | 41.0 | 10.2 | 3 | 0 | 137.1 | 3 | 68 of 94 | 31.0 |  |
+| Josh Newton | NB | 7 | 37 | 3.3 | 44.3 | 8.4 | 2 | 0 | 106.8 | 3 | 75 of 94 | 42.2 | *** weak |
 
 - Cornerbacks: average 42.2 yards and 3.1 catches a man each game, 8.9 yards a target, rank 29 of 32 teams (3 men).
 - Linebackers: average 22.1 yards and 2.4 catches a man each game, 6.2 yards a target, rank 19 of 32 teams (2 men).
 - Safeties: average 18.4 yards and 1.6 catches a man each game, 4.8 yards a target, rank 6 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -223,7 +223,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw CIN's weak defenders (estimated coverage)
 
-- **Laquon Treadwell (WR)**: 24% likely near Josh Newton (CB), who allows 44.3 yards a game against 33.1 for the average, 76 of 95. All his likely coverage gives up 14% more than average.
+- **Laquon Treadwell (WR)**: 24% likely near Josh Newton (CB), who allows 44.3 yards a game against 33.2 for the average, 75 of 94. All his likely coverage gives up 14% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 

@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-24T14:13:35+00:00",
+ "generated_utc": "2026-12-24T19:58:22+00:00",
  "as_of_utc": "2026-12-27T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_ARI_NO",
@@ -19,8 +19,8 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
-  "pulled_utc": "2026-12-24T12:07:55+00:00",
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1929Z.csv",
+  "pulled_utc": "2026-12-24T19:29:33+00:00",
   "home_spread": -6.5,
   "away_spread": 6.5,
   "total": 44.5,
@@ -2905,7 +2905,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1746Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6303,14 +6303,17 @@
     ],
     "injury_redistribution": [
      {
-      "absent_player_id": "00-0038559",
-      "absent_name": "Michael Wilson",
-      "position": "WR",
-      "season_target_share": 0.257,
-      "season_carry_share": 0.013,
-      "games_with": 9,
-      "games_without": 5,
+      "absent_player_id": "00-0041027",
+      "absent_name": "Jeremiyah Love",
+      "position": "RB",
+      "season_target_share": 0.06,
+      "season_carry_share": 0.521,
+      "games_with": 6,
+      "games_without": 8,
       "games_without_ids": [
+       "2026_06_ARI_LA",
+       "2026_07_DEN_ARI",
+       "2026_09_ARI_SEA",
        "2026_10_LA_ARI",
        "2026_11_ARI_KC",
        "2026_12_WAS_ARI",
@@ -6319,58 +6322,58 @@
       ],
       "share_moves": [
        {
-        "player_id": "00-0041027",
-        "name": "Jeremiyah Love",
+        "player_id": "00-0037263",
+        "name": "Tyler Allgeier",
         "position": "RB",
-        "target_share_with": 0.041,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.341,
-        "carry_share_without": 0.0
+        "target_share_with": 0.072,
+        "target_share_without": 0.053,
+        "carry_share_with": 0.315,
+        "carry_share_without": 0.58
+       },
+       {
+        "player_id": "00-0037157",
+        "name": "Bam Knight",
+        "position": "RB",
+        "target_share_with": 0.009,
+        "target_share_without": 0.045,
+        "carry_share_with": 0.041,
+        "carry_share_without": 0.234
+       },
+       {
+        "player_id": "00-0038559",
+        "name": "Michael Wilson",
+        "position": "WR",
+        "target_share_with": 0.281,
+        "target_share_without": 0.089,
+        "carry_share_with": 0.007,
+        "carry_share_without": 0.01
        },
        {
         "player_id": "00-0041368",
         "name": "Harrison Wallace III",
         "position": "WR",
         "target_share_with": 0.0,
-        "target_share_without": 0.237,
+        "target_share_without": 0.134,
         "carry_share_with": 0.0,
         "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0037263",
-        "name": "Tyler Allgeier",
-        "position": "RB",
-        "target_share_with": 0.073,
-        "target_share_without": 0.036,
-        "carry_share_with": 0.399,
-        "carry_share_without": 0.594
        },
        {
         "player_id": "00-0036646",
         "name": "Simi Fehoko",
         "position": "WR",
-        "target_share_with": 0.006,
-        "target_share_without": 0.144,
+        "target_share_with": 0.004,
+        "target_share_without": 0.085,
         "carry_share_with": 0.0,
-        "carry_share_without": 0.023
+        "carry_share_without": 0.015
        },
        {
         "player_id": "00-0033119",
         "name": "Jacoby Brissett",
         "position": "QB",
-        "target_share_with": 0.003,
+        "target_share_with": 0.004,
         "target_share_without": 0.0,
-        "carry_share_with": 0.117,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0033307",
-        "name": "Kendrick Bourne",
-        "position": "WR",
-        "target_share_with": 0.111,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
+        "carry_share_with": 0.116,
+        "carry_share_without": 0.044
        }
       ],
       "caveat": "descriptive, not a validated projection"
@@ -6451,17 +6454,14 @@
       "caveat": "descriptive, not a validated projection"
      },
      {
-      "absent_player_id": "00-0041027",
-      "absent_name": "Jeremiyah Love",
-      "position": "RB",
-      "season_target_share": 0.06,
-      "season_carry_share": 0.521,
-      "games_with": 6,
-      "games_without": 8,
+      "absent_player_id": "00-0038559",
+      "absent_name": "Michael Wilson",
+      "position": "WR",
+      "season_target_share": 0.257,
+      "season_carry_share": 0.013,
+      "games_with": 9,
+      "games_without": 5,
       "games_without_ids": [
-       "2026_06_ARI_LA",
-       "2026_07_DEN_ARI",
-       "2026_09_ARI_SEA",
        "2026_10_LA_ARI",
        "2026_11_ARI_KC",
        "2026_12_WAS_ARI",
@@ -6470,64 +6470,64 @@
       ],
       "share_moves": [
        {
-        "player_id": "00-0037263",
-        "name": "Tyler Allgeier",
+        "player_id": "00-0041027",
+        "name": "Jeremiyah Love",
         "position": "RB",
-        "target_share_with": 0.072,
-        "target_share_without": 0.053,
-        "carry_share_with": 0.315,
-        "carry_share_without": 0.58
-       },
-       {
-        "player_id": "00-0037157",
-        "name": "Bam Knight",
-        "position": "RB",
-        "target_share_with": 0.009,
-        "target_share_without": 0.045,
-        "carry_share_with": 0.041,
-        "carry_share_without": 0.234
-       },
-       {
-        "player_id": "00-0038559",
-        "name": "Michael Wilson",
-        "position": "WR",
-        "target_share_with": 0.281,
-        "target_share_without": 0.089,
-        "carry_share_with": 0.007,
-        "carry_share_without": 0.01
+        "target_share_with": 0.041,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.341,
+        "carry_share_without": 0.0
        },
        {
         "player_id": "00-0041368",
         "name": "Harrison Wallace III",
         "position": "WR",
         "target_share_with": 0.0,
-        "target_share_without": 0.134,
+        "target_share_without": 0.237,
         "carry_share_with": 0.0,
         "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0037263",
+        "name": "Tyler Allgeier",
+        "position": "RB",
+        "target_share_with": 0.073,
+        "target_share_without": 0.036,
+        "carry_share_with": 0.399,
+        "carry_share_without": 0.594
        },
        {
         "player_id": "00-0036646",
         "name": "Simi Fehoko",
         "position": "WR",
-        "target_share_with": 0.004,
-        "target_share_without": 0.085,
+        "target_share_with": 0.006,
+        "target_share_without": 0.144,
         "carry_share_with": 0.0,
-        "carry_share_without": 0.015
+        "carry_share_without": 0.023
        },
        {
         "player_id": "00-0033119",
         "name": "Jacoby Brissett",
         "position": "QB",
-        "target_share_with": 0.004,
+        "target_share_with": 0.003,
         "target_share_without": 0.0,
-        "carry_share_with": 0.116,
-        "carry_share_without": 0.044
+        "carry_share_with": 0.117,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0033307",
+        "name": "Kendrick Bourne",
+        "position": "WR",
+        "target_share_with": 0.111,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
        }
       ],
       "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1746Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6938,10 +6938,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261224T1929Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-24T12:07:55+00:00",
-    "sha256": "c07acbd398148ba2f08eb2112616b6ee41c7316e12c87db1e4c7113ab0b1fe84",
+    "pulled_utc": "2026-12-24T19:29:33+00:00",
+    "sha256": "cacc2fa2afa70b4126bcf9c5202d35226be3b87276aa4e94facf88c78367bc25",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -7018,8 +7018,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "b6f010592f8b16fb5f870154bc7eb047e8f5f2f4fcef1fa8931f9adbc862f822",
-  "as_of": "2026-12-24T14:13:22Z",
+  "receipt_id": "fdeaf9ea816c94d49a4d76b53597e7006d306749e53774e08bf15eebd81b4232",
+  "as_of": "2026-12-24T19:58:07Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

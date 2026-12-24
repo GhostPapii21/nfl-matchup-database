@@ -1,6 +1,6 @@
 # 2026_16_BUF_DEN: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Denver Broncos defense vs Buffalo Bills offense
 
@@ -30,20 +30,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Jonathon Cooper | WLB | 6 | 4 | 0.5 | 2.8 | 4.2 | 0 | 0 | 82.3 | 2 | too few throws | 2.8 |  |
-| Alex Singleton | LILB | 7 | 32 | 3.0 | 30.9 | 6.8 | 1 | 0 | 95.3 | 8 | 60 of 66 | 32.3 | *** weak |
-| Justin Strnad | RILB | 7 | 29 | 3.1 | 30.1 | 7.3 | 1 | 0 | 107.1 | 4 | 59 of 66 | 26.1 | weak |
+| Jordan Turner | LILB | 2 | 2 | 0.5 | 5.0 | 5.0 | 0 | 0 | 64.6 | 1 | too few throws | 5.0 |  |
+| Justin Strnad | RILB | 7 | 29 | 3.1 | 30.1 | 7.3 | 1 | 0 | 107.1 | 4 | 59 of 65 | 26.1 | weak |
 | Nik Bonitto | SLB | 7 | 4 | 0.4 | 12.4 | 21.8 | 1 | 0 | 156.2 | 4 | too few throws | 7.4 |  |
-| Pat Surtain II | LCB | 7 | 33 | 2.7 | 21.4 | 4.5 | 2 | 0 | 89.2 | 5 | 17 of 95 | 25.4 |  |
+| Pat Surtain II | LCB | 7 | 33 | 2.7 | 21.4 | 4.5 | 2 | 0 | 89.2 | 5 | 16 of 94 | 25.4 |  |
 | Talanoa Hufanga | SS | 7 | 22 | 1.1 | 24.6 | 7.8 | 0 | 2 | 27.1 | 6 | 34 of 62 | 19.2 |  |
-| Brandon Jones | FS | 7 | 25 | 2.1 | 30.3 | 8.5 | 0 | 1 | 70.8 | 8 | 47 of 62 | 33.9 | weak |
-| Riley Moss | RCB | 7 | 38 | 2.1 | 22.6 | 4.2 | 1 | 1 | 50.1 | 4 | 20 of 95 | 27.5 |  |
-| Ja'Quan McMillian | NB | 7 | 38 | 3.4 | 26.9 | 4.9 | 2 | 1 | 81.9 | 1 | 36 of 95 | 30.3 |  |
+| Brandon Jones | FS | 7 | 25 | 2.1 | 30.3 | 8.5 | 0 | 1 | 70.8 | 8 | 47 of 62 | 33.9 | *** weak |
+| Riley Moss | RCB | 7 | 38 | 2.1 | 22.6 | 4.2 | 1 | 1 | 50.1 | 4 | 19 of 94 | 27.5 |  |
+| Ja'Quan McMillian | NB | 7 | 38 | 3.4 | 26.9 | 4.9 | 2 | 1 | 81.9 | 1 | 35 of 94 | 30.3 |  |
 
-- Cornerbacks: average 23.6 yards and 2.8 catches a man each game, 4.6 yards a target, rank 5 of 32 teams (3 men).
-- Linebackers: average 30.5 yards and 3.1 catches a man each game, 7.0 yards a target, rank 31 of 32 teams (2 men).
+- Cornerbacks: average 23.6 yards and 2.8 catches a man each game, 4.6 yards a target, rank 4 of 32 teams (3 men).
+- Linebackers: average 30.1 yards and 3.1 catches a man each game, 7.3 yards a target, rank 31 of 32 teams (1 men).
 - Safeties: average 27.4 yards and 1.6 catches a man each game, 8.2 yards a target, rank 24 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -63,18 +63,6 @@ Personnel: 11 53%, 13 23%, 12 21%.
 ### Who produced against DEN's weak defenders
 
 Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.
-
-**Alex Singleton (LILB)**
-
-| Week | Opponent | He allowed | Their top producers |
-|---|---|---|---|
-| 14 | NYJ | 36 yards, 3 of 7 | Mason Taylor (TE24) 54 yards; Kenyon Sadiq (TE35) 24 yards |
-| 13 | MIA | 5 yards, 1 of 1 | Greg Dulcich (TE23) 20 yards; Ollie Gordon II (RB50) 4 yards |
-| 11 | LV | 39 yards, 1 of 5 | Ashton Jeanty (RB1) 90 yards; Ian Thomas (TE58) 19 yards |
-| 9 | CAR | 39 yards, 3 of 3 | Darren Waller (TE20) 90 yards; Tommy Tremble (TE27) 24 yards |
-| 8 | KC | 54 yards, 6 of 7, 1 TD | Emmett Johnson (RB5) 128 yards; Travis Kelce (TE3) 67 yards |
-| 7 | ARI | 38 yards, 4 of 5 | Trey McBride (TE2) 111 yards; Tyler Allgeier (RB53) 30 yards |
-| 6 | SEA | 5 yards, 3 of 4 | AJ Barner (TE36) 16 yards; Emanuel Wilson (RB36) 0 yards |
 
 **Justin Strnad (RILB)**
 
@@ -102,8 +90,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw DEN's weak defenders (estimated coverage)
 
-- **Dalton Kincaid (TE)**: 18% likely near Alex Singleton (LB), who allows 30.9 yards a game against 21.2 for the average, 60 of 66. All his likely coverage gives up 10% more than average.
-- **Ty Johnson (RB)**: 31% likely near Alex Singleton (LB), who allows 30.9 yards a game against 21.2 for the average, 60 of 66. All his likely coverage gives up 21% more than average.
+- **Ty Johnson (RB)**: 37% likely near Justin Strnad (LB), who allows 30.1 yards a game against 21.1 for the average, 59 of 65. All his likely coverage gives up 13% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
@@ -112,7 +99,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 - DEN D.J. Jones (NT): questionable (ESPN 2026-12-23).
 - DEN Tyler Onyedim (RDE): questionable (ESPN 2026-12-23).
 - DEN Jonathon Cooper (WLB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
-- DEN Alex Singleton (LILB): smaller role, 49% of snaps last game against 91% before; questionable (ESPN 2026-12-20: Singleton (ankle) has been ruled out for the remainder of Sunday's game versus the Raiders, Parker Gabriel of The Denver Post reports.).
+- DEN Jordan Turner (LILB): bigger role, 46% of snaps last game against 14% before.
 - DEN Brandon Jones (FS): smaller role, 54% of snaps last game against 78% before.
 - BUF Keon Coleman (Z): bigger role, 87% of snaps last game against 65% before.
 
@@ -142,11 +129,11 @@ Splits (FTN): blitzed -0.11 EPA on 69; not blitzed +0.19 EPA on 155; play action
 | DJ Moore (X) | 2025 with CHI, 84 targets: screen 15% (8 for 43 yards), hitch 14% (7 for 98 yards), post 13% (5 for 131 yards), dig 13% (6 for 99 yards) | Riley Moss (RCB) 23%, Pat Surtain II (LCB) 21%, Ja'Quan McMillian (NB) 21% |
 | Keon Coleman (Z) | 2025, 59 targets: go 19% (3 for 69 yards), slant 19% (10 for 58 yards), dig 15% (7 for 112 yards), hitch 15% (6 for 46 yards) | Riley Moss (RCB) 24%, Ja'Quan McMillian (NB) 22%, Pat Surtain II (LCB) 21% |
 | Khalil Shakir (SLOT) | 2025, 94 targets: screen 24% (19 for 123 yards), quick out 16% (13 for 65 yards), drag 13% (12 for 107 yards), dig 13% (6 for 60 yards) | Riley Moss (RCB) 20%, Pat Surtain II (LCB) 19%, Ja'Quan McMillian (NB) 19% |
-| Dalton Kincaid (TE1) | 2025, 49 targets: dig 20% (9 for 165 yards), hitch 16% (6 for 31 yards), screen 12% (6 for 68 yards), post 10% (3 for 70 yards) | Alex Singleton (LILB) 18%, Brandon Jones (FS) 18%, Talanoa Hufanga (SS) 17% |
-| Dawson Knox (TE2) | 2025, 48 targets: quick out 25% (9 for 62 yards), drag 17% (7 for 74 yards), corner 10% (1 for 16 yards), dig 8% (3 for 58 yards) | Alex Singleton (LILB) 19%, Brandon Jones (FS) 18%, Justin Strnad (RILB) 15% |
-| Jackson Hawes (TE3) | 2025, 19 targets: quick out 42% (8 for 68 yards), hitch 21% (3 for 33 yards), go 11% (1 for 29 yards), corner 5% (1 for 26 yards) | Alex Singleton (LILB) 18%, Talanoa Hufanga (SS) 18%, Brandon Jones (FS) 16% |
-| James Cook III (RB1) | 2025, 40 targets: hitch 30% (10 for 66 yards), swing 28% (11 for 43 yards), quick out 20% (5 for 80 yards), wheel 8% (3 for 15 yards) | Alex Singleton (LILB) 31%, Justin Strnad (RILB) 25%, Brandon Jones (FS) 8% |
-| Ty Johnson (RB2) | 2025, 33 targets: screen 42% (10 for 117 yards), swing 21% (6 for 39 yards), quick out 9% (2 for 9 yards), wheel 9% (1 for 9 yards) | Alex Singleton (LILB) 31%, Justin Strnad (RILB) 24%, Brandon Jones (FS) 8% |
+| Dalton Kincaid (TE1) | 2025, 49 targets: dig 20% (9 for 165 yards), hitch 16% (6 for 31 yards), screen 12% (6 for 68 yards), post 10% (3 for 70 yards) | Justin Strnad (RILB) 22%, Brandon Jones (FS) 18%, Talanoa Hufanga (SS) 17% |
+| Dawson Knox (TE2) | 2025, 48 targets: quick out 25% (9 for 62 yards), drag 17% (7 for 74 yards), corner 10% (1 for 16 yards), dig 8% (3 for 58 yards) | Justin Strnad (RILB) 24%, Brandon Jones (FS) 18%, Talanoa Hufanga (SS) 15% |
+| Jackson Hawes (TE3) | 2025, 19 targets: quick out 42% (8 for 68 yards), hitch 21% (3 for 33 yards), go 11% (1 for 29 yards), corner 5% (1 for 26 yards) | Justin Strnad (RILB) 22%, Talanoa Hufanga (SS) 18%, Brandon Jones (FS) 16% |
+| James Cook III (RB1) | 2025, 40 targets: hitch 30% (10 for 66 yards), swing 28% (11 for 43 yards), quick out 20% (5 for 80 yards), wheel 8% (3 for 15 yards) | Justin Strnad (RILB) 38%, Jordan Turner (LILB) 12%, Jonathon Cooper (WLB) 9% |
+| Ty Johnson (RB2) | 2025, 33 targets: screen 42% (10 for 117 yards), swing 21% (6 for 39 yards), quick out 9% (2 for 9 yards), wheel 9% (1 for 9 yards) | Justin Strnad (RILB) 37%, Jordan Turner (LILB) 12%, Jonathon Cooper (WLB) 9% |
 
 ### What the DEN defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -191,20 +178,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Greg Rousseau | WLB | 7 | 1 | 0.0 | 0.0 | 0.0 | 0 | 0 | 39.6 | 1 | too few throws | 1.2 |  |
-| Dorian Williams | LILB | 7 | 16 | 1.6 | 13.9 | 6.1 | 0 | 2 | 45.1 | 0 | 13 of 66 | 16.0 |  |
-| Terrel Bernard | RILB | 7 | 26 | 2.6 | 18.4 | 5.0 | 0 | 1 | 64.4 | 3 | 25 of 66 | 23.6 |  |
+| Dorian Williams | LILB | 7 | 16 | 1.6 | 13.9 | 6.1 | 0 | 2 | 45.1 | 0 | 13 of 65 | 16.0 |  |
+| Terrel Bernard | RILB | 7 | 26 | 2.6 | 18.4 | 5.0 | 0 | 1 | 64.4 | 3 | 25 of 65 | 23.6 |  |
 | Bradley Chubb | SLB | 7 | 2 | 0.3 | 2.7 | 9.5 | 0 | 0 | 106.2 | 1 | too few throws | 2.0 |  |
-| Christian Benford | LCB | 7 | 32 | 2.0 | 28.3 | 6.2 | 1 | 0 | 74.7 | 0 | 38 of 95 | 35.2 |  |
-| Amani Hooker | SS | 7 | 27 | 1.7 | 17.6 | 4.6 | 0 | 3 | 18.5 | 0 | 13 of 62 | 27.2 |  |
+| Christian Benford | LCB | 7 | 32 | 2.0 | 28.3 | 6.2 | 1 | 0 | 74.7 | 0 | 37 of 94 | 35.2 |  |
+| Amani Hooker | SS | 7 | 27 | 1.7 | 17.6 | 4.6 | 0 | 3 | 18.5 | 0 | 14 of 62 | 27.2 |  |
 | Cole Bishop | FS | 7 | 25 | 1.9 | 26.6 | 7.4 | 2 | 0 | 103.1 | 3 | 39 of 62 | 30.8 |  |
-| Davison Igbinosun | RCB | 7 | 35 | 2.6 | 38.7 | 7.7 | 1 | 2 | 62.9 | 3 | 63 of 95 | 35.2 | *** |
-| Jordan Hancock | NB | 5 | 21 | 2.8 | 31.8 | 7.6 | 1 | 0 | 105.1 | 0 | 49 of 95 | 31.8 |  |
+| Davison Igbinosun | RCB | 7 | 35 | 2.6 | 38.7 | 7.7 | 1 | 2 | 62.9 | 3 | 62 of 94 | 35.2 | *** |
+| Jordan Hancock | NB | 5 | 21 | 2.8 | 31.8 | 7.6 | 1 | 0 | 105.1 | 0 | 48 of 94 | 31.8 |  |
 
 - Cornerbacks: average 32.9 yards and 2.5 catches a man each game, 7.1 yards a target, rank 16 of 32 teams (3 men).
 - Linebackers: average 16.1 yards and 2.1 catches a man each game, 5.4 yards a target, rank 6 of 32 teams (2 men).
 - Safeties: average 22.1 yards and 1.8 catches a man each game, 5.9 yards a target, rank 12 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 

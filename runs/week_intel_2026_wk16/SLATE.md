@@ -2,7 +2,7 @@
 
 Research context only. ATS/OU use each past game's nflverse reported close. Q2 is the second quarter alone. None of these trends beat the closing line in held-out tests (see research/week_intel_2026-12-20/README.md).
 
-## 2026_16_HOU_PHI  (kickoff 2026-12-25T01:15Z, home line 7.0, total 35.5, recall RESEARCH_ONLY)
+## 2026_16_HOU_PHI  (kickoff 2026-12-25T01:15Z, home line 6.5, total 35.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | DEN | 27.8-22.6 | 26.3-20.5 | 9-5-0 | 8-6-0 | 3.8-4.6 | 10.0-8.6 | 4-8-2 | 7-6-1 | 13.8-13.2 | 2.5 |
 | BUF | 27.4-22.0 | 29.7-20.2 | 10-3-1 | 8-6-0 | 5.2-4.8 | 6.6-8.4 | 10-3-1 | 9-3-2 | 11.8-13.2 | 2.43 |
 
-## 2026_16_LA_SEA  (kickoff 2026-12-26T01:15Z, home line -3.5, total 40.5, recall RESEARCH_ONLY)
+## 2026_16_LA_SEA  (kickoff 2026-12-26T01:15Z, home line -3.5, total 38.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Research context only. ATS/OU use each past game's nflverse reported close. Q2 i
 | BAL | 24.2-26.0 | 19.4-27.0 | 5-8-1 | 9-5-0 | 5.6-4.0 | 8.8-9.8 | 7-6-1 | 9-5-0 | 14.4-13.8 | -10.71 |
 | CLE | 21.4-16.8 | 18.7-18.5 | 9-5-0 | 7-7-0 | 4.8-3.4 | 7.4-3.8 | 9-3-2 | 7-6-1 | 12.2-7.2 | 0.07 |
 
-## 2026_16_LAC_MIA  (kickoff 2026-12-27T18:00Z, home line 4.5, total 41.5, recall RESEARCH_ONLY)
+## 2026_16_LAC_MIA  (kickoff 2026-12-27T18:00Z, home line 4.5, total 42.5, recall RESEARCH_ONLY)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|

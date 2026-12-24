@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-24T14:13:28+00:00",
+ "generated_utc": "2026-12-24T19:58:14+00:00",
  "as_of_utc": "2026-12-25T01:15:00+00:00",
  "game": {
   "game_id": "2026_16_HOU_PHI",
@@ -19,10 +19,10 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
-  "pulled_utc": "2026-12-24T12:07:55+00:00",
-  "home_spread": 7.0,
-  "away_spread": -7.0,
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1929Z.csv",
+  "pulled_utc": "2026-12-24T19:29:33+00:00",
+  "home_spread": 6.5,
+  "away_spread": -6.5,
   "total": 35.5,
   "caveat": "nflverse reported closing line; sportsbook and quote time not verified. Not a sharp (Pinnacle/Circa) close. Codex owns live book prices; use theirs for any price."
  },
@@ -30,7 +30,7 @@
   "PHI": {
    "side": "home",
    "opponent": "HOU",
-   "current_team_spread": 7.0,
+   "current_team_spread": 6.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -502,7 +502,7 @@
         "n": 10
        },
        {
-        "team_line": 0.0,
+        "team_line": -0.5,
         "cover": 2,
         "fail": 8,
         "push": 0,
@@ -530,21 +530,7 @@
         "n": 10
        },
        {
-        "team_line": 4.0,
-        "cover": 4,
-        "fail": 6,
-        "push": 0,
-        "n": 10
-       },
-       {
         "team_line": 6.5,
-        "cover": 4,
-        "fail": 6,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "team_line": 7.0,
         "cover": 4,
         "fail": 6,
         "push": 0,
@@ -558,7 +544,7 @@
         "n": 10
        },
        {
-        "team_line": 10.0,
+        "team_line": 9.5,
         "cover": 6,
         "fail": 4,
         "push": 0,
@@ -572,7 +558,7 @@
         "n": 10
        },
        {
-        "team_line": 14.0,
+        "team_line": 13.5,
         "cover": 7,
         "fail": 3,
         "push": 0,
@@ -678,7 +664,7 @@
         "n": 14
        },
        {
-        "team_line": 0.0,
+        "team_line": -0.5,
         "cover": 4,
         "fail": 10,
         "push": 0,
@@ -706,21 +692,7 @@
         "n": 14
        },
        {
-        "team_line": 4.0,
-        "cover": 6,
-        "fail": 7,
-        "push": 1,
-        "n": 14
-       },
-       {
         "team_line": 6.5,
-        "cover": 7,
-        "fail": 7,
-        "push": 0,
-        "n": 14
-       },
-       {
-        "team_line": 7.0,
         "cover": 7,
         "fail": 7,
         "push": 0,
@@ -734,7 +706,7 @@
         "n": 14
        },
        {
-        "team_line": 10.0,
+        "team_line": 9.5,
         "cover": 9,
         "fail": 5,
         "push": 0,
@@ -748,7 +720,7 @@
         "n": 14
        },
        {
-        "team_line": 14.0,
+        "team_line": 13.5,
         "cover": 10,
         "fail": 4,
         "push": 0,
@@ -2857,6 +2829,76 @@
     ],
     "injury_redistribution": [
      {
+      "absent_player_id": "00-0034844",
+      "absent_name": "Saquon Barkley",
+      "position": "RB",
+      "season_target_share": 0.045,
+      "season_carry_share": 0.439,
+      "games_with": 12,
+      "games_without": 2,
+      "games_without_ids": [
+       "2026_05_PHI_JAX",
+       "2026_06_CAR_PHI"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0037258",
+        "name": "Dameon Pierce",
+        "position": "RB",
+        "target_share_with": 0.003,
+        "target_share_without": 0.123,
+        "carry_share_with": 0.049,
+        "carry_share_without": 0.742
+       },
+       {
+        "player_id": "00-0034351",
+        "name": "Dallas Goedert",
+        "position": "TE",
+        "target_share_with": 0.081,
+        "target_share_without": 0.21,
+        "carry_share_with": 0.004,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0038555",
+        "name": "Tank Bigsby",
+        "position": "RB",
+        "target_share_with": 0.015,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.119,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0038393",
+        "name": "Dontayvion Wicks",
+        "position": "WR",
+        "target_share_with": 0.06,
+        "target_share_without": 0.148,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0039398",
+        "name": "Joe Milton III",
+        "position": "QB",
+        "target_share_with": 0.0,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.081,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0040024",
+        "name": "Darius Cooper",
+        "position": "WR",
+        "target_share_with": 0.126,
+        "target_share_without": 0.062,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       }
+      ],
+      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
+     },
+     {
       "absent_player_id": "00-0038393",
       "absent_name": "Dontayvion Wicks",
       "position": "WR",
@@ -2931,79 +2973,9 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
-     },
-     {
-      "absent_player_id": "00-0034844",
-      "absent_name": "Saquon Barkley",
-      "position": "RB",
-      "season_target_share": 0.045,
-      "season_carry_share": 0.439,
-      "games_with": 12,
-      "games_without": 2,
-      "games_without_ids": [
-       "2026_05_PHI_JAX",
-       "2026_06_CAR_PHI"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0037258",
-        "name": "Dameon Pierce",
-        "position": "RB",
-        "target_share_with": 0.003,
-        "target_share_without": 0.123,
-        "carry_share_with": 0.049,
-        "carry_share_without": 0.742
-       },
-       {
-        "player_id": "00-0034351",
-        "name": "Dallas Goedert",
-        "position": "TE",
-        "target_share_with": 0.081,
-        "target_share_without": 0.21,
-        "carry_share_with": 0.004,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038555",
-        "name": "Tank Bigsby",
-        "position": "RB",
-        "target_share_with": 0.015,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.119,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038393",
-        "name": "Dontayvion Wicks",
-        "position": "WR",
-        "target_share_with": 0.06,
-        "target_share_without": 0.148,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0039398",
-        "name": "Joe Milton III",
-        "position": "QB",
-        "target_share_with": 0.0,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.081,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0040024",
-        "name": "Darius Cooper",
-        "position": "WR",
-        "target_share_with": 0.126,
-        "target_share_without": 0.062,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       }
-      ],
-      "caveat": "small sample; games missed this season only. Descriptive, not a validated projection."
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1746Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3398,7 +3370,7 @@
   "HOU": {
    "side": "away",
    "opponent": "PHI",
-   "current_team_spread": -7.0,
+   "current_team_spread": -6.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -3828,7 +3800,7 @@
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
        {
-        "team_line": -14.0,
+        "team_line": -13.5,
         "cover": 3,
         "fail": 7,
         "push": 0,
@@ -3842,7 +3814,7 @@
         "n": 10
        },
        {
-        "team_line": -10.0,
+        "team_line": -9.5,
         "cover": 3,
         "fail": 7,
         "push": 0,
@@ -3856,21 +3828,7 @@
         "n": 10
        },
        {
-        "team_line": -7.0,
-        "cover": 3,
-        "fail": 7,
-        "push": 0,
-        "n": 10
-       },
-       {
         "team_line": -6.5,
-        "cover": 3,
-        "fail": 7,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "team_line": -4.0,
         "cover": 3,
         "fail": 7,
         "push": 0,
@@ -3898,7 +3856,7 @@
         "n": 10
        },
        {
-        "team_line": 0.0,
+        "team_line": 0.5,
         "cover": 5,
         "fail": 5,
         "push": 0,
@@ -4004,7 +3962,7 @@
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
        {
-        "team_line": -14.0,
+        "team_line": -13.5,
         "cover": 3,
         "fail": 11,
         "push": 0,
@@ -4018,7 +3976,7 @@
         "n": 14
        },
        {
-        "team_line": -10.0,
+        "team_line": -9.5,
         "cover": 3,
         "fail": 11,
         "push": 0,
@@ -4032,21 +3990,7 @@
         "n": 14
        },
        {
-        "team_line": -7.0,
-        "cover": 3,
-        "fail": 11,
-        "push": 0,
-        "n": 14
-       },
-       {
         "team_line": -6.5,
-        "cover": 3,
-        "fail": 11,
-        "push": 0,
-        "n": 14
-       },
-       {
-        "team_line": -4.0,
         "cover": 3,
         "fail": 11,
         "push": 0,
@@ -4074,7 +4018,7 @@
         "n": 14
        },
        {
-        "team_line": 0.0,
+        "team_line": 0.5,
         "cover": 5,
         "fail": 9,
         "push": 0,
@@ -6212,6 +6156,80 @@
     ],
     "injury_redistribution": [
      {
+      "absent_player_id": "00-0035685",
+      "absent_name": "David Montgomery",
+      "position": "RB",
+      "season_target_share": 0.07,
+      "season_carry_share": 0.503,
+      "games_with": 8,
+      "games_without": 6,
+      "games_without_ids": [
+       "2026_06_HOU_JAX",
+       "2026_07_NYG_HOU",
+       "2026_09_HOU_LAC",
+       "2026_10_HOU_CLE",
+       "2026_14_HOU_WAS",
+       "2026_15_JAX_HOU"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0040583",
+        "name": "Woody Marks",
+        "position": "RB",
+        "target_share_with": 0.084,
+        "target_share_without": 0.086,
+        "carry_share_with": 0.308,
+        "carry_share_without": 0.583
+       },
+       {
+        "player_id": "00-0039405",
+        "name": "Jawhar Jordan",
+        "position": "RB",
+        "target_share_with": 0.0,
+        "target_share_without": 0.023,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.165
+       },
+       {
+        "player_id": "00-0039849",
+        "name": "Marvin Harrison Jr.",
+        "position": "WR",
+        "target_share_with": 0.037,
+        "target_share_without": 0.108,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0038705",
+        "name": "Emari Demercado",
+        "position": "RB",
+        "target_share_with": 0.007,
+        "target_share_without": 0.018,
+        "carry_share_with": 0.026,
+        "carry_share_without": 0.094
+       },
+       {
+        "player_id": "00-0038977",
+        "name": "Tank Dell",
+        "position": "WR",
+        "target_share_with": 0.055,
+        "target_share_without": 0.108,
+        "carry_share_with": 0.005,
+        "carry_share_without": 0.014
+       },
+       {
+        "player_id": "00-0038728",
+        "name": "Jared Wayne",
+        "position": "WR",
+        "target_share_with": 0.044,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       }
+      ],
+      "caveat": "descriptive, not a validated projection"
+     },
+     {
       "absent_player_id": "00-0039405",
       "absent_name": "Jawhar Jordan",
       "position": "RB",
@@ -6289,83 +6307,9 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
-     },
-     {
-      "absent_player_id": "00-0035685",
-      "absent_name": "David Montgomery",
-      "position": "RB",
-      "season_target_share": 0.07,
-      "season_carry_share": 0.503,
-      "games_with": 8,
-      "games_without": 6,
-      "games_without_ids": [
-       "2026_06_HOU_JAX",
-       "2026_07_NYG_HOU",
-       "2026_09_HOU_LAC",
-       "2026_10_HOU_CLE",
-       "2026_14_HOU_WAS",
-       "2026_15_JAX_HOU"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0040583",
-        "name": "Woody Marks",
-        "position": "RB",
-        "target_share_with": 0.084,
-        "target_share_without": 0.086,
-        "carry_share_with": 0.308,
-        "carry_share_without": 0.583
-       },
-       {
-        "player_id": "00-0039405",
-        "name": "Jawhar Jordan",
-        "position": "RB",
-        "target_share_with": 0.0,
-        "target_share_without": 0.023,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.165
-       },
-       {
-        "player_id": "00-0039849",
-        "name": "Marvin Harrison Jr.",
-        "position": "WR",
-        "target_share_with": 0.037,
-        "target_share_without": 0.108,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038705",
-        "name": "Emari Demercado",
-        "position": "RB",
-        "target_share_with": 0.007,
-        "target_share_without": 0.018,
-        "carry_share_with": 0.026,
-        "carry_share_without": 0.094
-       },
-       {
-        "player_id": "00-0038977",
-        "name": "Tank Dell",
-        "position": "WR",
-        "target_share_with": 0.055,
-        "target_share_without": 0.108,
-        "carry_share_with": 0.005,
-        "carry_share_without": 0.014
-       },
-       {
-        "player_id": "00-0038728",
-        "name": "Jared Wayne",
-        "position": "WR",
-        "target_share_with": 0.044,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1746Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6758,10 +6702,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261224T1929Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-24T12:07:55+00:00",
-    "sha256": "c07acbd398148ba2f08eb2112616b6ee41c7316e12c87db1e4c7113ab0b1fe84",
+    "pulled_utc": "2026-12-24T19:29:33+00:00",
+    "sha256": "cacc2fa2afa70b4126bcf9c5202d35226be3b87276aa4e94facf88c78367bc25",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -6838,8 +6782,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "3498faf0b6a1567d99a91eea2440b070f4b6db398af7b2ded789f0e42e38d726",
-  "as_of": "2026-12-24T14:13:22Z",
+  "receipt_id": "0a9399bd9754a2ac6a7cb48766b4afee29f3026fc741d701b3d59add2762bbdd",
+  "as_of": "2026-12-24T19:58:07Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

@@ -1,6 +1,6 @@
 # 2026_16_LA_SEA: coverage map
 
-Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T19:52+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Seattle Seahawks defense vs Los Angeles Rams offense
 
@@ -30,20 +30,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DeMarcus Lawrence | WLB | 7 | 1 | 0.1 | 0.6 | 4.0 | 0 | 0 | 83.3 | 1 | too few throws | 0.3 |  |
-| Drake Thomas | LILB | 7 | 16 | 1.7 | 9.7 | 4.2 | 0 | 0 | 82.3 | 4 | 7 of 66 | 12.6 |  |
-| Ernest Jones IV | RILB | 7 | 37 | 4.0 | 43.7 | 8.3 | 1 | 1 | 97.4 | 7 | 66 of 66 | 37.4 | *** weak |
+| Drake Thomas | LILB | 7 | 16 | 1.7 | 9.7 | 4.2 | 0 | 0 | 82.3 | 4 | 7 of 65 | 12.6 |  |
+| Ernest Jones IV | RILB | 7 | 37 | 4.0 | 43.7 | 8.3 | 1 | 1 | 97.4 | 7 | 65 of 65 | 37.4 | *** weak |
 | Uchenna Nwosu | SLB | 7 | 3 | 0.1 | 2.0 | 4.7 | 0 | 0 | 49.3 | 4 | too few throws | 1.7 |  |
-| Devon Witherspoon | LCB | 7 | 31 | 2.6 | 23.6 | 5.3 | 1 | 1 | 70.0 | 3 | 22 of 95 | 24.3 |  |
+| Devon Witherspoon | LCB | 7 | 31 | 2.6 | 23.6 | 5.3 | 1 | 1 | 70.0 | 3 | 21 of 94 | 24.3 |  |
 | Ty Okada | SS | 7 | 16 | 1.0 | 8.0 | 3.5 | 0 | 1 | 27.1 | 3 | 1 of 62 | 9.9 |  |
 | Julian Love | FS | 7 | 24 | 2.3 | 40.7 | 11.9 | 2 | 0 | 134.9 | 3 | 59 of 62 | 26.5 | weak |
-| Josh Jobe | RCB | 7 | 46 | 3.9 | 43.1 | 6.6 | 1 | 1 | 76.5 | 5 | 73 of 95 | 36.6 | weak |
-| Nick Emmanwori | NB | 7 | 26 | 2.3 | 21.4 | 5.8 | 1 | 1 | 74.2 | 6 | 17 of 95 | 17.6 |  |
+| Josh Jobe | RCB | 7 | 46 | 3.9 | 43.1 | 6.6 | 1 | 1 | 76.5 | 5 | 72 of 94 | 36.6 | weak |
+| Nick Emmanwori | NB | 7 | 26 | 2.3 | 21.4 | 5.8 | 1 | 1 | 74.2 | 6 | 16 of 94 | 17.6 |  |
 
-- Cornerbacks: average 29.4 yards and 2.9 catches a man each game, 6.0 yards a target, rank 11 of 32 teams (3 men).
+- Cornerbacks: average 29.4 yards and 2.9 catches a man each game, 6.0 yards a target, rank 10 of 32 teams (3 men).
 - Linebackers: average 26.7 yards and 2.9 catches a man each game, 7.1 yards a target, rank 28 of 32 teams (2 men).
-- Safeties: average 24.4 yards and 1.6 catches a man each game, 8.5 yards a target, rank 17 of 32 teams (2 men).
+- Safeties: average 24.4 yards and 1.6 catches a man each game, 8.5 yards a target, rank 18 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -103,8 +103,8 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw SEA's weak defenders (estimated coverage)
 
-- **Colby Parkinson (TE)**: 21% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.2 for the average, 66 of 66. All his likely coverage gives up 14% more than average.
-- **Kyren Williams (RB)**: 30% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.2 for the average, 66 of 66. All his likely coverage gives up 20% more than average.
+- **Colby Parkinson (TE)**: 21% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.1 for the average, 65 of 65. All his likely coverage gives up 15% more than average.
+- **Kyren Williams (RB)**: 30% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.1 for the average, 65 of 65. All his likely coverage gives up 20% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
@@ -193,20 +193,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Byron Young | WLB | 7 | 3 | 0.1 | 2.6 | 6.0 | 0 | 0 | 54.9 | 1 | too few throws | 8.6 |  |
-| Nate Landman | LILB | 7 | 11 | 1.1 | 7.3 | 4.6 | 0 | 0 | 82.0 | 6 | 3 of 66 | 9.0 |  |
+| Nate Landman | LILB | 7 | 11 | 1.1 | 7.3 | 4.6 | 0 | 0 | 82.0 | 6 | 3 of 65 | 9.0 |  |
 | Shaun Dolac | RILB | 6 | 6 | 0.8 | 7.0 | 7.0 | 0 | 0 | 95.8 | 3 | too few throws | 7.0 |  |
 | Myles Garrett | SLB | 4 | 0 | 0.0 | 0.0 |  | 0 | 0 |  | 0 | too few throws | 0.0 |  |
-| Josh Wallace | LCB | 7 | 37 | 3.1 | 24.6 | 4.6 | 0 | 0 | 71.0 | 0 | 27 of 95 | 21.7 |  |
+| Josh Wallace | LCB | 7 | 37 | 3.1 | 24.6 | 4.6 | 0 | 0 | 71.0 | 0 | 26 of 94 | 21.7 |  |
 | Kam Curl | SS | 7 | 20 | 2.7 | 45.3 | 15.8 | 2 | 0 | 152.1 | 9 | 60 of 62 | 34.2 | *** weak |
-| Kamren Kinchens | FS | 7 | 14 | 1.6 | 17.6 | 8.8 | 1 | 2 | 87.5 | 3 | 13 of 62 | 20.5 |  |
-| Trent McDuffie | RCB | 7 | 29 | 2.1 | 19.3 | 4.7 | 0 | 1 | 50.2 | 3 | 13 of 95 | 17.2 |  |
-| Quentin Lake | NB | 7 | 32 | 3.0 | 41.1 | 9.0 | 0 | 2 | 68.2 | 4 | 70 of 95 | 38.5 |  |
+| Kamren Kinchens | FS | 7 | 14 | 1.6 | 17.6 | 8.8 | 1 | 2 | 87.5 | 3 | 14 of 62 | 20.5 |  |
+| Trent McDuffie | RCB | 7 | 29 | 2.1 | 19.3 | 4.7 | 0 | 1 | 50.2 | 3 | 13 of 94 | 17.2 |  |
+| Quentin Lake | NB | 7 | 32 | 3.0 | 41.1 | 9.0 | 0 | 2 | 68.2 | 4 | 69 of 94 | 38.5 |  |
 
-- Cornerbacks: average 28.3 yards and 2.8 catches a man each game, 6.1 yards a target, rank 10 of 32 teams (3 men).
+- Cornerbacks: average 28.3 yards and 2.8 catches a man each game, 6.1 yards a target, rank 9 of 32 teams (3 men).
 - Linebackers: average 7.3 yards and 1.1 catches a man each game, 4.6 yards a target, rank 1 of 32 teams (1 men).
 - Safeties: average 31.4 yards and 2.1 catches a man each game, 12.9 yards a target, rank 28 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
+The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 

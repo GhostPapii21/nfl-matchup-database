@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24T14:13:22Z",
+ "as_of": "2026-12-24T19:58:07Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "c7501ff52ae84512c21319752b0fab159ad04c1f",
-    "committed_at": "2026-12-22T04:02:16Z",
+    "commit": "29f665cc01874915825a74172749bd7705a2725a",
+    "committed_at": "2026-12-22T07:13:43Z",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -58,7 +58,7 @@
  "external_lessons": [
   {
    "activation_status": "quarantined",
-   "available_at": "2026-12-23T19:41:59Z",
+   "available_at": "2026-12-24T19:39:27Z",
    "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
    "confidence": null,
    "corrected_distinction": null,
@@ -69,10 +69,10 @@
    "mandatory": false,
    "mechanism": "Coverage map of the KC defense, weeks 13, 14, 15: no zone leaked more than once.",
    "numeric_weight": 0,
-   "rid": "c717845a2fe1ad1d874a227225e42c623228a3f2d1c0df0e8b1774673026897e",
+   "rid": "2d113e9afc8ee0fbc5e6bcf28ba2b73f13ed35227e19e27e2759c7cc7bf6828c",
    "source_ref": "research/learning_memory/research_intake/coverage_map_recent_games.json",
    "source_type": "reconciled_research_intake_v1",
-   "supporting_evidence": "wk15 vs NE: -0.37 points a dropback for NE with NE motion before the snap (13 plays), +0.50 without it (27). wk14 vs CIN: Ja'Marr Chase got open but was not paid: 4.4 yards of separation on 8 targets, only 80 yards against a 106 average. wk13 vs LA: +0.14 points a dropback for LA on LA play action (9 plays), -0.32 on other dropbacks (18). wk13 vs LA: Blake Corum ran for 107 yards, 33 more than the blocking and defenders allowed for. 26% of the runs faced eight or more in the box.",
+   "supporting_evidence": "wk15 vs NE: NE went at Mansoor Delane: 4 of 6 for 81 yards, 1 TD. wk15 vs NE: -0.37 points a dropback for NE with NE motion before the snap (13 plays), +0.50 without it (27). wk14 vs CIN: Ja'Marr Chase got open but was not paid: 4.4 yards of separation on 8 targets, only 80 yards against a 106 average. wk13 vs LA: +0.14 points a dropback for LA on LA play action (9 plays), -0.32 on other dropbacks (18).",
    "teams": [
     "KC"
    ],
@@ -1869,7 +1869,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "333c4eb904800bb6b8f8665c62b0ff94d7bdf64235dad9e91051c3302cc44093",
+ "receipt_id": "47929866834b512d7ace9153a8b3a71683410b7ff42e81201ed4e937b6a890c9",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "sunday_day",
@@ -1878,5 +1878,5 @@
   "SF",
   "KC"
  ],
- "trigger": "actions_workflow_dispatch"
+ "trigger": "scheduled"
 }
