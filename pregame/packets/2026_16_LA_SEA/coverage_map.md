@@ -1,6 +1,6 @@
 # 2026_16_LA_SEA: coverage map
 
-Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Seattle Seahawks defense vs Los Angeles Rams offense
 
@@ -30,20 +30,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DeMarcus Lawrence | WLB | 7 | 1 | 0.1 | 0.6 | 4.0 | 0 | 0 | 83.3 | 1 | too few throws | 0.3 |  |
-| Drake Thomas | LILB | 7 | 16 | 1.7 | 9.7 | 4.2 | 0 | 0 | 82.3 | 4 | 8 of 66 | 12.6 |  |
+| Drake Thomas | LILB | 7 | 16 | 1.7 | 9.7 | 4.2 | 0 | 0 | 82.3 | 4 | 7 of 66 | 12.6 |  |
 | Ernest Jones IV | RILB | 7 | 37 | 4.0 | 43.7 | 8.3 | 1 | 1 | 97.4 | 7 | 66 of 66 | 37.4 | *** weak |
 | Uchenna Nwosu | SLB | 7 | 3 | 0.1 | 2.0 | 4.7 | 0 | 0 | 49.3 | 4 | too few throws | 1.7 |  |
-| Devon Witherspoon | LCB | 7 | 31 | 2.6 | 23.6 | 5.3 | 1 | 1 | 70.0 | 3 | 22 of 94 | 24.3 |  |
+| Devon Witherspoon | LCB | 7 | 31 | 2.6 | 23.6 | 5.3 | 1 | 1 | 70.0 | 3 | 22 of 95 | 24.3 |  |
 | Ty Okada | SS | 7 | 16 | 1.0 | 8.0 | 3.5 | 0 | 1 | 27.1 | 3 | 1 of 62 | 9.9 |  |
 | Julian Love | FS | 7 | 24 | 2.3 | 40.7 | 11.9 | 2 | 0 | 134.9 | 3 | 59 of 62 | 26.5 | weak |
-| Josh Jobe | RCB | 7 | 46 | 3.9 | 43.1 | 6.6 | 1 | 1 | 76.5 | 5 | 73 of 94 | 36.6 | weak |
-| Nick Emmanwori | NB | 7 | 26 | 2.3 | 21.4 | 5.8 | 1 | 1 | 74.2 | 6 | 17 of 94 | 17.6 |  |
+| Josh Jobe | RCB | 7 | 46 | 3.9 | 43.1 | 6.6 | 1 | 1 | 76.5 | 5 | 73 of 95 | 36.6 | weak |
+| Nick Emmanwori | NB | 7 | 26 | 2.3 | 21.4 | 5.8 | 1 | 1 | 74.2 | 6 | 17 of 95 | 17.6 |  |
 
 - Cornerbacks: average 29.4 yards and 2.9 catches a man each game, 6.0 yards a target, rank 11 of 32 teams (3 men).
 - Linebackers: average 26.7 yards and 2.9 catches a man each game, 7.1 yards a target, rank 28 of 32 teams (2 men).
 - Safeties: average 24.4 yards and 1.6 catches a man each game, 8.5 yards a target, rank 17 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -70,7 +70,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
 | 15 | PHI | 66 yards, 5 of 5 | Eli Stowers (TE45) 38 yards; Saquon Barkley (RB75) 19 yards |
-| 14 | NYG | 62 yards, 5 of 7, 1 TD | Isaiah Likely (TE5) 66 yards; Tyrone Tracy Jr. (RB39) 7 yards |
+| 14 | NYG | 62 yards, 5 of 7, 1 TD | Isaiah Likely (TE5) 66 yards; Cam Skattebo (RB34) 7 yards |
 | 13 | DAL | 0 yards, 0 of 0 | Brevyn Spann-Ford (TE47) 25 yards; Luke Schoonmaker (TE68) 19 yards |
 | 12 | SF | 89 yards, 6 of 9 | George Kittle (TE6) 55 yards; Christian McCaffrey (RB2) 26 yards |
 | 10 | LV | 31 yards, 5 of 6 | Ashton Jeanty (RB1) 46 yards; Brock Bowers (TE1) 18 yards |
@@ -82,7 +82,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
 | 15 | PHI | 105 yards, 3 of 3, 1 TD | DeVonta Smith (WR14) 99 yards; Makai Lemon (WR73) 64 yards |
-| 14 | NYG | 0 yards, 0 of 2 | Isaiah Likely (TE5) 66 yards; Malik Nabers (WR18) 66 yards |
+| 14 | NYG | 0 yards, 0 of 2 | Malik Nabers (WR18) 66 yards; Isaiah Likely (TE5) 66 yards |
 | 13 | DAL | 21 yards, 1 of 1 | CeeDee Lamb (WR3) 99 yards; Ryan Flournoy (WR57) 33 yards |
 | 12 | SF | 49 yards, 3 of 5, 1 TD | Deebo Samuel Sr. (WR49) 87 yards; George Kittle (TE6) 55 yards |
 | 10 | LV | 25 yards, 2 of 3 | Cody White (WR133) 22 yards; Brock Bowers (TE1) 18 yards |
@@ -103,8 +103,8 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw SEA's weak defenders (estimated coverage)
 
-- **Colby Parkinson (TE)**: 21% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.1 for the average, 66 of 66. All his likely coverage gives up 15% more than average.
-- **Kyren Williams (RB)**: 30% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.1 for the average, 66 of 66. All his likely coverage gives up 20% more than average.
+- **Colby Parkinson (TE)**: 21% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.2 for the average, 66 of 66. All his likely coverage gives up 14% more than average.
+- **Kyren Williams (RB)**: 30% likely near Ernest Jones IV (LB), who allows 43.7 yards a game against 21.2 for the average, 66 of 66. All his likely coverage gives up 20% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
@@ -193,20 +193,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Byron Young | WLB | 7 | 3 | 0.1 | 2.6 | 6.0 | 0 | 0 | 54.9 | 1 | too few throws | 8.6 |  |
-| Nate Landman | LILB | 7 | 11 | 1.1 | 7.3 | 4.6 | 0 | 0 | 82.0 | 6 | 4 of 66 | 9.0 |  |
+| Nate Landman | LILB | 7 | 11 | 1.1 | 7.3 | 4.6 | 0 | 0 | 82.0 | 6 | 3 of 66 | 9.0 |  |
 | Shaun Dolac | RILB | 6 | 6 | 0.8 | 7.0 | 7.0 | 0 | 0 | 95.8 | 3 | too few throws | 7.0 |  |
 | Myles Garrett | SLB | 4 | 0 | 0.0 | 0.0 |  | 0 | 0 |  | 0 | too few throws | 0.0 |  |
-| Josh Wallace | LCB | 7 | 37 | 3.1 | 24.6 | 4.6 | 0 | 0 | 71.0 | 0 | 29 of 94 | 21.7 |  |
+| Josh Wallace | LCB | 7 | 37 | 3.1 | 24.6 | 4.6 | 0 | 0 | 71.0 | 0 | 27 of 95 | 21.7 |  |
 | Kam Curl | SS | 7 | 20 | 2.7 | 45.3 | 15.8 | 2 | 0 | 152.1 | 9 | 60 of 62 | 34.2 | *** weak |
 | Kamren Kinchens | FS | 7 | 14 | 1.6 | 17.6 | 8.8 | 1 | 2 | 87.5 | 3 | 13 of 62 | 20.5 |  |
-| Trent McDuffie | RCB | 7 | 29 | 2.1 | 19.3 | 4.7 | 0 | 1 | 50.2 | 3 | 12 of 94 | 17.2 |  |
-| Quentin Lake | NB | 7 | 32 | 3.0 | 41.1 | 9.0 | 0 | 2 | 68.2 | 4 | 69 of 94 | 38.5 |  |
+| Trent McDuffie | RCB | 7 | 29 | 2.1 | 19.3 | 4.7 | 0 | 1 | 50.2 | 3 | 13 of 95 | 17.2 |  |
+| Quentin Lake | NB | 7 | 32 | 3.0 | 41.1 | 9.0 | 0 | 2 | 68.2 | 4 | 70 of 95 | 38.5 |  |
 
 - Cornerbacks: average 28.3 yards and 2.8 catches a man each game, 6.1 yards a target, rank 10 of 32 teams (3 men).
 - Linebackers: average 7.3 yards and 1.1 catches a man each game, 4.6 yards a target, rank 1 of 32 teams (1 men).
 - Safeties: average 31.4 yards and 2.1 catches a man each game, 12.9 yards a target, rank 28 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -236,7 +236,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 8 | LAC | 47 yards, 3 of 3 | Ladd McConkey (WR36) 86 yards; Oronde Gadsden II (TE53) 52 yards |
 | 7 | LV | 39 yards, 5 of 5, 1 TD | Tre Tucker (WR38) 103 yards; Brock Bowers (TE1) 73 yards |
 | 6 | ARI | 0 yards, 0 of 0 | Trey McBride (TE2) 53 yards; Kendrick Bourne (WR68) 47 yards |
-| 5 | BUF | 26 yards, 1 of 1 | Khalil Shakir (WR28) 80 yards; Keon Coleman (WR90) 7 yards |
+| 5 | BUF | 26 yards, 1 of 1 | Khalil Shakir (WR28) 80 yards; Dalton Kincaid (TE8) 7 yards |
 
 ### Who is likely to draw LA's weak defenders (estimated coverage)
 
@@ -246,10 +246,9 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- LA Byron Young (WLB): questionable (ESPN 2026-12-23: Young (thigh) was estimated as a nonparticipant on the Rams' injury report Tuesday, Stu Jackson of the Rams' official site reports.).
 - LA Myles Garrett (SLB): questionable (ESPN 2026-12-23: Garrett (knee) was estimated as a nonparticipant on the Rams' injury report Tuesday, Stu Jackson of the Rams' official site reports.).
-- LA Josh Wallace (LCB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
-- SEA Zach Charbonnet (RB1): questionable (ESPN 2026-12-23: Charbonnet (concussion) was listed as a non-participant for Tuesday's practice walkthrough, John Boyle of the Seahawks&#39; official site reports.).
+- LA Josh Wallace (LCB): did not play a snap in the last game.
+- SEA Zach Charbonnet (RB1): questionable (ESPN 2026-12-23: Charbonnet (concussion) didn't practice Wednesday, Bob Condotta of The Seattle Times reports.).
 
 ### Sam Darnold, last 7 games (measured)
 
@@ -305,7 +304,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

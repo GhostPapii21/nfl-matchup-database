@@ -1,6 +1,6 @@
 # 2026_16_CLE_BAL: coverage map
 
-Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Baltimore Ravens defense vs Cleveland Browns offense
 
@@ -33,17 +33,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Roquan Smith | LILB | 7 | 21 | 2.1 | 19.0 | 6.3 | 0 | 0 | 88.0 | 1 | 27 of 66 | 21.4 |  |
 | Trenton Simpson | RILB | 7 | 17 | 2.0 | 21.6 | 8.9 | 0 | 0 | 103.7 | 3 | 37 of 66 | 15.9 |  |
 | Zion Young | SLB | 7 | 1 | 0.0 | 0.0 | 0.0 | 0 | 0 | 39.6 | 0 | too few throws | 0.0 |  |
-| T.J. Tampa | LCB | 6 | 34 | 3.7 | 41.8 | 7.4 | 4 | 1 | 113.7 | 2 | 71 of 94 | 41.8 | weak |
+| Nate Wiggins | LCB | 7 | 26 | 2.0 | 28.4 | 7.7 | 1 | 0 | 91.7 | 3 | 39 of 95 | 26.6 |  |
 | Jaylinn Hawkins | SS | 7 | 22 | 1.9 | 32.9 | 10.5 | 2 | 0 | 125.2 | 2 | 52 of 62 | 29.0 | weak |
-| Malaki Starks | FS | 7 | 21 | 1.3 | 22.3 | 7.4 | 3 | 0 | 108.3 | 2 | 30 of 62 | 27.3 |  |
-| Marlon Humphrey | RCB | 7 | 35 | 2.7 | 36.1 | 7.2 | 0 | 0 | 77.4 | 6 | 56 of 94 | 43.3 |  |
-| Kyle Hamilton | NB | 7 | 37 | 4.3 | 44.6 | 8.4 | 1 | 0 | 110.8 | 6 | 77 of 94 | 37.1 | *** weak |
+| Malaki Starks | FS | 7 | 21 | 1.3 | 22.3 | 7.4 | 3 | 0 | 108.3 | 2 | 31 of 62 | 27.3 |  |
+| Marlon Humphrey | RCB | 7 | 35 | 2.7 | 36.1 | 7.2 | 0 | 0 | 77.4 | 6 | 56 of 95 | 43.3 |  |
+| Kyle Hamilton | NB | 7 | 37 | 4.3 | 44.6 | 8.4 | 1 | 0 | 110.8 | 6 | 78 of 95 | 37.1 | *** weak |
 
-- Cornerbacks: average 40.8 yards and 3.6 catches a man each game, 7.7 yards a target, rank 27 of 32 teams (3 men).
-- Linebackers: average 20.3 yards and 2.1 catches a man each game, 7.5 yards a target, rank 17 of 32 teams (2 men).
+- Cornerbacks: average 36.4 yards and 3.0 catches a man each game, 7.8 yards a target, rank 23 of 32 teams (3 men).
+- Linebackers: average 20.3 yards and 2.1 catches a man each game, 7.5 yards a target, rank 15 of 32 teams (2 men).
 - Safeties: average 27.6 yards and 1.6 catches a man each game, 9.0 yards a target, rank 25 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -53,8 +53,8 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Denzel Boston (WR) | Z | +9% | deep left | 11% | 32.2 | 3.4 | 54% |
 | KC Concepcion (WR) | SLOT | +5% | short middle | 16% | 56.4 | 6.4 | 71% |
 | Harold Fannin Jr. (TE) | TE1 | +3% | short left | 24% | 72.6 | 7.8 | 83% |
-| Dylan Sampson (RB) | RB1 | -15% | short middle | 15% | 25.4 | 4.4 | 52% |
-| Raheim Sanders (RB) | RB2 | -17% | short left | 20% | 4.4 | 1.0 | 48% |
+| Quinshon Judkins (RB) | RB1 | -16% | short left | 24% | 22.0 | 2.6 | 53% |
+| Dylan Sampson (RB) | RB2 | -15% | short middle | 15% | 25.4 | 4.4 | 52% |
 
 The numbers pick: breakout Harold Fannin Jr.; edge KC Concepcion.
 Personnel: 11 70%, 12 17%, 21 5%.
@@ -62,17 +62,6 @@ Personnel: 11 70%, 12 17%, 21 5%.
 ### Who produced against BAL's weak defenders
 
 Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.
-
-**T.J. Tampa (LCB)**: 56 yards a game in 1 against offenses where a top-12 receiver led the way, 39 in the other 5.
-
-| Week | Opponent | He allowed | Their top producers |
-|---|---|---|---|
-| 15 | PIT | 24 yards, 2 of 7 | DK Metcalf (WR41) 67 yards; Germie Bernard (WR74) 46 yards |
-| 14 | TB | 54 yards, 8 of 9, 2 TD | Ted Hurst III (WR82) 75 yards; Emeka Egbuka (WR60) 39 yards |
-| 12 | HOU | 95 yards, 7 of 10, 1 TD | Nico Collins (WR25) 102 yards; Tank Dell (WR43) 64 yards |
-| 11 | CAR | 56 yards, 3 of 5, 1 TD | Tetairoa McMillan (WR9) 71 yards; Jalen Coker (WR31) 47 yards |
-| 9 | JAX | 18 yards, 1 of 2 | Jakobi Meyers (WR35) 65 yards; Parker Washington (WR19) 61 yards |
-| 8 | BUF | 4 yards, 1 of 1 | DJ Moore (WR23) 82 yards; Khalil Shakir (WR28) 64 yards |
 
 **Jaylinn Hawkins (SS)**
 
@@ -100,18 +89,21 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw BAL's weak defenders (estimated coverage)
 
-- **KC Concepcion (WR)**: 18% likely near Kyle Hamilton (CB), who allows 44.6 yards a game against 33.2 for the average, 77 of 94. All his likely coverage gives up 15% more than average.
+Nobody: no CLE regular is likely to see coverage at least 10% softer than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- T.J. Tampa is drawn ahead of Chidobe Awuzie, who is higher on the depth chart: 88% of snaps last game against 23%, and a gap that wide over the last two.
-- BAL Mike Green (WLB): smaller role, 28% of snaps last game against 76% before.
+- BAL Calais Campbell (RDE): questionable (ESPN 2026-12-23).
+- BAL Mike Green (WLB): smaller role, 28% of snaps last game against 76% before; questionable (ESPN 2026-12-23).
 - BAL Zion Young (SLB): bigger role, 73% of snaps last game against 40% before.
-- BAL T.J. Tampa (LCB): bigger role, 88% of snaps last game against 46% before.
-- BAL Marlon Humphrey (RCB): bigger role, 94% of snaps last game against 65% before.
+- BAL Nate Wiggins (LCB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
+- BAL Marlon Humphrey (RCB): bigger role, 94% of snaps last game against 65% before; questionable (ESPN 2026-12-23: Humphrey (concussion) did not practice Wednesday, Jamison Hensley of ESPN.com reports.).
+- BAL Kyle Hamilton (NB): questionable (ESPN 2026-12-23).
 - CLE Denzel Boston (Z): bigger role, 85% of snaps last game against 62% before.
+- CLE KC Concepcion (SLOT): questionable (ESPN 2026-12-23: The Browns listed Concepcion (knee) as a limited participant in Wednesday's practice.).
+- CLE Quinshon Judkins (RB1): did not play a snap in the last game; questionable (ESPN 2026-12-23: Judkins (concussion) was listed as a full practice participant Wednesday, Cordell Woodland of 105.7 The Fan Baltimore reports.).
 - CLE Shedeur Sanders (QB): bigger role, 100% of snaps last game against 75% before.
 
 ### Shedeur Sanders, last 7 games (measured)
@@ -137,14 +129,14 @@ Splits (FTN): blitzed +0.14 EPA on 63; not blitzed -0.12 EPA on 140; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Jerry Jeudy (X) | 2025, 105 targets: dig 19% (10 for 151 yards), hitch 16% (9 for 69 yards), quick out 14% (9 for 69 yards), go 12% (2 for 45 yards) | T.J. Tampa (LCB) 23%, Marlon Humphrey (RCB) 23%, Kyle Hamilton (NB) 19% |
-| Denzel Boston (Z) | none charted | T.J. Tampa (LCB) 23%, Marlon Humphrey (RCB) 23%, Kyle Hamilton (NB) 20% |
-| KC Concepcion (SLOT) | none charted | T.J. Tampa (LCB) 21%, Marlon Humphrey (RCB) 21%, Kyle Hamilton (NB) 18% |
+| Jerry Jeudy (X) | 2025, 105 targets: dig 19% (10 for 151 yards), hitch 16% (9 for 69 yards), quick out 14% (9 for 69 yards), go 12% (2 for 45 yards) | Marlon Humphrey (RCB) 25%, Kyle Hamilton (NB) 21%, Nate Wiggins (LCB) 19% |
+| Denzel Boston (Z) | none charted | Marlon Humphrey (RCB) 25%, Kyle Hamilton (NB) 22%, Nate Wiggins (LCB) 19% |
+| KC Concepcion (SLOT) | none charted | Marlon Humphrey (RCB) 23%, Kyle Hamilton (NB) 20%, Nate Wiggins (LCB) 17% |
 | Harold Fannin Jr. (TE1) | 2025, 107 targets: hitch 27% (23 for 179 yards), quick out 17% (9 for 57 yards), dig 15% (9 for 135 yards), corner 9% (6 for 130 yards) | Roquan Smith (LILB) 21%, Jaylinn Hawkins (SS) 16%, Malaki Starks (FS) 16% |
 | Blake Whiteheart (TE2) | 2025, 6 targets: quick out 33% (1 for 4 yards), hitch 33% (1 for 0 yards), dig 17% (0 for 0 yards), post 17% (0 for 0 yards) | Roquan Smith (LILB) 19%, Jaylinn Hawkins (SS) 17%, Malaki Starks (FS) 17% |
 | Carsen Ryan (TE3) | none charted | Roquan Smith (LILB) 19%, Jaylinn Hawkins (SS) 17%, Malaki Starks (FS) 16% |
-| Dylan Sampson (RB1) | 2025, 40 targets: swing 45% (14 for 121 yards), hitch 15% (4 for 26 yards), screen 12% (5 for 23 yards), quick out 10% (3 for 18 yards) | Roquan Smith (LILB) 32%, Trenton Simpson (RILB) 24%, Mike Green (WLB) 9% |
-| Raheim Sanders (RB2) | 2025, 4 targets: quick out 50% (1 for 7 yards), slant 25% (1 for 10 yards), hitch 25% (1 for 4 yards) | Roquan Smith (LILB) 31%, Trenton Simpson (RILB) 24%, Mike Green (WLB) 10% |
+| Quinshon Judkins (RB1) | 2025, 35 targets: screen 31% (7 for 94 yards), hitch 23% (8 for 28 yards), swing 23% (6 for -7 yards), quick out 20% (5 for 56 yards) | Roquan Smith (LILB) 30%, Trenton Simpson (RILB) 24%, Mike Green (WLB) 10% |
+| Dylan Sampson (RB2) | 2025, 40 targets: swing 45% (14 for 121 yards), hitch 15% (4 for 26 yards), screen 12% (5 for 23 yards), quick out 10% (3 for 18 yards) | Roquan Smith (LILB) 32%, Trenton Simpson (RILB) 24%, Mike Green (WLB) 9% |
 
 ### What the BAL defense's last 3 finished maps showed (weeks 12, 14, 15)
 
@@ -190,17 +182,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Quincy Williams | WLB | 7 | 20 | 1.4 | 16.1 | 5.7 | 0 | 0 | 67.3 | 4 | 16 of 66 | 15.7 |  |
 | Easton Mascarenas-Arnold | MLB | 4 | 11 | 1.5 | 13.2 | 4.8 | 1 | 0 | 97.9 | 1 | 12 of 66 | 13.2 |  |
-| Denzel Ward | LCB | 7 | 41 | 2.7 | 22.4 | 3.8 | 1 | 2 | 44.5 | 3 | 19 of 94 | 26.2 |  |
+| Denzel Ward | LCB | 7 | 41 | 2.7 | 22.4 | 3.8 | 1 | 2 | 44.5 | 3 | 19 of 95 | 26.2 |  |
 | Grant Delpit | SS | 7 | 22 | 1.6 | 17.6 | 5.6 | 1 | 0 | 82.2 | 4 | 13 of 62 | 23.1 |  |
 | Ronnie Hickman | FS | 7 | 21 | 2.0 | 27.4 | 9.1 | 1 | 0 | 111.6 | 4 | 40 of 62 | 31.2 |  |
-| Tyson Campbell | RCB | 7 | 41 | 2.9 | 36.1 | 6.2 | 3 | 1 | 82.7 | 2 | 56 of 94 | 39.1 |  |
-| Myles Harden | NB | 7 | 29 | 2.9 | 40.4 | 9.8 | 0 | 0 | 100.2 | 1 | 66 of 94 | 47.0 | *** |
+| Tyson Campbell | RCB | 7 | 41 | 2.9 | 36.1 | 6.2 | 3 | 1 | 82.7 | 2 | 56 of 95 | 39.1 |  |
+| Myles Harden | NB | 7 | 29 | 2.9 | 40.4 | 9.8 | 0 | 0 | 100.2 | 1 | 67 of 95 | 47.0 | *** |
 
-- Cornerbacks: average 33.0 yards and 2.8 catches a man each game, 6.2 yards a target, rank 18 of 32 teams (3 men).
+- Cornerbacks: average 33.0 yards and 2.8 catches a man each game, 6.2 yards a target, rank 17 of 32 teams (3 men).
 - Linebackers: average 14.7 yards and 1.5 catches a man each game, 5.4 yards a target, rank 3 of 32 teams (2 men).
 - Safeties: average 22.5 yards and 1.8 catches a man each game, 7.3 yards a target, rank 13 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -241,13 +233,16 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- T.J. Tampa is drawn ahead of Chidobe Awuzie, who is higher on the depth chart: 88% of snaps last game against 23%, and a gap that wide over the last two.
+- CLE Mason Graham (LDT): questionable (ESPN 2026-12-23).
+- CLE Maliek Collins (RDT): questionable (ESPN 2026-12-23).
+- CLE Jared Verse (RDE): questionable (ESPN 2026-12-23).
 - CLE Quincy Williams (WLB): questionable (ESPN 2026-12-21: Head coach Todd Monken said Monday that Williams is in concussion protocol, Mary Kay Cabot of The Cleveland Plain Dealer reports.).
 - CLE Easton Mascarenas-Arnold (MLB): bigger role, 100% of snaps last game against 41% before.
 - CLE Winston Reid (SLB): bigger role, 27% of snaps last game against 3% before.
 - CLE Tyson Campbell (RCB): smaller role, 56% of snaps last game against 99% before; questionable (ESPN 2026-12-21: Head coach Todd Monken said Monday that Campbell is week-to-week with a knee injury, Chris Easterling of the Akron Beacon Journal reports.).
-- CLE Myles Harden (NB): smaller role, 44% of snaps last game against 74% before.
+- CLE Myles Harden (NB): smaller role, 44% of snaps last game against 74% before; questionable (ESPN 2026-12-23).
 - BAL Ja'Kobi Lane (Z): bigger role, 88% of snaps last game against 52% before.
+- BAL Josh Cuevas (TE3): questionable (ESPN 2026-12-23: Cuevas (concussion) was limited during Wednesday's practice, Brian Wacker of The Baltimore Sun reports.).
 
 ### Jacoby Brissett, last 7 games (measured)
 
@@ -303,7 +298,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

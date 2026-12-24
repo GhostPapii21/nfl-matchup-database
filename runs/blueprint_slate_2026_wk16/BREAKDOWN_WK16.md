@@ -1,6 +1,6 @@
 # Week 16 Sunday slate breakdown (2026-12-24)
 
-Built 2026-12-23T20:37:52+00:00 from data through 2026-12-23T01:20:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
+Built 2026-12-24T14:13:01+00:00 from data through 2026-12-24T01:15:00+00:00 (every source stamped before the first kickoff). 2000 play-by-play sims per game. Floor / median / ceiling = 25th / 50th / 75th percentile.
 
 **How to read the tags.** A tag without "(unproven)" comes from a causal edge that beat a control group out of sample and is allowed to move the sim. "(unproven)" means the mechanism is real in the data we have but has not held up held-out yet, so it explains the matchup and does not change the numbers.
 
@@ -10,7 +10,7 @@ Built 2026-12-23T20:37:52+00:00 from data through 2026-12-23T01:20:00+00:00 (eve
 
 ## HOU @ PHI
 
-**Weather:** NWS forecast; wind 10.0 mph, gust 16.1 mph, temperature low 51 F, precipitation chance 100%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
+**Weather:** NWS forecast; wind 10.0 mph, gust 19.6 mph, temperature low 49 F, precipitation chance 100%. Adjustment eligibility: none; point-in-time check: True. Other weather fields are context only.
 
 ### Game script and drive sustainability
 
@@ -20,7 +20,7 @@ Built 2026-12-23T20:37:52+00:00 from data through 2026-12-23T01:20:00+00:00 (eve
 
 ### Trench, blitz and QB pressure battle
 
-- HOU offense (C.Stroud): PHI is a 4-man front (5+ rushers 25%, 4-man sack/hit 12%, 73.8% zone / 42.1% two-high (Sharp snapshot)); C.Stroud (pocket, average, 2.864s to throw) is about the same vs 4 or 5+. Sim: faces 5+ on 25% of dropbacks, sack/hit 13%, sacks 1 / 2 / 3.
+- HOU offense (C.Stroud): PHI is a 4-man front (5+ rushers 25%, 4-man sack/hit 12%, 73.8% zone / 42.1% two-high (Sharp snapshot)); C.Stroud (pocket, average, 2.867s to throw) is about the same vs 4 or 5+. Sim: faces 5+ on 25% of dropbacks, sack/hit 13%, sacks 1 / 2 / 3.
 - PHI offense (QB): PHI vs HOU: not enough charted dropbacks to describe the matchup. Sim: faces 5+ on 27% of dropbacks, sack/hit 16%, sacks 2 / 3 / 4.
 
 ### Spatial and route matchup edges
@@ -40,14 +40,14 @@ Built 2026-12-23T20:37:52+00:00 from data through 2026-12-23T01:20:00+00:00 (eve
 | D.Schultz (HOU) | TE | rec yds 13 / 25 / 44; catches 2 / 3 / 4 | 34.571 |  |  | Usage-driven: no matchup edge fired. |
 | T.Dell (HOU) | WR | rec yds 8 / 22 / 43; catches 1 / 2 / 3 | 47.875 |  |  | Usage-driven: no matchup edge fired. |
 | E.Demercado (HOU) | RB | rush 15 / 27 / 40; rec 0 / 0 / 0 | 16.0 |  |  | Usage-driven: no matchup edge fired. |
-| D.Smith (PHI) | WR | rec yds 29 / 52 / 77; catches 2 / 3 / 5 | 78.889 |  |  | Usage-driven: no matchup edge fired. |
-| S.Barkley (PHI) | RB | rush 13 / 24 / 39; rec 0 / 0 / 10 | 46.5 |  | SCRIPT_LIMITED (unproven) | PHI is a +7.0 underdog; trailing scripts cut early-down rushing; carries move to passes. |
-| E.Mitchell (PHI) | RB | rush 6 / 13 / 22; rec 3 / 12 / 25 | 17.0 |  |  | Usage-driven: no matchup edge fired. |
-| M.Lemon (PHI) | WR | rec yds 10 / 23 / 43; catches 1 / 2 / 3 | 35.571 |  |  | Usage-driven: no matchup edge fired. |
-| W.Shipley (PHI) | RB | rush 6 / 14 / 25; rec 0 / 0 / 11 | 17.778 |  |  | Usage-driven: no matchup edge fired. |
+| D.Smith (PHI) | WR | rec yds 31 / 54 / 79; catches 2 / 4 / 5 | 78.889 |  |  | Usage-driven: no matchup edge fired. |
+| E.Mitchell (PHI) | RB | rush 10 / 19 / 31; rec 4 / 13 / 26 | 17.0 |  |  | Usage-driven: no matchup edge fired. |
+| W.Shipley (PHI) | RB | rush 11 / 21 / 34; rec 0 / 0 / 11 | 17.778 |  |  | Usage-driven: no matchup edge fired. |
+| M.Lemon (PHI) | WR | rec yds 10 / 25 / 43; catches 1 / 2 / 3 | 35.571 |  |  | Usage-driven: no matchup edge fired. |
+| D.Goedert (PHI) | TE | rec yds 9 / 20 / 36; catches 1 / 2 / 3 | 39.444 |  |  | Usage-driven: no matchup edge fired. |
 | D.Cooper (PHI) | WR | rec yds 6 / 19 / 38; catches 1 / 1 / 2 | 27.727 |  |  | Usage-driven: no matchup edge fired. |
-| D.Goedert (PHI) | TE | rec yds 8 / 20 / 34; catches 1 / 2 / 3 | 39.444 |  |  | Usage-driven: no matchup edge fired. |
-| T.Bigsby (PHI) | RB | rush 5 / 11 / 20; rec 0 / 0 / 0 | 18.167 |  |  | Usage-driven: no matchup edge fired. |
+| T.Bigsby (PHI) | RB | rush 8 / 16 / 28; rec 0 / 0 / 0 | 18.167 |  |  | Usage-driven: no matchup edge fired. |
+| A.Dillon (PHI) | RB | rush 3 / 9 / 17; rec 0 / 0 / 0 | 8.6 |  |  | Usage-driven: no matchup edge fired. |
 
 ## What this system cannot see
 

@@ -1,7 +1,7 @@
 {
  "schema": "week-intel/1",
  "status": "RESEARCH_ONLY_NOT_BETTING_ADVICE",
- "generated_utc": "2026-12-23T20:38:40+00:00",
+ "generated_utc": "2026-12-24T14:13:35+00:00",
  "as_of_utc": "2026-12-27T18:00:00+00:00",
  "game": {
   "game_id": "2026_16_ARI_NO",
@@ -19,10 +19,10 @@
  "market_snapshot": {
   "line_kind": "pregame_snapshot",
   "source": "nflverse_nfldata_reported_close",
-  "source_file": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
-  "pulled_utc": "2026-12-23T19:41:41+00:00",
-  "home_spread": -6.0,
-  "away_spread": 6.0,
+  "source_file": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
+  "pulled_utc": "2026-12-24T12:07:55+00:00",
+  "home_spread": -6.5,
+  "away_spread": 6.5,
   "total": 44.5,
   "caveat": "nflverse reported closing line; sportsbook and quote time not verified. Not a sharp (Pinnacle/Circa) close. Codex owns live book prices; use theirs for any price."
  },
@@ -30,7 +30,7 @@
   "NO": {
    "side": "home",
    "opponent": "ARI",
-   "current_team_spread": -6.0,
+   "current_team_spread": -6.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -460,7 +460,7 @@
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
        {
-        "team_line": -13.0,
+        "team_line": -13.5,
         "cover": 0,
         "fail": 10,
         "push": 0,
@@ -474,7 +474,7 @@
         "n": 10
        },
        {
-        "team_line": -9.0,
+        "team_line": -9.5,
         "cover": 1,
         "fail": 9,
         "push": 0,
@@ -495,21 +495,7 @@
         "n": 10
        },
        {
-        "team_line": -6.0,
-        "cover": 2,
-        "fail": 8,
-        "push": 0,
-        "n": 10
-       },
-       {
         "team_line": -3.5,
-        "cover": 2,
-        "fail": 8,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "team_line": -3.0,
         "cover": 2,
         "fail": 8,
         "push": 0,
@@ -530,7 +516,7 @@
         "n": 10
        },
        {
-        "team_line": 1.0,
+        "team_line": 0.5,
         "cover": 3,
         "fail": 7,
         "push": 0,
@@ -636,7 +622,7 @@
       "note": "Thresholds applied to final scores. Not lines any book necessarily offered for these games.",
       "spread": [
        {
-        "team_line": -13.0,
+        "team_line": -13.5,
         "cover": 0,
         "fail": 14,
         "push": 0,
@@ -650,7 +636,7 @@
         "n": 14
        },
        {
-        "team_line": -9.0,
+        "team_line": -9.5,
         "cover": 1,
         "fail": 13,
         "push": 0,
@@ -671,21 +657,7 @@
         "n": 14
        },
        {
-        "team_line": -6.0,
-        "cover": 3,
-        "fail": 11,
-        "push": 0,
-        "n": 14
-       },
-       {
         "team_line": -3.5,
-        "cover": 3,
-        "fail": 11,
-        "push": 0,
-        "n": 14
-       },
-       {
-        "team_line": -3.0,
         "cover": 3,
         "fail": 11,
         "push": 0,
@@ -706,10 +678,10 @@
         "n": 14
        },
        {
-        "team_line": 1.0,
+        "team_line": 0.5,
         "cover": 4,
-        "fail": 9,
-        "push": 1,
+        "fail": 10,
+        "push": 0,
         "n": 14
        },
        {
@@ -1100,7 +1072,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -3.0,
+         "team_line": -3.5,
          "cover": 0,
          "fail": 5,
          "push": 0,
@@ -1230,7 +1202,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -3.0,
+         "team_line": -3.5,
          "cover": 0,
          "fail": 10,
          "push": 0,
@@ -1364,7 +1336,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": -3.0,
+         "team_line": -3.5,
          "cover": 0,
          "fail": 14,
          "push": 0,
@@ -1627,7 +1599,7 @@
     ],
     "first_half_threshold_inputs": {
      "spread": [
-      -3.0
+      -3.5
      ],
      "total": [
       22.5
@@ -2933,7 +2905,7 @@
      }
     ],
     "injury_redistribution": [],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -3304,7 +3276,7 @@
   "ARI": {
    "side": "away",
    "opponent": "NO",
-   "current_team_spread": 6.0,
+   "current_team_spread": 6.5,
    "scoring": {
     "windows": {
      "last5": {
@@ -3776,10 +3748,10 @@
         "n": 10
        },
        {
-        "team_line": -1.0,
-        "cover": 2,
+        "team_line": -0.5,
+        "cover": 3,
         "fail": 7,
-        "push": 1,
+        "push": 0,
         "n": 10
        },
        {
@@ -3797,21 +3769,7 @@
         "n": 10
        },
        {
-        "team_line": 3.0,
-        "cover": 3,
-        "fail": 7,
-        "push": 0,
-        "n": 10
-       },
-       {
         "team_line": 3.5,
-        "cover": 3,
-        "fail": 7,
-        "push": 0,
-        "n": 10
-       },
-       {
-        "team_line": 6.0,
         "cover": 3,
         "fail": 7,
         "push": 0,
@@ -3832,7 +3790,7 @@
         "n": 10
        },
        {
-        "team_line": 9.0,
+        "team_line": 9.5,
         "cover": 3,
         "fail": 7,
         "push": 0,
@@ -3846,7 +3804,7 @@
         "n": 10
        },
        {
-        "team_line": 13.0,
+        "team_line": 13.5,
         "cover": 4,
         "fail": 6,
         "push": 0,
@@ -3952,10 +3910,10 @@
         "n": 14
        },
        {
-        "team_line": -1.0,
-        "cover": 3,
+        "team_line": -0.5,
+        "cover": 4,
         "fail": 10,
-        "push": 1,
+        "push": 0,
         "n": 14
        },
        {
@@ -3973,24 +3931,10 @@
         "n": 14
        },
        {
-        "team_line": 3.0,
-        "cover": 4,
-        "fail": 10,
-        "push": 0,
-        "n": 14
-       },
-       {
         "team_line": 3.5,
         "cover": 4,
         "fail": 10,
         "push": 0,
-        "n": 14
-       },
-       {
-        "team_line": 6.0,
-        "cover": 4,
-        "fail": 9,
-        "push": 1,
         "n": 14
        },
        {
@@ -4008,7 +3952,7 @@
         "n": 14
        },
        {
-        "team_line": 9.0,
+        "team_line": 9.5,
         "cover": 5,
         "fail": 9,
         "push": 0,
@@ -4022,7 +3966,7 @@
         "n": 14
        },
        {
-        "team_line": 13.0,
+        "team_line": 13.5,
         "cover": 7,
         "fail": 7,
         "push": 0,
@@ -4374,7 +4318,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 3.0,
+         "team_line": 3.5,
          "cover": 1,
          "fail": 4,
          "push": 0,
@@ -4504,7 +4448,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 3.0,
+         "team_line": 3.5,
          "cover": 2,
          "fail": 8,
          "push": 0,
@@ -4638,7 +4582,7 @@
        "line_kind": "hypothetical_threshold",
        "spread": [
         {
-         "team_line": 3.0,
+         "team_line": 3.5,
          "cover": 5,
          "fail": 9,
          "push": 0,
@@ -4901,7 +4845,7 @@
     ],
     "first_half_threshold_inputs": {
      "spread": [
-      3.0
+      3.5
      ],
      "total": [
       22.5
@@ -6432,6 +6376,81 @@
       "caveat": "descriptive, not a validated projection"
      },
      {
+      "absent_player_id": "00-0033307",
+      "absent_name": "Kendrick Bourne",
+      "position": "WR",
+      "season_target_share": 0.137,
+      "season_carry_share": 0.0,
+      "games_with": 7,
+      "games_without": 7,
+      "games_without_ids": [
+       "2026_04_ARI_NYG",
+       "2026_09_ARI_SEA",
+       "2026_10_LA_ARI",
+       "2026_11_ARI_KC",
+       "2026_12_WAS_ARI",
+       "2026_13_PHI_ARI",
+       "2026_15_NYJ_ARI"
+      ],
+      "share_moves": [
+       {
+        "player_id": "00-0041027",
+        "name": "Jeremiyah Love",
+        "position": "RB",
+        "target_share_with": 0.047,
+        "target_share_without": 0.005,
+        "carry_share_with": 0.346,
+        "carry_share_without": 0.081
+       },
+       {
+        "player_id": "00-0037263",
+        "name": "Tyler Allgeier",
+        "position": "RB",
+        "target_share_with": 0.072,
+        "target_share_without": 0.049,
+        "carry_share_with": 0.358,
+        "carry_share_without": 0.587
+       },
+       {
+        "player_id": "00-0041368",
+        "name": "Harrison Wallace III",
+        "position": "WR",
+        "target_share_with": 0.0,
+        "target_share_without": 0.163,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0038559",
+        "name": "Michael Wilson",
+        "position": "WR",
+        "target_share_with": 0.245,
+        "target_share_without": 0.099,
+        "carry_share_with": 0.017,
+        "carry_share_without": 0.0
+       },
+       {
+        "player_id": "00-0036646",
+        "name": "Simi Fehoko",
+        "position": "WR",
+        "target_share_with": 0.004,
+        "target_share_without": 0.103,
+        "carry_share_with": 0.0,
+        "carry_share_without": 0.017
+       },
+       {
+        "player_id": "00-0033119",
+        "name": "Jacoby Brissett",
+        "position": "QB",
+        "target_share_with": 0.004,
+        "target_share_without": 0.0,
+        "carry_share_with": 0.123,
+        "carry_share_without": 0.023
+       }
+      ],
+      "caveat": "descriptive, not a validated projection"
+     },
+     {
       "absent_player_id": "00-0041027",
       "absent_name": "Jeremiyah Love",
       "position": "RB",
@@ -6506,84 +6525,9 @@
        }
       ],
       "caveat": "descriptive, not a validated projection"
-     },
-     {
-      "absent_player_id": "00-0033307",
-      "absent_name": "Kendrick Bourne",
-      "position": "WR",
-      "season_target_share": 0.137,
-      "season_carry_share": 0.0,
-      "games_with": 7,
-      "games_without": 7,
-      "games_without_ids": [
-       "2026_04_ARI_NYG",
-       "2026_09_ARI_SEA",
-       "2026_10_LA_ARI",
-       "2026_11_ARI_KC",
-       "2026_12_WAS_ARI",
-       "2026_13_PHI_ARI",
-       "2026_15_NYJ_ARI"
-      ],
-      "share_moves": [
-       {
-        "player_id": "00-0041027",
-        "name": "Jeremiyah Love",
-        "position": "RB",
-        "target_share_with": 0.047,
-        "target_share_without": 0.005,
-        "carry_share_with": 0.346,
-        "carry_share_without": 0.081
-       },
-       {
-        "player_id": "00-0037263",
-        "name": "Tyler Allgeier",
-        "position": "RB",
-        "target_share_with": 0.072,
-        "target_share_without": 0.049,
-        "carry_share_with": 0.358,
-        "carry_share_without": 0.587
-       },
-       {
-        "player_id": "00-0041368",
-        "name": "Harrison Wallace III",
-        "position": "WR",
-        "target_share_with": 0.0,
-        "target_share_without": 0.163,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0038559",
-        "name": "Michael Wilson",
-        "position": "WR",
-        "target_share_with": 0.245,
-        "target_share_without": 0.099,
-        "carry_share_with": 0.017,
-        "carry_share_without": 0.0
-       },
-       {
-        "player_id": "00-0036646",
-        "name": "Simi Fehoko",
-        "position": "WR",
-        "target_share_with": 0.004,
-        "target_share_without": 0.103,
-        "carry_share_with": 0.0,
-        "carry_share_without": 0.017
-       },
-       {
-        "player_id": "00-0033119",
-        "name": "Jacoby Brissett",
-        "position": "QB",
-        "target_share_with": 0.004,
-        "target_share_without": 0.0,
-        "carry_share_with": 0.123,
-        "carry_share_without": 0.023
-       }
-      ],
-      "caveat": "descriptive, not a validated projection"
      }
     ],
-    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261223T1756Z.parquet (status before game-day inactives)",
+    "roster_status_source": "data/historical/nflverse/roster_weekly_2026_pulled_20261224T1207Z.parquet (status before game-day inactives)",
     "explosive_definition": "rec >= 20 yds, rush >= 15 yds",
     "red_zone_definition": "yardline_100 <= 20 at the snap"
    },
@@ -6994,10 +6938,10 @@
  "provenance": {
   "games": [
    {
-    "path": "data/historical/nflverse/games_2026_pulled_20261223T1941Z.csv",
+    "path": "data/historical/nflverse/games_2026_pulled_20261224T1207Z.csv",
     "source_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
-    "pulled_utc": "2026-12-23T19:41:41+00:00",
-    "sha256": "fd375da9e2d2f7c149324698226f328e90f19299e5f068ee4f642d41b2371d09",
+    "pulled_utc": "2026-12-24T12:07:55+00:00",
+    "sha256": "c07acbd398148ba2f08eb2112616b6ee41c7316e12c87db1e4c7113ab0b1fe84",
     "publisher": "nflverse nfldata (CC-BY 4.0)"
    },
    {
@@ -7074,8 +7018,8 @@
  ],
  "recall": {
   "state": "RESEARCH_ONLY",
-  "receipt_id": "51e5d6bad5b8197f5de10b836a118f338db37a68e3ce29e65631a837d862a73b",
-  "as_of": "2026-12-23T20:38:20Z",
+  "receipt_id": "b6f010592f8b16fb5f870154bc7eb047e8f5f2f4fcef1fa8931f9adbc862f822",
+  "as_of": "2026-12-24T14:13:22Z",
   "degraded": [
    "positional_memory",
    "learning_freshness"

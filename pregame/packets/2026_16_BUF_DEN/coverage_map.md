@@ -1,6 +1,6 @@
 # 2026_16_BUF_DEN: coverage map
 
-Data through week 15, pulled 2026-12-23T20:29+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-24T14:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Denver Broncos defense vs Buffalo Bills offense
 
@@ -31,19 +31,19 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Jonathon Cooper | WLB | 6 | 4 | 0.5 | 2.8 | 4.2 | 0 | 0 | 82.3 | 2 | too few throws | 2.8 |  |
 | Alex Singleton | LILB | 7 | 32 | 3.0 | 30.9 | 6.8 | 1 | 0 | 95.3 | 8 | 60 of 66 | 32.3 | *** weak |
-| Justin Strnad | RILB | 7 | 29 | 3.1 | 30.1 | 7.3 | 1 | 0 | 107.1 | 4 | 58 of 66 | 26.1 | weak |
+| Justin Strnad | RILB | 7 | 29 | 3.1 | 30.1 | 7.3 | 1 | 0 | 107.1 | 4 | 59 of 66 | 26.1 | weak |
 | Nik Bonitto | SLB | 7 | 4 | 0.4 | 12.4 | 21.8 | 1 | 0 | 156.2 | 4 | too few throws | 7.4 |  |
-| Pat Surtain II | LCB | 7 | 33 | 2.7 | 21.4 | 4.5 | 2 | 0 | 89.2 | 5 | 17 of 94 | 25.4 |  |
-| Talanoa Hufanga | SS | 7 | 22 | 1.1 | 24.6 | 7.8 | 0 | 2 | 27.1 | 6 | 33 of 62 | 19.2 |  |
-| Brandon Jones | FS | 7 | 25 | 2.1 | 30.3 | 8.5 | 0 | 1 | 70.8 | 8 | 48 of 62 | 33.9 | weak |
-| Riley Moss | RCB | 7 | 38 | 2.1 | 22.6 | 4.2 | 1 | 1 | 50.1 | 4 | 20 of 94 | 27.5 |  |
-| Ja'Quan McMillian | NB | 7 | 38 | 3.4 | 26.9 | 4.9 | 2 | 1 | 81.9 | 1 | 38 of 94 | 30.3 |  |
+| Pat Surtain II | LCB | 7 | 33 | 2.7 | 21.4 | 4.5 | 2 | 0 | 89.2 | 5 | 17 of 95 | 25.4 |  |
+| Talanoa Hufanga | SS | 7 | 22 | 1.1 | 24.6 | 7.8 | 0 | 2 | 27.1 | 6 | 34 of 62 | 19.2 |  |
+| Brandon Jones | FS | 7 | 25 | 2.1 | 30.3 | 8.5 | 0 | 1 | 70.8 | 8 | 47 of 62 | 33.9 | weak |
+| Riley Moss | RCB | 7 | 38 | 2.1 | 22.6 | 4.2 | 1 | 1 | 50.1 | 4 | 20 of 95 | 27.5 |  |
+| Ja'Quan McMillian | NB | 7 | 38 | 3.4 | 26.9 | 4.9 | 2 | 1 | 81.9 | 1 | 36 of 95 | 30.3 |  |
 
 - Cornerbacks: average 23.6 yards and 2.8 catches a man each game, 4.6 yards a target, rank 5 of 32 teams (3 men).
 - Linebackers: average 30.5 yards and 3.1 catches a man each game, 7.0 yards a target, rank 31 of 32 teams (2 men).
 - Safeties: average 27.4 yards and 1.6 catches a man each game, 8.2 yards a target, rank 24 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -102,13 +102,15 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw DEN's weak defenders (estimated coverage)
 
-- **Dalton Kincaid (TE)**: 18% likely near Alex Singleton (LB), who allows 30.9 yards a game against 21.1 for the average, 60 of 66. All his likely coverage gives up 11% more than average.
-- **Ty Johnson (RB)**: 31% likely near Alex Singleton (LB), who allows 30.9 yards a game against 21.1 for the average, 60 of 66. All his likely coverage gives up 22% more than average.
+- **Dalton Kincaid (TE)**: 18% likely near Alex Singleton (LB), who allows 30.9 yards a game against 21.2 for the average, 60 of 66. All his likely coverage gives up 10% more than average.
+- **Ty Johnson (RB)**: 31% likely near Alex Singleton (LB), who allows 30.9 yards a game against 21.2 for the average, 60 of 66. All his likely coverage gives up 21% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 ### Role changes and questionable players (snap counts, ESPN)
 
+- DEN D.J. Jones (NT): questionable (ESPN 2026-12-23).
+- DEN Tyler Onyedim (RDE): questionable (ESPN 2026-12-23).
 - DEN Jonathon Cooper (WLB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
 - DEN Alex Singleton (LILB): smaller role, 49% of snaps last game against 91% before; questionable (ESPN 2026-12-20: Singleton (ankle) has been ruled out for the remainder of Sunday's game versus the Raiders, Parker Gabriel of The Denver Post reports.).
 - DEN Brandon Jones (FS): smaller role, 54% of snaps last game against 78% before.
@@ -192,17 +194,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Dorian Williams | LILB | 7 | 16 | 1.6 | 13.9 | 6.1 | 0 | 2 | 45.1 | 0 | 13 of 66 | 16.0 |  |
 | Terrel Bernard | RILB | 7 | 26 | 2.6 | 18.4 | 5.0 | 0 | 1 | 64.4 | 3 | 25 of 66 | 23.6 |  |
 | Bradley Chubb | SLB | 7 | 2 | 0.3 | 2.7 | 9.5 | 0 | 0 | 106.2 | 1 | too few throws | 2.0 |  |
-| Christian Benford | LCB | 7 | 32 | 2.0 | 28.3 | 6.2 | 1 | 0 | 74.7 | 0 | 40 of 94 | 35.2 |  |
+| Christian Benford | LCB | 7 | 32 | 2.0 | 28.3 | 6.2 | 1 | 0 | 74.7 | 0 | 38 of 95 | 35.2 |  |
 | Amani Hooker | SS | 7 | 27 | 1.7 | 17.6 | 4.6 | 0 | 3 | 18.5 | 0 | 13 of 62 | 27.2 |  |
 | Cole Bishop | FS | 7 | 25 | 1.9 | 26.6 | 7.4 | 2 | 0 | 103.1 | 3 | 39 of 62 | 30.8 |  |
-| Davison Igbinosun | RCB | 7 | 35 | 2.6 | 38.7 | 7.7 | 1 | 2 | 62.9 | 3 | 63 of 94 | 35.2 | *** |
-| Jordan Hancock | NB | 5 | 21 | 2.8 | 31.8 | 7.6 | 1 | 0 | 105.1 | 0 | 49 of 94 | 31.8 |  |
+| Davison Igbinosun | RCB | 7 | 35 | 2.6 | 38.7 | 7.7 | 1 | 2 | 62.9 | 3 | 63 of 95 | 35.2 | *** |
+| Jordan Hancock | NB | 5 | 21 | 2.8 | 31.8 | 7.6 | 1 | 0 | 105.1 | 0 | 49 of 95 | 31.8 |  |
 
-- Cornerbacks: average 32.9 yards and 2.5 catches a man each game, 7.1 yards a target, rank 17 of 32 teams (3 men).
+- Cornerbacks: average 32.9 yards and 2.5 catches a man each game, 7.1 yards a target, rank 16 of 32 teams (3 men).
 - Linebackers: average 16.1 yards and 2.1 catches a man each game, 5.4 yards a target, rank 6 of 32 teams (2 men).
 - Safeties: average 22.1 yards and 1.8 catches a man each game, 5.9 yards a target, rank 12 of 32 teams (2 men).
 
-The average starter allows: corner 33.2 yards and 2.8 catches a game, linebacker 21.1 yards and 2.3 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.2 yards and 2.4 catches a game, safety 25.0 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -231,7 +233,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 | 15 | CHI | 89 yards, 4 of 5 | Rome Odunze (WR21) 102 yards; Luther Burden III (WR26) 92 yards |
 | 14 | GB | 81 yards, 6 of 7, 1 TD | Matthew Golden (WR8) 94 yards; Christian Watson (WR6) 48 yards |
 | 13 | NE | 13 yards, 1 of 2 | DeMario Douglas (WR52) 76 yards; Mack Hollins (WR58) 42 yards |
-| 11 | MIA | 29 yards, 2 of 8 | Malik Washington (WR62) 30 yards; Caleb Douglas (WR34) 30 yards |
+| 11 | MIA | 29 yards, 2 of 8 | Caleb Douglas (WR34) 30 yards; Malik Washington (WR62) 30 yards |
 | 10 | NYJ | 52 yards, 4 of 9 | Garrett Wilson (WR20) 106 yards; Adonai Mitchell (WR46) 59 yards |
 | 9 | MIN | 0 yards, 0 of 2 | Justin Jefferson (WR16) 58 yards; Jordan Addison (WR48) 28 yards |
 | 8 | BAL | 7 yards, 1 of 2 | Rashod Bateman (WR83) 22 yards; Ja'Kobi Lane (WR55) 13 yards |
@@ -303,7 +305,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-23 | Injuries from ESPN's live list on 2026-12-23 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

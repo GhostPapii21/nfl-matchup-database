@@ -2,9 +2,9 @@
  "schema": "sunday-breakdown/1",
  "week": 16,
  "slate_date": "2026-12-24",
- "created_at": "2026-12-23T20:37:52+00:00",
- "as_of": "2026-12-23T20:37:29.442628+00:00",
- "max_data_ts": "2026-12-23T01:20:00+00:00",
+ "created_at": "2026-12-24T14:13:01+00:00",
+ "as_of": "2026-12-24T14:12:48.634840+00:00",
+ "max_data_ts": "2026-12-24T01:15:00+00:00",
  "n_sims": 2000,
  "execution_class": "research_only",
  "projection_ready": false,
@@ -12,7 +12,7 @@
   "receipts": [
    {
     "game_id": "2026_16_HOU_PHI",
-    "receipt_id": "f4e3dfc1206e00cafda909865ab356742ee085e7558f5d7abbb1998d31b2d764",
+    "receipt_id": "e251ffa7bb6343b569aadf3b376b6b6b68538d3165f6b5e6435a45d4563c1054",
     "state": "RESEARCH_ONLY",
     "blockers": []
    }
@@ -20,8 +20,8 @@
   "blocked_games": [],
   "all_selected_games_eligible": true
  },
- "roster_pull": "roster_weekly_2026_pulled_20261223T1756Z.parquet",
- "weather_retrieved_utc": "2026-12-23T20:37:20+00:00",
+ "roster_pull": "roster_weekly_2026_pulled_20261224T1207Z.parquet",
+ "weather_retrieved_utc": "2026-12-24T14:12:41+00:00",
  "blueprint_sources": {
   "season": 2026,
   "plays_season": 38996,
@@ -45,7 +45,7 @@
   ],
   "plays_hist": 371798,
   "participation_prior": 137271,
-  "ngs_rows": 388,
+  "ngs_rows": 451,
   "sharp_snapshot": true
  },
  "reliability_line": "blitz_beater too_small (held-out n=6, lift 0.518); blitz_struggler too_small (held-out n=10, lift 0.47); four_man_vs_slow_qb too_small (held-out n=10, lift 0.125); checkdown_volume fails (held-out n=26, lift -0.145); spatial_breakout too_small (held-out n=10, lift -0.114); spatial_fade too_small (held-out n=0, lift None); wind_cap too_small (held-out n=11, lift 0.064); script_limited_rb too_small (held-out n=19, lift 0.024); script_boost_rb too_small (held-out n=18, lift 0.003); drive_sustain too_small (held-out n=11, lift -0.141).",
@@ -75,7 +75,7 @@
    "wind_mph": 10.0,
    "weather_note": "NWS forecast",
    "weather": {
-    "retrieved_at": "2026-12-23T20:37:20+00:00",
+    "retrieved_at": "2026-12-24T14:12:41+00:00",
     "source": "US National Weather Service hourly forecast",
     "source_url": null,
     "forecast_status": "OK",
@@ -84,12 +84,12 @@
     "roof_status": "outdoors",
     "surface": "grass",
     "wind_mph_max": 10.0,
-    "gust_mph_max": 16.1,
+    "gust_mph_max": 19.6,
     "grid_sustained_wind_mph_max": 10.4,
-    "temperature_f_min": 51,
+    "temperature_f_min": 49,
     "precipitation_chance_pct_max": 100,
-    "qpf_mm_total": 11.18,
-    "humidity_pct_max": 93,
+    "qpf_mm_total": 11.68,
+    "humidity_pct_max": 90,
     "empirical_wind_bucket": null,
     "empirical_wind_curves": {},
     "production_adjustment": "none",
@@ -104,12 +104,13 @@
    },
    "indoor": false,
    "absent": [
+    "00-0034844",
     "00-0035685",
-    "00-0036265",
     "00-0036389",
     "00-0037258",
     "00-0038393",
     "00-0039325",
+    "00-0039398",
     "00-0039405",
     "00-0040049",
     "00-0040138",
@@ -122,7 +123,7 @@
    },
    "clash": {
     "PHI": "PHI vs HOU: not enough charted dropbacks to describe the matchup.",
-    "HOU": "PHI is a 4-man front (5+ rushers 25%, 4-man sack/hit 12%, 73.8% zone / 42.1% two-high (Sharp snapshot)); C.Stroud (pocket, average, 2.864s to throw) is about the same vs 4 or 5+."
+    "HOU": "PHI is a 4-man front (5+ rushers 25%, 4-man sack/hit 12%, 73.8% zone / 42.1% two-high (Sharp snapshot)); C.Stroud (pocket, average, 2.867s to throw) is about the same vs 4 or 5+."
    },
    "wind_effect": {
     "PHI": null,
@@ -284,90 +285,39 @@
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 0.8
+      "mean": 1.05
      },
      "carries": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 0.0,
-      "mean": 0.18
+      "mean": 0.24
      },
      "targets": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 3.11
+      "mean": 3.21
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.95
+      "mean": 2.02
      },
      "rec_yds": {
-      "p25": 8.0,
+      "p25": 9.0,
       "p50": 20.0,
-      "p75": 34.0,
-      "mean": 24.14
+      "p75": 36.0,
+      "mean": 24.94
      },
-     "td_any": 0.166,
+     "td_any": 0.168,
      "season_mean": {
       "targets": 4.889,
       "receptions": 3.667,
       "rec_yds": 39.444,
       "carries": 0.111,
       "rush_yds": 0.222,
-      "pass_yds": 0.0
-     }
-    },
-    {
-     "gsis": "00-0034844",
-     "name": "S.Barkley",
-     "team": "PHI",
-     "pos": "RB",
-     "tags": [
-      "SCRIPT_LIMITED (unproven)"
-     ],
-     "why": [
-      "PHI is a +7.0 underdog; trailing scripts cut early-down rushing; carries move to passes."
-     ],
-     "rush_yds": {
-      "p25": 13.0,
-      "p50": 24.0,
-      "p75": 39.0,
-      "mean": 28.72
-     },
-     "carries": {
-      "p25": 4.0,
-      "p50": 6.0,
-      "p75": 8.0,
-      "mean": 6.51
-     },
-     "targets": {
-      "p25": 0.0,
-      "p50": 1.0,
-      "p75": 2.0,
-      "mean": 0.98
-     },
-     "receptions": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 1.0,
-      "mean": 0.65
-     },
-     "rec_yds": {
-      "p25": 0.0,
-      "p50": 0.0,
-      "p75": 10.0,
-      "mean": 7.03
-     },
-     "td_any": 0.234,
-     "season_mean": {
-      "targets": 1.25,
-      "receptions": 0.917,
-      "rec_yds": 6.333,
-      "carries": 10.417,
-      "rush_yds": 46.5,
       "pass_yds": 0.0
      }
     },
@@ -379,36 +329,36 @@
      "tags": [],
      "why": [],
      "rush_yds": {
-      "p25": 6.0,
-      "p50": 13.0,
-      "p75": 22.0,
-      "mean": 16.07
+      "p25": 10.0,
+      "p50": 19.0,
+      "p75": 31.0,
+      "mean": 22.6
      },
      "carries": {
-      "p25": 2.0,
-      "p50": 4.0,
-      "p75": 5.0,
-      "mean": 3.77
+      "p25": 3.0,
+      "p50": 5.0,
+      "p75": 7.0,
+      "mean": 5.14
      },
      "targets": {
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.76
+      "mean": 2.96
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 1.93
+      "mean": 2.06
      },
      "rec_yds": {
-      "p25": 3.0,
-      "p50": 12.0,
-      "p75": 25.0,
-      "mean": 16.93
+      "p25": 4.0,
+      "p50": 13.0,
+      "p75": 26.0,
+      "mean": 18.05
      },
-     "td_any": 0.19,
+     "td_any": 0.233,
      "season_mean": {
       "targets": 4.667,
       "receptions": 3.333,
@@ -441,21 +391,21 @@
       "p25": 5.0,
       "p50": 6.0,
       "p75": 8.0,
-      "mean": 6.53
+      "mean": 6.68
      },
      "receptions": {
       "p25": 2.0,
-      "p50": 3.0,
+      "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.65
+      "mean": 3.75
      },
      "rec_yds": {
-      "p25": 29.0,
-      "p50": 52.0,
-      "p75": 77.0,
-      "mean": 57.16
+      "p25": 31.0,
+      "p50": 54.0,
+      "p75": 79.0,
+      "mean": 58.51
      },
-     "td_any": 0.339,
+     "td_any": 0.347,
      "season_mean": {
       "targets": 9.556,
       "receptions": 5.556,
@@ -473,36 +423,36 @@
      "tags": [],
      "why": [],
      "rush_yds": {
-      "p25": 6.0,
-      "p50": 14.0,
-      "p75": 25.2,
-      "mean": 18.18
+      "p25": 11.0,
+      "p50": 21.0,
+      "p75": 34.0,
+      "mean": 24.64
      },
      "carries": {
-      "p25": 2.0,
-      "p50": 4.0,
-      "p75": 5.0,
-      "mean": 4.16
+      "p25": 4.0,
+      "p50": 5.0,
+      "p75": 7.0,
+      "mean": 5.71
      },
      "targets": {
       "p25": 0.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.05
+      "mean": 1.06
      },
      "receptions": {
       "p25": 0.0,
       "p50": 1.0,
       "p75": 1.0,
-      "mean": 0.7
+      "mean": 0.72
      },
      "rec_yds": {
       "p25": 0.0,
       "p50": 0.0,
       "p75": 11.0,
-      "mean": 7.38
+      "mean": 7.6
      },
-     "td_any": 0.143,
+     "td_any": 0.179,
      "season_mean": {
       "targets": 1.333,
       "receptions": 0.556,
@@ -535,21 +485,21 @@
       "p25": 2.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 2.89
+      "mean": 2.96
      },
      "receptions": {
       "p25": 1.0,
       "p50": 1.0,
       "p75": 2.0,
-      "mean": 1.62
+      "mean": 1.67
      },
      "rec_yds": {
       "p25": 6.0,
       "p50": 19.0,
       "p75": 38.0,
-      "mean": 25.48
+      "mean": 25.99
      },
-     "td_any": 0.173,
+     "td_any": 0.179,
      "season_mean": {
       "targets": 4.273,
       "receptions": 2.0,
@@ -580,23 +530,23 @@
      },
      "targets": {
       "p25": 2.0,
-      "p50": 3.0,
+      "p50": 4.0,
       "p75": 5.0,
-      "mean": 3.59
+      "mean": 3.71
      },
      "receptions": {
       "p25": 1.0,
       "p50": 2.0,
       "p75": 3.0,
-      "mean": 2.22
+      "mean": 2.3
      },
      "rec_yds": {
       "p25": 10.0,
-      "p50": 23.0,
-      "p75": 43.0,
-      "mean": 28.88
+      "p50": 25.0,
+      "p75": 43.2,
+      "mean": 29.85
      },
-     "td_any": 0.175,
+     "td_any": 0.178,
      "season_mean": {
       "targets": 5.5,
       "receptions": 3.857,
@@ -607,23 +557,23 @@
      }
     },
     {
-     "gsis": "00-0038555",
-     "name": "T.Bigsby",
+     "gsis": "00-0036265",
+     "name": "A.Dillon",
      "team": "PHI",
      "pos": "RB",
      "tags": [],
      "why": [],
      "rush_yds": {
-      "p25": 5.0,
-      "p50": 11.0,
-      "p75": 20.0,
-      "mean": 14.47
+      "p25": 3.0,
+      "p50": 9.0,
+      "p75": 17.0,
+      "mean": 11.89
      },
      "carries": {
-      "p25": 2.0,
+      "p25": 1.0,
       "p50": 3.0,
       "p75": 4.0,
-      "mean": 3.3
+      "mean": 2.75
      },
      "targets": {
       "p25": 0.0,
@@ -643,7 +593,54 @@
       "p75": 0.0,
       "mean": 0.0
      },
-     "td_any": 0.095,
+     "td_any": 0.085,
+     "season_mean": {
+      "targets": 0.8,
+      "receptions": 0.6,
+      "rec_yds": 3.8,
+      "carries": 3.4,
+      "rush_yds": 8.6,
+      "pass_yds": 0.0
+     }
+    },
+    {
+     "gsis": "00-0038555",
+     "name": "T.Bigsby",
+     "team": "PHI",
+     "pos": "RB",
+     "tags": [],
+     "why": [],
+     "rush_yds": {
+      "p25": 8.0,
+      "p50": 16.0,
+      "p75": 28.0,
+      "mean": 20.01
+     },
+     "carries": {
+      "p25": 3.0,
+      "p50": 4.0,
+      "p75": 6.0,
+      "mean": 4.55
+     },
+     "targets": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "receptions": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "rec_yds": {
+      "p25": 0.0,
+      "p50": 0.0,
+      "p75": 0.0,
+      "mean": 0.0
+     },
+     "td_any": 0.123,
      "season_mean": {
       "targets": 0.833,
       "receptions": 0.5,
@@ -1060,27 +1057,6 @@
    ],
    "edges": [
     {
-     "kind": "script_limited_rb",
-     "game_id": "2026_16_HOU_PHI",
-     "subject": "00-0034844",
-     "subject_name": "S.Barkley",
-     "team": "PHI",
-     "cause": "PHI is a +7.0 underdog",
-     "mechanism": "trailing scripts cut early-down rushing; carries move to passes",
-     "effect_stat": "rush_yds",
-     "direction": -1,
-     "strength": 0.3,
-     "n": 12,
-     "p_hit": 0.515,
-     "rel_n": 97,
-     "held_out": "too_small",
-     "confounders": [],
-     "weight": 0.0,
-     "tag": "SCRIPT_LIMITED",
-     "status": "NOT_PROVEN",
-     "baseline": 46.5
-    },
-    {
      "kind": "script_boost_rb",
      "game_id": "2026_16_HOU_PHI",
      "subject": "00-0040583",
@@ -1093,7 +1069,7 @@
      "strength": 0.3,
      "n": 13,
      "p_hit": 0.542,
-     "rel_n": 116,
+     "rel_n": 118,
      "held_out": "too_small",
      "confounders": [],
      "weight": 0.0,
