@@ -33,7 +33,9 @@ def test_every_draw_reconciles(ctxs, sim):
         assert np.abs(yards - sim[f"{qb}|passyds"]).max() < 0.01
 
 
-def test_shares_and_draws_sum_to_one(ctxs):
+def test_shares_and_draws_sum_to_one(ctxs, monkeypatch):
+    monkeypatch.setattr(O6, "TARGET_GAUGE", False)       # the fallback path; the gauge has its own conservation tests
+    monkeypatch.setattr(O6, "CARRY_GAUGE", False)
     c = ctxs["CIN"]
     ids = list(c.players.gsis[1:])
     for kind in ("target", "carry"):

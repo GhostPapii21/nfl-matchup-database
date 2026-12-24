@@ -2,8 +2,10 @@
 
 Monte Carlo and Bias run the same model (their errors correlate .994 to .9996), so they are ONE family and Bias has
 weight zero. Game Randomness has no weight either: on 2025, pooling it in made receptions, targets, attempts and
-completions worse. Its job is the second vote in the disagreement pass. For receiving and rushing yards the published distribution is half Monte Carlo and half the player's last
-ten games, averaged quantile by quantile, so its median is exactly the 50/50 blend of the two medians.
+completions worse. Its job is the second vote in the disagreement pass. For receiving and rushing yards the published distribution is centred on half Monte Carlo and
+half the player's last ten games (the average of the two medians), and it keeps Monte Carlo's shape around that centre.
+Averaging quantile by quantile did not: ten games have no tails, so on 2025 the 80% range held 75.5% of receiving and
+74.0% of rushing results.
 
 A prop where Monte Carlo and Game Randomness sit on opposite sides of the line is a pass. Agreement is not an edge.
 Nothing here is validated for betting.
@@ -21,20 +23,36 @@ BLEND_MARKETS = {"rec_yds": "recyds", "rush_yds": "rushyds"}
 L10_WEIGHT = 0.5
 L10_GAMES = 10
 L10_MIN_GAMES = 3
+MAX_STRETCH = 2.0      # beyond this the Monte Carlo median is too close to zero to scale; use the quantile average
 STATUS = "RESEARCH_ONLY_UNVALIDATED"
 
 
-def blend_last_ten(draws, last_ten, weight: float = L10_WEIGHT) -> np.ndarray:
-    """Quantile average of the draws and the player's recent games. Keeps each draw's place, so rows stay joint."""
-    x = np.asarray(draws, dtype=float)
+def _recent(last_ten) -> np.ndarray:
     recent = np.sort(np.asarray(last_ten, dtype=float))
-    recent = recent[np.isfinite(recent)]
+    return recent[np.isfinite(recent)]
+
+
+def quantile_average(draws, last_ten, weight: float = L10_WEIGHT) -> np.ndarray:
+    """The blend before sim_v7.5: average the two distributions level by level. Too narrow, because ten games have no tails."""
+    x, recent = np.asarray(draws, dtype=float), _recent(last_ten)
     if len(recent) < L10_MIN_GAMES or not len(x):
         return x
     order = np.argsort(x, kind="stable")
     level = np.empty(len(x))
     level[order] = (np.arange(len(x)) + 0.5) / len(x)
     return (1.0 - weight) * x + weight * np.quantile(recent, level)
+
+
+def blend_last_ten(draws, last_ten, weight: float = L10_WEIGHT) -> np.ndarray:
+    """Monte Carlo draws rescaled so their median is the weighted average of both medians. Keeps each draw's place."""
+    x, recent = np.asarray(draws, dtype=float), _recent(last_ten)
+    if len(recent) < L10_MIN_GAMES or not len(x):
+        return x
+    middle = float(np.median(x))
+    target = (1.0 - weight) * middle + weight * float(np.median(recent))
+    if middle > 0 and 0 < target <= MAX_STRETCH * middle:
+        return x * (target / middle)
+    return quantile_average(x, recent, weight)
 
 
 def side(median: float, line: float) -> int:

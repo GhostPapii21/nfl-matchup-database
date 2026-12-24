@@ -48,7 +48,8 @@ from . import calibration_gate as CG
 # ------------------------------------------------------------------------------------------------ constants
 REPLAY_FEATURES = ("schedule_close_implied_totals", "last8_team_context", "official_gameday_inactives_excluded",
                    "completed_games_only_cutoff", "rush_fill_reserve", "joint_bias_coupling",
-                   "true_dropback_layer", "decoupled_scoring", "opportunity_v6")
+                   "true_dropback_layer", "decoupled_scoring", "opportunity_v6",
+                   "share_efficiency_gauges")
 GAME_LENGTH = timedelta(hours=4, minutes=30)  # a prior game counts as known only once it has surely finished
 # Splits fixed BEFORE any repaired-engine outcome was scored (2026-12-21). Week 14 2026 informed earlier model
 # work and Week 15 is the live week, so both are diagnostic only.
