@@ -19,15 +19,15 @@
   "environments": {
    "github_actions": {
     "lesson_digest": "0d47f5be35ff93e93d0500a26a07e25053a25b7a761195b539ea55b80a3a3c12",
-    "run_id": "51770429556",
+    "run_id": "51830947025",
     "writer": "github_actions",
-    "written_at": "2026-12-25T10:28:56Z"
+    "written_at": "2026-12-25T18:43:27Z"
    },
    "render": {
     "lesson_digest": "0d47f5be35ff93e93d0500a26a07e25053a25b7a761195b539ea55b80a3a3c12",
-    "run_id": "crn-dcao8a2vcj2c73al8ut0-1798158176-l9kzq",
+    "run_id": "crn-dcao8a2vcj2c73al8ut0-1798214304-mnn6q",
     "writer": "render",
-    "written_at": "2026-12-25T00:24:07Z"
+    "written_at": "2026-12-25T15:59:32Z"
    }
   },
   "simulated_markers": 0,
@@ -38,7 +38,7 @@
  "deployment": {
   "executionTarget": "github_actions",
   "ghost6": "0.1.0",
-  "gitHead": "d80a736e9c8ec2e67172545ac7b04147c8c2c37a",
+  "gitHead": "8dcaaa7346a650f632458812b18b0648f5d2d788",
   "graphqlSchema": "ghost6-graphql/v1",
   "graphqlSdlHash": "8afa0417b9ff8217287021e2fcbe41ce2cfac7389b61ae7d405de1ee8f7bb471",
   "memorySchema": "ghost6-memory/1",
@@ -87,7 +87,15 @@
   "awaiting_recall": [
    "2026_17_BAL_CIN",
    "2026_17_WAS_JAX",
-   "2026_17_KC_LAC"
+   "2026_17_KC_LAC",
+   "2026_17_NO_ATL",
+   "2026_17_SEA_CAR",
+   "2026_17_IND_CLE",
+   "2026_17_NYG_DAL",
+   "2026_17_BUF_MIA",
+   "2026_17_MIN_NYJ",
+   "2026_17_LA_TB",
+   "2026_17_PIT_TEN"
   ],
   "awaiting_research": [
    "2026_16_CIN_IND",
@@ -104,30 +112,38 @@
    "2026_16_NYG_DET",
    "2026_17_BAL_CIN",
    "2026_17_WAS_JAX",
-   "2026_17_KC_LAC"
+   "2026_17_KC_LAC",
+   "2026_17_NO_ATL",
+   "2026_17_SEA_CAR",
+   "2026_17_IND_CLE",
+   "2026_17_NYG_DAL",
+   "2026_17_BUF_MIA",
+   "2026_17_MIN_NYJ",
+   "2026_17_LA_TB",
+   "2026_17_PIT_TEN"
   ],
   "complete": []
  },
- "generatedAt": "2026-12-25T10:28:57Z",
+ "generatedAt": "2026-12-25T18:43:28Z",
  "graphql": {
   "game": {
    "error": null,
-   "ms": 2.0,
+   "ms": 1.7,
    "ok": true
   },
   "learningStatus": {
    "error": null,
-   "ms": 169.7,
+   "ms": 151.3,
    "ok": true
   },
   "relevantLessons": {
    "error": null,
-   "ms": 240.7,
+   "ms": 224.4,
    "ok": true
   },
   "schemaVersion": {
    "error": null,
-   "ms": 1.1,
+   "ms": 0.9,
    "ok": true
   }
  },
@@ -159,15 +175,15 @@
  },
  "memory": {
   "evidence": "research/ghost6_state",
-  "journalDigest": "9661abd3cc34d3334d0dc4417e46b469408022eb29814cb4fec908ab5799817b",
+  "journalDigest": "0cea3b40fe89679ab85afb8ce8b73a7bae367a9d6d30f1af5c57968c33f6b68e",
   "ok": true,
   "problems": 0,
   "records": {
-   "continuity_marker": 57,
+   "continuity_marker": 60,
    "external_evidence": 3,
    "external_lesson": 125,
-   "lesson_version": 107,
-   "postgame_experience": 682,
+   "lesson_version": 109,
+   "postgame_experience": 716,
    "recall_receipt": 176
   },
   "tornSidecars": []
@@ -180,35 +196,35 @@
  "providers": {
   "stale_data": [
    {
-    "age_hours": 283.8,
+    "age_hours": 291.8,
     "artifact": "research/learning_memory/ledger.json",
-    "last_committed_at": "2026-12-13T14:40:28Z",
+    "last_committed_at": "2026-12-13T14:56:34Z",
     "max_age_hours": 168,
     "stale": true
    },
    {
-    "age_hours": 283.7,
+    "age_hours": 291.8,
     "artifact": "research/positional_memory_2026.json",
-    "last_committed_at": "2026-12-13T14:45:08Z",
+    "last_committed_at": "2026-12-13T14:56:34Z",
     "max_age_hours": 168,
     "stale": true
    },
    {
-    "age_hours": 3.2,
+    "age_hours": 0.2,
     "artifact": "data/historical/pbp_log/coverage.json",
-    "last_committed_at": "2026-12-25T07:18:41Z",
+    "last_committed_at": "2026-12-25T18:31:24Z",
     "max_age_hours": 72,
     "stale": false
    },
    {
-    "age_hours": 7.5,
+    "age_hours": 15.8,
     "artifact": "dashboard/data",
     "last_committed_at": "2026-12-25T02:56:25Z",
     "max_age_hours": 72,
     "stale": false
    },
    {
-    "age_hours": 28.6,
+    "age_hours": 36.8,
     "artifact": "data/odds_history",
     "last_committed_at": "2026-12-24T05:52:30Z",
     "max_age_hours": 168,
