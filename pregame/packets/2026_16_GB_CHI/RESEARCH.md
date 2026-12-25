@@ -1,7 +1,7 @@
 # Packers at Bears: pregame research (before official inactives)
 
 Game `2026_16_GB_CHI`, kickoff 2026-12-25 18:00Z. Evidence read 11:36Z to 11:50Z. No prices were used.
-**BOARD INCOMPLETE:** the Tactical V5 and Rushing V4 pages for this game are not in the repository. The coverage map and the game board's receiving and rushing views were read. The game board still draws two corners who are out (Cisse, Gordon).
+**BOARDS BUILT, STILL PARTIAL (Dec 25, 12:25 UTC, before official inactives):** Tactical V5 and Rushing V4 are in `game_artifacts/2026/week_16/2026_16_GB_CHI/`. Missing: the 12-zone passing maps for both teams, confirmed rosters and quarterbacks, and some lane data for backup runners. Every pick is blocked and no slip was made. Players ruled out (Cisse, Gordon, Phillips, Bush) no longer appear in the drawn lineups or as the main leak; Chicago's nickel shows "Unknown" because the starter and his backup are both out.
 
 Sources: play-by-play 2025 and 2026 weeks 1 to 15, FTN charting, Pro Football Reference coverage charting, Sharp Football personnel totals, `coverage_map.md`, `dashboard/data/2026_16_GB_CHI.json`, both clubs' injury reports, National Weather Service.
 
