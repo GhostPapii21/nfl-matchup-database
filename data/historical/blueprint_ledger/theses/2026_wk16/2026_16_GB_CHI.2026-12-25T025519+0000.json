@@ -1,0 +1,846 @@
+{
+ "schema": "blueprint-thesis/1",
+ "game_id": "2026_16_GB_CHI",
+ "kickoff_ts": "2026-12-25 18:00:00+00:00",
+ "created_at": "2026-12-25T02:55:19+00:00",
+ "as_of": "2026-12-25T02:55:04.664677+00:00",
+ "max_data_ts": "2026-12-24T01:15:00+00:00",
+ "teams": {
+  "CHI": {
+   "points": {
+    "p25": 16.0,
+    "p50": 21.0,
+    "p75": 28.0,
+    "mean": 21.93
+   },
+   "plays": {
+    "p25": 55.0,
+    "p50": 60.0,
+    "p75": 65.0,
+    "mean": 59.99
+   },
+   "implied_total_market": 26.0,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.3,
+     "p50": 0.4,
+     "p75": 0.4,
+     "mean": 0.37
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.1,
+     "p75": 0.2,
+     "mean": 0.14
+    },
+    "sacks": {
+     "p25": 2.0,
+     "p50": 3.0,
+     "p75": 4.0,
+     "mean": 2.72
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.61
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.5,
+     "mean": 0.35
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.26
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.196
+    ],
+    [
+     "L_SHORT",
+     0.126
+    ],
+    [
+     "M_SHORT",
+     0.119
+    ],
+    [
+     "R_INT",
+     0.103
+    ]
+   ]
+  },
+  "GB": {
+   "points": {
+    "p25": 14.0,
+    "p50": 20.0,
+    "p75": 27.0,
+    "mean": 20.34
+   },
+   "plays": {
+    "p25": 53.0,
+    "p50": 58.0,
+    "p75": 62.0,
+    "mean": 57.97
+   },
+   "implied_total_market": 22.5,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.3,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.33
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.2,
+     "p75": 0.2,
+     "mean": 0.16
+    },
+    "sacks": {
+     "p25": 1.0,
+     "p50": 2.0,
+     "p75": 4.0,
+     "mean": 2.58
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.61
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.34
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.28
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.176
+    ],
+    [
+     "L_SHORT",
+     0.156
+    ],
+    [
+     "M_SHORT",
+     0.131
+    ],
+    [
+     "R_BLOS",
+     0.101
+    ]
+   ]
+  }
+ },
+ "edges": [
+  {
+   "kind": "blitz_struggler",
+   "game_id": "2026_16_GB_CHI",
+   "subject": "00-0039918",
+   "subject_name": "C.Williams",
+   "team": "CHI",
+   "cause": "GB sends 5+ on 37% of dropbacks (league 31%)",
+   "mechanism": "C.Williams drops -0.14 EPA/dropback vs 5+ (shrunk, n=167)",
+   "effect_stat": "epa_db",
+   "direction": -1,
+   "strength": 0.9326666666666668,
+   "n": 167,
+   "p_hit": 0.405,
+   "rel_n": 35,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "PRESSURE_LIMITED",
+   "status": "NOT_PROVEN",
+   "baseline": 0.119
+  },
+  {
+   "kind": "wind_cap",
+   "game_id": "2026_16_GB_CHI",
+   "subject": "00-0039918",
+   "subject_name": "C.Williams",
+   "team": "CHI",
+   "cause": "forecast wind 20 mph",
+   "mechanism": "historical team-games in this wind: yards/attempt x0.915, deep share x0.871 (n=70)",
+   "effect_stat": "pass_yds",
+   "direction": -1,
+   "strength": 0.8,
+   "n": 70,
+   "p_hit": 0.667,
+   "rel_n": 46,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "WEATHER_CAPPED",
+   "status": "NOT_PROVEN",
+   "baseline": 265.364
+  },
+  {
+   "kind": "wind_cap",
+   "game_id": "2026_16_GB_CHI",
+   "subject": "00-0036264",
+   "subject_name": "J.Love",
+   "team": "GB",
+   "cause": "forecast wind 20 mph",
+   "mechanism": "historical team-games in this wind: yards/attempt x0.915, deep share x0.871 (n=70)",
+   "effect_stat": "pass_yds",
+   "direction": -1,
+   "strength": 0.8,
+   "n": 70,
+   "p_hit": 0.667,
+   "rel_n": 46,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "WEATHER_CAPPED",
+   "status": "NOT_PROVEN",
+   "baseline": 276.929
+  }
+ ],
+ "clash": {
+  "CHI": "GB is a blitz-heavy front (5+ rushers 37%, 4-man sack/hit 11%, 78.4% zone / 60.2% two-high (Sharp snapshot)); C.Williams (pocket, slow, 3.299s to throw) stalls vs the blitz.",
+  "GB": "CHI is a balanced front (5+ rushers 33%, 4-man sack/hit 14%, 69.8% zone / 48.6% two-high (Sharp snapshot)); J.Love (pocket, quick, 2.603s to throw) is about the same vs 4 or 5+."
+ },
+ "weather": {
+  "retrieved_at": "2026-12-25T02:54:57+00:00",
+  "source": "US National Weather Service hourly forecast",
+  "source_url": null,
+  "forecast_status": "OK",
+  "point_in_time_validated": true,
+  "indoor": false,
+  "roof_status": "outdoors",
+  "surface": "grass",
+  "wind_mph_max": 20.0,
+  "gust_mph_max": 29.9,
+  "grid_sustained_wind_mph_max": 20.7,
+  "temperature_f_min": 29,
+  "precipitation_chance_pct_max": 0,
+  "qpf_mm_total": 0,
+  "humidity_pct_max": 54,
+  "empirical_wind_bucket": "wind_20_plus",
+  "empirical_wind_curves": {
+   "deep_share": {
+    "n": 70,
+    "ratio": 0.871,
+    "ci90": [
+     0.786,
+     0.97
+    ],
+    "holds": true
+   },
+   "checkdown_share": {
+    "n": 70,
+    "ratio": 1.008,
+    "ci90": [
+     0.954,
+     1.061
+    ],
+    "holds": false
+   },
+   "pass_rate": {
+    "n": 70,
+    "ratio": 0.929,
+    "ci90": [
+     0.889,
+     0.971
+    ],
+    "holds": true
+   },
+   "ypa": {
+    "n": 70,
+    "ratio": 0.915,
+    "ci90": [
+     0.858,
+     0.965
+    ],
+    "holds": true
+   }
+  },
+  "production_adjustment": "existing_validated_wind_rule",
+  "context_only_fields": [
+   "precipitation",
+   "temperature",
+   "gusts",
+   "surface",
+   "roof"
+  ],
+  "note": "NWS forecast"
+ },
+ "players": [
+  {
+   "gsis": "00-0032464",
+   "name": "K.Raymond",
+   "team": "CHI",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.85
+   },
+   "rec_yds": {
+    "p25": 13.0,
+    "p50": 27.0,
+    "p75": 46.0,
+    "mean": 32.15
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.83
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.52
+   }
+  },
+  {
+   "gsis": "00-0036275",
+   "name": "D.Swift",
+   "team": "CHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 15.0,
+    "p50": 28.0,
+    "p75": 44.0,
+    "mean": 32.15
+   },
+   "rec_yds": {
+    "p25": 7.0,
+    "p50": 16.0,
+    "p75": 29.0,
+    "mean": 20.15
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.34
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.23
+   }
+  },
+  {
+   "gsis": "00-0039021",
+   "name": "R.Johnson",
+   "team": "CHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 7.0,
+    "p50": 15.0,
+    "p75": 26.0,
+    "mean": 18.65
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 9.0,
+    "p75": 21.0,
+    "mean": 13.58
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.24
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.88
+   }
+  },
+  {
+   "gsis": "00-0039919",
+   "name": "R.Odunze",
+   "team": "CHI",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 22.0,
+    "p50": 43.0,
+    "p75": 68.0,
+    "mean": 48.37
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.8
+   },
+   "targets": {
+    "p25": 4.0,
+    "p50": 5.0,
+    "p75": 7.0,
+    "mean": 5.24
+   }
+  },
+  {
+   "gsis": "00-0040126",
+   "name": "C.Loveland",
+   "team": "CHI",
+   "pos": "TE",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 16.0,
+    "p50": 30.0,
+    "p75": 48.0,
+    "mean": 34.93
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.04
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.81
+   }
+  },
+  {
+   "gsis": "00-0040236",
+   "name": "K.Monangai",
+   "team": "CHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 19.0,
+    "p50": 33.0,
+    "p75": 50.0,
+    "mean": 36.97
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 5.0,
+    "p75": 14.0,
+    "mean": 9.54
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 0.96
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.43
+   }
+  },
+  {
+   "gsis": "00-0040735",
+   "name": "L.Burden",
+   "team": "CHI",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.72
+   },
+   "rec_yds": {
+    "p25": 25.0,
+    "p50": 42.0,
+    "p75": 63.0,
+    "mean": 46.05
+   },
+   "receptions": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 4.01
+   },
+   "targets": {
+    "p25": 5.0,
+    "p50": 6.0,
+    "p75": 8.0,
+    "mean": 6.35
+   }
+  },
+  {
+   "gsis": "00-0036020",
+   "name": "S.Ahmed",
+   "team": "CHI",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 4.0,
+    "p50": 10.0,
+    "p75": 19.2,
+    "mean": 13.77
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0039918",
+   "name": "C.Williams",
+   "team": "CHI",
+   "pos": "QB",
+   "tags": [
+    "PRESSURE_LIMITED (unproven)",
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "pass_yds": {
+    "p25": 206.0,
+    "p50": 248.0,
+    "p75": 289.0,
+    "mean": 249.35
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 2.0,
+    "mean": 2.56
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0035700",
+   "name": "J.Jacobs",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 25.0,
+    "p50": 41.0,
+    "p75": 62.0,
+    "mean": 46.08
+   },
+   "rec_yds": {
+    "p25": 6.0,
+    "p50": 15.0,
+    "p75": 29.0,
+    "mean": 19.55
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.08
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.23
+   }
+  },
+  {
+   "gsis": "00-0038124",
+   "name": "C.Watson",
+   "team": "GB",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 30.0,
+    "p50": 51.0,
+    "p75": 76.0,
+    "mean": 55.65
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 3.86
+   },
+   "targets": {
+    "p25": 5.0,
+    "p50": 7.0,
+    "p75": 8.0,
+    "mean": 6.83
+   }
+  },
+  {
+   "gsis": "00-0038685",
+   "name": "C.Brooks",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 4.0,
+    "p75": 10.0,
+    "mean": 6.49
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 7.0,
+    "p75": 17.0,
+    "mean": 11.19
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.25
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.9
+   }
+  },
+  {
+   "gsis": "00-0039811",
+   "name": "M.Lloyd",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 2.0,
+    "p50": 7.0,
+    "p75": 14.0,
+    "mean": 10.34
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 6.0,
+    "p75": 15.0,
+    "mean": 10.27
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.17
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.77
+   }
+  },
+  {
+   "gsis": "00-0040009",
+   "name": "S.Williams",
+   "team": "GB",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 6.0,
+    "mean": 4.35
+   },
+   "rec_yds": {
+    "p25": 2.0,
+    "p50": 15.0,
+    "p75": 32.0,
+    "mean": 20.66
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.51
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 4.0,
+    "mean": 2.6
+   }
+  },
+  {
+   "gsis": "00-0040667",
+   "name": "M.Golden",
+   "team": "GB",
+   "pos": "WR",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.77
+   },
+   "rec_yds": {
+    "p25": 33.0,
+    "p50": 57.0,
+    "p75": 83.0,
+    "mean": 61.79
+   },
+   "receptions": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 4.17
+   },
+   "targets": {
+    "p25": 6.0,
+    "p50": 7.0,
+    "p75": 9.0,
+    "mean": 7.57
+   }
+  },
+  {
+   "gsis": "00-0040142",
+   "name": "K.Johnson",
+   "team": "GB",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 6.0,
+    "p50": 14.0,
+    "p75": 25.0,
+    "mean": 18.02
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  },
+  {
+   "gsis": "00-0036264",
+   "name": "J.Love",
+   "team": "GB",
+   "pos": "QB",
+   "tags": [
+    "WEATHER_CAPPED (unproven)"
+   ],
+   "pass_yds": {
+    "p25": 206.0,
+    "p50": 247.5,
+    "p75": 293.2,
+    "mean": 251.35
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 2.18
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  }
+ ]
+}

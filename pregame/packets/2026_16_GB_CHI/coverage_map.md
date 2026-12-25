@@ -1,6 +1,6 @@
 # 2026_16_GB_CHI: coverage map
 
-Data through week 15, pulled 2026-12-24T22:38+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-25T02:50+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Chicago Bears defense vs Green Bay Packers offense
 
@@ -32,16 +32,16 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | D'Marco Jackson | WLB | 6 | 11 | 0.8 | 7.7 | 4.2 | 0 | 1 | 19.5 | 3 | 4 of 65 | 7.7 |  |
 | T.J. Edwards | MLB | 7 | 22 | 2.1 | 24.4 | 7.8 | 0 | 0 | 91.3 | 2 | 44 of 65 | 23.4 |  |
 | Noah Sewell | SLB | 7 | 9 | 1.0 | 8.3 | 6.4 | 0 | 0 | 93.5 | 1 | too few throws | 8.3 |  |
-| Jaylon Johnson | LCB | 7 | 34 | 2.3 | 24.3 | 5.0 | 0 | 3 | 25.4 | 5 | 25 of 93 | 44.8 |  |
+| Jaylon Johnson | LCB | 7 | 34 | 2.3 | 24.3 | 5.0 | 0 | 3 | 25.4 | 5 | 24 of 92 | 44.8 |  |
 | Dillon Thieneman | SS | 7 | 25 | 2.3 | 31.0 | 8.7 | 1 | 1 | 88.2 | 5 | 50 of 62 | 26.1 | weak |
 | Cam Lewis | FS | 7 | 18 | 1.4 | 20.9 | 8.1 | 2 | 1 | 96.1 | 3 | 25 of 62 | 18.3 |  |
-| Malik Muhammad | RCB | 7 | 38 | 2.4 | 35.6 | 6.6 | 2 | 0 | 84.2 | 2 | 52 of 93 | 36.8 | *** |
+| Malik Muhammad | RCB | 7 | 38 | 2.4 | 35.6 | 6.6 | 2 | 0 | 84.2 | 2 | 51 of 92 | 36.8 | *** |
 
-- Cornerbacks: average 29.9 yards and 2.4 catches a man each game, 5.8 yards a target, rank 12 of 32 teams (2 men).
+- Cornerbacks: average 29.9 yards and 2.4 catches a man each game, 5.8 yards a target, rank 11 of 32 teams (2 men).
 - Linebackers: average 16.0 yards and 1.5 catches a man each game, 6.6 yards a target, rank 5 of 32 teams (2 men).
 - Safeties: average 25.9 yards and 1.9 catches a man each game, 8.4 yards a target, rank 22 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -94,7 +94,7 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 - CHI James Lynch (RDE): bigger role, 54% of snaps last game against 34% before.
 - CHI D'Marco Jackson (WLB): bigger role, 98% of snaps last game against 39% before.
-- CHI Dillon Thieneman (SS): smaller role, 36% of snaps last game against 100% before; questionable (ESPN 2026-12-24: Thieneman (concussion) is listed as questionable for Friday's game against the Packers.).
+- CHI Dillon Thieneman (SS): smaller role, 36% of snaps last game against 100% before.
 - CHI Cam Lewis (FS): did not play a snap in the last game.
 - CHI Malik Muhammad (RCB): bigger role, 95% of snaps last game against 74% before.
 - GB Jonnu Smith (TE1): bigger role, 59% of snaps last game against 30% before.
@@ -179,17 +179,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Zaire Franklin | LILB | 7 | 16 | 1.9 | 23.1 | 10.1 | 1 | 0 | 129.7 | 6 | 40 of 65 | 20.3 |  |
 | Isaiah McDuffie | RILB | 7 | 18 | 1.9 | 20.0 | 7.8 | 0 | 0 | 94.7 | 3 | 31 of 65 | 15.7 |  |
 | Micah Parsons | SLB | 4 | 0 | 0.0 | 0.0 |  | 0 | 0 |  | 0 | too few throws | 0.0 |  |
-| Keisean Nixon | LCB | 7 | 33 | 3.1 | 35.9 | 7.6 | 2 | 0 | 109.5 | 2 | 53 of 93 | 39.1 | *** |
+| Keisean Nixon | LCB | 7 | 33 | 3.1 | 35.9 | 7.6 | 2 | 0 | 109.5 | 2 | 52 of 92 | 39.1 | *** |
 | Evan Williams | SS | 7 | 17 | 1.6 | 21.1 | 8.7 | 2 | 1 | 107.0 | 5 | 26 of 62 | 22.8 |  |
 | Xavier McKinney | FS | 7 | 26 | 1.7 | 17.4 | 4.7 | 2 | 5 | 46.2 | 1 | 11 of 62 | 18.8 |  |
-| Carrington Valentine | RCB | 7 | 26 | 2.1 | 24.7 | 6.7 | 2 | 0 | 103.5 | 1 | 27 of 93 | 20.3 |  |
-| Javon Bullard | NB | 7 | 23 | 2.0 | 18.7 | 5.7 | 2 | 0 | 105.5 | 2 | 12 of 93 | 21.3 |  |
+| Carrington Valentine | RCB | 7 | 26 | 2.1 | 24.7 | 6.7 | 2 | 0 | 103.5 | 1 | 26 of 92 | 20.3 |  |
+| Javon Bullard | NB | 7 | 23 | 2.0 | 18.7 | 5.7 | 2 | 0 | 105.5 | 2 | 11 of 92 | 21.3 |  |
 
 - Cornerbacks: average 26.4 yards and 2.4 catches a man each game, 6.8 yards a target, rank 6 of 32 teams (3 men).
 - Linebackers: average 21.6 yards and 1.9 catches a man each game, 8.9 yards a target, rank 18 of 32 teams (2 men).
 - Safeties: average 19.3 yards and 1.6 catches a man each game, 6.3 yards a target, rank 7 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -289,7 +289,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-25 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

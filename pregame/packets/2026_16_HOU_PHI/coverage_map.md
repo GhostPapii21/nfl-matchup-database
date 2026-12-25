@@ -1,6 +1,6 @@
 # 2026_16_HOU_PHI: coverage map
 
-Data through week 15, pulled 2026-12-24T22:38+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-25T02:50+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Tanner McKee at quarterback for PHI, but Joe Milton III threw the most passes in their last game and the schedule file lists Joe Milton III. ESPN on 2026-12-24: Joe Milton will miss the rest of the season due to a high ankle sprain, and McKee is expected to start at quarterback for the Eagles for the rest of the year, Ian Rapoport of NFL Network reports.
 
@@ -35,17 +35,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Jeremiah Trotter Jr. | LILB | 7 | 19 | 2.0 | 15.6 | 5.7 | 0 | 0 | 87.4 | 3 | 15 of 65 | 17.1 |  |
 | Jihaad Campbell | RILB | 7 | 19 | 1.7 | 17.9 | 6.6 | 0 | 0 | 82.1 | 4 | 23 of 65 | 27.0 |  |
 | Arnold Ebiketie | SLB | 7 | 3 | 0.4 | 3.9 | 9.0 | 0 | 0 | 104.2 | 3 | too few throws | 3.9 |  |
-| Jonathan Jones | LCB | 7 | 21 | 1.6 | 14.7 | 4.9 | 2 | 0 | 97.9 | 1 | 7 of 93 | 12.9 |  |
+| Mac McWilliams | LCB | 3 | 7 | 1.3 | 11.0 | 4.7 | 0 | 0 | 69.3 | 3 | too few throws | 11.0 |  |
 | Marcus Epps | SS | 7 | 20 | 2.0 | 24.4 | 8.6 | 0 | 0 | 96.0 | 4 | 32 of 62 | 24.4 |  |
 | Andrew Mukuba | FS | 7 | 24 | 1.6 | 19.3 | 5.6 | 2 | 0 | 91.5 | 3 | 19 of 62 | 26.4 |  |
-| Quinyon Mitchell | RCB | 7 | 41 | 3.0 | 39.3 | 6.7 | 1 | 0 | 80.8 | 2 | 64 of 93 | 38.5 | *** |
-| Cooper DeJean | NB | 7 | 27 | 2.4 | 30.1 | 7.8 | 2 | 0 | 111.8 | 2 | 44 of 93 | 33.1 |  |
+| Quinyon Mitchell | RCB | 7 | 41 | 3.0 | 39.3 | 6.7 | 1 | 0 | 80.8 | 2 | 63 of 92 | 38.5 | *** |
+| Cooper DeJean | NB | 7 | 27 | 2.4 | 30.1 | 7.8 | 2 | 0 | 111.8 | 2 | 43 of 92 | 33.1 |  |
 
-- Cornerbacks: average 28.0 yards and 2.3 catches a man each game, 6.6 yards a target, rank 9 of 32 teams (3 men).
+- Cornerbacks: average 34.7 yards and 2.7 catches a man each game, 7.1 yards a target, rank 18 of 32 teams (2 men).
 - Linebackers: average 16.7 yards and 1.9 catches a man each game, 6.2 yards a target, rank 7 of 32 teams (2 men).
 - Safeties: average 21.9 yards and 1.8 catches a man each game, 7.0 yards a target, rank 10 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -85,10 +85,9 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- PHI Jalen Carter (NT): questionable (ESPN 2026-12-23: Carter (neck) is listed as questionable for Thursday's game against Houston.).
 - PHI Nolan Smith Jr. (WLB): smaller role, 10% of snaps last game against 63% before.
+- PHI Jeremiah Trotter Jr. (LILB): questionable (ESPN 2026-12-25: Trotter won't return to Thursday's contest against the Texans due to a knee injury.).
 - PHI Arnold Ebiketie (SLB): bigger role, 77% of snaps last game against 45% before.
-- PHI Jonathan Jones (LCB): bigger role, 88% of snaps last game against 16% before; questionable (ESPN 2026-12-22).
 - PHI Marcus Epps (SS): smaller role, 43% of snaps last game against 64% before.
 - PHI Cooper DeJean (NB): bigger role, 100% of snaps last game against 74% before.
 - HOU Emari Demercado (RB2): did not play a snap in the last game.
@@ -117,9 +116,9 @@ Splits (FTN): blitzed +0.07 EPA on 100; not blitzed +0.04 EPA on 189; play actio
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Marvin Harrison Jr. (X) | 2025 with ARI, 72 targets: hitch 22% (9 for 119 yards), go 19% (7 for 186 yards), deep out 12% (4 for 62 yards), dig 11% (5 for 95 yards) | Quinyon Mitchell (RCB) 29%, Cooper DeJean (NB) 23%, Jonathan Jones (LCB) 13% |
-| Nico Collins (Z) | 2025, 119 targets: dig 18% (14 for 244 yards), go 17% (9 for 306 yards), slant 13% (13 for 143 yards), hitch 12% (9 for 98 yards) | Quinyon Mitchell (RCB) 26%, Cooper DeJean (NB) 24%, Jonathan Jones (LCB) 15% |
-| Xavier Hutchinson (SLOT) | 2025, 56 targets: quick out 21% (9 for 55 yards), hitch 20% (8 for 66 yards), deep out 14% (4 for 77 yards), dig 12% (4 for 73 yards) | Quinyon Mitchell (RCB) 25%, Cooper DeJean (NB) 24%, Jonathan Jones (LCB) 15% |
+| Marvin Harrison Jr. (X) | 2025 with ARI, 72 targets: hitch 22% (9 for 119 yards), go 19% (7 for 186 yards), deep out 12% (4 for 62 yards), dig 11% (5 for 95 yards) | Quinyon Mitchell (RCB) 29%, Cooper DeJean (NB) 24%, Mac McWilliams (LCB) 12% |
+| Nico Collins (Z) | 2025, 119 targets: dig 18% (14 for 244 yards), go 17% (9 for 306 yards), slant 13% (13 for 143 yards), hitch 12% (9 for 98 yards) | Quinyon Mitchell (RCB) 27%, Cooper DeJean (NB) 25%, Mac McWilliams (LCB) 13% |
+| Xavier Hutchinson (SLOT) | 2025, 56 targets: quick out 21% (9 for 55 yards), hitch 20% (8 for 66 yards), deep out 14% (4 for 77 yards), dig 12% (4 for 73 yards) | Quinyon Mitchell (RCB) 26%, Cooper DeJean (NB) 25%, Mac McWilliams (LCB) 13% |
 | Dalton Schultz (TE1) | 2025, 105 targets: quick out 37% (35 for 279 yards), hitch 29% (25 for 229 yards), deep out 7% (4 for 39 yards), go 6% (2 for 19 yards) | Marcus Epps (SS) 17%, Jihaad Campbell (RILB) 17%, Andrew Mukuba (FS) 16% |
 | Foster Moreau (TE2) | 2025 with NO, 10 targets: quick out 70% (4 for 28 yards), hitch 20% (2 for 26 yards), swing 10% (1 for 5 yards) | Jihaad Campbell (RILB) 17%, Marcus Epps (SS) 16%, Jeremiah Trotter Jr. (LILB) 16% |
 | Cade Stover (TE3) | 2025, 16 targets: quick out 69% (9 for 55 yards), dig 12% (2 for 16 yards), hitch 12% (0 for 0 yards), drag 6% (1 for 5 yards) | Jihaad Campbell (RILB) 19%, Andrew Mukuba (FS) 16%, Jeremiah Trotter Jr. (LILB) 16% |
@@ -171,17 +170,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Jake Hansen | WLB | 7 | 33 | 3.0 | 31.3 | 6.6 | 0 | 1 | 70.1 | 3 | 60 of 65 | 31.3 | weak |
 | Kenneth Murray Jr. | MLB | 2 | 1 | 0.5 | 2.5 | 5.0 | 0 | 0 | 87.5 | 1 | too few throws | 2.5 |  |
 | Wade Woodaz | SLB | 4 | 8 | 1.8 | 8.8 | 4.4 | 1 | 0 | 124.5 | 3 | too few throws | 8.8 |  |
-| Derek Stingley Jr. | LCB | 7 | 30 | 2.9 | 49.9 | 11.6 | 2 | 1 | 114.4 | 6 | 83 of 93 | 45.1 | *** weak |
+| Derek Stingley Jr. | LCB | 7 | 30 | 2.9 | 49.9 | 11.6 | 2 | 1 | 114.4 | 6 | 82 of 92 | 45.1 | *** weak |
 | Reed Blankenship | SS | 7 | 29 | 2.9 | 24.9 | 6.0 | 1 | 0 | 96.0 | 4 | 35 of 62 | 37.7 |  |
 | Calen Bullock | FS | 7 | 18 | 0.6 | 22.0 | 8.6 | 2 | 2 | 60.2 | 2 | 30 of 62 | 31.6 |  |
-| Kamari Lassiter | RCB | 7 | 39 | 1.9 | 13.4 | 2.4 | 0 | 2 | 21.0 | 2 | 5 of 93 | 34.5 |  |
-| Jalen Pitre | NB | 7 | 28 | 2.1 | 19.6 | 4.9 | 0 | 0 | 67.1 | 6 | 14 of 93 | 19.1 |  |
+| Kamari Lassiter | RCB | 7 | 39 | 1.9 | 13.4 | 2.4 | 0 | 2 | 21.0 | 2 | 5 of 92 | 34.5 |  |
+| Jalen Pitre | NB | 7 | 28 | 2.1 | 19.6 | 4.9 | 0 | 0 | 67.1 | 6 | 13 of 92 | 19.1 |  |
 
 - Cornerbacks: average 27.6 yards and 2.3 catches a man each game, 6.0 yards a target, rank 8 of 32 teams (3 men).
 - Linebackers: average 31.3 yards and 3.0 catches a man each game, 6.6 yards a target, rank 32 of 32 teams (1 men).
 - Safeties: average 23.4 yards and 1.7 catches a man each game, 7.0 yards a target, rank 16 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -295,7 +294,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-25 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

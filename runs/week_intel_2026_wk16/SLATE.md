@@ -2,7 +2,7 @@
 
 Research context only. ATS/OU use each past game's nflverse reported close. Q2 is the second quarter alone. None of these trends beat the closing line in held-out tests (see research/week_intel_2026-12-20/README.md).
 
-## 2026_16_HOU_PHI  (kickoff 2026-12-25T01:15Z, home line 6.5, total 35.5, recall RESEARCH_ONLY)
+## 2026_16_HOU_PHI  (kickoff 2026-12-25T01:15Z, home line 6.5, total 35.5, recall NOT_APPLICABLE_POSTKICKOFF)
 
 | Team | L5 PF-PA | L10 PF-PA | Season ATS | Season O-U-P | L5 Q1 PF-PA | L5 Q2 PF-PA | Season Q2 W-L-T | Season HT W-L-T | L5 1H PF-PA | Season 2H adj |
 |---|---|---|---|---|---|---|---|---|---|---|
