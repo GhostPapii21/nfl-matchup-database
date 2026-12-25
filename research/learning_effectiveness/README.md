@@ -12,20 +12,20 @@ The ledger itself reports -0.01188, but against a flat 0.5 baseline (9406 of 940
 |---|---|---|---|---|---|
 | short_gain_tackler_limits_explosives | 367 | 45 | -0.00202 | [-0.004645, 0.000611] | NO_CLEAR_EFFECT |
 
-## Published pregame projections (88 games)
+## Published pregame projections (89 games)
 
 Bias is actual minus projection. These numbers do not test lessons.
 
 | Projection | Rows | Games | MAE | Bias | 95% interval |
 |---|---|---|---|---|---|
-| player:carries | 280 | 86 | 4.388 | -0.389 | [-0.966, 0.188] |
-| player:pass_attempts | 144 | 85 | 8.055 | +0.297 | [-1.37, 1.963] |
-| player:passing_yards | 144 | 85 | 65.166 | +1.252 | [-12.135, 14.64] |
-| player:receiving_yards | 731 | 88 | 24.242 | -1.782 | [-3.993, 0.428] |
-| player:receptions | 731 | 88 | 1.657 | -0.251 | [-0.425, -0.077] |
-| player:rushing_yards | 280 | 86 | 26.135 | -1.103 | [-4.715, 2.51] |
-| player:targets | 731 | 88 | 2.183 | -0.38 | [-0.605, -0.156] |
-| team:away_points | 176 | 88 | 8.316 | -1.059 | [-3.101, 0.984] |
-| team:home_margin | 176 | 88 | 10.008 | +2.814 | [0.223, 5.405] |
-| team:home_points | 176 | 88 | 7.307 | +1.755 | [-0.188, 3.698] |
-| team:total | 176 | 88 | 11.339 | +0.694 | [-2.335, 3.723] |
+| player:carries | 282 | 87 | 4.407 | -0.336 | [-0.919, 0.247] |
+| player:pass_attempts | 145 | 86 | 8.075 | +0.219 | [-1.444, 1.881] |
+| player:passing_yards | 145 | 86 | 65.683 | +0.277 | [-13.154, 13.707] |
+| player:receiving_yards | 739 | 89 | 24.223 | -1.932 | [-4.138, 0.275] |
+| player:receptions | 739 | 89 | 1.652 | -0.253 | [-0.425, -0.081] |
+| player:rushing_yards | 282 | 87 | 26.144 | -0.9 | [-4.509, 2.709] |
+| player:targets | 739 | 89 | 2.179 | -0.385 | [-0.608, -0.162] |
+| team:away_points | 178 | 89 | 8.293 | -1.116 | [-3.139, 0.906] |
+| team:home_margin | 178 | 89 | 9.908 | +2.769 | [0.206, 5.332] |
+| team:home_points | 178 | 89 | 7.308 | +1.653 | [-0.279, 3.585] |
+| team:total | 178 | 89 | 11.364 | +0.534 | [-2.478, 3.545] |

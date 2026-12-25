@@ -1,0 +1,273 @@
+{
+ "schema": "ghost6-execution-receipts/1",
+ "run_id": "20261225T002343Z-render",
+ "environment": "render",
+ "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+ "started_at": "2026-12-25T00:23:44Z",
+ "finished_at": null,
+ "certification": "NOT_FINISHED",
+ "blockers": [],
+ "projection_ready": false,
+ "components": [
+  {
+   "component": "film_gamebook",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-25T00:23:44Z",
+   "seconds": 0.6,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_tests",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-25T00:23:47Z",
+   "seconds": 3.3,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_state_restore",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_memory/ledger.json",
+   "output_sha256": "4911da6f8b8eb16130b17ffaa395e4c8f79979d822872a3f2f607b0838c59c1a",
+   "recorded_at": "2026-12-25T00:23:50Z",
+   "seconds": 2.4,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 3,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "continuity_check",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_state/continuity.json",
+   "output_sha256": "2c7dd9e7dbfef654994109dcb18e1c96190a44607042ee3fb1ce070a3ec8433e",
+   "recorded_at": "2026-12-25T00:23:50Z",
+   "seconds": 0.5,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_cycle",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_memory/ledger.json",
+   "output_sha256": "4911da6f8b8eb16130b17ffaa395e4c8f79979d822872a3f2f607b0838c59c1a",
+   "recorded_at": "2026-12-25T00:23:56Z",
+   "seconds": 5.0,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "lesson_store",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": "research/learning_memory/ledger.json",
+   "input_sha256": "4911da6f8b8eb16130b17ffaa395e4c8f79979d822872a3f2f607b0838c59c1a",
+   "output_location": "learning/lessons_store/lessons_shadow.json",
+   "output_sha256": "036afaf09faf888a218b1c02285eb6be0016c6519a005cfd9acbaeb91a604ab4",
+   "recorded_at": "2026-12-25T00:23:56Z",
+   "seconds": 0.5,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "lesson_application",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_state/lesson_application.json",
+   "output_sha256": "e098104600decfb9ba389f4ebf947d431b761671ee11cdf2de583653c1275226",
+   "recorded_at": "2026-12-25T00:24:06Z",
+   "seconds": 8.9,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
+  },
+  {
+   "component": "ghost6_continuity_marker",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-25T00:24:07Z",
+   "seconds": 1.3,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
+  },
+  {
+   "component": "decision_learning",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "research/learning_state/decision_learning",
+   "output_sha256": "9551df939ace458a4095d7c0c2fe217cd9cec83ce7ab156d8d5cbcfdacdae823",
+   "recorded_at": "2026-12-25T00:24:23Z",
+   "seconds": 1.6,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
+  },
+  {
+   "component": "learning_state_save",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-25T00:24:28Z",
+   "seconds": 5.0,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "sim_engine_tests",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-25T00:27:59Z",
+   "seconds": 210.8,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "calibration_replay",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-25T00:27:59Z",
+   "seconds": 0.1,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "game_boards",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "game_artifacts",
+   "output_sha256": "7d28ba2f2f4967be3b5cbfeaed4dc48be4c2ab4cd2cd3fa45bec31e19b6c04f3",
+   "recorded_at": "2026-12-25T00:33:44Z",
+   "seconds": 2.7,
+   "tested_commit": "8cb2c616346d86c8ef4ac725368f9b29bcd85a67",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
+  }
+ ]
+}
