@@ -23,13 +23,13 @@
    "NOT_APPLICABLE": 136
   },
   "STATISTICAL_MECHANISMS_GENERATED": {
-   "COMPLETE": 45,
-   "PENDING": 180
+   "COMPLETE": 46,
+   "PENDING": 179
   },
   "FILM_ANALYZED": {
    "PARTIAL": 1,
-   "PENDING": 180,
-   "BLOCKED": 44
+   "PENDING": 179,
+   "BLOCKED": 45
   },
   "LESSONS_GENERATED": {
    "COMPLETE": 161,
@@ -18657,7 +18657,7 @@
     },
     "ORIGINAL_FORECASTS_GRADED": {
      "status": "PARTIAL",
-     "reason": "blueprint thesis not graded; 64 of 278 packet rows have no actual (did not play or no name match)",
+     "reason": "64 of 278 packet rows have no actual (did not play or no name match)",
      "graded": {
       "packet": {
        "source": "git:2cdb0eeecfba797dba7e56192121166cf3dcb65a:pregame/packets/2026_16_HOU_PHI/packet.json",
@@ -18667,17 +18667,22 @@
        "player_projections_graded": 30
       },
       "snapshot_scores": 0,
-      "thesis_rows": 0
+      "thesis_rows": 29
      },
-     "settled": false
+     "settled": true
     },
     "STATISTICAL_MECHANISMS_GENERATED": {
-     "status": "PENDING",
-     "reason": "no postgame breakdown yet"
+     "status": "COMPLETE",
+     "reason": "breakdown written"
     },
     "FILM_ANALYZED": {
-     "status": "PENDING",
-     "reason": "NOT_STARTED"
+     "status": "BLOCKED",
+     "reason": "the film provider has no credential",
+     "needs": [
+      "GEMINI_API_KEY",
+      "YOUTUBE_API_KEY"
+     ],
+     "where": "GitHub repository Actions secrets (nfl-final-watch)"
     },
     "LESSONS_GENERATED": {
      "status": "PENDING",
@@ -18707,7 +18712,6 @@
    "learning_complete": false,
    "open_gates": [
     "ORIGINAL_FORECASTS_GRADED",
-    "STATISTICAL_MECHANISMS_GENERATED",
     "FILM_ANALYZED",
     "LESSONS_GENERATED",
     "LESSONS_VALIDATED",

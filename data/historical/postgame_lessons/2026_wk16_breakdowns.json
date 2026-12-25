@@ -1,0 +1,202 @@
+{
+ "season": 2026,
+ "week": 16,
+ "ftn_file": "ftn_charting_2026_pulled_20261224T0449Z.parquet",
+ "games": [
+  {
+   "game_id": "2026_16_HOU_PHI",
+   "week": 16,
+   "home": "PHI",
+   "away": "HOU",
+   "final": "HOU 17 at PHI 13",
+   "ftn_charting": false,
+   "film": "pending (no video analysis in this breakdown)",
+   "teams": {
+    "HOU": {
+     "plays": 65,
+     "yards": 256,
+     "epa_per_play": -0.06,
+     "success_rate": 0.37,
+     "third_down": "6/17",
+     "explosives": 1,
+     "red_zone_trips": 1,
+     "first_half_epa": -0.1,
+     "second_half_epa": -0.03,
+     "firing": false
+    },
+    "PHI": {
+     "plays": 57,
+     "yards": 217,
+     "epa_per_play": -0.25,
+     "success_rate": 0.32,
+     "third_down": "2/14",
+     "explosives": 3,
+     "red_zone_trips": 2,
+     "first_half_epa": -0.28,
+     "second_half_epa": -0.22,
+     "firing": false
+    }
+   },
+   "quarterbacks": [
+    {
+     "team": "HOU",
+     "qb": "C.Stroud",
+     "dropbacks": 28,
+     "cmp_att": "16/28",
+     "pass_yards": 114,
+     "epa_per_dropback": -0.05,
+     "sacks": 0,
+     "qb_hits": 4,
+     "ints": 0,
+     "prior_team_starts": 14,
+     "prior_team_games": 14,
+     "backup_or_new": false,
+     "third_down": "3/11",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 14,
+     "sustained_drives": 5,
+     "three_and_out_or_less": 7,
+     "shut_down": true,
+     "why_shut_down": [
+      "drives died: 7 of 14 drives without a first down"
+     ]
+    },
+    {
+     "team": "PHI",
+     "qb": "T.McKee",
+     "dropbacks": 29,
+     "cmp_att": "14/26",
+     "pass_yards": 119,
+     "epa_per_dropback": -0.38,
+     "sacks": 3,
+     "qb_hits": 4,
+     "ints": 0,
+     "prior_team_starts": 3,
+     "prior_team_games": 14,
+     "backup_or_new": true,
+     "third_down": "1/12",
+     "vs_blitz": "FTN charting not posted for this game yet",
+     "drives": 13,
+     "sustained_drives": 3,
+     "three_and_out_or_less": 8,
+     "shut_down": true,
+     "why_shut_down": [
+      "under heat: 3 sacks + 4 hits on 29 dropbacks",
+      "drives died: 8 of 13 drives without a first down",
+      "not the usual starter (3 of 14 prior team starts)"
+     ]
+    }
+   ],
+   "standouts": [
+    {
+     "player": "E.Demercado",
+     "team": "HOU",
+     "vs": "PHI",
+     "pregame_role": "RB2",
+     "targets": 2,
+     "receptions": 1,
+     "rec_yards": 8,
+     "carries": 14,
+     "rush_yards": 54,
+     "tds": 0,
+     "own_avg_combined": 16.6,
+     "vs_norm": 45.4,
+     "breakout": true,
+     "how": [
+      "more opportunity: 16 targets+carries vs 5.8 usual",
+      "Q4: 4 touches/targets for 11 yds",
+      "targets by side {'middle': 1, 'right': 1}, 0 deep (15+ air yds), YAC 6"
+     ]
+    },
+    {
+     "player": "A.Dillon",
+     "team": "PHI",
+     "vs": "HOU",
+     "pregame_role": "RB2",
+     "targets": 4,
+     "receptions": 2,
+     "rec_yards": 14,
+     "carries": 14,
+     "rush_yards": 44,
+     "tds": 0,
+     "own_avg_combined": 12.4,
+     "vs_norm": 45.6,
+     "breakout": true,
+     "how": [
+      "more opportunity: 18 targets+carries vs 4.2 usual",
+      "Q4: 5 touches/targets for 6 yds",
+      "targets by side {'left': 2, 'right': 2}, 0 deep (15+ air yds), YAC 17"
+     ]
+    }
+   ],
+   "defense": [
+    {
+     "defense": "HOU",
+     "gave_most_vs_norm": [
+      "RB2 AJ Dillon +42",
+      "RB1 Tank Bigsby +37"
+     ],
+     "held_best": [
+      "WR1 DeVonta Smith -35"
+     ],
+     "top2_wr_vs_norm": -36.5,
+     "everyone_else_vs_norm": -77.3
+    },
+    {
+     "defense": "PHI",
+     "gave_most_vs_norm": [
+      "RB2 Emari Demercado +39",
+      "WR3 Marvin Harrison Jr. +28"
+     ],
+     "held_best": [
+      "WR1 Nico Collins -56"
+     ],
+     "top2_wr_vs_norm": -88.8,
+     "everyone_else_vs_norm": -44.5
+    }
+   ],
+   "fourth_quarter_lean": {
+    "HOU": [
+     "E.Demercado 3 carrys (0 caught, 3 yds) when tied",
+     "W.Marks 3 carrys (0 caught, 6 yds) when tied",
+     "M.Harrison 3 targets (3 caught, 48 yds) when trail_1_8",
+     "W.Marks 3 carrys (0 caught, 13 yds) when trail_1_8",
+     "X.Hutchinson 1 targets (0 caught, 0 yds) when tied"
+    ],
+    "PHI": [
+     "A.Dillon 4 carrys (0 caught, 6 yds) when tied",
+     "D.Smith 4 targets (2 caught, 35 yds) when trail_1_8",
+     "T.Bigsby 2 carrys (0 caught, 3 yds) when tied",
+     "D.Goedert 1 targets (1 caught, 16 yds) when tied",
+     "A.Dillon 1 targets (0 caught, 0 yds) when trail_1_8"
+    ]
+   },
+   "touchdowns": [
+    {
+     "player": "F.Moreau",
+     "team": "HOU",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    },
+    {
+     "player": "M.Harrison",
+     "team": "HOU",
+     "tds": 1,
+     "rush": 0,
+     "rec": 1,
+     "from_inside5": 0
+    },
+    {
+     "player": "T.Bigsby",
+     "team": "PHI",
+     "tds": 1,
+     "rush": 1,
+     "rec": 0,
+     "from_inside5": 0
+    }
+   ]
+  }
+ ]
+}
