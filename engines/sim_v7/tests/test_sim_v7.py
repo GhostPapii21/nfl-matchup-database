@@ -100,3 +100,24 @@ def test_player_production_tied_to_team_scoring():
         X = run["results"][m]["cells"]["competitive"]["X"]
         r = np.corrcoef(X[f"{qb}|passtd"], X["CIN|pts"])[0, 1]
         assert r > 0.2, (m, r)
+
+
+def test_only_one_method_is_in_memory_and_the_numbers_do_not_change(monkeypatch):
+    """All three methods at once needed 2.2 GB and Render stopped every run at 2 GB (Dec 24 and 25, 2026)."""
+    cfg, _ = cli.game_config(GAME, replay=WEEK12_REPLAY)
+    kw = dict(scenarios=("competitive",), n=1500, batch=8_000, seed=5, include_residual=False, log=lambda *_: None)
+    draws = lambda methods, m: E.run_cells(cfg, methods=methods, **kw)["results"][m]["cells"]["competitive"]["X"]
+    for m in ("mc", "gr"):
+        together, alone = draws(("mc", "gr"), m), draws((m,), m)
+        assert together.keys() == alone.keys() and all(np.array_equal(together[k], alone[k]) for k in alone)
+    real, seen, held = E.run_cells, [], []
+
+    def watched(cfg, methods, *a, **k):
+        held.append(sum(len(c["X"] or ()) for r in seen for c in r.get("cells", {}).values()))
+        out = real(cfg, methods, *a, **k)
+        assert len(methods) <= 1
+        seen.extend(out["results"].values())
+        return out
+    monkeypatch.setattr(cli.E, "run_cells", watched)
+    cli.simulate_game(GAME, n=1000, seed=4, batch=5_000, log=lambda *_: None, replay=WEEK12_REPLAY)
+    assert len(seen) >= 2 and not any(held)
