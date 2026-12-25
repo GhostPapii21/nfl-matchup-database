@@ -3,7 +3,10 @@
     python -m engines.intelligence.availability PHI HOU          # print what the sources say now
 
 Order of trust. A player is OUT as soon as one of the first four says so:
-  1. ESPN game-day roster, once inactives are posted      no player it left out took a snap (126 of 126, 2026 week 15)
+  1. ESPN game-day roster, once inactives are posted      no player it left out took a snap (126 of 126, 2026 week 15),
+     read after those games. Before kickoff the same page can be half filled in: on 2026-12-25, 65 minutes before
+     Texans at Eagles, it left out six Eagles who were not on the team's own inactive list. Every finished list of
+     weeks 14 and 15 had 45 to 48 players left (62 of 62), so a list with fewer than 45 is not used
   2. ESPN team roster: injured reserve, suspended, or no longer on the team. Practice squad (SQUAD) means not playing
      unless he is called up, and a betting line is the usual sign of that
   3. NFL.com official report: Out or Doubtful             none of 730 regulars played, 2024 to 2026
@@ -129,9 +132,9 @@ def espn_depth(j):
 
 
 def dressed(j):
-    """ESPN ids ruled out on game day, or None while inactives are not posted."""
+    """ESPN ids ruled out on game day, or None while the list is not posted or not complete."""
     off = {str(e["playerId"]) for e in j["entries"] if e.get("valid") is False}
-    return off if 3 <= len(off) <= 14 else None
+    return off if len(off) >= 3 and len(j["entries"]) - len(off) >= 45 else None
 
 
 # -- fetch ------------------------------------------------------------------------------------------------------------
@@ -180,6 +183,8 @@ def decide(says):
     if strong or len({x[0] for x in out}) >= 2:
         return "OUT", "; ".join(f"{s}: {t}" for s, _, t in out)
     if any(x[1] == "SQUAD" for x in says):
+        if any(x[0] == "beat_report" for x in out):
+            return "OUT", "; ".join(f"{s}: {t}" for s, _, t in out)
         return "SQUAD", "on the practice squad, plays only if called up"
     if out:
         return "CHECK", f"only {out[0][0]} says {out[0][2]}"
@@ -200,6 +205,7 @@ def beat_reports(root=H.ROOT, now=None, hours=48):
 
     reports.json is a list of {"team", "player", "status", "source_url", "reported_at", "says"}. Status "Starter" names the
     starting quarterback and settles it unless he is injured or inactive. It stays good for a week, until the next game.
+    "Called up" and "Not called up" settle a practice-squad player.
     """
     f, now, out = Path(root) / STORE / "reports.json", now or datetime.now(timezone.utc), {}
     for r in sorted(json.loads(f.read_text()) if f.is_file() else [], key=lambda r: r["reported_at"]):
@@ -209,7 +215,8 @@ def beat_reports(root=H.ROOT, now=None, hours=48):
             if start:
                 out[r["team"], "starter"] = L._norm(r["player"])
                 continue
-            out[r["team"], L._norm(r["player"])] = (level(r["status"]), f"{r['status']} ({r['source_url']})")
+            lv = {"Called up": "UP", "Not called up": "OUT"}.get(r["status"]) or level(r["status"])
+            out[r["team"], L._norm(r["player"])] = (lv, f"{r['status']} ({r['source_url']})")
     return out
 
 
@@ -259,11 +266,12 @@ def resolve(snap, root=H.ROOT):
             if s and level(s["status"]):
                 says.append(("sleeper", level(s["status"]), s["status"]))
             b = beat.get((team, n))
-            if b and b[0]:
+            up = bool(b) and b[0] == "UP"
+            if b and b[0] and not up:
                 says.append(("beat_report", *b))
             named = r["pos"] == "QB" and beat.get((team, "starter")) == n
-            if named:
-                says = [x for x in says if x[1] != "SQUAD"]                                # the team has named him, so he will be signed or called up
+            if named or up:
+                says = [x for x in says if x[1] != "SQUAD"]                                # the team has named him or called him up
             st, why = decide(says)
             players[pid] = {"player": r["player"], "pos": r["pos"], "status": st, "why": why, "news": comment, "since": (i or {}).get("date")} | ({"practice": practice, "plays": PLAYED.get(practice, PLAYED[""])} if st == "QUESTIONABLE" else {})
         can = lambda p: p in players and players[p]["status"] not in ("OUT", "SQUAD")

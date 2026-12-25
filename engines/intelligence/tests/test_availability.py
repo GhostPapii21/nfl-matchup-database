@@ -61,8 +61,18 @@ def test_one_broken_source_is_named_and_the_rest_still_count():
 
 
 def test_game_day_inactives_need_a_posted_list():
-    e = lambda n: {"entries": [{"playerId": i, "valid": i >= n} for i in range(50)]}
+    e = lambda n, size=55: {"entries": [{"playerId": i, "valid": i >= n} for i in range(size)]}
     assert V.dressed(e(0)) is None and len(V.dressed(e(7))) == 7 and V.dressed(e(40)) is None
+    assert V.dressed(e(14)) is None and V.dressed(e(17, 59)) is None                      # Eagles and Texans, 2026-12-25 00:08Z: half filled in
+    assert len(V.dressed(e(17, 63))) == 17                                               # a finished list can leave out this many
+
+
+def test_a_dated_report_settles_a_call_up(root):
+    f = root / V.STORE / "reports.json"
+    f.parent.mkdir(parents=True)
+    for status, want in (("Called up", "ACTIVE"), ("Not called up", "OUT")):
+        f.write_text(json.dumps([dict(team="PHI", player="Call Up", status=status, source_url="https://x.example/a", reported_at="2026-12-24T10:00:00Z", says="")]))
+        assert V.resolve(snap(), root)["PHI"]["players"]["g5"]["status"] == want
 
 
 def test_an_inactive_player_is_out_whatever_the_reports_said(root):
