@@ -35,6 +35,7 @@ GOAL = 0.02                     # the owner's first target: 2 to 3 cents back on
 CONTRACT = {"beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)", "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
             "profit": "95% interval of the return above zero, on frozen forecasts, over at least 1,000 picks"}
 MIN_EDGE = 0.02                 # the +2% starting point in CLAUDE.md, not tuned
+BIG_GAP = .02                   # our chance above what the price needs. Past picks from here up hit 4.9 points less often than we said (H45)
 LATE = timedelta(hours=2)       # the return was measured on prices this close to kickoff, so only these count as VALUE
 MY_BOOKS = ("fanduel", "draftkings", "betmgm")
 NAMES = {"targets": "Targets", "receptions": "Receptions", "rec_yds": "Receiving yards", "carries": "Carries", "rush_yds": "Rushing yards", "rush_rec_yds": "Rush + rec yards", "pass_att": "Pass attempts", "pass_yds": "Passing yards"}
@@ -369,13 +370,65 @@ def reasons(r):
 
 
 def read(edge, team, price_time, coming):
-    """PASS, WAIT (something is unsettled or the price is older than the news), EARLY (price not from the last two hours) or VALUE."""
+    """PASS, WAIT (something is unsettled or the price is older than the news), EARLY (price not from the last two hours) or VALUE. `alarm` may turn the last two into CHECK."""
     at = datetime.fromisoformat(price_time.replace("Z", "+00:00"))
     if edge < MIN_EDGE:
         return "PASS"
     if team in coming["wait"] or (team in coming["since"] and at < coming["since"][team]):
         return "WAIT"
     return "VALUE" if datetime.fromisoformat(coming["kicks"][team[0]].replace("Z", "+00:00")) - at <= LATE else "EARLY"
+
+
+def role_questions(r):
+    """What changed about his job."""
+    vol = "carries" if r["market"] in ("rush_yds", "carries") else "pass_att" if r["market"][:4] == "pass" else "targets"
+    o = []
+    if r["new_qb"] == 1:
+        o.append("different starting quarterback than last game")
+    if r["games"] < 4:
+        o.append(f"only {r['games']:.0f} earlier games to learn from")
+    if vol != "pass_att" and r["snap_trend"] == r["snap_trend"] and abs(r["snap_trend"]) >= .08:
+        o.append(f"snap share {'up' if r['snap_trend'] > 0 else 'down'} {abs(r['snap_trend']) * 100:.0f} points last game")
+    if vol != "pass_att" and r[f"sum_{'cs_e8' if vol == 'carries' else 'ts_e8'}"] < .8:
+        o.append("teammates who had a big share of the work are out or new")
+    return o
+
+
+def news_questions(r, qb, first, again, problem=None):
+    """What the second reading of the injury news says about one pick. `first` and `again` are the team's rows from `availability.resolve`."""
+    if problem or not again:
+        return [f"the second injury check could not be read ({problem or 'no roster'})"]
+    say = {"QUESTIONABLE": "questionable", "CHECK": "unclear", "OUT": "out", "SQUAD": "on the practice squad"}
+    men, o = again["players"], []
+    p = men.get(r["player_id"])
+    if not p or p["status"] != "ACTIVE":
+        o.append(f"he is {say.get(p['status'], p['status'])} ({p['why']})" if p else "he is no longer on the roster")
+    if not again["agree"]:
+        o.append("no second source confirms the quarterback")
+    elif again["qb"] != qb:
+        o.append("the quarterback is not the one we projected")
+    elif r["player_id"] != qb and men.get(qb, {}).get("status") != "ACTIVE":
+        o.append("his quarterback is not certain to play")
+    was = (first or {}).get("players", {})
+    new = sorted(v["player"] for i, v in men.items() if i != r["player_id"] and i in was and was[i]["status"] != v["status"] and v["pos"] in ("QB", "RB", "WR", "TE"))
+    return o + ([f"status changed during this run: {', '.join(new)}"] if new else [])
+
+
+def alarm(rows, coming, first=None, second=None):
+    """Big-gap alarm. A pick far from the price is read again before it may be called value: his health and his quarterback.
+    An open question turns it into CHECK. A role change is only shown: past big-gap picks with one hit 54.3% (446), those without 51.2% (240), so it does not mark the bad ones. `second(teams)` reads the news again and returns (teams, problem)."""
+    big = [r for r in rows if r.get("read") in ("VALUE", "EARLY") and r["gap"] >= BIG_GAP]
+    if not big:
+        return rows
+    try:
+        again, problem = second({r["team"] for r in big}) if second else ({}, "not read")
+    except Exception as exc:                                                              # noqa: BLE001  a failed check holds the pick, it does not pass it
+        again, problem = {}, type(exc).__name__
+    for r in big:
+        r["alarm"] = news_questions(r, coming["qbs"].get((r["game_id"], r["team"])), (first or {}).get(r["team"]), again.get(r["team"]), problem)
+        if r["alarm"]:
+            r["read"] = "CHECK"
+    return rows
 
 
 def project(x, coming, cfg, weights, lines, prices):
@@ -391,7 +444,7 @@ def project(x, coming, cfg, weights, lines, prices):
     for r in pd.concat(out, ignore_index=True).to_dict("records"):
         q = np.array([r[c] for c in M.QC])
         o = {"game_id": r["game_id"], "player_id": r["player_id"], "player": names.get(r["player_id"]) or coming["names"].get(r["player_id"]), "team": r["team"], "pos": r["pos"], "market": r["market"], "usual": round(r["usual"], 1),
-             "projection": round(q[49], 1), "low": round(q[9], 1), "high": round(q[89], 1), "three_in_four": round(q[24], 1), "why": reasons(r), "q": [round(float(v), 1) for v in q[4:95:5]]}
+             "projection": round(q[49], 1), "low": round(q[9], 1), "high": round(q[89], 1), "three_in_four": round(q[24], 1), "why": reasons(r), "role": role_questions(r), "q": [round(float(v), 1) for v in q[4:95:5]]}
         if r["market"] in ("rec_yds", "rush_yds"):
             bar = max(1.5 * r["usual"], 60)
             o |= {"breakout_is": round(bar), "breakout_chance": round(float((q >= bar).mean()), 2)}
@@ -403,7 +456,7 @@ def project(x, coming, cfg, weights, lines, prices):
             need = {s: float(L.prob(v[0])) for s, v in quote.items()}
             side = "OVER" if p / need["OVER"] >= (1 - p) / need["UNDER"] else "UNDER"
             said = p if side == "OVER" else 1 - p
-            o |= {"line": float(z.line), "chance_over": round(p, 3), "side": side, "chance": round(said, 3), "price": quote[side][0], "book": quote[side][1], "price_needs": round(need[side], 3), "edge": round(said / need[side] - 1, 3),
+            o |= {"line": float(z.line), "chance_over": round(p, 3), "side": side, "chance": round(said, 3), "price": quote[side][0], "book": quote[side][1], "price_needs": round(need[side], 3), "edge": round(said / need[side] - 1, 3), "gap": round(said - need[side], 4),
                   "price_time": z.snapshot_utc, "read": read(said / need[side] - 1, (r["game_id"], r["team"]), z.snapshot_utc, coming)}
         rows.append(o)
     return rows
@@ -436,16 +489,20 @@ def grade(hist, snap, root=ROOT):
             if k in played:
                 y = float(truth.loc[k, r["market"]]) if k in truth.index else 0.0
                 won = None if r.get("line") is None or y == r["line"] else bool((y > r["line"]) == (r["side"] == "OVER"))
-                rows.append({**{c: r.get(c) for c in ("game_id", "player_id", "player", "market", "projection", "usual", "low", "high", "line", "side", "chance", "price_needs", "edge", "read")}, "actual": y, "won": won})
+                rows.append({**{c: r.get(c) for c in ("game_id", "player_id", "player", "market", "projection", "usual", "low", "high", "line", "side", "chance", "price_needs", "edge", "gap", "read")}, "actual": y, "won": won})
     if not rows:
         return {"games": 0, "note": "no frozen game has finished in the pinned play data yet"}
     d = pd.DataFrame(rows)
     v = d[(d.read == "VALUE") & d.won.notna()]
     early = d[(d.read == "EARLY") & d.won.notna()]
+    held = d[(d.read == "CHECK") & d.won.notna()]
+    clean = d[d.read.isin(["VALUE", "EARLY"]) & (d.gap.astype(float) >= BIG_GAP) & d.won.notna()]
     ret = np.where(v.won == True, 1 / v.price_needs.astype(float) - 1, -1.0)                                                 # noqa: E712
     return {"games": int(d.game_id.nunique()), "forecasts": len(d), "range_holds": round(float(((d.actual >= d.low) & (d.actual <= d.high)).mean()), 3),
             "average_miss": {m: round(float((g.actual - g.projection).abs().mean()), 2) for m, g in d.groupby("market")},
             "early_picks": len(early), "early_hit": round(float((early.won == True).mean()), 3) if len(early) else None,                     # noqa: E712
+            "held_by_alarm": len(held), "held_hit": round(float((held.won == True).mean()), 3) if len(held) else None, "held_said": round(float(held.chance.mean()), 3) if len(held) else None,                     # noqa: E712
+            "big_gap_passed": len(clean), "passed_hit": round(float((clean.won == True).mean()), 3) if len(clean) else None,                     # noqa: E712
             "value_picks": len(v), "hit": round(float((v.won == True).mean()), 3) if len(v) else None, "said": round(float(v.chance.mean()), 3) if len(v) else None,                     # noqa: E712
             "return": interval(ret, v.game_id) if len(v) > 20 else None}
 
@@ -477,6 +534,9 @@ def report(state, rows):
     v = sorted((r for r in rows if r.get("read") in ("VALUE", "EARLY") and r["player"]), key=lambda r: -r["edge"])[:20]
     o += ["", "### Where our number and the price disagree most", "", "EARLY picks use a price from more than two hours before kickoff. Nothing shows an edge that early, so treat them as a watch list.", ""]
     o += L._table(["Read", "Player", "Pick", "Projection (80% range)", "Chance", "Price", "Needs", "Why"], [(r["read"], f"{r['player']} ({r['team']})", f"{r['side'].lower()} {r['line']:g} {NAMES[r['market']].lower()}", f"{r['projection']:g} ({r['low']:g} to {r['high']:g})", _pct(r["chance"]), f"{r['price']:+d} {r['book']}", _pct(r["price_needs"]), "; ".join(r["why"])) for r in v]) if v else ["None.", ""]
+    h = sorted((r for r in rows if r.get("alarm") is not None and r["player"]), key=lambda r: -r["gap"])
+    o += ["### Big-gap alarm", "", f"Picks {BIG_GAP * 100:.0f} points or more from the price are checked a second time for injury and quarterback news. CHECK means a question is open, so it is not a pick. Passing the check does not make a pick good: past picks this far from the price hit 53% when we said 57%. Role changes are shown but have not marked the bad ones.", ""]
+    o += L._table(["Result", "Player", "Pick", "Gap", "News", "Role"], [(r["read"] if r["alarm"] else f"{r['read']}, checked", f"{r['player']} ({r['team']})", f"{r['side'].lower()} {r['line']:g} {NAMES[r['market']].lower()}", f"{r['gap'] * 100:.1f} points", "; ".join(r["alarm"]) or "nothing open", "; ".join(r["role"]) or "no change") for r in h]) if h else ["Did not go off.", ""]
     u = sorted((r for r in rows if r.get("breakout_chance") and r["player"]), key=lambda r: -r["breakout_chance"])[:15]
     o += ["### Most likely breakouts", ""]
     o += L._table(["Player", "Breakout means", "Chance", "Projection", "Why"], [(f"{r['player']} ({r['team']})", f"{r['breakout_is']}+ {NAMES[r['market']].lower()}", _pct(r["breakout_chance"]), f"{r['projection']:g}", "; ".join(r["why"])) for r in u]) if u else ["None.", ""]
@@ -520,6 +580,13 @@ def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None, live=T
     ko = pd.read_csv(root / "data/historical/line_results/closing_lines.csv.gz", usecols=["game_id", "kickoff_utc"]).drop_duplicates("game_id").set_index("game_id").kickoff_utc.to_dict() | kicks
     weights = M.fit_chance(p)
     rows = project(x, coming, state["champion"]["settings"], weights, lines, best_prices(quotes, ids, slate)) if coming else []
+    if live and nxt:
+        def second(teams):
+            s = V.fetch(teams, news["week"], nxt)
+            return V.resolve(s, root), V.blind(s)
+        rows = alarm(rows, coming, avail, second)
+    else:
+        rows = alarm(rows, coming) if coming else rows
     done = {(t["name"], t["against"]) for t in state["tests"]}
     against = key(state["champion"]["settings"], root)
     state |= {"at": _now(), "contract": CONTRACT, "accuracy": accuracy(best), "profit": profit(p, ko), "questions": questions(best), "chance_weights": [round(float(w), 4) for w in weights], "projection_ready": False, "through": int(best.k.max()),

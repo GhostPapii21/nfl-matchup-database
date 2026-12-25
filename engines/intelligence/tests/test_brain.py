@@ -151,3 +151,27 @@ def test_the_quarterback_is_the_starter_not_whoever_threw_most(real):
     assert np.mean([first[g, t] == i for g, t, i in zip(q.game_id, q.team, q.qb)]) > .995
     most = w.groupby(["game_id", "posteam"]).passer_player_id.agg(lambda v: v.value_counts().index[0])
     assert any(most[k] != first[k] for k in first.index)
+
+
+def test_a_big_gap_is_checked_again_before_it_counts():
+    man = lambda st="ACTIVE", pos="WR": {"player": "Man", "pos": pos, "status": st, "why": "report"}
+    team = lambda st="ACTIVE", qb="q", agree=True, mate="ACTIVE": {"players": {"p": man(st), "q": man(pos="QB"), "m": man(mate)}, "qb": qb, "agree": agree}
+    coming = {"qbs": {("g", "AA"): "q"}}
+
+    def one(now, gap=.03, role=(), read="VALUE", problem=None):
+        r = {"game_id": "g", "team": "AA", "player_id": "p", "read": read, "gap": gap, "role": list(role)}
+        return B.alarm([r], coming, {"AA": team()}, lambda teams: ({"AA": now} if now else {}, problem))[0]
+
+    clean = one(team())
+    assert clean["read"] == "VALUE" and clean["alarm"] == []
+    assert one(team(), role=["new job"])["read"] == "VALUE"                               # shown, not a reason to hold
+    assert one(team(), read="EARLY")["read"] == "EARLY"
+    for r in (one(team("QUESTIONABLE")), one(team(qb="x")), one(team(agree=False)), one(team(mate="OUT")), one(None), one(team(), problem="pages down")):
+        assert r["read"] == "CHECK" and r["alarm"]
+    for r in (one(team("OUT"), gap=.019), one(team("OUT"), read="WAIT"), one(team("OUT"), read="PASS")):      # below the bar, or already not a pick
+        assert "alarm" not in r and r["read"] != "CHECK"
+
+    def broken(teams):
+        raise TimeoutError
+    r = {"game_id": "g", "team": "AA", "player_id": "p", "read": "VALUE", "gap": .03, "role": []}
+    assert B.alarm([r], coming, {}, broken)[0]["read"] == "CHECK"
