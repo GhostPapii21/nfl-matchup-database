@@ -1,6 +1,6 @@
 # 2026_16_TEN_LV: coverage map
 
-Data through week 15, pulled 2026-12-24T22:38+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-25T02:50+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ## Las Vegas Raiders defense vs Tennessee Titans offense
 
@@ -33,17 +33,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Nakobe Dean | LILB | 7 | 24 | 2.7 | 22.7 | 6.6 | 1 | 0 | 108.2 | 2 | 39 of 65 | 23.3 |  |
 | Quay Walker | RILB | 7 | 15 | 1.6 | 18.9 | 8.8 | 1 | 0 | 122.1 | 0 | 26 of 65 | 22.6 |  |
 | Kwity Paye | SLB | 7 | 1 | 0.0 | 0.0 | 0.0 | 0 | 0 | 39.6 | 2 | too few throws | 1.3 |  |
-| Eric Stokes | LCB | 7 | 32 | 3.1 | 39.0 | 8.5 | 3 | 0 | 126.2 | 1 | 63 of 93 | 37.7 | *** |
+| Eric Stokes | LCB | 7 | 32 | 3.1 | 39.0 | 8.5 | 3 | 0 | 126.2 | 1 | 62 of 92 | 37.7 | *** |
 | Jeremy Chinn | SS | 7 | 20 | 2.1 | 36.4 | 12.8 | 1 | 1 | 112.5 | 8 | 56 of 62 | 29.8 | weak |
 | Treydan Stukes | FS | 7 | 25 | 2.1 | 34.3 | 9.6 | 1 | 1 | 88.8 | 3 | 54 of 62 | 33.8 | weak |
-| Jermod McCoy | RCB | 7 | 27 | 1.7 | 28.9 | 7.5 | 2 | 3 | 55.4 | 0 | 41 of 93 | 27.1 |  |
-| Taron Johnson | NB | 7 | 29 | 3.4 | 38.0 | 9.2 | 2 | 0 | 127.9 | 3 | 59 of 93 | 31.6 |  |
+| Jermod McCoy | RCB | 7 | 27 | 1.7 | 28.9 | 7.5 | 2 | 3 | 55.4 | 0 | 40 of 92 | 27.1 |  |
+| Taron Johnson | NB | 7 | 29 | 3.4 | 38.0 | 9.2 | 2 | 0 | 127.9 | 3 | 58 of 92 | 31.6 |  |
 
 - Cornerbacks: average 35.3 yards and 2.8 catches a man each game, 8.4 yards a target, rank 21 of 32 teams (3 men).
 - Linebackers: average 20.8 yards and 2.1 catches a man each game, 7.5 yards a target, rank 17 of 32 teams (2 men).
 - Safeties: average 35.4 yards and 2.1 catches a man each game, 11.0 yards a target, rank 30 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -101,7 +101,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw LV's weak defenders (estimated coverage)
 
-- **Carnell Tate (WR)**: 24% likely near Eric Stokes (CB), who allows 39.0 yards a game against 33.1 for the average, 63 of 93. All his likely coverage gives up 13% more than average.
+- **Carnell Tate (WR)**: 24% likely near Eric Stokes (CB), who allows 39.0 yards a game against 33.3 for the average, 62 of 92. All his likely coverage gives up 12% more than average.
 - **Gunnar Helm (TE)**: 15% likely near Jeremy Chinn (S), who allows 36.4 yards a game against 24.9 for the average, 56 of 62. All his likely coverage gives up 16% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
@@ -194,17 +194,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Cedric Gray | WLB | 7 | 27 | 3.3 | 26.7 | 6.9 | 2 | 1 | 104.8 | 6 | 48 of 65 | 18.5 |  |
 | Anthony Hill Jr. | MLB | 7 | 29 | 3.3 | 26.1 | 6.3 | 0 | 0 | 93.0 | 2 | 47 of 65 | 31.0 |  |
 | Cody Barton | SLB | 7 | 15 | 1.3 | 18.1 | 8.5 | 1 | 0 | 109.6 | 0 | 24 of 65 | 22.7 |  |
-| Joshua Williams | LCB | 7 | 45 | 4.4 | 61.4 | 9.6 | 2 | 0 | 114.1 | 6 | 91 of 93 | 54.8 | *** weak |
+| Joshua Williams | LCB | 7 | 45 | 4.4 | 61.4 | 9.6 | 2 | 0 | 114.1 | 6 | 90 of 92 | 54.8 | *** weak |
 | Tony Adams | SS | 7 | 15 | 1.3 | 19.7 | 9.2 | 0 | 0 | 90.4 | 2 | 21 of 62 | 15.6 |  |
 | Kevin Winston Jr. | FS | 7 | 20 | 2.0 | 28.6 | 10.0 | 3 | 0 | 141.7 | 1 | 44 of 62 | 23.2 |  |
-| Cor'Dale Flott | RCB | 7 | 49 | 3.9 | 53.0 | 7.6 | 4 | 1 | 98.3 | 3 | 87 of 93 | 42.0 | *** weak |
-| Marcus Harris | NB | 7 | 25 | 2.6 | 34.6 | 9.7 | 0 | 0 | 102.4 | 3 | 49 of 93 | 32.6 |  |
+| Cor'Dale Flott | RCB | 7 | 49 | 3.9 | 53.0 | 7.6 | 4 | 1 | 98.3 | 3 | 86 of 92 | 42.0 | *** weak |
+| Marcus Harris | NB | 7 | 25 | 2.6 | 34.6 | 9.7 | 0 | 0 | 102.4 | 3 | 48 of 92 | 32.6 |  |
 
 - Cornerbacks: average 49.7 yards and 3.6 catches a man each game, 8.8 yards a target, rank 32 of 32 teams (3 men).
 - Linebackers: average 23.7 yards and 2.6 catches a man each game, 7.0 yards a target, rank 25 of 32 teams (3 men).
 - Safeties: average 24.1 yards and 1.6 catches a man each game, 9.7 yards a target, rank 17 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -251,7 +251,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw TEN's weak defenders (estimated coverage)
 
-- **Tre Tucker (WR)**: 25% likely near Joshua Williams (CB), who allows 61.4 yards a game against 33.1 for the average, 91 of 93. All his likely coverage gives up 38% more than average.
+- **Tre Tucker (WR)**: 25% likely near Joshua Williams (CB), who allows 61.4 yards a game against 33.3 for the average, 90 of 92. All his likely coverage gives up 37% more than average.
 - **Brock Bowers (TE)**: 16% likely near Anthony Hill Jr. (LB), who allows 26.1 yards a game against 21.1 for the average, 47 of 65. All his likely coverage gives up 19% more than average.
 - **Ashton Jeanty (RB)**: 29% likely near Anthony Hill Jr. (LB), who allows 26.1 yards a game against 21.1 for the average, 47 of 65. All his likely coverage gives up 19% more than average.
 
@@ -319,7 +319,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-25 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

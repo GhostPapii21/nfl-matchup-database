@@ -1,11 +1,11 @@
 {
  "schema": "domain-intelligence/1",
- "updated": "2026-12-24T19:39:08+00:00",
+ "updated": "2026-12-25T07:18:31+00:00",
  "note": "band rate should sit near 0.50 (P25-P75); edge rate must beat its backtest control to count",
  "domains": {
   "checkdown": {
-   "band_n": 32,
-   "band_hits": 9,
+   "band_n": 34,
+   "band_hits": 10,
    "edge_n": 8,
    "edge_hits": 5,
    "weather_brier_n": 0,
@@ -14,13 +14,13 @@
    "weather_threshold_hits": 0,
    "weather_brier": null,
    "weather_threshold_accuracy": null,
-   "band_rate": 0.281,
+   "band_rate": 0.294,
    "edge_rate": 0.625,
    "verdict": "bands_too_narrow"
   },
   "drive_sustainability": {
-   "band_n": 96,
-   "band_hits": 40,
+   "band_n": 102,
+   "band_hits": 42,
    "edge_n": 2,
    "edge_hits": 1,
    "weather_brier_n": 0,
@@ -29,13 +29,13 @@
    "weather_threshold_hits": 0,
    "weather_brier": null,
    "weather_threshold_accuracy": null,
-   "band_rate": 0.417,
+   "band_rate": 0.412,
    "edge_rate": 0.5,
    "verdict": "calibrated"
   },
   "player_lines": {
-   "band_n": 213,
-   "band_hits": 102,
+   "band_n": 225,
+   "band_hits": 104,
    "edge_n": 0,
    "edge_hits": 0,
    "weather_brier_n": 0,
@@ -44,13 +44,13 @@
    "weather_threshold_hits": 0,
    "weather_brier": null,
    "weather_threshold_accuracy": null,
-   "band_rate": 0.479,
+   "band_rate": 0.462,
    "edge_rate": null,
    "verdict": "calibrated"
   },
   "scoring": {
-   "band_n": 32,
-   "band_hits": 18,
+   "band_n": 34,
+   "band_hits": 19,
    "edge_n": 0,
    "edge_hits": 0,
    "weather_brier_n": 0,
@@ -59,7 +59,7 @@
    "weather_threshold_hits": 0,
    "weather_brier": null,
    "weather_threshold_accuracy": null,
-   "band_rate": 0.562,
+   "band_rate": 0.559,
    "edge_rate": null,
    "verdict": "calibrated"
   },
@@ -79,8 +79,8 @@
    "verdict": "too_small"
   },
   "trench_blitz": {
-   "band_n": 96,
-   "band_hits": 53,
+   "band_n": 100,
+   "band_hits": 56,
    "edge_n": 5,
    "edge_hits": 1,
    "weather_brier_n": 0,
@@ -89,23 +89,23 @@
    "weather_threshold_hits": 0,
    "weather_brier": null,
    "weather_threshold_accuracy": null,
-   "band_rate": 0.552,
+   "band_rate": 0.56,
    "edge_rate": 0.2,
    "verdict": "calibrated"
   },
   "weather": {
    "band_n": 0,
    "band_hits": 0,
-   "edge_n": 17,
-   "edge_hits": 14,
-   "weather_brier_n": 13,
-   "weather_brier_sum": 2.2402999999999995,
-   "weather_threshold_n": 13,
+   "edge_n": 19,
+   "edge_hits": 15,
+   "weather_brier_n": 14,
+   "weather_brier_sum": 2.2403999999999997,
+   "weather_threshold_n": 14,
    "weather_threshold_hits": 12,
-   "weather_brier": 0.1723,
-   "weather_threshold_accuracy": 0.923,
+   "weather_brier": 0.16,
+   "weather_threshold_accuracy": 0.857,
    "band_rate": null,
-   "edge_rate": 0.824,
+   "edge_rate": 0.789,
    "verdict": "too_small"
   }
  }

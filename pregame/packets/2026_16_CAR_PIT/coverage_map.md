@@ -1,6 +1,6 @@
 # 2026_16_CAR_PIT: coverage map
 
-Data through week 15, pulled 2026-12-24T22:38+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-25T02:50+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Will Howard at quarterback for PIT, but Mason Rudolph threw the most passes in their last game. ESPN on 2026-12-23: The Steelers are expecting Howard to start at quarterback for their next three games in place of the injured Mason Rudolph (hamstring), Ian Rapoport of NFL Network reports.
 
@@ -35,17 +35,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Payton Wilson | LILB | 7 | 34 | 3.3 | 28.0 | 5.8 | 1 | 1 | 80.0 | 6 | 54 of 65 | 30.9 | weak |
 | Patrick Queen | RILB | 7 | 33 | 2.4 | 17.3 | 3.7 | 0 | 0 | 60.3 | 2 | 21 of 65 | 20.3 |  |
 | Alex Highsmith | SLB | 7 | 7 | 0.7 | 4.3 | 4.3 | 1 | 0 | 119.0 | 1 | too few throws | 3.4 |  |
-| Daylen Everette | LCB | 7 | 27 | 2.4 | 25.7 | 6.7 | 0 | 0 | 82.3 | 2 | 31 of 93 | 36.7 |  |
+| Daylen Everette | LCB | 7 | 27 | 2.4 | 25.7 | 6.7 | 0 | 0 | 82.3 | 2 | 30 of 92 | 36.7 |  |
 | Robert Spears-Jennings | SS | 7 | 21 | 1.7 | 21.7 | 7.2 | 0 | 0 | 79.9 | 3 | 29 of 62 | 17.8 |  |
 | Jaquan Brisker | FS | 7 | 29 | 2.1 | 30.3 | 7.3 | 1 | 1 | 72.8 | 3 | 47 of 62 | 31.7 | weak |
-| Jamel Dean | RCB | 7 | 57 | 5.1 | 46.4 | 5.7 | 0 | 1 | 71.2 | 1 | 80 of 93 | 43.8 | *** weak |
-| Jalen Ramsey | NB | 7 | 35 | 3.6 | 26.6 | 5.3 | 3 | 0 | 112.3 | 2 | 33 of 93 | 26.0 |  |
+| Jamel Dean | RCB | 7 | 57 | 5.1 | 46.4 | 5.7 | 0 | 1 | 71.2 | 1 | 79 of 92 | 43.8 | *** weak |
+| Jalen Ramsey | NB | 7 | 35 | 3.6 | 26.6 | 5.3 | 3 | 0 | 112.3 | 2 | 32 of 92 | 26.0 |  |
 
-- Cornerbacks: average 32.9 yards and 3.7 catches a man each game, 5.8 yards a target, rank 15 of 32 teams (3 men).
+- Cornerbacks: average 32.9 yards and 3.7 catches a man each game, 5.8 yards a target, rank 14 of 32 teams (3 men).
 - Linebackers: average 22.6 yards and 2.9 catches a man each game, 4.7 yards a target, rank 22 of 32 teams (2 men).
 - Safeties: average 26.0 yards and 1.9 catches a man each game, 7.3 yards a target, rank 23 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -192,17 +192,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Tyrel Dodson | LILB | 7 | 41 | 4.6 | 27.1 | 4.6 | 0 | 2 | 65.7 | 8 | 50 of 65 | 25.6 | weak |
 | Bobby Okereke | RILB | 7 | 18 | 2.3 | 11.0 | 4.3 | 1 | 0 | 103.0 | 4 | 9 of 65 | 11.3 |  |
 | Jaelan Phillips | SLB | 7 | 4 | 0.6 | 3.1 | 5.5 | 0 | 0 | 89.6 | 2 | too few throws | 2.0 |  |
-| Will Lee III | LCB | 7 | 47 | 3.7 | 58.6 | 8.7 | 2 | 0 | 98.7 | 6 | 90 of 93 | 54.7 | *** weak |
+| Will Lee III | LCB | 7 | 47 | 3.7 | 58.6 | 8.7 | 2 | 0 | 98.7 | 6 | 89 of 92 | 54.7 | *** weak |
 | Tre'von Moehrig | SS | 7 | 25 | 2.4 | 29.6 | 8.3 | 2 | 1 | 103.2 | 4 | 46 of 62 | 22.7 |  |
 | Zakee Wheatley | FS | 7 | 21 | 2.3 | 51.7 | 17.2 | 3 | 2 | 117.7 | 11 | 61 of 62 | 45.6 | *** weak |
-| Mike Jackson | RCB | 7 | 33 | 2.9 | 29.6 | 6.3 | 1 | 1 | 76.2 | 3 | 42 of 93 | 28.2 |  |
-| Chau Smith-Wade | NB | 7 | 27 | 2.4 | 23.7 | 6.1 | 0 | 2 | 49.3 | 3 | 23 of 93 | 18.4 |  |
+| Mike Jackson | RCB | 7 | 33 | 2.9 | 29.6 | 6.3 | 1 | 1 | 76.2 | 3 | 41 of 92 | 28.2 |  |
+| Chau Smith-Wade | NB | 7 | 27 | 2.4 | 23.7 | 6.1 | 0 | 2 | 49.3 | 3 | 22 of 92 | 18.4 |  |
 
 - Cornerbacks: average 37.3 yards and 3.0 catches a man each game, 7.3 yards a target, rank 25 of 32 teams (3 men).
 - Linebackers: average 19.1 yards and 3.4 catches a man each game, 4.5 yards a target, rank 10 of 32 teams (2 men).
 - Safeties: average 40.6 yards and 2.4 catches a man each game, 12.4 yards a target, rank 32 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -261,7 +261,7 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 ### Who is likely to draw CAR's weak defenders (estimated coverage)
 
-- **DK Metcalf (WR)**: 28% likely near Will Lee III (CB), who allows 58.6 yards a game against 33.1 for the average, 90 of 93. All his likely coverage gives up 27% more than average.
+- **DK Metcalf (WR)**: 28% likely near Will Lee III (CB), who allows 58.6 yards a game against 33.3 for the average, 89 of 92. All his likely coverage gives up 27% more than average.
 - **Pat Freiermuth (TE)**: 16% likely near Zakee Wheatley (S), who allows 51.7 yards a game against 24.9 for the average, 61 of 62. All his likely coverage gives up 27% more than average.
 - **Rico Dowdle (RB)**: 35% likely near Tyrel Dodson (LB), who allows 27.1 yards a game against 21.1 for the average, 50 of 65. All his likely coverage gives up 13% more than average.
 
@@ -312,7 +312,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-25 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

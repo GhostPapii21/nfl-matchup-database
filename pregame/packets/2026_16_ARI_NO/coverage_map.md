@@ -1,6 +1,6 @@
 # 2026_16_ARI_NO: coverage map
 
-Data through week 15, pulled 2026-12-24T22:38+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 15, pulled 2026-12-25T02:50+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Carson Beck at quarterback for ARI, but the schedule file lists Kedon Slovis. ESPN on 2026-12-21: Head coach Mike LaFleur confirmed Monday that Beck will start the Cardinals' Week 16 game against the Saints, Darren Urban of the team's official site reports.
 
@@ -35,17 +35,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Kaden Elliss | LILB | 7 | 24 | 3.0 | 33.0 | 9.6 | 1 | 0 | 120.7 | 4 | 61 of 65 | 35.4 | weak |
 | Pete Werner | RILB | 7 | 17 | 1.4 | 14.1 | 5.8 | 1 | 0 | 95.0 | 4 | 14 of 65 | 19.9 |  |
 | Chase Young | SLB | 7 | 3 | 0.1 | 1.7 | 4.0 | 0 | 1 | 6.9 | 0 | too few throws | 1.7 |  |
-| Kool-Aid McKinstry | LCB | 7 | 39 | 3.1 | 38.6 | 6.9 | 0 | 0 | 77.9 | 0 | 61 of 93 | 35.8 |  |
+| Kool-Aid McKinstry | LCB | 7 | 39 | 3.1 | 38.6 | 6.9 | 0 | 0 | 77.9 | 0 | 60 of 92 | 35.8 |  |
 | Jordan Howden | SS | 7 | 18 | 1.7 | 21.6 | 8.4 | 1 | 0 | 111.1 | 0 | 28 of 62 | 18.9 |  |
 | Julian Blackmon | FS | 7 | 18 | 1.7 | 28.3 | 11.0 | 3 | 1 | 119.9 | 6 | 43 of 62 | 28.1 |  |
-| Martin Emerson Jr. | RCB | 7 | 27 | 2.0 | 40.0 | 10.4 | 1 | 2 | 70.0 | 7 | 65 of 93 | 36.6 | *** |
-| Quincy Riley | NB | 7 | 25 | 2.1 | 31.6 | 8.8 | 1 | 1 | 85.6 | 1 | 47 of 93 | 34.2 |  |
+| Martin Emerson Jr. | RCB | 7 | 27 | 2.0 | 40.0 | 10.4 | 1 | 2 | 70.0 | 7 | 64 of 92 | 36.6 | *** |
+| Quincy Riley | NB | 7 | 25 | 2.1 | 31.6 | 8.8 | 1 | 1 | 85.6 | 1 | 46 of 92 | 34.2 |  |
 
 - Cornerbacks: average 36.7 yards and 2.4 catches a man each game, 8.5 yards a target, rank 24 of 32 teams (3 men).
 - Linebackers: average 23.6 yards and 2.2 catches a man each game, 8.0 yards a target, rank 24 of 32 teams (2 men).
 - Safeties: average 24.9 yards and 1.7 catches a man each game, 9.7 yards a target, rank 19 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -184,17 +184,17 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Jack Gibbens | WLB | 7 | 21 | 1.3 | 10.7 | 3.6 | 0 | 0 | 52.7 | 3 | 8 of 65 | 18.1 |  |
 | Mack Wilson Sr. | MLB | 7 | 28 | 2.4 | 29.6 | 7.4 | 1 | 3 | 55.8 | 4 | 58 of 65 | 30.9 | weak |
 | Zaven Collins | SLB | 7 | 4 | 0.4 | 4.4 | 7.8 | 1 | 0 | 136.5 | 3 | too few throws | 4.2 |  |
-| Kalen King | LCB | 7 | 24 | 2.6 | 24.7 | 7.2 | 1 | 0 | 108.5 | 3 | 27 of 93 | 28.8 |  |
+| Kalen King | LCB | 7 | 24 | 2.6 | 24.7 | 7.2 | 1 | 0 | 108.5 | 3 | 26 of 92 | 28.8 |  |
 | Budda Baker | SS | 7 | 25 | 2.9 | 37.0 | 10.4 | 3 | 0 | 149.4 | 6 | 57 of 62 | 36.9 | *** weak |
 | Wydett Williams Jr. | FS | 5 | 15 | 1.6 | 28.2 | 9.4 | 1 | 0 | 107.9 | 5 | 42 of 62 | 28.2 |  |
-| Denzel Burke | RCB | 7 | 37 | 2.9 | 35.3 | 6.7 | 2 | 0 | 93.0 | 1 | 51 of 93 | 29.9 |  |
-| Kei'Trel Clark | NB | 7 | 27 | 2.3 | 28.7 | 7.4 | 1 | 0 | 94.8 | 3 | 40 of 93 | 18.7 |  |
+| Denzel Burke | RCB | 7 | 37 | 2.9 | 35.3 | 6.7 | 2 | 0 | 93.0 | 1 | 50 of 92 | 29.9 |  |
+| Kei'Trel Clark | NB | 7 | 27 | 2.3 | 28.7 | 7.4 | 1 | 0 | 94.8 | 3 | 39 of 92 | 18.7 |  |
 
-- Cornerbacks: average 29.6 yards and 2.6 catches a man each game, 7.1 yards a target, rank 11 of 32 teams (3 men).
+- Cornerbacks: average 29.6 yards and 2.6 catches a man each game, 7.1 yards a target, rank 10 of 32 teams (3 men).
 - Linebackers: average 20.1 yards and 1.9 catches a man each game, 5.8 yards a target, rank 14 of 32 teams (2 men).
 - Safeties: average 32.6 yards and 2.2 catches a man each game, 10.0 yards a target, rank 29 of 32 teams (2 men).
 
-The average starter allows: corner 33.1 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -306,7 +306,7 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 |---|---|---|---|
 | Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-24 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-25 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
 | Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
 | Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |
