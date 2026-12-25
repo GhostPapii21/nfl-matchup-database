@@ -1,0 +1,34 @@
+{
+ "game_id": "2026_16_LA_SEA",
+ "forecast_at": "2026-12-25T16:09:20+00:00",
+ "teams_without_a_team_card": [
+  "LA"
+ ],
+ "recall_dispositions": {
+  "rejected:not_active": 33,
+  "held:activation_timeline_unverified": 4,
+  "rejected:sign_flipped_disabled": 25
+ },
+ "simulation_input": {
+  "SEA": {
+   "scales_the_offense_facing": "SEA",
+   "inside_rb_shift": 0.0,
+   "lesson_rb_rush_factor": 1.0,
+   "applied": [],
+   "applied_but_read_by_no_simulation_input": []
+  }
+ },
+ "changes_the_simulation": false,
+ "if_activation_were_proven": {
+  "SEA": {
+   "scales_the_offense_facing": "SEA",
+   "inside_rb_shift": 0.03,
+   "lesson_rb_rush_factor": 0.97,
+   "applied": [
+    "inside_receiving_back_strength_persists"
+   ],
+   "applied_but_read_by_no_simulation_input": []
+  }
+ },
+ "ledger_sha256": "61d52252c70439ea4c81498cf3c14fb15b96a03a7a975b54743b96ae7bfde870"
+}

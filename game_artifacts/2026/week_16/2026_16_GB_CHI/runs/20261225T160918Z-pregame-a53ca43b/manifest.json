@@ -1,0 +1,206 @@
+{
+ "schema": "ghost6-game-bundle/1",
+ "run_id": "20261225T160918Z-pregame-a53ca43b",
+ "game_id": "2026_16_GB_CHI",
+ "season": 2026,
+ "week": 16,
+ "away": "GB",
+ "home": "CHI",
+ "stage": "pregame",
+ "created_at": "2026-12-25T16:09:18+00:00",
+ "evidence_cutoff": "2026-12-25T16:09:18+00:00",
+ "tested_commit": "ae832f1202b16590e3d445acce140d1d9abae5cc",
+ "board_data_class": "PREGAME_BOARD",
+ "matchup_data": {
+  "file": "matchup_data.json",
+  "sha256": "f19ca981dcf0cc49ec29e8086fc47479392abd852d9a3cd63f5da4536d0e7afa",
+  "source_board_sha256": "9388ba2dc1d21d990c9ab60cbb568246b922b193a3c798431163ab474a9bbd18",
+  "board_built_utc": "2026-12-25T02:51:25+00:00"
+ },
+ "dashboards": {
+  "registry": "dashboards/registry.json",
+  "GHOST6_TACTICAL_V5": "tactical_v5/tactical_v5.html",
+  "GHOST6_RUSHING_V4": "rushing_v4/rushing_v4.html",
+  "source_sha256": {
+   "tools/ghost6_dual_board_render.py": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+   "tools/dual_board_data.py": "36d3d8f937191ea43c96bbe19b6071091cfed203d3c338c26910f52eef600b80",
+   "tools/dual_board_gate.py": "e85b239833e37a07706be9a66b83f05925526bf43a395970c4131a0206e75776",
+   "tools/dual_board_attestation.py": "3c4de803cebdd11aee3012596d359ebf82674b1522187f3aee155d22e7ec21f2",
+   "tools/dual_board_pbp.py": "9d34c06c9aa70e9487f5f8684ed05b7e28519e4130a1efbf93c0e4d13d8fd28a",
+   "tools/spatial_v4_gate.py": "37b06aacf7f750021cc94b0a177e870b3439c6dc1a87f78827d6eb8e320f4b43",
+   "ghost6/dual_board_learning.py": "64e0dc19af9e16d38fdb54fccaf10d215ca4f1699f07ecab2db6cf00d0b2d4da"
+  },
+  "specifications": [
+   "dashboards/tactical_v5/spec.json",
+   "dashboards/rushing_v4/spec.json"
+  ],
+  "visual_certification": "OWNER_APPROVED: Rico approved both rendered designs on 2026-12-23; approval is visual only, not data or projection certification."
+ },
+ "components": {
+  "historical_lesson_recall": {
+   "status": "COMPLETE",
+   "evidence": "learning_recall/recall.json",
+   "missing": []
+  },
+  "team_matchup_injuries_coaching": {
+   "status": "PARTIAL",
+   "evidence": "pregame/packets/2026_16_GB_CHI/packet.json",
+   "missing": [
+    "REQUIRED_DATA_MISSING:GB:active_roster",
+    "REQUIRED_DATA_MISSING:GB:quarterback_decision",
+    "REQUIRED_DATA_MISSING:CHI:active_roster",
+    "REQUIRED_DATA_MISSING:CHI:quarterback_decision",
+    "UNRESOLVED_QB:GB",
+    "UNRESOLVED_QB:CHI"
+   ]
+  },
+  "tactical_intelligence_v5": {
+   "status": "PARTIAL",
+   "evidence": "tactical_v5/tactical_v5.html",
+   "missing": [
+    "REQUIRED_DATA_MISSING:GB:defensive_zones",
+    "REQUIRED_DATA_MISSING:GB:qb_zones",
+    "REQUIRED_DATA_MISSING:GB:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:GB:receiving_zones.00-0039811",
+    "REQUIRED_DATA_MISSING:GB:receiving_zones.00-0040948",
+    "REQUIRED_DATA_MISSING:CHI:defensive_zones",
+    "REQUIRED_DATA_MISSING:CHI:qb_zones",
+    "REQUIRED_DATA_MISSING:CHI:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:CHI:receiving_zones.00-0040236",
+    "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+   ],
+   "note": "rendered and interactive; evidence or approval incomplete"
+  },
+  "rushing_intelligence_v4": {
+   "status": "PARTIAL",
+   "evidence": "rushing_v4/rushing_v4.html",
+   "missing": [
+    "REQUIRED_DATA_MISSING:GB:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:GB:rushing_lanes.00-0040009",
+    "REQUIRED_DATA_MISSING:CHI:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:CHI:rushing_lanes.00-0039021",
+    "REQUIRED_DATA_MISSING:CHI:rushing_lanes.00-0039918",
+    "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+   ],
+   "note": "rendered and interactive; evidence or approval incomplete"
+  },
+  "weather": {
+   "status": "COMPLETE",
+   "evidence": "evidence/board.json.gz#weather",
+   "missing": []
+  },
+  "situational_football": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#phase_ledger",
+   "missing": [
+    "packet phase 4: PARTIAL",
+    "packet phase 6: PARTIAL",
+    "packet phase 7: PARTIAL",
+    "packet phase 8: PARTIAL",
+    "packet phase 9: PARTIAL",
+    "packet phase 10: PARTIAL",
+    "packet phase 13: PARTIAL",
+    "packet phase 14: PARTIAL_RESEARCH_ONLY",
+    "packet phase 15: PENDING"
+   ]
+  },
+  "opportunity_intelligence": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#sides/*/opportunity",
+   "missing": [
+    "REQUIRED_DATA_MISSING:GB:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:CHI:conditioned_opportunity"
+   ]
+  },
+  "breakout_intelligence": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#sides/*/watch",
+   "missing": [
+    "validated breakout probabilities"
+   ]
+  },
+  "player_projections": {
+   "status": "BLOCKED",
+   "evidence": null,
+   "missing": [
+    "simulations not run"
+   ]
+  },
+  "red_zone_touchdowns": {
+   "status": "BLOCKED",
+   "evidence": null,
+   "missing": [
+    "simulations not run"
+   ]
+  },
+  "three_simulation_methods": {
+   "status": "BLOCKED",
+   "evidence": null,
+   "missing": [
+    "simulations not run (--sims skip)"
+   ]
+  },
+  "market_comparison": {
+   "status": "NOT_REQUESTED",
+   "evidence": null,
+   "missing": []
+  },
+  "postgame_learning": {
+   "status": "PENDING",
+   "evidence": null,
+   "missing": [],
+   "note": "game not played at this cutoff"
+  }
+ },
+ "breakdown_complete": false,
+ "blockers": [
+  "team_matchup_injuries_coaching: PARTIAL (REQUIRED_DATA_MISSING:GB:active_roster; REQUIRED_DATA_MISSING:GB:quarterback_decision; REQUIRED_DATA_MISSING:CHI:active_roster)",
+  "tactical_intelligence_v5: PARTIAL (REQUIRED_DATA_MISSING:GB:defensive_zones; REQUIRED_DATA_MISSING:GB:qb_zones; REQUIRED_DATA_MISSING:GB:conditioned_opportunity)",
+  "rushing_intelligence_v4: PARTIAL (REQUIRED_DATA_MISSING:GB:conditioned_opportunity; REQUIRED_DATA_MISSING:GB:rushing_lanes.00-0040009; REQUIRED_DATA_MISSING:CHI:conditioned_opportunity)",
+  "situational_football: PARTIAL (packet phase 4: PARTIAL; packet phase 6: PARTIAL; packet phase 7: PARTIAL)",
+  "opportunity_intelligence: PARTIAL (REQUIRED_DATA_MISSING:GB:conditioned_opportunity; REQUIRED_DATA_MISSING:CHI:conditioned_opportunity)",
+  "breakout_intelligence: PARTIAL (validated breakout probabilities)",
+  "player_projections: BLOCKED (simulations not run)",
+  "red_zone_touchdowns: BLOCKED (simulations not run)",
+  "three_simulation_methods: BLOCKED (simulations not run (--sims skip))"
+ ],
+ "production_certified": false,
+ "projection_ready": false,
+ "intelligence": {
+  "status": "NOT_RUN",
+  "protected_certification": "BLOCKED",
+  "why": "built without --full-intelligence"
+ },
+ "files": {
+  "evidence/board.json.gz": {
+   "sha256": "c713a5f539122be009a2174c8974276385925df74af7e4c6c2ef00eb9e50464a",
+   "bytes": 149572
+  },
+  "evidence/dual_board_receipt.json": {
+   "sha256": "876370b9ffefa6815ad6c520e67ba01706f7f1a0f1bc03522a8cc686ed0458d1",
+   "bytes": 2360
+  },
+  "learning_recall/lesson_application.json": {
+   "sha256": "f2873af649ef84b20bd9caae6d479946934387ccc2f5ddd9833dbc78b4cd353c",
+   "bytes": 1211
+  },
+  "learning_recall/recall.json": {
+   "sha256": "482e0f4ad264b684a9ea339d8e238beac96b57cc585e5e1bc0e72a467585a9ba",
+   "bytes": 23740
+  },
+  "matchup_data.json": {
+   "sha256": "f19ca981dcf0cc49ec29e8086fc47479392abd852d9a3cd63f5da4536d0e7afa",
+   "bytes": 771041
+  },
+  "rushing_v4/rushing_v4.html": {
+   "sha256": "7710c574fe09ae85964af530f76c1785deac4a1670057d13176d76f801f590e1",
+   "bytes": 792806
+  },
+  "tactical_v5/tactical_v5.html": {
+   "sha256": "aac8cb1a18fc2846f14d92897527fd08dc08e86f0c863dfafaaf246fb8871329",
+   "bytes": 792809
+  }
+ },
+ "retrieve": "python -m tools.ghost6_game_bundle fetch --game-id 2026_16_GB_CHI",
+ "guide": "docs/ghost6/05_dashboards/RETRIEVAL_GUIDE.md"
+}
