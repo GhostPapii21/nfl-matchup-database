@@ -635,7 +635,7 @@ def render_md(doc: dict) -> str:
         L.append("")
         L.append("## Baseline sim runs")
         for x in doc["baseline_log"]:
-            L.append("- %s: rc %s in %ss %s" % (x["game_id"], x["rc"], x["secs"], x["tail"]))
+            L.append("- %s: rc %s; duration=%s; %s" % (x["game_id"], x["rc"], ("%ss" % x["secs"]) if x.get("secs") is not None else "unreported", x["tail"]))
     if doc.get("grading"):
         L.append("")
         L.append("## Dry-run grading (baseline vs overlay vs actual)")
