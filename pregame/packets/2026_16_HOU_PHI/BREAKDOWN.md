@@ -102,7 +102,7 @@ Open: official word on both quarterbacks as starters, passing-yard prices at Dra
 
 Research only. Not validated. Not betting advice.
 
-## Addendum, 7:46 PM ET: opportunity board, touchdowns, first half
+## Addendum, 7:44 PM ET: opportunity board, touchdowns, first half
 The run's own opportunity board used an old roster file. It gave Dameon Pierce 18.6 carries, Jawhar Jordan 7.7 and Elijah Mitchell 5.5, and left out Bigsby and Dillon. Stage 11 and everything built on it in that run is wrong for both backfields. This is the same model redrawn with tonight's real actives, our own 22 to 17 score and rain (20,000 draws). Made after prices had been seen. Dillon's zero carries is also wrong: the model has almost no history for him with the Eagles, so Bigsby's number is too high.
 
 | Player | Team | Targets | Carries |
