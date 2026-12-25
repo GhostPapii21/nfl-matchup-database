@@ -1,6 +1,6 @@
 {
  "game_id": "2026_13_CAR_MIN",
- "written_at": "2026-12-25T11:48:13Z",
+ "written_at": "2026-12-25T18:30:45Z",
  "official_final_verified": true,
  "final_source": "nflverse_schedule_result (recovery)",
  "play_by_play_ingested": true,
@@ -27,10 +27,10 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-25T11:47:11Z",
+  "at": "2026-12-25T18:30:02Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-25T04:36:06Z had 107 lessons / 61 games; restored 107 / 61",
-  "render_to_github": "PASS: read render's save from 2026-12-25T00:24:06Z (107 lessons, 61 games)"
+  "restart_persistence": "PASS: my last save 2026-12-25T11:48:35Z had 107 lessons / 61 games; restored 109 / 61",
+  "render_to_github": "PASS: read render's save from 2026-12-25T15:59:31Z (109 lessons, 61 games)"
  },
  "projection_ready": false,
  "production_ready": false,
@@ -97,39 +97,38 @@
    "where": "GitHub repository Actions secrets (nfl-final-watch)"
   },
   "LESSONS_GENERATED": {
-   "status": "PENDING",
-   "reason": "no lesson in the ledger uses this game as evidence yet"
+   "status": "COMPLETE",
+   "reason": "2 lesson versions use this game as evidence",
+   "lessons": 2
   },
   "LESSONS_VALIDATED": {
-   "status": "PENDING",
-   "reason": "no lesson from this game yet"
+   "status": "COMPLETE",
+   "reason": "each lesson was tested on held-out games; only the ones that passed are active",
+   "tested": 2,
+   "active": 0,
+   "quarantined": 2
   },
   "LESSONS_PERSISTED": {
-   "status": "PENDING",
-   "reason": "no lesson from this game yet"
+   "status": "COMPLETE",
+   "reason": "in the durable ledger and the restore check passed"
   },
   "LESSONS_RECALLED": {
-   "status": "PENDING",
-   "reason": "no lesson from this game yet"
+   "status": "COMPLETE",
+   "reason": "recalled for later games",
+   "lessons": 2
   },
   "LESSONS_NUMERICALLY_APPLIED": {
-   "status": "PENDING",
-   "reason": "no lesson from this game yet"
+   "status": "NOT_APPLICABLE",
+   "reason": "no lesson from this game passed validation, so none may be applied"
   },
   "EFFECTIVENESS_MEASURED": {
-   "status": "PENDING",
-   "reason": "no lesson from this game yet"
+   "status": "NOT_APPLICABLE",
+   "reason": "nothing was applied, so there is nothing to measure"
   }
  },
  "open_learning_gates": [
   "ORIGINAL_FORECASTS_GRADED",
-  "FILM_ANALYZED",
-  "LESSONS_GENERATED",
-  "LESSONS_VALIDATED",
-  "LESSONS_PERSISTED",
-  "LESSONS_RECALLED",
-  "LESSONS_NUMERICALLY_APPLIED",
-  "EFFECTIVENESS_MEASURED"
+  "FILM_ANALYZED"
  ],
  "original_forecasts_settled": true,
  "outstanding_evidence_gaps": [
@@ -147,11 +146,11 @@
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "68d4606f428efdfdadd42c5ea28742b684bfe591a04d4e91c98b6cdf1bb45dd9",
-   "6b091d93f6e237aa0f2ff270897f0179ab3eeca65d0fd2aa6463281391d5d1aa"
+   "3f842905bf676264b4ae01ed5e5edab6cbec9a9570e67766d15e9c452c1812d8",
+   "ff14a1d1274254ebfc74f2f5a75f72c7c25280d9511ca92248737798cb234a1b"
   ],
-  "evidence_hash": "cc906f2ae702adc26bf38f21e2b1d5e777f610af52df25266980bdab06c68918",
-  "journal_digest": "eee345b609f6b1e2f93c9d334535a1bdeb56fcde3a2e87fa391ff8bb338f6f90",
+  "evidence_hash": "db38ad0649cf1fa0874dc7420e0da3bc479817111603440f2f61ba94388e040c",
+  "journal_digest": "1e41c26c60c6c6f1e9f6f142322ba2e92164737add040484cd8e8cc9eb7f4b43",
   "available_at": "2026-12-14T21:22:29Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
