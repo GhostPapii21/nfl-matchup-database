@@ -1,6 +1,6 @@
 # Green Bay at Chicago: play log
 
-Source: ESPN public feed. Updated 2026-12-25T18:29:27+00:00. 3:27 - 1st Quarter. GB 0, CHI 6.
+Source: ESPN public feed. Updated 2026-12-25T18:30:07+00:00. 3:27 - 1st Quarter. GB 0, CHI 6.
 
 ## Drive 1: GB, 5 plays, 16 yards, 2:50, Punt
 
