@@ -101,3 +101,46 @@ Harrison's DraftKings line rose from 28.5 to 37.5 in 41 minutes, so the market i
 Open: official word on both quarterbacks as starters, passing-yard prices at DraftKings and BetMGM, combined-yard prices outside FanDuel.
 
 Research only. Not validated. Not betting advice.
+
+## Addendum, 7:46 PM ET: opportunity board, touchdowns, first half
+The run's own opportunity board used an old roster file. It gave Dameon Pierce 18.6 carries, Jawhar Jordan 7.7 and Elijah Mitchell 5.5, and left out Bigsby and Dillon. Stage 11 and everything built on it in that run is wrong for both backfields. This is the same model redrawn with tonight's real actives, our own 22 to 17 score and rain (20,000 draws). Made after prices had been seen. Dillon's zero carries is also wrong: the model has almost no history for him with the Eagles, so Bigsby's number is too high.
+
+| Player | Team | Targets | Carries |
+|---|---|---|---|
+| W.Marks | HOU | 2.7 | 13.6 |
+| E.Demercado | HOU | 1.7 | 5.4 |
+| N.Collins | HOU | 5.4 | 0.1 |
+| X.Hutchinson | HOU | 4.4 | 0.2 |
+| C.Stroud | HOU | 0.0 | 4.0 |
+| M.Harrison | HOU | 3.6 | 0.0 |
+| D.Schultz | HOU | 3.4 | 0.0 |
+| K.Boutte | HOU | 2.5 | 0.0 |
+| C.Stover | HOU | 1.1 | 1.4 |
+| L.Bond | HOU | 2.3 | 0.0 |
+| T.Bigsby | PHI | 0.8 | 15.0 |
+| T.McKee | PHI | 0.0 | 7.5 |
+| D.Smith | PHI | 6.8 | 0.0 |
+| M.Lemon | PHI | 4.4 | 0.0 |
+| D.Goedert | PHI | 3.0 | 0.6 |
+| E.Moore | PHI | 1.7 | 1.6 |
+| B.Covey | PHI | 1.2 | 1.6 |
+| Z.Ertz | PHI | 2.5 | 0.0 |
+| E.Stowers | PHI | 2.4 | 0.0 |
+| E.Ezukanma | PHI | 2.0 | 0.0 |
+
+Anytime touchdown, scaled to 2.4 Texans and 1.8 Eagles touchdowns. Not calibrated.
+
+| Player | Corrected board | Locked volume | FanDuel | Needed |
+|---|---|---|---|---|
+| W.Marks | 31% | 28% | +150 | 40% |
+| T.Bigsby | 35% | 26% | +185 | 35% |
+| N.Collins | 29% | 34% | +195 | 34% |
+| D.Smith | 29% | 30% | +250 | 29% |
+| X.Hutchinson | 20% | 23% | +310 | 24% |
+| M.Harrison | 21% | 24% | +340 | 23% |
+| D.Schultz | 13% | 15% | +420 | 19% |
+| D.Goedert | 12% | 14% | +600 | 14% |
+| M.Lemon | 12% | 14% | +650 | 13% |
+| A.Dillon | 5% | 19% | +800 | 11% |
+
+First half: favorites of 4 to 6.5 points led at halftime 64% of the time, tied 6% and trailed 30% (258 games). With ties returned, that is 68%.
