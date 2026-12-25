@@ -1,6 +1,6 @@
 """Does the champion beat Polymarket's closing prices on player props, 2026?
 
-    python -m research.polymarket_close.test forecasts      # champion's walk-forward ranges for 2026, cached (about 5 minutes)
+    python -m research.polymarket_close.test forecasts      # champion's walk-forward ranges for 2026, saved one stat at a time
     python -m research.polymarket_close.test                # score them against the closing prices
 
 Rules, fixed on 2026-12-25 before any result was seen:
@@ -25,7 +25,7 @@ import pandas as pd
 from engines.intelligence import brain as B, history as H, learner as M, line_results as L
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / "pregame" / ".cache" / "polymarket_close_forecasts.parquet"
+CACHE = ROOT / "pregame" / ".cache" / "polymarket_close"
 MARKET = {"passing_yards": "pass_yds", "rushing_yards": "rush_yds", "receiving_yards": "rec_yds", "rush_rec_yards": "rush_rec_yds", "receptions": "receptions"}
 _X = None
 
@@ -37,7 +37,8 @@ def norm(n):
 def _one(m):
     cfg = json.loads((ROOT / B.STORE / "state.json").read_text())["champion"]["settings"]
     z = _X[_X.market == m]
-    return M.walk(z, cfg, [b for b in M.blocks(_X) if min(b) > 202600])
+    M.walk(z, cfg, [b for b in M.blocks(_X) if min(b) > 202600]).to_parquet(CACHE / f"{m}.parquet")
+    print(m, "saved", flush=True)
 
 
 def forecasts():
@@ -45,11 +46,9 @@ def forecasts():
     hist, snap = H.load(ROOT), M.snaps(ROOT)
     res = pd.read_csv(ROOT / L.STORE / "results.csv.gz", low_memory=False)
     _X = M.frame(hist, snap, res[[*M.KEY, "line", "fair_over"]].drop_duplicates(M.KEY))
-    with ProcessPoolExecutor(4) as ex:
-        d = pd.concat(ex.map(_one, list(MARKET.values())), ignore_index=True)
-    CACHE.parent.mkdir(exist_ok=True)
-    d.to_parquet(CACHE)
-    print(len(d), "forecasts")
+    CACHE.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(3) as ex:
+        list(ex.map(_one, [m for m in MARKET.values() if not (CACHE / f"{m}.parquet").exists()]))
 
 
 def prices():
@@ -59,7 +58,7 @@ def prices():
 
 
 def joined():
-    f = pd.read_parquet(CACHE)
+    f = pd.concat([pd.read_parquet(CACHE / f"{m}.parquet") for m in MARKET.values()], ignore_index=True)
     r = pd.read_parquet(ROOT / json.loads((ROOT / "engines/current_inputs.json").read_text())["inputs"]["roster_2026"]["path"], columns=["gsis_id", "full_name"])
     f["who"] = f.player_id.map(r.dropna().drop_duplicates("gsis_id").set_index("gsis_id").full_name).map(norm)
     p = prices()
