@@ -1,9 +1,24 @@
 # NFL-56 slate ledger
 
-Checked 2026-12-22 01:20 UTC. Research only; `projection_ready` is false.
+Checked 2026-12-25 01:15 UTC. Research only; `projection_ready` is false.
 
-**100k ran for 0 of 1 games; 1 refused.**
+**100k ran for 0 of 16 games; 0 refused.**
 
 | Game | Kickoff (ET) | Phase 15 inactives (source, pull time) | Phases | 100k entry point (checked) | First refusal reason |
 | --- | --- | --- | --- | --- | --- |
-| [2026_15_NE_KC](2026_15_NE_KC.md) | 2026-12-21 20:15 | AUTO; NE https://www.patriots.com/news/inactives-analysis-patriots-qb-tommy-devito-officially-active-for-monday-night-football-vs-the-chiefs, KC https://www.chiefs.com/news/week-15-inactive-players-patriots-vs-chiefs; pulled 2026-12-21 07:02 PM ET | AUTO 2, MISSING 10, NOT_YET 1, PARTIAL 2 | REFUSED (2026-12-22 00:53 UTC) | G4: ftn_charting GAP: latest published asset (as-of 2026-12-21T18:00:58+00:00, nflverse_asset_digest_match) is missing completed-game coverage for: 2026_15_CIN_CAR, 2026_15_MIA_GB, 2026_15_JAX_HOU, 2026_15_CLE_NYG, 2026_15_BAL_PIT, 2026_15_NO_TB, 2026_15_IND_TEN, 2026_15_ATL_WAS, 2026_15_NYJ_ARI, 2026_15_DAL_LA, 2026_15_DEN_LV, 2026_15_DET_MIN. |
+| 2026_16_HOU_PHI | 2026-12-24 20:15 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_GB_CHI | 2026-12-25 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_BUF_DEN | 2026-12-25 16:30 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_LA_SEA | 2026-12-25 20:15 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_CIN_IND | 2026-12-26 16:30 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_WAS_MIN | 2026-12-26 20:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_ARI_NO | 2026-12-27 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_CAR_PIT | 2026-12-27 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_CLE_BAL | 2026-12-27 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_LAC_MIA | 2026-12-27 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_NE_NYJ | 2026-12-27 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_TB_ATL | 2026-12-27 13:00 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_TEN_LV | 2026-12-27 16:05 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_SF_KC | 2026-12-27 16:25 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_JAX_DAL | 2026-12-27 20:20 | - | no ledger yet | NOT_CHECKED | - |
+| 2026_16_NYG_DET | 2026-12-28 20:15 | - | no ledger yet | NOT_CHECKED | - |
