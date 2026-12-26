@@ -6,21 +6,32 @@ import json
 import re
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
+from zoneinfo import ZoneInfo
 
 from tools import dual_board_interactive as I
+
+FROZEN = I.REPO / "fixtures/dual_board_week16"
+AS_OF = "2026-12-24T20:00:00+00:00"      # after the frozen boards were built, before the first kickoff
 
 
 class InteractiveIndexTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.tmp.cleanup)
+        boards = Path(cls.tmp.name) / "repo/dashboard/data"
+        boards.mkdir(parents=True)
+        for f in FROZEN.glob("*.json.gz"):
+            (boards / f.name[:-3]).write_bytes(gzip.decompress(f.read_bytes()))
+        games = I.week_games(16, repo=Path(cls.tmp.name) / "repo")
+        patch = mock.patch.object(I, "week_games", lambda *a, **k: games)
+        patch.start()
+        cls.addClassCleanup(patch.stop)
         cls.out = Path(cls.tmp.name) / "wk16"
-        cls.manifest = I.build(16, cls.out)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
+        cls.manifest = I.build(16, cls.out, as_of=AS_OF)
 
     def index_data(self):
         raw = (self.out / "index.html").read_text()
@@ -29,6 +40,7 @@ class InteractiveIndexTest(unittest.TestCase):
 
     def test_every_week16_game_has_both_boards(self):
         games = I.week_games(16)
+        self.assertEqual(len(games), 16)
         self.assertEqual(self.manifest["game_count"], len(games))
         self.assertEqual(self.manifest["both_boards_ready"], len(games))
         self.assertFalse(self.manifest["projection_ready"])
@@ -103,6 +115,17 @@ class InteractiveIndexTest(unittest.TestCase):
             self.assertLessEqual(pg.evaluate("document.documentElement.scrollWidth"), 390)
             self.assertFalse(errors)
             b.close()
+
+
+class LiveBoardsTest(unittest.TestCase):
+    def test_live_boards_render_until_kickoff_and_are_refused_after(self):
+        from tools.dual_board_gate import prepare
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        with tempfile.TemporaryDirectory() as tmp:
+            for g in I.week_games(16):
+                kickoff = datetime.fromisoformat(f"{g['date']}T{g['kickoff_et']}").replace(tzinfo=ZoneInfo("America/New_York"))
+                got = prepare(g, tmp, as_of=now.isoformat(), repo=str(I.REPO))
+                self.assertEqual(got["renderer_ready"], now < kickoff, (g["game_id"], got["issues"]))
 
 
 if __name__ == "__main__":
