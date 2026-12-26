@@ -1,6 +1,6 @@
 {
  "game_id": "2026_13_JAX_CHI",
- "written_at": "2026-12-26T11:17:45Z",
+ "written_at": "2026-12-26T18:00:25Z",
  "official_final_verified": true,
  "final_source": "nflverse_schedule_result (recovery)",
  "play_by_play_ingested": true,
@@ -27,10 +27,10 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-26T11:15:54Z",
+  "at": "2026-12-26T17:59:34Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-26T04:32:32Z had 109 lessons / 61 games; restored 109 / 61",
-  "render_to_github": "PASS: read render's save from 2026-12-25T15:59:31Z (109 lessons, 61 games)"
+  "restart_persistence": "PASS: my last save 2026-12-26T16:53:39Z had 111 lessons / 61 games; restored 111 / 61",
+  "render_to_github": "PASS: read render's save from 2026-12-26T12:01:23Z (111 lessons, 61 games)"
  },
  "projection_ready": false,
  "production_ready": false,
@@ -98,15 +98,15 @@
   },
   "LESSONS_GENERATED": {
    "status": "COMPLETE",
-   "reason": "2 lesson versions use this game as evidence",
-   "lessons": 2
+   "reason": "4 lesson versions use this game as evidence",
+   "lessons": 4
   },
   "LESSONS_VALIDATED": {
    "status": "COMPLETE",
    "reason": "each lesson was tested on held-out games; only the ones that passed are active",
-   "tested": 2,
+   "tested": 4,
    "active": 0,
-   "quarantined": 2
+   "quarantined": 4
   },
   "LESSONS_PERSISTED": {
    "status": "COMPLETE",
@@ -115,7 +115,7 @@
   "LESSONS_RECALLED": {
    "status": "COMPLETE",
    "reason": "recalled for later games",
-   "lessons": 2
+   "lessons": 4
   },
   "LESSONS_NUMERICALLY_APPLIED": {
    "status": "NOT_APPLICABLE",
@@ -146,11 +146,11 @@
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "94ac7a0f3b2a471d979cd0f8ea6025b19e8054b161dbdd7a65ee62302292a622",
-   "a521df0cc4fa821e68d9daa122524fba3a44c66bc60019dd8b9a912dedfbd1fb"
+   "5b060c990c185923db7654ea22397b2debe4a55638a9b1f665619c18bd4edd2f",
+   "e1413cf72fb6c139a5990ac0b5741976488974cf8d4dde59816c6023e65d1f7f"
   ],
-  "evidence_hash": "515170deba3d14769b7558e7ead500cfa2022429ef07858c18a8f56490941835",
-  "journal_digest": "8ecbf0284da06af07e203cb13d98963ee19b1390ebfca7a9af3bc270820ab8c1",
+  "evidence_hash": "b9474aee0ec95c9656ce33a9b2268087a7568e1fbbf59c4f13f4d19d27f311d6",
+  "journal_digest": "c6a6f356f3aebf218a989aa5ec14e5a930f5ce3da163f5dd3a310d6502389fc7",
   "available_at": "2026-12-14T21:22:29Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
