@@ -478,6 +478,15 @@ def film_step(gid, g, plays_loader=None):
     return f
 
 
+def one_model_step(gid, g, runner=None):
+    """Grade the frozen one-model projection and store its lessons. Its failure is recorded and never blocks the receipt."""
+    if not _exists(f"research/learning_state/brain/frozen/{gid}.json"):
+        return
+    # state is saved after this block, so the final time is passed on instead of read back
+    ok, tail = (runner or _run)(["one_model.learn", gid, "--write", "--final-at", g.get("final_detected_at") or iso(now())])
+    g["steps"]["ONE_MODEL_LEARNED"] = {"ok": ok, "last_at": iso(now()), "tail": tail}
+
+
 def cmd_due(season, fetch=None, state=STATE):
     rows = schedule(season)
     week = current_week(rows)
@@ -485,7 +494,8 @@ def cmd_due(season, fetch=None, state=STATE):
     doc = json.loads(Path(state).read_text()) if Path(state).exists() else {"games": {}}
     new = [gid for gid, f in finals.items() if f["completed"] and doc["games"].get(gid, {}).get("state", "GAME_SCHEDULED") in ("GAME_SCHEDULED", "GAME_IN_PROGRESS")]
     pending = due_games(doc) if doc.get("games") else []
-    return {"week": week, "newly_final": new, "retry_due": pending, "due": bool(new or pending)}
+    live = [gid for gid, f in finals.items() if f["status"] in ("STATUS_IN_PROGRESS", "STATUS_HALFTIME", "STATUS_END_PERIOD") and _exists(f"research/learning_state/brain/frozen/{gid}.json")]
+    return {"week": week, "newly_final": new, "retry_due": pending, "due": bool(new or pending), "live": live}
 
 
 def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, state=STATE, runner=None, backfill_from=None):
@@ -524,6 +534,7 @@ def cmd_run(season, fetch=None, refreshed=False, only=None, plays_loader=None, s
             g = games[gid]
             if gid in ready or g["state"] in STATS_DONE:
                 film_step(gid, g, plays_loader)
+                one_model_step(gid, g, runner)
                 r = receipt(gid, g)
                 g["steps"]["RECEIPT_WRITTEN"] = {"ok": True, "last_at": iso(now()), "learning_status": r["learning_status"]}
                 _transition(g, r["learning_status"] if r["learning_status"] in ("LEARNING_CYCLE_COMPLETE", UNGRADED)
@@ -557,6 +568,7 @@ def main(argv=None):
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
                 fh.write(f"due={'true' if r['due'] else 'false'}\n")
+                fh.write(f"live={'true' if r.get('live') else 'false'}\n")
         return 0
     if a.cmd == "status":
         doc = json.loads(STATE.read_text()) if STATE.exists() else {"games": {}}

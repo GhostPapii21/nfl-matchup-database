@@ -39,6 +39,8 @@ OUT = ROOT / "research/game_reviews"
 LESSONS = ROOT / "data/historical/postgame_lessons"
 READS = ROOT / "data/historical/pregame_reads"
 PF = Path("/mnt/project-files")
+LOOP_READS = ["learning_loop_live_reads", "retro_reads_pregame_inputs", "one_model_projection"]
+FROZEN_MK = {"rec_yds": "rec_yds", "receptions": "receptions", "rush_yds": "rush_yds", "pass_yds": "pass_yds", "rush_rec_yds": "combined_yds"}
 MK = {"rec_yds": ("receiving", "YDS"), "receptions": ("receiving", "REC"), "rush_yds": ("rushing", "YDS"),
       "pass_yds": ("passing", "YDS")}
 CARD_MK = {"player_receiving_yards": "rec_yds", "player_receptions": "receptions", "player_rushing_yards": "rush_yds",
@@ -118,6 +120,27 @@ def box_value(box: pd.DataFrame, nkey: str, mk: str):
 
 
 # ------------------------------------------------------------ grading
+def frozen_reads(games) -> list[dict]:
+    """The one-model projection saved before kickoff (research/learning_state/brain/frozen), one row per player-market with a box-score stat."""
+    rows = []
+    for gid in games:
+        f = ROOT / "research/learning_state/brain/frozen" / f"{gid}.json"
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text())
+        if d["made_at"] >= d["kickoff_utc"].replace("Z", "+00:00"):
+            print(f"PROJECTION_INPUT_REJECTED path={f.relative_to(ROOT)} reason=made_after_kickoff")
+            continue
+        away, home = gid.split("_")[2:]
+        for r in d["players"]:
+            if r["market"] in FROZEN_MK and r.get("player"):
+                line = r.get("line")
+                rows.append(dict(source="one_model_projection", game_id=gid, team=r["team"], opp=home if r["team"] == away else away, player=r["player"], market=FROZEN_MK[r["market"]],
+                                 line=np.nan if line is None else line, proj_med=r["projection"], engine_med=r["projection"], action=r.get("read") or "NO_ACTION",
+                                 side=str(r["side"]).lower() if r.get("read") == "VALUE" else None, bet_line=line if r.get("read") == "VALUE" else np.nan, american=np.nan, p_model=r.get("chance"), lean=""))
+    return rows
+
+
 def _side_hit(side, line, actual):
     if actual != actual or line != line:
         return np.nan
@@ -168,6 +191,7 @@ def graded_reads(season, week, games, files) -> pd.DataFrame:
             rows.append(dict(source="sunday_card_flags", game_id=r.game_id, team=None, opp=None, player=r.player, market=mk, line=r.line,
                              proj_med=r.med_mc, engine_med=r.med_mc, action=f"{r.read}" if isinstance(r.read, str) else "FLAG", side=r.selection,
                              bet_line=r.line, american=r.best_price, p_model=r.p_model, lean=""))
+    rows += frozen_reads(games)
     G = pd.DataFrame(rows)
     if G.empty:
         return pd.DataFrame(columns=[
@@ -180,6 +204,8 @@ def graded_reads(season, week, games, files) -> pd.DataFrame:
     G["nkey"] = G.player.map(D.norm_name)
     boxes = {g: espn_box(season, week, g) for g in G.game_id.unique()}
     G["actual"] = [box_value(boxes[g], k, m) for g, k, m in zip(G.game_id, G.nkey, G.market)]
+    # a projected player with no line in the box score is void here; one_model.learn settles him on the official game book
+    G = G[(G.source != "one_model_projection") | G.actual.notna()].reset_index(drop=True)
     G["played"] = G.actual.notna()
     G["err"] = G.actual - G.proj_med
     G["over_line"] = np.where(G.actual.notna(), np.where(G.actual > G.line, 1.0, np.where(G.actual < G.line, 0.0, np.nan)), np.nan)
@@ -245,7 +271,7 @@ def game_md(gid: str, E: pd.DataFrame, packet: dict | None, gm: pd.Series | None
     prov = E.provisional.max() if "provisional" in E else np.nan
     L.append(f"Play-by-play: {'ESPN same-night log (provisional, nflverse replaces it overnight)' if prov == 1 else 'nflverse'}. "
              "Stats graded from ESPN's official box score. Research only.")
-    lr = E[E.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"])]
+    lr = E[E.source.isin(LOOP_READS)]
     if (lr.source == "retro_reads_pregame_inputs").any():
         L.append("**Retro reads:** no engine run was saved before kickoff for this game (its QB was unresolved), so the engines "
                  "and the learned reads were run after the game using only pre-game inputs (play-by-play through the day before, "
@@ -358,7 +384,8 @@ def main(argv=None) -> int:
     if missing:
         # no learning-loop reads were saved for these games (only card flags, or nothing): still write the
         # reviews and say so, instead of failing every game at PROJECTIONS_GRADED
-        print(f"no learning-loop reads for these games; writing reviews without graded props (missing {missing})")
+        if not E.source.isin(LOOP_READS).any():
+            print(f"no learning-loop reads for these games; writing reviews without graded props (missing {missing})")
         E = E.assign(**{c: np.nan for c in missing})
     LESSONS.mkdir(parents=True, exist_ok=True)
     lf = LESSONS / f"{s}_wk{w:02d}_graded.csv"
@@ -381,12 +408,12 @@ def main(argv=None) -> int:
             "written_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "sources": sorted(game_rows.source.dropna().astype(str).unique().tolist()) if eligible else [],
         }, indent=2, sort_keys=True) + "\n")
-        x = game_rows[game_rows.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"]) & game_rows.played.fillna(False).astype(bool)]
+        x = game_rows[game_rows.source.isin(LOOP_READS) & game_rows.played.fillna(False).astype(bool)]
         print(f"{gid}: {len(x)} props graded, right side {x.proj_side_right.mean():.0%}" if len(x) else f"{gid}: no eligible live reads")
     # week index
     idx = ["# Week reviews", "", "| game | props graded | right side of line | closer than line | step-ups hit | grade |", "|---|---|---|---|---|---|"]
     allE = pd.read_csv(lf)
-    for gid, x in allE[allE.source.isin(["learning_loop_live_reads", "retro_reads_pregame_inputs"])].groupby("game_id"):
+    for gid, x in allE[allE.source.isin(LOOP_READS)].groupby("game_id"):
         p = x[x.played.astype(bool)]
         su = x[x.side.notna()]
         tag = " (retro)" if (x.source == "retro_reads_pregame_inputs").any() else ""

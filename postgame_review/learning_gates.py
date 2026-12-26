@@ -118,14 +118,14 @@ def evaluate(game_id, state, index, inventory=None, games=None, continuity="FAIL
                                             if graded["packet"] else gate("PENDING", "originals not located yet"))
     else:
         orig = rec["originals"]
-        kinds = {k: [o for o in orig if o["class"] == k] for k in ("ORIGINAL_PACKET", "ORIGINAL_LOCKED_SNAPSHOT", "ORIGINAL_BLUEPRINT_THESIS")}
+        kinds = {k: [o for o in orig if o["class"] == k] for k in ("ORIGINAL_PACKET", "ORIGINAL_LOCKED_SNAPSHOT", "ORIGINAL_BLUEPRINT_THESIS", "ORIGINAL_MODEL_PROJECTION")}
         counts = {k: len(v) for k, v in kinds.items()}
         if not orig:
             why = "no forecast for this game was committed before kickoff; nothing can be graded as an original"
             out["ORIGINAL_FORECASTS_LOCATED"] = gate("NOT_APPLICABLE", why, retrospective=len(rec["retrospective"]))
             out["ORIGINAL_FORECASTS_GRADED"] = gate("NOT_APPLICABLE", why)
         else:
-            players = any(o.get("player_baselines") for o in orig)
+            players = any(o.get("player_baselines") or o.get("player_projections") for o in orig)
             out["ORIGINAL_FORECASTS_LOCATED"] = gate("COMPLETE" if players else "PARTIAL",
                                                      "published before kickoff" if players else "only team-level originals exist; no player projection was published",
                                                      counts=counts, proofs=sorted({o["proof"] for o in orig}), retrospective=len(rec["retrospective"]))
@@ -141,7 +141,9 @@ def evaluate(game_id, state, index, inventory=None, games=None, continuity="FAIL
                 gaps.append(f"{n_lock - n_scored} of {n_lock} locked snapshots not scored")
             if counts["ORIGINAL_BLUEPRINT_THESIS"] and not graded["thesis_rows"]:
                 gaps.append("blueprint thesis not graded")
-            any_graded = bool((pk and pk["actual_known"]) or n_scored or graded["thesis_rows"])
+            if kinds["ORIGINAL_MODEL_PROJECTION"] and not (graded["projection"] or {}).get("graded"):
+                gaps.append("model projection not graded")
+            any_graded = bool((graded["projection"] or {}).get("graded") or (pk and pk["actual_known"]) or n_scored or graded["thesis_rows"])
             out["ORIGINAL_FORECASTS_GRADED"] = gate("COMPLETE" if any_graded and not gaps + minor else "PARTIAL" if any_graded else "PENDING",
                                                     "; ".join(gaps + minor) or "every located original is graded", graded=graded,
                                                     settled=any_graded and not gaps)
@@ -165,6 +167,15 @@ def evaluate(game_id, state, index, inventory=None, games=None, continuity="FAIL
     if not index["available"]:
         for name in GATES[7:]:
             out[name] = gate("PENDING", "the durable learning ledger is not restored here")
+    elif not ids and (graded["projection"] or {}).get("lessons"):
+        n, wait = graded["projection"]["lessons"], "waits for a later game to use a lesson from this one"
+        out["LESSONS_GENERATED"] = gate("COMPLETE", f"{n} lessons from grading the model projection", lessons=n, scope="one_model")
+        out["LESSONS_VALIDATED"] = gate("PENDING", "one game cannot prove a lesson; each names the result that would kill it", tested=0, active=0, quarantined=n)
+        out["LESSONS_PERSISTED"] = (gate("COMPLETE", "written to Ghost6 memory and read back, and the restore check passed") if graded["projection"]["read_back"] and continuity == "PASS" else
+                                    gate("PARTIAL", "in Ghost6 memory, but the durable-store restore check is not PASS") if graded["projection"]["read_back"] else gate("PENDING", "not read back from Ghost6 memory yet"))
+        out["LESSONS_RECALLED"] = gate("PENDING", wait)
+        out["LESSONS_NUMERICALLY_APPLIED"] = gate("NOT_APPLICABLE", "no lesson from this game passed validation, so none may be applied")
+        out["EFFECTIVENESS_MEASURED"] = gate("NOT_APPLICABLE", "nothing was applied, so there is nothing to measure")
     elif not ids:
         out["LESSONS_GENERATED"] = gate("PENDING", "no lesson in the ledger uses this game as evidence yet")
         for name in GATES[8:]:

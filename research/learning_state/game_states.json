@@ -6262,12 +6262,12 @@
    "espn_id": "401873142",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "checked_at": "2026-12-26T11:18:17Z",
+    "checked_at": "2026-12-26T18:01:31Z",
     "missing": [
      "GEMINI_API_KEY",
      "YOUTUBE_API_KEY"
     ],
-    "next_retry_at": "2026-12-26T17:18:17Z",
+    "next_retry_at": "2026-12-27T00:01:31Z",
     "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-26T03:24:15Z",
@@ -6319,10 +6319,16 @@
      "from": "MEMORY_UPDATED",
      "note": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
      "to": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
+    },
+    {
+     "at": "2026-12-26T18:01:34Z",
+     "from": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-25T21:30Z",
-   "state": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
      "attempts": 3,
@@ -6368,6 +6374,13 @@
       "pbp_log refresh ran earlier in this job"
      ]
     },
+    "ONE_MODEL_LEARNED": {
+     "last_at": "2026-12-26T18:01:32Z",
+     "ok": true,
+     "tail": [
+      "2026_16_BUF_DEN: 62 graded (official game book), 5 lessons, memory {'written': 5, 'known': 0, 'read_back': True} [unchanged]"
+     ]
+    },
     "PROJECTIONS_GRADED": {
      "attempts": 1,
      "last_at": "2026-12-26T03:24:19Z",
@@ -6380,8 +6393,8 @@
      ]
     },
     "RECEIPT_WRITTEN": {
-     "last_at": "2026-12-26T11:18:17Z",
-     "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "last_at": "2026-12-26T18:01:34Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
      "ok": true
     }
    }
@@ -6423,12 +6436,12 @@
    "espn_id": "401873141",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "checked_at": "2026-12-26T11:18:17Z",
+    "checked_at": "2026-12-26T18:01:29Z",
     "missing": [
      "GEMINI_API_KEY",
      "YOUTUBE_API_KEY"
     ],
-    "next_retry_at": "2026-12-26T17:18:17Z",
+    "next_retry_at": "2026-12-27T00:01:29Z",
     "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-25T23:30:17Z",
@@ -6480,10 +6493,16 @@
      "from": "MEMORY_UPDATED",
      "note": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
      "to": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
+    },
+    {
+     "at": "2026-12-26T18:01:31Z",
+     "from": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-25T18:00Z",
-   "state": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
      "attempts": 4,
@@ -6529,6 +6548,13 @@
       "pbp_log refresh ran earlier in this job"
      ]
     },
+    "ONE_MODEL_LEARNED": {
+     "last_at": "2026-12-26T18:01:29Z",
+     "ok": true,
+     "tail": [
+      "2026_16_GB_CHI: 50 graded (official game book), 7 lessons, memory {'written': 7, 'known': 0, 'read_back': True} [unchanged]"
+     ]
+    },
     "PROJECTIONS_GRADED": {
      "attempts": 1,
      "last_at": "2026-12-25T23:30:19Z",
@@ -6540,8 +6566,8 @@
      ]
     },
     "RECEIPT_WRITTEN": {
-     "last_at": "2026-12-26T11:18:18Z",
-     "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "last_at": "2026-12-26T18:01:31Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
      "ok": true
     }
    }
@@ -6550,12 +6576,12 @@
    "espn_id": "401873140",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "checked_at": "2026-12-26T11:18:18Z",
+    "checked_at": "2026-12-26T18:01:26Z",
     "missing": [
      "GEMINI_API_KEY",
      "YOUTUBE_API_KEY"
     ],
-    "next_retry_at": "2026-12-26T17:18:18Z",
+    "next_retry_at": "2026-12-27T00:01:26Z",
     "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-25T04:34:51Z",
@@ -6647,6 +6673,13 @@
       "pbp_log refresh ran earlier in this job"
      ]
     },
+    "ONE_MODEL_LEARNED": {
+     "last_at": "2026-12-26T18:01:27Z",
+     "ok": true,
+     "tail": [
+      "2026_16_HOU_PHI: 48 graded (official game book), 7 lessons, memory {'written': 7, 'known': 0, 'read_back': True} [unchanged]"
+     ]
+    },
     "PROJECTIONS_GRADED": {
      "attempts": 1,
      "last_at": "2026-12-25T04:34:54Z",
@@ -6658,7 +6691,7 @@
      ]
     },
     "RECEIPT_WRITTEN": {
-     "last_at": "2026-12-26T11:18:18Z",
+     "last_at": "2026-12-26T18:01:28Z",
      "learning_status": "STATS_COMPLETE_FILM_PENDING",
      "ok": true
     }
@@ -6690,12 +6723,12 @@
    "espn_id": "401873143",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "checked_at": "2026-12-26T11:18:18Z",
+    "checked_at": "2026-12-26T18:01:34Z",
     "missing": [
      "GEMINI_API_KEY",
      "YOUTUBE_API_KEY"
     ],
-    "next_retry_at": "2026-12-26T17:18:18Z",
+    "next_retry_at": "2026-12-27T00:01:34Z",
     "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-26T04:32:05Z",
@@ -6747,10 +6780,16 @@
      "from": "MEMORY_UPDATED",
      "note": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
      "to": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
+    },
+    {
+     "at": "2026-12-26T18:01:36Z",
+     "from": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-26T01:15Z",
-   "state": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
      "attempts": 2,
@@ -6796,6 +6835,13 @@
       "pbp_log refresh ran earlier in this job"
      ]
     },
+    "ONE_MODEL_LEARNED": {
+     "last_at": "2026-12-26T18:01:35Z",
+     "ok": true,
+     "tail": [
+      "2026_16_LA_SEA: 45 graded (official game book), 5 lessons, memory {'written': 5, 'known': 0, 'read_back': True} [unchanged]"
+     ]
+    },
     "PROJECTIONS_GRADED": {
      "attempts": 1,
      "last_at": "2026-12-26T04:32:09Z",
@@ -6809,8 +6855,8 @@
      ]
     },
     "RECEIPT_WRITTEN": {
-     "last_at": "2026-12-26T11:18:19Z",
-     "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "last_at": "2026-12-26T18:01:36Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
      "ok": true
     }
    }
@@ -8656,6 +8702,46 @@
    "new_final": [],
    "owner": "github:51978216296:3100",
    "todo": [],
+   "week": 16
+  },
+  {
+   "at": "2026-12-26T18:01:26Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:30152",
+   "todo": [
+    "2026_16_HOU_PHI"
+   ],
+   "week": 16
+  },
+  {
+   "at": "2026-12-26T18:01:29Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:30928",
+   "todo": [
+    "2026_16_GB_CHI"
+   ],
+   "week": 16
+  },
+  {
+   "at": "2026-12-26T18:01:31Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:31308",
+   "todo": [
+    "2026_16_BUF_DEN"
+   ],
+   "week": 16
+  },
+  {
+   "at": "2026-12-26T18:01:34Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "local:vm:31649",
+   "todo": [
+    "2026_16_LA_SEA"
+   ],
    "week": 16
   }
  ],

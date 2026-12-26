@@ -5,6 +5,8 @@ name: NFL final-status learning trigger
 # The `due` check is stdlib-only and takes seconds; nothing is installed unless a game is newly final
 # or a retry is due. Per-game state, retries, leases and receipts: postgame_review/final_watch.py.
 # State is shared with the Render cron through branch data/learning-state (tools/persist_learning_state.sh).
+# While a game with a frozen projection is being played, each run also checks the plays so far against that projection
+# (one_model/live.py). At the final, final_watch runs one_model/learn.py: grades, lessons, Ghost6 memory (weight 0).
 # Research only; nothing here places or changes a bet.
 
 on:
@@ -59,10 +61,14 @@ jobs:
       - name: Any game newly final or any retry due?
         id: due
         run: |
-          if [ -n "$GAME_INPUT" ] || [ "$EVENT_SCHEDULE" = "17 11 * * *" ] || [ "$EVENT_NAME" = "push" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -n "$GAME_INPUT" ] || [ "$EVENT_SCHEDULE" = "17 11 * * *" ] || [ "$EVENT_NAME" = "push" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; echo "live=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           python -m postgame_review.final_watch due
-      - if: steps.due.outputs.due == 'true'
+      - if: steps.due.outputs.due == 'true' || steps.due.outputs.live == 'true'
         run: sudo apt-get install -y -qq poppler-utils >/dev/null && python -m pip install --disable-pip-version-check -q -r requirements-test.txt
+      - name: Learn during the game (plays so far against the frozen projection; one ESPN call a game, drafts only)
+        if: steps.due.outputs.live == 'true'
+        continue-on-error: true
+        run: python -m one_model.live --write | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Log play-by-play
         if: steps.due.outputs.due == 'true'
         run: python -m postgame_review.pbp_log refresh --season 2026 | tee -a "$GITHUB_STEP_SUMMARY"
@@ -86,7 +92,7 @@ jobs:
         if: always()
         run: python -m tools.verify_durable_store mark --env github && bash tools/persist_learning_state.sh save
       - name: Commit artifacts to the branch
-        if: steps.due.outputs.due == 'true'
+        if: steps.due.outputs.due == 'true' || steps.due.outputs.live == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

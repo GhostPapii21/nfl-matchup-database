@@ -3,10 +3,11 @@
     python -m postgame_review.original_forecasts build --season 2026 [--activity FILE] [--write]
     python -m postgame_review.original_forecasts show --game 2026_15_NE_KC
 
-An original forecast is one that was committed to this repository before kickoff. Three stores hold them:
+An original forecast is one that was committed to this repository before kickoff. Four stores hold them:
   packet    pregame/packets/<game>/packet.json   newest version generated AND committed before kickoff (git history)
   snapshot  snapshots/<game>/<lock time>/        locked 100,000-draw simulation (LOCK.json)
   thesis    data/historical/blueprint_ledger/theses/<week>/<game>.*.json
+  projection  research/learning_state/brain/frozen/<game>.json   the one-model projection, newest version made AND committed before kickoff
 
 Nothing here re-runs a model or rebuilds a forecast. A file that exists but was not committed before kickoff is listed
 as RETROSPECTIVE, never as an original. Forecasts created after the game, proxy lesson tests and counterfactual
@@ -31,6 +32,8 @@ from ghost6.core import parse_ts
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "data" / "historical" / "original_forecasts"
 SCHEMA = "original-forecast-inventory/1"
+PROJECTIONS = "research/learning_state/brain/frozen"
+LEARNED = "research/learning_state/one_model"
 THESES = "data/historical/blueprint_ledger/theses"
 
 
@@ -95,6 +98,22 @@ def locate_packet(game_id, kickoff, root=ROOT, activity=()):
             "reason": "no version was generated and committed before kickoff" if commits else "no packet was ever committed"}
 
 
+def locate_projection(game_id, kickoff, root=ROOT, activity=()):
+    """The frozen one-model projection. It is rewritten on every pregame run, so the newest version before kickoff is the original."""
+    rel = f"{PROJECTIONS}/{game_id}.json"
+    commits = _commits(root, rel)
+    for sha, at in commits:
+        if at >= kickoff:
+            continue
+        d = json.loads(_git(root, "show", f"{sha}:{rel}"))
+        if not d.get("made_at") or parse_ts(d["made_at"]) >= kickoff:
+            continue
+        return {"class": "ORIGINAL_MODEL_PROJECTION", "path": rel, "generated_at": d["made_at"], "git_blob": _git(root, "rev-parse", f"{sha}:{rel}").strip(),
+                "champion": d.get("champion"), "player_projections": len(d.get("players") or []), **publication(root, sha, at, kickoff, activity)}
+    return {"class": "ORIGINAL_MODEL_PROJECTION", "path": rel, "status": "NOT_FOUND",
+            "reason": "no version was made and committed before kickoff" if commits else "no projection was ever committed"}
+
+
 def _dated_file(cls, rel, made, kickoff, root, activity, **extra):
     commits = _commits(root, rel, first_only=True)
     if not commits:
@@ -127,7 +146,12 @@ def locate_theses(game_id, kickoff, root=ROOT, activity=()):
 def grades_for(game_id, root=ROOT):
     """What has been graded, per original store. Counts come from the grade files, not from file existence."""
     root = Path(root)
-    out = {"packet": None, "snapshot_scores": 0, "thesis_rows": 0}
+    out = {"packet": None, "snapshot_scores": 0, "thesis_rows": 0, "projection": None}
+    p = root / LEARNED / game_id / "lessons.json"
+    if p.exists():
+        d = json.loads(p.read_text())
+        out["projection"] = {"made_at": d["projection_made_at"], "graded": d["graded"]["n"], "in_range": d["graded"]["in_range"], "basis": d["graded"]["basis"], "lessons": len(d["lessons"]),
+                             "read_back": bool((d.get("memory") or {}).get("read_back"))}
     f = root / "grading" / "results" / f"{game_id}.summary.json"
     if f.exists():
         d = json.loads(f.read_text())
@@ -145,7 +169,7 @@ def grades_for(game_id, root=ROOT):
 
 def locate(game_id, kickoff, root=ROOT, activity=()):
     kickoff = parse_ts(kickoff) if isinstance(kickoff, str) else kickoff
-    found = [locate_packet(game_id, kickoff, root, activity), *locate_snapshots(game_id, kickoff, root, activity),
+    found = [locate_packet(game_id, kickoff, root, activity), locate_projection(game_id, kickoff, root, activity), *locate_snapshots(game_id, kickoff, root, activity),
              *locate_theses(game_id, kickoff, root, activity)]
     originals = [f for f in found if f["class"].startswith("ORIGINAL") and f.get("published_before_kickoff")]
     return {"game_id": game_id, "kickoff_utc": kickoff.isoformat(), "originals": originals,
@@ -166,7 +190,11 @@ def build(season, activity_path=None, root=ROOT, previous=None, rebuild=False):
     for g in final_games(season, root):
         # nothing can be published before a kickoff that has passed, so a finished game is searched once
         if g.game_id in old and not rebuild:
-            games[g.game_id] = old[g.game_id]
+            rec = games[g.game_id] = old[g.game_id]
+            # a game searched before projections were a recognised class is topped up, not searched again
+            if (Path(root) / PROJECTIONS / f"{g.game_id}.json").exists() and "ORIGINAL_MODEL_PROJECTION" not in {o["class"] for k in ("originals", "not_found") for o in rec.get(k, [])}:
+                p = locate_projection(g.game_id, parse_ts(g.kickoff_utc), root, activity)
+                rec["originals" if p.get("published_before_kickoff") else "not_found"].append(p)
             continue
         rec = locate(g.game_id, g.kickoff_utc, root, activity)
         prior = {(o["path"], o["commit"]): o for o in old.get(g.game_id, {}).get("originals", [])}
@@ -205,7 +233,7 @@ def main(argv=None):
         STORE.mkdir(parents=True, exist_ok=True)
         (STORE / f"{a.season}.json").write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n")
     n = {k: sum(o["class"] == k for g in doc["games"].values() for o in g["originals"]) for k in
-         ("ORIGINAL_PACKET", "ORIGINAL_LOCKED_SNAPSHOT", "ORIGINAL_BLUEPRINT_THESIS")}
+         ("ORIGINAL_PACKET", "ORIGINAL_LOCKED_SNAPSHOT", "ORIGINAL_BLUEPRINT_THESIS", "ORIGINAL_MODEL_PROJECTION")}
     print(json.dumps({"final_games": len(doc["games"]), "games_with_an_original": sum(bool(g["originals"]) for g in doc["games"].values()), **n}))
     return 0
 
