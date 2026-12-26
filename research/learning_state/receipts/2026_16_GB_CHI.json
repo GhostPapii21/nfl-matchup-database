@@ -1,6 +1,6 @@
 {
  "game_id": "2026_16_GB_CHI",
- "written_at": "2026-12-26T18:00:49Z",
+ "written_at": "2026-12-26T18:24:30Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
@@ -27,9 +27,9 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-26T17:59:34Z",
+  "at": "2026-12-26T18:23:45Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-26T16:53:39Z had 111 lessons / 61 games; restored 111 / 61",
+  "restart_persistence": "PASS: my last save 2026-12-26T18:05:50Z had 111 lessons / 61 games; restored 111 / 61",
   "render_to_github": "PASS: read render's save from 2026-12-26T12:01:23Z (111 lessons, 61 games)"
  },
  "projection_ready": false,
@@ -69,7 +69,7 @@
   },
   "ORIGINAL_FORECASTS_GRADED": {
    "status": "PARTIAL",
-   "reason": "blueprint thesis not graded; 28 of 306 packet rows have no actual (did not play or no name match)",
+   "reason": "28 of 306 packet rows have no actual (did not play or no name match)",
    "graded": {
     "packet": {
      "source": "git:8427d47f0c8782006952481232ebf958e87d639e:pregame/packets/2026_16_GB_CHI/packet.json",
@@ -79,9 +79,9 @@
      "player_projections_graded": 37
     },
     "snapshot_scores": 0,
-    "thesis_rows": 0
+    "thesis_rows": 31
    },
-   "settled": false
+   "settled": true
   },
   "STATISTICAL_MECHANISMS_GENERATED": {
    "status": "COMPLETE",
@@ -131,7 +131,7 @@
   "LESSONS_NUMERICALLY_APPLIED",
   "EFFECTIVENESS_MEASURED"
  ],
- "original_forecasts_settled": false,
+ "original_forecasts_settled": true,
  "outstanding_evidence_gaps": [
   "projections_graded",
   "official_video_discovered",
@@ -140,23 +140,22 @@
   "external_analyst_film_verified",
   "numeric_adaptations_promoted",
   "projection_ready",
-  "production_ready",
-  "original_forecasts_settled"
+  "production_ready"
  ],
- "statistical_learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+ "statistical_learning_status": "STATS_COMPLETE",
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "bd15a946d6a339a8edff8dcd63881e4252b68b81afed8ce0c8ecff00ff276107",
-   "3a9773dc8ffa3bae9e1ed9619fea5bfdf6eadec770ee103fd346d3d4af60e05b"
+   "2d966cfd2ffabb72c7b022ad4faa29d010eebbe72c51124d95a8b36127a09c5b",
+   "d07d4ace52fc238b053904cf919bf085dbd1d50011ea0488ebd391dda400b7ac"
   ],
-  "evidence_hash": "3e1d846c4e39515b8980b676b8d2f1b19bdc1f57163fdaa9d0b06272c7e25c3b",
-  "journal_digest": "7819b9c0166a8bdb2d536c35fdf1bd9a0507b695b82a13da3964c11f4411a64f",
+  "evidence_hash": "37f0034b68c1e36974cdd9c760ff352482f55bc938556106855c8194ec6db87d",
+  "journal_digest": "0ea145077488e6697116f85b0b29830233f72b703ac0154ab5235059c0c77177",
   "available_at": "2026-12-25T23:30:17Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
  },
  "ghost6_memory_persisted": true,
  "memory_readback_verified": true,
- "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
+ "learning_status": "STATS_COMPLETE_FILM_PENDING"
 }
