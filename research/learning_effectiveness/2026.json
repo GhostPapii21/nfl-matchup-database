@@ -6,10 +6,10 @@
   },
   "ORIGINAL": {
    "durable_week14_records": 4344,
-   "games_graded": 89
+   "games_graded": 92
   },
   "PROXY": {
-   "ledger_grades": 9406
+   "ledger_grades": 9457
   },
   "RETROSPECTIVE": {
    "files_not_published_before_kickoff": 11
@@ -17,28 +17,28 @@
  },
  "ledger_available": true,
  "lesson_effect_on_proxy_forecasts": {
-  "applied_forecasts": 367,
+  "applied_forecasts": 376,
   "by_lesson": {
    "short_gain_tackler_limits_explosives": {
     "ci95": [
-     -0.004645,
-     0.000611
+     -0.004773,
+     0.0004
     ],
-    "games": 45,
-    "mean": -0.002017,
-    "n": 367,
+    "games": 46,
+    "mean": -0.002187,
+    "n": 376,
     "verdict": "NO_CLEAR_EFFECT"
    }
   },
   "by_role": {
    "defense": {
     "ci95": [
-     -0.004645,
-     0.000611
+     -0.004773,
+     0.0004
     ],
-    "games": 45,
-    "mean": -0.002017,
-    "n": 367,
+    "games": 46,
+    "mean": -0.002187,
+    "n": 376,
     "verdict": "NO_CLEAR_EFFECT"
    }
   },
@@ -69,37 +69,43 @@
     "games": 16,
     "mean": -0.004512,
     "n": 136
+   },
+   "2026_16": {
+    "ci95": null,
+    "games": 1,
+    "mean": -0.009109,
+    "n": 9
    }
   },
   "calibration": {
    "with_lesson": {
-    "hit_rate": 0.2888,
-    "mean_probability": 0.4705
+    "hit_rate": 0.2846,
+    "mean_probability": 0.4706
    },
    "without_lesson_mean_probability": 0.5
   },
-  "graded_forecasts": 9406,
+  "graded_forecasts": 9457,
   "ledger_metric_vs_flat_half": {
    "ci95": [
-    -0.014494,
-    -0.009262
+    -0.014606,
+    -0.009463
    ],
-   "flat_half_baselines": 9406,
-   "games": 45,
-   "mean": -0.011878,
-   "n": 367,
+   "flat_half_baselines": 9457,
+   "games": 46,
+   "mean": -0.012035,
+   "n": 376,
    "warning": "not evidence of learning: the ledger compares with a flat 0.5, not with the base rate"
   },
   "metric": "Brier score of (base rate + lesson shift) minus base rate alone; negative means the lesson helped",
   "overall": {
    "all": {
     "ci95": [
-     -0.004645,
-     0.000611
+     -0.004773,
+     0.0004
     ],
-    "games": 45,
-    "mean": -0.002017,
-    "n": 367,
+    "games": 46,
+    "mean": -0.002187,
+    "n": 376,
     "verdict": "NO_CLEAR_EFFECT"
    }
   }
@@ -107,114 +113,114 @@
  "original_forecast_accuracy": {
   "by_statistic": {
    "player:carries": {
-    "bias_actual_minus_projection": -0.336,
+    "bias_actual_minus_projection": -0.344,
     "bias_ci95": [
-     -0.919,
-     0.247
+     -0.916,
+     0.228
     ],
-    "games": 87,
-    "mae": 4.407,
-    "n": 282
+    "games": 90,
+    "mae": 4.422,
+    "n": 290
    },
    "player:pass_attempts": {
-    "bias_actual_minus_projection": 0.219,
+    "bias_actual_minus_projection": 0.406,
     "bias_ci95": [
-     -1.444,
-     1.881
+     -1.214,
+     2.026
     ],
-    "games": 86,
-    "mae": 8.075,
-    "n": 145
+    "games": 89,
+    "mae": 8.032,
+    "n": 151
    },
    "player:passing_yards": {
-    "bias_actual_minus_projection": 0.277,
+    "bias_actual_minus_projection": -0.033,
     "bias_ci95": [
-     -13.154,
-     13.707
+     -13.192,
+     13.125
     ],
-    "games": 86,
-    "mae": 65.683,
-    "n": 145
+    "games": 89,
+    "mae": 65.273,
+    "n": 151
    },
    "player:receiving_yards": {
-    "bias_actual_minus_projection": -1.932,
+    "bias_actual_minus_projection": -1.878,
     "bias_ci95": [
-     -4.138,
-     0.275
+     -4.048,
+     0.293
     ],
-    "games": 89,
-    "mae": 24.223,
-    "n": 739
+    "games": 92,
+    "mae": 24.12,
+    "n": 766
    },
    "player:receptions": {
-    "bias_actual_minus_projection": -0.253,
+    "bias_actual_minus_projection": -0.23,
     "bias_ci95": [
-     -0.425,
-     -0.081
+     -0.4,
+     -0.059
     ],
-    "games": 89,
-    "mae": 1.652,
-    "n": 739
+    "games": 92,
+    "mae": 1.654,
+    "n": 766
    },
    "player:rushing_yards": {
-    "bias_actual_minus_projection": -0.9,
+    "bias_actual_minus_projection": -1.19,
     "bias_ci95": [
-     -4.509,
-     2.709
+     -4.726,
+     2.347
     ],
-    "games": 87,
-    "mae": 26.144,
-    "n": 282
+    "games": 90,
+    "mae": 26.156,
+    "n": 290
    },
    "player:targets": {
-    "bias_actual_minus_projection": -0.385,
+    "bias_actual_minus_projection": -0.349,
     "bias_ci95": [
-     -0.608,
-     -0.162
+     -0.571,
+     -0.126
     ],
-    "games": 89,
-    "mae": 2.179,
-    "n": 739
+    "games": 92,
+    "mae": 2.177,
+    "n": 766
    },
    "team:away_points": {
-    "bias_actual_minus_projection": -1.116,
+    "bias_actual_minus_projection": -1.284,
     "bias_ci95": [
-     -3.139,
-     0.906
+     -3.254,
+     0.686
     ],
-    "games": 89,
-    "mae": 8.293,
-    "n": 178
+    "games": 92,
+    "mae": 8.226,
+    "n": 184
    },
    "team:home_margin": {
-    "bias_actual_minus_projection": 2.769,
+    "bias_actual_minus_projection": 2.751,
     "bias_ci95": [
-     0.206,
-     5.332
+     0.268,
+     5.233
     ],
-    "games": 89,
-    "mae": 9.908,
-    "n": 178
+    "games": 92,
+    "mae": 9.695,
+    "n": 184
    },
    "team:home_points": {
-    "bias_actual_minus_projection": 1.653,
+    "bias_actual_minus_projection": 1.466,
     "bias_ci95": [
-     -0.279,
-     3.585
+     -0.414,
+     3.346
     ],
-    "games": 89,
-    "mae": 7.308,
-    "n": 178
+    "games": 92,
+    "mae": 7.203,
+    "n": 184
    },
    "team:total": {
-    "bias_actual_minus_projection": 0.534,
+    "bias_actual_minus_projection": 0.179,
     "bias_ci95": [
-     -2.478,
-     3.545
+     -2.765,
+     3.123
     ],
-    "games": 89,
-    "mae": 11.364,
-    "n": 178
+    "games": 92,
+    "mae": 11.331,
+    "n": 184
    }
   },
   "by_week": {
@@ -250,9 +256,9 @@
      "n": 50
     },
     "2026_16": {
-     "bias": 7.05,
-     "mae": 7.05,
-     "n": 2
+     "bias": 0.92,
+     "mae": 5.36,
+     "n": 10
     }
    },
    "player:pass_attempts": {
@@ -287,9 +293,9 @@
      "n": 28
     },
     "2026_16": {
-     "bias": -11.0,
-     "mae": 11.0,
-     "n": 1
+     "bias": 2.657,
+     "mae": 7.571,
+     "n": 7
     }
    },
    "player:passing_yards": {
@@ -324,9 +330,9 @@
      "n": 28
     },
     "2026_16": {
-     "bias": -140.2,
-     "mae": 140.2,
-     "n": 1
+     "bias": -26.471,
+     "mae": 67.471,
+     "n": 7
     }
    },
    "player:receiving_yards": {
@@ -361,9 +367,9 @@
      "n": 140
     },
     "2026_16": {
-     "bias": -15.562,
-     "mae": 22.512,
-     "n": 8
+     "bias": -3.866,
+     "mae": 21.563,
+     "n": 35
     }
    },
    "player:receptions": {
@@ -398,9 +404,9 @@
      "n": 140
     },
     "2026_16": {
-     "bias": -0.412,
-     "mae": 1.137,
-     "n": 8
+     "bias": 0.22,
+     "mae": 1.586,
+     "n": 35
     }
    },
    "player:rushing_yards": {
@@ -435,9 +441,9 @@
      "n": 50
     },
     "2026_16": {
-     "bias": 27.45,
-     "mae": 27.45,
-     "n": 2
+     "bias": -3.62,
+     "mae": 26.74,
+     "n": 10
     }
    },
    "player:targets": {
@@ -472,9 +478,9 @@
      "n": 140
     },
     "2026_16": {
-     "bias": -0.8,
-     "mae": 1.8,
-     "n": 8
+     "bias": 0.314,
+     "mae": 2.051,
+     "n": 35
     }
    },
    "team:away_points": {
@@ -509,9 +515,9 @@
      "n": 32
     },
     "2026_16": {
-     "bias": -6.2,
-     "mae": 6.2,
-     "n": 2
+     "bias": -6.237,
+     "mae": 6.237,
+     "n": 8
     }
    },
    "team:home_margin": {
@@ -546,9 +552,9 @@
      "n": 32
     },
     "2026_16": {
-     "bias": -1.15,
-     "mae": 1.15,
-     "n": 2
+     "bias": 1.363,
+     "mae": 2.812,
+     "n": 8
     }
    },
    "team:home_points": {
@@ -583,9 +589,9 @@
      "n": 32
     },
     "2026_16": {
-     "bias": -7.35,
-     "mae": 7.35,
-     "n": 2
+     "bias": -4.9,
+     "mae": 4.9,
+     "n": 8
     }
    },
    "team:total": {
@@ -620,21 +626,21 @@
      "n": 32
     },
     "2026_16": {
-     "bias": -13.55,
-     "mae": 13.55,
-     "n": 2
+     "bias": -11.15,
+     "mae": 11.15,
+     "n": 8
     }
    }
   },
-  "games": 89,
+  "games": 92,
   "moneyline_brier": {
    "ci95": [
-    0.197506,
-    0.239952
+    0.197751,
+    0.238855
    ],
-   "games": 88,
-   "mean": 0.218729,
-   "n": 176
+   "games": 91,
+   "mean": 0.218303,
+   "n": 182
   },
   "note": "accuracy only; published packets were not adjusted by lessons"
  },

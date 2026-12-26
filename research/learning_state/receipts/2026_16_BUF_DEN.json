@@ -1,0 +1,156 @@
+{
+ "game_id": "2026_16_BUF_DEN",
+ "written_at": "2026-12-26T04:32:23Z",
+ "official_final_verified": true,
+ "final_source": "espn_scoreboard",
+ "play_by_play_ingested": true,
+ "gamebook_ingested": true,
+ "projections_graded": false,
+ "projection_review_complete": true,
+ "forecast_records_available": 0,
+ "forecast_records_graded": 0,
+ "breakdown_written": false,
+ "defense_role_cards_updated": true,
+ "usage_reliance_updated": true,
+ "official_video_discovered": false,
+ "visual_video_processing_completed": false,
+ "film_comprehension_verified": false,
+ "film_status": "NOT_STARTED",
+ "film_missing_credentials": null,
+ "external_analyst_film": null,
+ "external_analyst_film_verified": false,
+ "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
+ "numeric_adaptations_promoted": false,
+ "durable_store_continuity": "PASS",
+ "durable_store_detail": {
+  "env": "github",
+  "at": "2026-12-26T04:31:20Z",
+  "token_present": true,
+  "restart_persistence": "PASS: my last save 2026-12-26T03:25:16Z had 109 lessons / 61 games; restored 109 / 61",
+  "render_to_github": "PASS: read render's save from 2026-12-25T15:59:31Z (109 lessons, 61 games)"
+ },
+ "projection_ready": false,
+ "production_ready": false,
+ "production_readiness_gate": {
+  "status": "NOT_CERTIFIED",
+  "reasons": [
+   "projection acceptance, calibration, deployment, and holdout gates are separate"
+  ]
+ },
+ "learning_gates": {
+  "FINAL_GAME_DETECTED": {
+   "status": "COMPLETE",
+   "reason": "final status recorded",
+   "source": "espn_scoreboard"
+  },
+  "OFFICIAL_RESULTS_INGESTED": {
+   "status": "COMPLETE",
+   "reason": "play-by-play stored"
+  },
+  "GAMEBOOK_INGESTED": {
+   "status": "COMPLETE",
+   "reason": "official game book stored"
+  },
+  "ORIGINAL_FORECASTS_LOCATED": {
+   "status": "COMPLETE",
+   "reason": "published before kickoff",
+   "counts": {
+    "ORIGINAL_PACKET": 1,
+    "ORIGINAL_LOCKED_SNAPSHOT": 0,
+    "ORIGINAL_BLUEPRINT_THESIS": 1
+   },
+   "proofs": [
+    "GIT_COMMIT_TIME"
+   ],
+   "retrospective": 0
+  },
+  "ORIGINAL_FORECASTS_GRADED": {
+   "status": "PARTIAL",
+   "reason": "blueprint thesis not graded; 43 of 301 packet rows have no actual (did not play or no name match)",
+   "graded": {
+    "packet": {
+     "source": "git:8427d47f0c8782006952481232ebf958e87d639e:pregame/packets/2026_16_BUF_DEN/packet.json",
+     "rows": 301,
+     "actual_known": 258,
+     "player_projections": 41,
+     "player_projections_graded": 38
+    },
+    "snapshot_scores": 0,
+    "thesis_rows": 0
+   },
+   "settled": false
+  },
+  "STATISTICAL_MECHANISMS_GENERATED": {
+   "status": "PENDING",
+   "reason": "no postgame breakdown yet"
+  },
+  "FILM_ANALYZED": {
+   "status": "PENDING",
+   "reason": "NOT_STARTED"
+  },
+  "LESSONS_GENERATED": {
+   "status": "PENDING",
+   "reason": "no lesson in the ledger uses this game as evidence yet"
+  },
+  "LESSONS_VALIDATED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "LESSONS_PERSISTED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "LESSONS_RECALLED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "LESSONS_NUMERICALLY_APPLIED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  },
+  "EFFECTIVENESS_MEASURED": {
+   "status": "PENDING",
+   "reason": "no lesson from this game yet"
+  }
+ },
+ "open_learning_gates": [
+  "ORIGINAL_FORECASTS_GRADED",
+  "STATISTICAL_MECHANISMS_GENERATED",
+  "FILM_ANALYZED",
+  "LESSONS_GENERATED",
+  "LESSONS_VALIDATED",
+  "LESSONS_PERSISTED",
+  "LESSONS_RECALLED",
+  "LESSONS_NUMERICALLY_APPLIED",
+  "EFFECTIVENESS_MEASURED"
+ ],
+ "original_forecasts_settled": false,
+ "outstanding_evidence_gaps": [
+  "projections_graded",
+  "breakdown_written",
+  "official_video_discovered",
+  "visual_video_processing_completed",
+  "film_comprehension_verified",
+  "external_analyst_film_verified",
+  "numeric_adaptations_promoted",
+  "projection_ready",
+  "production_ready",
+  "original_forecasts_settled"
+ ],
+ "statistical_learning_status": "PARTIAL",
+ "ghost6_memory": {
+  "status": "PERSISTED_AND_READ_BACK",
+  "record_ids": [
+   "fb1a7d82856c88a83ccbde63396a236514f5276beaf13f5d25d1aa9abeaa5248",
+   "13a258b03c1139be4e5e6b279a2b178b44e1f551faa320baf0e401919b56c12a"
+  ],
+  "evidence_hash": "8ed4ce5ca8197ba31ad099cf3751a03e3c749e36c6e240bdef702d50311b54ad",
+  "journal_digest": "2e749bd2f3f493990ac04c5053529b617c20bb69defd762996c7424d903e9271",
+  "available_at": "2026-12-26T03:24:15Z",
+  "activation_status": "episodic_recall_only",
+  "numerical_weight": 0
+ },
+ "ghost6_memory_persisted": true,
+ "memory_readback_verified": true,
+ "learning_status": "PARTIAL"
+}
