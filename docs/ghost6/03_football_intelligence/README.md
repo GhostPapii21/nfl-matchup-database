@@ -34,6 +34,7 @@ Blocker-level line grades and coordinator tendencies are not available from any 
 | Component | Status | Authoritative file | What it does | Inputs | Output | Tests |
 |---|---|---|---|---|---|---|
 | `intelligence_stages` | ACTIVE | [engines/intelligence/stages.py](../../../engines/intelligence/stages.py) | The fourteen stages before a projection | pinned play data, frozen board | stage files | [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py) |
+| `leak_finder` | RESEARCH_ONLY | [one_model/air_leak.py](../../../one_model/air_leak.py) | Leak Finder: quarterback target zones and rushing lanes against what the defense gives up, and the defenders there. Not shown to improve projections | play-by-play, coverage map | evidence for edges | [one_model/tests/test_leaks.py](../../../one_model/tests/test_leaks.py) |
 
 ### Where files of this category live
 

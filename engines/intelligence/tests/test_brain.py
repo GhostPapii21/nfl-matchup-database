@@ -183,3 +183,27 @@ def test_the_lean_moves_the_range_only_where_there_is_a_line():
     out = M.lean(q, te, {"lean": {"rush_yds": .25}})
     assert out[0, 49] == pytest.approx(55) and out[0, 98] / out[0, 49] == pytest.approx(99 / 50)
     assert (out[1:] == q[1:]).all() and M.lean(q, te, {}) is q
+
+
+def test_the_newest_fanduel_line_beats_an_older_board(tmp_path):
+    import json
+    f = tmp_path / "pregame/direct_lines/2026_16_CIN_IND.json"
+    f.parent.mkdir(parents=True)
+    r = lambda side, line, american, market="spread": {"book": "fanduel", "market": market, "side": side, "line": line, "american": american}
+    rows = [r("Cincinnati Bengals", -9.5, -108), r("Indianapolis Colts", 9.5, -112), r("Cincinnati Bengals", -8.5, -110), r("Indianapolis Colts", 8.5, -110), r("Over", 54.5, -105, "total"), r("Under", 54.5, -115, "total")]
+    f.write_text(json.dumps({"retrieved_utc": "2026-12-26T16:39:00+00:00", "rows": rows}))
+    board = {"generated_utc": "2026-12-26T15:00:00+00:00", "market": {"home_spread": 7.5, "total": 52.5}}
+    assert B.game_line("2026_16_CIN_IND", board, tmp_path) == (-9.5, 54.5)                                     # the main number, not an alternate
+    assert B.game_line("2026_16_CIN_IND", board | {"generated_utc": "2026-12-26T17:00:00+00:00"}, tmp_path) == (-7.5, 52.5)
+    f.write_text(json.dumps({"retrieved_utc": "2026-12-26T16:39:00+00:00", "rows": []}))
+    assert B.game_line("2026_16_CIN_IND", board, tmp_path) == (-7.5, 52.5)
+
+
+def test_a_range_set_apart_uses_only_its_own_kind_of_player():
+    import numpy as np
+    same = np.r_[np.ones(150, bool), np.zeros(850, bool)]
+    i = M.near(np.arange(1000) - 500.0, 100, same)
+    assert len(i) == 100 and same[i].all()
+    assert len(M.near(np.zeros(1000), 400, same)) == 150                       # a small group is used whole
+    few = np.r_[np.ones(50, bool), np.zeros(950, bool)]
+    assert len(M.near(np.arange(1000) * 1.0, 400, few)) == 400                 # too few to stand alone: everyone counts

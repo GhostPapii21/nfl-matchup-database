@@ -72,6 +72,7 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 | [tools/run_sunday_v72_scheduled.sh](../../../tools/run_sunday_v72_scheduled.sh) | LEGACY | manual |  | Written for one November slate; no schedule calls it |
 | [tools/run_noon_market_lock.sh](../../../tools/run_noon_market_lock.sh) | LEGACY | manual |  | Written for one November slate; no schedule calls it |
 | [tools/run_first_sunday_v7.sh](../../../tools/run_first_sunday_v7.sh) | LEGACY | manual |  | Written for one November slate; no schedule calls it |
+| [.github/workflows/nfl-one-model.yml](../../../.github/workflows/nfl-one-model.yml) | ACTIVE | GitHub Actions (workflow_dispatch, schedule) | 20,50 14-23 * * *; 20,50 0 * * * | Fresh projections and one breakdown for games within two hours of kickoff |
 
 ### Where files of this category live
 

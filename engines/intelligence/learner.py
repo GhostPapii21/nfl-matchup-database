@@ -176,9 +176,26 @@ def forecast(cfg, tr, te):
     for i in range(4):
         out[fold == i] = _point(cfg, tr[fold != i], tr[fold == i])
     m, miss, size, k = _point(cfg, tr, te), tr.actual.to_numpy(float) / out, np.log(out), min(cfg["near"], len(tr) // 3)
-    q = np.array([np.quantile(miss[np.argpartition(np.abs(size - np.log(v)), k)[:k]], U) * v for v in m])
+    q = np.array([np.quantile(miss[near(size - np.log(v), k, same)], U) * v for v, same in zip(m, alike(cfg, tr, te))])
     q = lean(q, te, cfg)
     return te[[*KEY, "season", "week", "k", "team", "actual"]].assign(point=m, **{c: q[:, i] for i, c in enumerate(QC)})
+
+
+def alike(cfg, tr, te):
+    """For each row of `te`, which earlier misses may shape its range: all of them, or only quarterbacks' (or everyone else's) in an "apart" market."""
+    if te.market.iloc[0] not in cfg.get("apart", ()):
+        return [None] * len(te)
+    a = (tr.pos == "QB").to_numpy()
+    return [a if p == "QB" else ~a for p in te.pos]
+
+
+def near(gap, k, same=None):
+    """The k earlier forecasts closest in size. A small group is used whole rather than filled up from the other one."""
+    gap = np.abs(gap)
+    if same is None or same.sum() < 100:
+        return np.argpartition(gap, k)[:k]
+    i = np.flatnonzero(same)
+    return i if len(i) <= k else i[np.argpartition(gap[i], k)[:k]]
 
 
 def lean(q, te, cfg):

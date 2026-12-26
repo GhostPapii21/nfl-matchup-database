@@ -26,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from engines.intelligence import availability as V, breakouts as K, history as H, learner as M, line_results as L, reason as R, situations as S
+from pregame.sportsbooks import TEAMS
 
 ROOT = H.ROOT
 STORE = "research/learning_state/brain"
@@ -228,6 +229,29 @@ def board(game, root=ROOT):
     return json.loads(f.read_text()) if f.is_file() else None
 
 
+def game_line(game, b, root=ROOT):
+    """(home team favored by, total): FanDuel's main line when it was saved after the board, else the board's. Points and script rest on this, so an old one skews every player."""
+    old = -float(b["market"]["home_spread"]), float(b["market"]["total"])
+    f = Path(root) / f"pregame/direct_lines/{game}.json"
+    d = json.loads(f.read_text()) if f.is_file() else {}
+    made = b.get("generated_utc") or b["market"].get("retrieved_utc")
+    if not d.get("retrieved_utc") or made and d["retrieved_utc"] <= made:
+        return old
+
+    def main(market, one, two, same):
+        """FanDuel lists its main number before the alternates, so the first evenly priced pair is it."""
+        v = {}
+        for r in d.get("rows", []):
+            if r["book"] == "fanduel" and r["market"] == market and not r.get("player"):
+                v.setdefault((r["side"], r["line"]), float(r["american"]))
+        needs = lambda a: -a / (100 - a) if a < 0 else 100 / (100 + a)
+        return next((x for s, x in v if s == one and (o := v.get((two, x if same else -x))) and abs(needs(v[s, x]) - needs(o)) < .1), None)
+
+    home, away = (next((r["side"] for r in d["rows"] if r["market"] == "spread" and str(r["side"]).split()[-1] == TEAMS[t]), None) for t in reversed(game.split("_")[2:]))
+    s, t = main("spread", home, away, False), main("total", "Over", "Under", True)
+    return (old[0] if s is None else -s, old[1] if t is None else t)
+
+
 def no_line(hist, lines, game, team, who, season):
     """Regulars without a single line although four or more teammates have one. At closing they played 9% of the time in 2026 (n=172) and 17% in 2025 (n=212)."""
     lined = set(lines[(lines.game_id == game) & (lines.team == team)].player_id.dropna())
@@ -260,7 +284,7 @@ def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7, ava
             skipped[g] = "no board, spread or total"
             continue
         season, week, away, home = int(g[:4]), int(g[5:7]), *g.split("_")[2:]
-        margin, listed = -float(b["market"]["home_spread"]), (b["game"].get("listed_qbs") or {})
+        (margin, points), listed = game_line(g, b, root), (b["game"].get("listed_qbs") or {})
         ev = Path(root) / f"pregame/qb_evidence/{g}.json"
         ev = (json.loads(ev.read_text()).get("team_qbs") or {}) if ev.is_file() else {}
         for tm, opp, s in ((home, away, 1), (away, home, -1)):
@@ -338,7 +362,7 @@ def coming_games(hist, kicks, ids, lines, snap, root=ROOT, now=None, days=7, ava
             elif listed.get(tm) and listed_id != qb:
                 say(f"the schedule feed lists {listed[tm]}. We use {name.get(qb, qb)}")
             qbs[g, tm] = qb
-            teams.append(dict(game_id=g, season=season, week=week, team=tm, opp=opp, home=tm == home, spread=s * margin, total=float(b["market"]["total"]), indoor=(b["game"].get("roof") in ("dome", "closed")), tgt=0, car=0))
+            teams.append(dict(game_id=g, season=season, week=week, team=tm, opp=opp, home=tm == home, spread=s * margin, total=points, indoor=(b["game"].get("roof") in ("dome", "closed")), tgt=0, car=0))
             players += [dict(game_id=g, team=tm, player_id=i) for i in who]
     c = None if not teams else {"teams": pd.DataFrame(teams), "players": pd.DataFrame(players), "qbs": {k: v for k, v in qbs.items() if v}, "wait": wait, "names": name, "since": since}
     return c, skipped, notes

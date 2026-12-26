@@ -39,6 +39,8 @@ Rico approves it.
 
 ## 2. The daily run (game day)
 
+The short way: `python -m one_model run --next 2 --refresh` fires every part in order for the games about to start and writes one breakdown each (`one_model/README.md`). The steps below are the parts by hand.
+
 Work in this order. Each step names the command that exists today. If a command
 fails, fix the input and say what you fixed; do not skip silently.
 
@@ -178,6 +180,8 @@ own. Log every model version and score (MODEL_LOG.md per CLAUDE.md).
   say so plainly. If something cannot be validated, say that instead of guessing.
 
 ## 6b. When Rico asks for slips ("make me slips", "give me a parlay")
+
+**Start with the one model.** `python -m one_model run GAME --refresh` prices the legs off the projection of record and puts slips last. Its tickets are research, at most four legs, and each says the lowest price worth taking.
 
 **First the gate.** A slip may only hold picks marked `ELIGIBLE` in the game's stored full-intelligence run. `rico_slips.generate` checks this and writes the answer to `SLIPS.md`. If no pick is eligible, tell him "no slip" and why. The stacks in `RESEARCH_CANDIDATES.md` are research: never present them as a slip, and never swap in another player unless that pick is ELIGIBLE too.
 

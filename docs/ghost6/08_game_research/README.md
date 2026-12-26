@@ -23,6 +23,7 @@ A postgame run has its own folder. It never changes a pregame run.
 | `pregame_packet` | ACTIVE | [pregame/build_packets.py](../../../pregame/build_packets.py) | Pregame packet, 15 phases | sources above | pregame/packets/ | [pregame/test_schedule_selection.py](../../../pregame/test_schedule_selection.py), [pregame/tests/test_pregame.py](../../../pregame/tests/test_pregame.py), [pregame/tests/test_wind_and_best_price.py](../../../pregame/tests/test_wind_and_best_price.py) |
 | `breakdown_policy` | ACTIVE | [pregame/ANALYST_PROMPT.md](../../../pregame/ANALYST_PROMPT.md) | How a full breakdown is written |  |  | none found |
 | `postgame_review` | ACTIVE | [postgame_review/game_review.py](../../../postgame_review/game_review.py) | Same-night review of a finished game | pbp, box | research/game_reviews/ | [tests/test_postgame_learning_loop.py](../../../tests/test_postgame_learning_loop.py) |
+| `one_model_slips` | RESEARCH_ONLY | [one_model/slips.py](../../../one_model/slips.py) | FanDuel rungs priced off the frozen projections. Ties the price, no profit shown | frozen projections, FanDuel ladders | research tickets | [one_model/tests/test_slips.py](../../../one_model/tests/test_slips.py) |
 
 ### Entry points
 
