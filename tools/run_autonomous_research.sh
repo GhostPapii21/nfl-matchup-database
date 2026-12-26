@@ -90,7 +90,7 @@ if [ "$refresh" -eq 0 ]; then
   echo "DUAL_BOARD_STAGE_EXIT=$board_exit"
   if [ "$board_exit" -ne 0 ] && [ "$board_exit" -ne 3 ]; then echo "DUAL_BOARD_RESEARCH_ONLY_NOT_CERTIFIED"; fi
 fi
-# Durable game bundles: both boards first, saved before any simulation starts (a simulation needs about 1.8 GB, and a
+# Durable game bundles: both boards first, saved before any simulation starts (a simulation needs about 1.5 GB, and a
 # memory kill must not lose them), then the three 100,000-game methods one game at a time. An incomplete breakdown
 # exits 4 and blocks certification; it is not an operational failure.
 # On a day without games the next slate is prepared early when it is at most two days away.

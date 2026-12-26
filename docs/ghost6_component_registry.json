@@ -1093,6 +1093,51 @@
    "purpose": "Checks tickets for repeated mistakes, and splits settled losses into bad picks and bad luck",
    "inputs": "owner slips, frozen forecasts, saved FanDuel prices, player status",
    "output": "rico_slips/out/LESSONS.md"
+  },
+  {
+   "id": "one_model_run",
+   "category": "04_opportunity_intelligence",
+   "path": "one_model/run.py",
+   "status": "ACTIVE",
+   "purpose": "Fires every part in order for a game, checks they agree, writes one breakdown. Research only",
+   "inputs": "frozen projections, boards, saved prices, lessons",
+   "output": "runs/one_model"
+  },
+  {
+   "id": "leak_finder",
+   "category": "03_football_intelligence",
+   "path": "one_model/air_leak.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "Leak Finder: quarterback target zones and rushing lanes against what the defense gives up, and the defenders there. Not shown to improve projections",
+   "inputs": "play-by-play, coverage map",
+   "output": "evidence for edges"
+  },
+  {
+   "id": "one_model_slips",
+   "category": "08_game_research",
+   "path": "one_model/slips.py",
+   "status": "RESEARCH_ONLY",
+   "purpose": "FanDuel rungs priced off the frozen projections. Ties the price, no profit shown",
+   "inputs": "frozen projections, FanDuel ladders",
+   "output": "research tickets"
+  },
+  {
+   "id": "in_game_lessons",
+   "category": "07_learning_memory",
+   "path": "one_model/live.py",
+   "status": "ACTIVE",
+   "purpose": "Checks play-by-play against the frozen projections after each quarter and drafts lessons",
+   "inputs": "ESPN summary, frozen projections",
+   "output": "research/learning_state/one_model"
+  },
+  {
+   "id": "game_lessons",
+   "category": "07_learning_memory",
+   "path": "one_model/learn.py",
+   "status": "ACTIVE",
+   "purpose": "Grades a finished game, keeps the lessons that held, stores them at weight 0",
+   "inputs": "game book, live drafts",
+   "output": "research/learning_state/one_model"
   }
  ],
  "entry_points": [
@@ -1415,6 +1460,14 @@
    "runs_on": "manual",
    "schedule": "",
    "purpose": "Written for one November slate; no schedule calls it"
+  },
+  {
+   "path": ".github/workflows/nfl-one-model.yml",
+   "category": "10_production_operations",
+   "status": "ACTIVE",
+   "runs_on": "GitHub Actions (workflow_dispatch, schedule)",
+   "schedule": "20,50 14-23 * * *; 20,50 0 * * *",
+   "purpose": "Fresh projections and one breakdown for games within two hours of kickoff"
   }
  ]
 }

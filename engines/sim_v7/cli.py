@@ -14,6 +14,7 @@ lists) and nflverse pbp 2024-26. Outputs never touch a database; nothing is prom
 from __future__ import annotations
 
 import argparse
+import ctypes
 import glob
 import hashlib
 import json
@@ -517,14 +518,14 @@ def _unconditional_from_cells(method_result: dict, key_series_fn) -> list:
             continue
         series = key_series_fn(X)
         for k, v in series.items():
-            bags.setdefault(k, []).append((w, np.asarray(v, dtype=np.float64)))
+            bags.setdefault(k, []).append((w, np.asarray(v)))
     out = []
     for k, parts in bags.items():
         chunks = []
         total_w = sum(w for w, _ in parts) or 1.0
         for w, arr in parts:
             take = max(int(round(len(arr) * (w / total_w))), 1)
-            chunks.append(arr[:take])
+            chunks.append(arr[:take].astype(np.float64))      # copy only what is kept
         mix = np.concatenate(chunks) if chunks else np.zeros(1)
         player_id, market = k if isinstance(k, tuple) else (None, k)
         out.append(dict(player_id=player_id, market=market, distribution=E.summarize(mix),
@@ -561,6 +562,14 @@ def apply_personnel(cfg: dict, scen: dict | None) -> dict:
         cfg["personnel_scenario"]["ledger_fingerprint"] = scen["ledger_fingerprint"]
         cfg["personnel_scenario"]["ledger_as_of"] = scen["ledger_as_of"]
     return cfg
+
+
+def release_memory():
+    """Hand freed memory back to the system. Without this Linux keeps about 450 MB of finished draws set aside. No effect elsewhere."""
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
 
 
 def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=E.METHODS, scenarios=E.SCENARIOS,
@@ -643,10 +652,12 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
                        if require_lesson_recall else None)
     bias_identity = bool(bias_refused and bias_resolution and bias_resolution["identity_fallback"])
     run_calib = bias_resolution["run_artifact"] if bias_identity else (None if bias_refused else calib)
-    run = E.run_cells(cfg, methods, scenarios, n=n, seed=seed, batch=batch,
-                      calib=run_calib, log=log,
-                      calibration_eligible=calib_gate["eligible"],
-                      include_residual=include_residual)
+    # One method at a time, and its draws are dropped once its records are written. Holding all three needed 2.2 GB and
+    # Render allows 2. Every method has its own seed, so the numbers are the same as when they ran together.
+    def run_methods(some):
+        return E.run_cells(cfg, some, scenarios, n=n, seed=seed, batch=batch, calib=run_calib, log=log,
+                           calibration_eligible=calib_gate["eligible"], include_residual=include_residual)
+    run = run_methods(())
     ctxs = run["ctxs"]
     lines = book_lines(board, ctxs)
     from .weather_context import build_weather_context
@@ -660,7 +671,10 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
     unconditional_records = []
     unconditional_draws = {}
     for method in methods:
-        R = run["results"][method]
+        part = run_methods((method,))
+        R = run["results"][method] = part["results"][method]
+        if method == "gr":
+            run["gr_board_inputs"] = part.get("gr_board_inputs")
         if "cells" not in R:
             for s in list(scenarios) + ([E.RESIDUAL_SCENARIO] if include_residual else []):
                 records.append(dict(game_id=game_id, player_id=None, market="*", method=method, scenario=s, trial_count=0,
@@ -760,6 +774,9 @@ def simulate_game(game_id: str, n: int = 100_000, seed: int = 20261129, methods=
             archive_cells.append((method, "unconditional", R["seed"], {
                 gs: (parts["rush_yds"], parts["rec_yds"]) for gs, parts in unconditional_components.items()
             }))
+        for cell in R["cells"].values():
+            cell["X"] = X = None
+        release_memory()
     ensemble_records = ENS.records(unconditional_draws, ctxs, lines, cfg["cutoff"],
                                    dict(game_id=game_id, input_hash=input_hash, source_cutoff=cfg["cutoff"],
                                         execution_status="OK"))

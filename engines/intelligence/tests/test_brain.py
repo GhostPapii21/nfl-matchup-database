@@ -121,9 +121,9 @@ def test_a_projection_is_frozen_at_kickoff_and_graded_later(tmp_path):
     assert saved["players"][0]["projection"] == 50.0 and saved["projection_ready"] is False
     players = pd.DataFrame([dict(game_id=g, player_id="p1", rec_yds=60.0)])
     snap = pd.DataFrame([dict(game_id=g, player_id="p2")])
-    r = B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": [g]})), snap, tmp_path)
+    r = B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": [g]})), snap, tmp_path)[0]
     assert (r["forecasts"], r["value_picks"], r["hit"]) == (2, 2, 1.0)                  # p3 did not play; p2 played and caught nothing
-    assert B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": ["x"]})), snap, tmp_path)["games"] == 0
+    assert B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": ["x"]})), snap, tmp_path)[0]["games"] == 0
 
 
 def test_a_regular_without_any_line_is_noticed_only_when_teammates_have_lines():
@@ -151,3 +151,59 @@ def test_the_quarterback_is_the_starter_not_whoever_threw_most(real):
     assert np.mean([first[g, t] == i for g, t, i in zip(q.game_id, q.team, q.qb)]) > .995
     most = w.groupby(["game_id", "posteam"]).passer_player_id.agg(lambda v: v.value_counts().index[0])
     assert any(most[k] != first[k] for k in first.index)
+
+
+def test_a_big_gap_is_checked_again_before_it_counts():
+    man = lambda st="ACTIVE", pos="WR": {"player": "Man", "pos": pos, "status": st, "why": "report"}
+    team = lambda st="ACTIVE", qb="q", agree=True, mate="ACTIVE": {"players": {"p": man(st), "q": man(pos="QB"), "m": man(mate)}, "qb": qb, "agree": agree}
+    coming = {"qbs": {("g", "AA"): "q"}}
+
+    def one(now, gap=.03, role=(), read="VALUE", problem=None):
+        r = {"game_id": "g", "team": "AA", "player_id": "p", "read": read, "gap": gap, "role": list(role)}
+        return B.alarm([r], coming, {"AA": team()}, lambda teams: ({"AA": now} if now else {}, problem))[0]
+
+    clean = one(team())
+    assert clean["read"] == "VALUE" and clean["alarm"] == []
+    assert one(team(), role=["new job"])["read"] == "VALUE"                               # shown, not a reason to hold
+    assert one(team(), read="EARLY")["read"] == "EARLY"
+    for r in (one(team("QUESTIONABLE")), one(team(qb="x")), one(team(agree=False)), one(team(mate="OUT")), one(None), one(team(), problem="pages down")):
+        assert r["read"] == "CHECK" and r["alarm"]
+    for r in (one(team("OUT"), gap=.019), one(team("OUT"), read="WAIT"), one(team("OUT"), read="PASS")):      # below the bar, or already not a pick
+        assert "alarm" not in r and r["read"] != "CHECK"
+
+    def broken(teams):
+        raise TimeoutError
+    r = {"game_id": "g", "team": "AA", "player_id": "p", "read": "VALUE", "gap": .03, "role": []}
+    assert B.alarm([r], coming, {}, broken)[0]["read"] == "CHECK"
+
+
+def test_the_lean_moves_the_range_only_where_there_is_a_line():
+    q = np.tile(np.linspace(1, 99, 99), (3, 1))
+    te = pd.DataFrame({"market": ["rush_yds", "rush_yds", "rec_yds"], "L_rush_yds": [70.0, np.nan, 70.0], "L_rec_yds": [np.nan, np.nan, 70.0]})
+    out = M.lean(q, te, {"lean": {"rush_yds": .25}})
+    assert out[0, 49] == pytest.approx(55) and out[0, 98] / out[0, 49] == pytest.approx(99 / 50)
+    assert (out[1:] == q[1:]).all() and M.lean(q, te, {}) is q
+
+
+def test_the_newest_fanduel_line_beats_an_older_board(tmp_path):
+    import json
+    f = tmp_path / "pregame/direct_lines/2026_16_CIN_IND.json"
+    f.parent.mkdir(parents=True)
+    r = lambda side, line, american, market="spread": {"book": "fanduel", "market": market, "side": side, "line": line, "american": american}
+    rows = [r("Cincinnati Bengals", -9.5, -108), r("Indianapolis Colts", 9.5, -112), r("Cincinnati Bengals", -8.5, -110), r("Indianapolis Colts", 8.5, -110), r("Over", 54.5, -105, "total"), r("Under", 54.5, -115, "total")]
+    f.write_text(json.dumps({"retrieved_utc": "2026-12-26T16:39:00+00:00", "rows": rows}))
+    board = {"generated_utc": "2026-12-26T15:00:00+00:00", "market": {"home_spread": 7.5, "total": 52.5}}
+    assert B.game_line("2026_16_CIN_IND", board, tmp_path) == (-9.5, 54.5)                                     # the main number, not an alternate
+    assert B.game_line("2026_16_CIN_IND", board | {"generated_utc": "2026-12-26T17:00:00+00:00"}, tmp_path) == (-7.5, 52.5)
+    f.write_text(json.dumps({"retrieved_utc": "2026-12-26T16:39:00+00:00", "rows": []}))
+    assert B.game_line("2026_16_CIN_IND", board, tmp_path) == (-7.5, 52.5)
+
+
+def test_a_range_set_apart_uses_only_its_own_kind_of_player():
+    import numpy as np
+    same = np.r_[np.ones(150, bool), np.zeros(850, bool)]
+    i = M.near(np.arange(1000) - 500.0, 100, same)
+    assert len(i) == 100 and same[i].all()
+    assert len(M.near(np.zeros(1000), 400, same)) == 150                       # a small group is used whole
+    few = np.r_[np.ones(50, bool), np.zeros(950, bool)]
+    assert len(M.near(np.arange(1000) * 1.0, 400, few)) == 400                 # too few to stand alone: everyone counts

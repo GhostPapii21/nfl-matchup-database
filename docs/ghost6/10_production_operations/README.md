@@ -7,7 +7,7 @@
 | Render service | `nfl-autonomous-learning-research` (cron, `0 12 * * *` UTC), deploys on every commit to `main` |
 | Build | `pip install -r requirements-test.txt -r requirements-ghost6.txt 'psycopg[binary]'` |
 | Start | `bash tools/run_autonomous_research.sh` |
-| Memory | 2 GB. Simulations peak near 1.8 GB, so they run one at a time |
+| Memory | 2 GB. Simulations peak near 1.5 GB, so they run one at a time, and the three methods inside each run one after another |
 | Secret names on Render | `LEARNING_STATE_TOKEN`, `WEEK14_ORIGINAL_GRADES` |
 | Secret names in GitHub Actions | `GEMINI_API_KEY`, `YOUTUBE_API_KEY` for film (not set), plus the odds keys the workflows name |
 
@@ -72,6 +72,7 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 | [tools/run_sunday_v72_scheduled.sh](../../../tools/run_sunday_v72_scheduled.sh) | LEGACY | manual |  | Written for one November slate; no schedule calls it |
 | [tools/run_noon_market_lock.sh](../../../tools/run_noon_market_lock.sh) | LEGACY | manual |  | Written for one November slate; no schedule calls it |
 | [tools/run_first_sunday_v7.sh](../../../tools/run_first_sunday_v7.sh) | LEGACY | manual |  | Written for one November slate; no schedule calls it |
+| [.github/workflows/nfl-one-model.yml](../../../.github/workflows/nfl-one-model.yml) | ACTIVE | GitHub Actions (workflow_dispatch, schedule) | 20,50 14-23 * * *; 20,50 0 * * * | Fresh projections and one breakdown for games within two hours of kickoff |
 
 ### Where files of this category live
 
@@ -82,6 +83,7 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 | `requirements*.txt` | ACTIVE | Pinned dependencies |
 | `scripts/` | by use | Workflow helper scripts |
 | `.claude/agents/` | by use | Roles for the daily model session: model coach (lead), news scout, idea researcher, skeptic |
+| `.claude/skills/` | by use | How to run, click through and screenshot the boards, server and command-line tools locally |
 | `.github/` | by use | GitHub Actions workflows |
 | `tools/` | by use | Command-line tools and Render scripts |
 | `phase15/` | by use | Official inactives and phase status |

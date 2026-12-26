@@ -37,6 +37,7 @@ A board may show opportunity by game state only when that evidence was reviewed.
 | `analyst_projection` | RESEARCH_ONLY | [engines/intelligence/model.py](../../../engines/intelligence/model.py) | Volume-first player forecast, saved before the simulations | pinned play data | stage 15 | [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py) |
 | `decision_stages` | RESEARCH_ONLY | [engines/intelligence/decide.py](../../../engines/intelligence/decide.py) | Reconciliation, resilience, pricing and the weighted decision | stages 1 to 15, simulations | stages 16 to 23 | [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py) |
 | `portfolio_exposure` | RESEARCH_ONLY | [rico_slips/exposure.py](../../../rico_slips/exposure.py) | What picks have in common and what fails together | picks, owner tickets | stage 20 | [engines/intelligence/tests/test_pipeline.py](../../../engines/intelligence/tests/test_pipeline.py), [engines/intelligence/tests/test_slip_gates.py](../../../engines/intelligence/tests/test_slip_gates.py) |
+| `one_model_run` | ACTIVE | [one_model/run.py](../../../one_model/run.py) | Fires every part in order for a game, checks they agree, writes one breakdown. Research only | frozen projections, boards, saved prices, lessons | runs/one_model | [one_model/tests/test_run.py](../../../one_model/tests/test_run.py) |
 
 ### Where files of this category live
 
@@ -47,4 +48,5 @@ A board may show opportunity by game state only when that evidence was reviewed.
 | `engines/dooe/` | EXPERIMENTAL | Snap-by-snap opportunity engine |
 | `engines/equations/` | EXPERIMENTAL | Opt-in volume and yardage candidates, off by default |
 | `core/` | RESEARCH_ONLY | Possession and period engines v0 |
+| `one_model/` | ACTIVE | The whole model in one ordered run: lineup, memory, conditions, Leak Finder, opportunity, pressure, randomness, projections, edges, slips, then in-game and postgame learning |
 <!-- /generated -->

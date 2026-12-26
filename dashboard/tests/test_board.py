@@ -394,3 +394,19 @@ def test_blitz_rate_comes_from_this_season():
     assert X.blitz_this_season(data, 2026, "WAS", weeks=[1]) is None          # under 50 dropbacks: no rate
     cp = X.coverage_profile(data, 2026, "WAS")                 # no 2025 participation: this season's rate only
     assert cp["five_plus_rushers_rate"] == 0.4 and cp["blitz_this_season"]["season"] == 2026
+
+
+def test_players_ruled_out_leave_the_lineup_and_the_weak_spot_list():
+    hurt = [{"player": "Starter One", "status_level": 3}, {"player": "Backup Two", "status_level": 3}, {"player": "Starter Two", "status_level": 3},
+            {"player": "Starter Three", "status_level": 2}]
+    depth = {"starters": [{"slot": "LCB", "player": "Starter One"}, {"slot": "NB", "player": "Starter Two"}, {"slot": "RCB", "player": "Starter Three"}],
+             "second_string": [{"slot": "LCB", "player": "Backup One"}, {"slot": "NB", "player": "Backup Two"}]}
+    d = X.lineup_without_out(depth, hurt)
+    assert {s["slot"]: s["player"] for s in d["starters"]} == {"LCB": "Backup One", "RCB": "Starter Three"}     # no healthy nickel: left empty, not guessed
+    assert {m["out"]: m["in"] for m in d["replaced_out"]} == {"Starter One": "Backup One", "Starter Two": None}
+    assert depth["starters"][0]["player"] == "Starter One"                                                       # the packet's own chart is untouched
+    c = X.without_out({"coverage": [{"player": "Starter One"}, {"player": "Starter Three"}]}, hurt)
+    assert [x["player"] for x in c["coverage"]] == ["Starter Three"] and [x["player"] for x in c["coverage_out"]] == ["Starter One"]
+    c = X.without_out({"coverage": [{"player": "Clark Phillips"}, {"player": "Buddy Johnson"}, {"player": "Jaylon Johnson"}, {"player": "Josh Johnson"}]},
+                      [{"player": "Clark Phillips III", "status_level": 3}, {"player": "Jaylon Johnson", "status_level": 3}])
+    assert [x["player"] for x in c["coverage"]] == ["Buddy Johnson", "Josh Johnson"]

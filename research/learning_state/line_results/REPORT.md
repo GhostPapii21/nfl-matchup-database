@@ -80,7 +80,7 @@ Each pattern was learned on 2024 and 2025, then checked on 2026. HELD means 2026
 | team expected to score under 19 | 45% (2,283) | 49% (986) | NO_PATTERN |
 | high total | 48% (3,950) | 48% (1,700) | NO_PATTERN |
 | home | 49% (6,832) | 49% (2,774) | NO_PATTERN |
-| wind 15 mph or more | 848 | 0 | TOO_FEW |
+| wind 15 mph or more | 44% (848) | 50% (345) | NO_PATTERN |
 | soft defense and rising workload | 49% (696) | 49% (296) | NO_PATTERN |
 | tough defense and falling workload | 47% (511) | 52% (233) | NO_PATTERN |
 | soft defense and line below his average | 51% (759) | 55% (419) | SAME_DIRECTION_NOT_PROVEN |

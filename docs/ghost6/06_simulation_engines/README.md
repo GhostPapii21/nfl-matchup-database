@@ -12,7 +12,7 @@ Three independent methods, 100,000 games each:
 
 `bias` is `mc` with its probabilities corrected. It shares `mc`'s draws, so it is not independent and never fills a missing method.
 
-`python -m tools.ghost6_game_bundle --game-id ID --stage pregame --full-intelligence --validate` runs all three, one at a time (each needs about 1.8 GB). They refuse to run without lesson recall, a proven starting quarterback and the roster the board used.
+`python -m tools.ghost6_game_bundle --game-id ID --stage pregame --full-intelligence --validate` runs all three, one at a time (each needs about 1.5 GB). They refuse to run without lesson recall, a proven starting quarterback and the roster the board used.
 
 `sp` draws the final margin around the market spread with one shared seed, so two games with the same spread get the same script frequencies. Its game script is the market's view, not a separate forecast. Player results differ.
 
