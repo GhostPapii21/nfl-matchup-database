@@ -1,22 +1,25 @@
 {
  "game_id": "2026_16_LA_SEA",
- "written_at": "2026-12-26T04:32:24Z",
+ "written_at": "2026-12-26T11:18:18Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
- "gamebook_ingested": false,
+ "gamebook_ingested": true,
  "projections_graded": false,
  "projection_review_complete": true,
  "forecast_records_available": 0,
  "forecast_records_graded": 0,
- "breakdown_written": false,
+ "breakdown_written": true,
  "defense_role_cards_updated": true,
  "usage_reliance_updated": true,
  "official_video_discovered": false,
  "visual_video_processing_completed": false,
  "film_comprehension_verified": false,
- "film_status": "NOT_STARTED",
- "film_missing_credentials": null,
+ "film_status": "PENDING_NO_CREDENTIAL",
+ "film_missing_credentials": [
+  "GEMINI_API_KEY",
+  "YOUTUBE_API_KEY"
+ ],
  "external_analyst_film": null,
  "external_analyst_film_verified": false,
  "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
@@ -24,9 +27,9 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-26T04:31:20Z",
+  "at": "2026-12-26T11:15:54Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-26T03:25:16Z had 109 lessons / 61 games; restored 109 / 61",
+  "restart_persistence": "PASS: my last save 2026-12-26T04:32:32Z had 109 lessons / 61 games; restored 109 / 61",
   "render_to_github": "PASS: read render's save from 2026-12-25T15:59:31Z (109 lessons, 61 games)"
  },
  "projection_ready": false,
@@ -48,8 +51,8 @@
    "reason": "play-by-play stored"
   },
   "GAMEBOOK_INGESTED": {
-   "status": "PENDING",
-   "reason": "official game book not stored yet"
+   "status": "COMPLETE",
+   "reason": "official game book stored"
   },
   "ORIGINAL_FORECASTS_LOCATED": {
    "status": "COMPLETE",
@@ -81,12 +84,17 @@
    "settled": false
   },
   "STATISTICAL_MECHANISMS_GENERATED": {
-   "status": "PENDING",
-   "reason": "no postgame breakdown yet"
+   "status": "COMPLETE",
+   "reason": "breakdown written"
   },
   "FILM_ANALYZED": {
-   "status": "PENDING",
-   "reason": "NOT_STARTED"
+   "status": "BLOCKED",
+   "reason": "the film provider has no credential",
+   "needs": [
+    "GEMINI_API_KEY",
+    "YOUTUBE_API_KEY"
+   ],
+   "where": "GitHub repository Actions secrets (nfl-final-watch)"
   },
   "LESSONS_GENERATED": {
    "status": "PENDING",
@@ -114,9 +122,7 @@
   }
  },
  "open_learning_gates": [
-  "GAMEBOOK_INGESTED",
   "ORIGINAL_FORECASTS_GRADED",
-  "STATISTICAL_MECHANISMS_GENERATED",
   "FILM_ANALYZED",
   "LESSONS_GENERATED",
   "LESSONS_VALIDATED",
@@ -127,9 +133,7 @@
  ],
  "original_forecasts_settled": false,
  "outstanding_evidence_gaps": [
-  "gamebook_ingested",
   "projections_graded",
-  "breakdown_written",
   "official_video_discovered",
   "visual_video_processing_completed",
   "film_comprehension_verified",
@@ -139,20 +143,20 @@
   "production_ready",
   "original_forecasts_settled"
  ],
- "statistical_learning_status": "PARTIAL",
+ "statistical_learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "fe0135fe49190b4a2c2d025cbf3fcd9cfa446dea17f19437305c565268a022c4",
-   "6fa7904d72104083eab554837937206c8fe2e4c0d3e35f985b14be8dd3117c2d"
+   "a74c9288c507f1d5e8267d084f783684d9fb15c82630cf3309905875cfa4c6c0",
+   "929213121cacaa9ad0566f5940c6884bac37b486823d1269a4b5964ea999f6e5"
   ],
-  "evidence_hash": "27debc07d172d55e5084cf045444cd74ba88441636e5c931a48936099bf5a540",
-  "journal_digest": "2e749bd2f3f493990ac04c5053529b617c20bb69defd762996c7424d903e9271",
+  "evidence_hash": "2ad56561114b0e1118f6639294deca6e1c1719400ad3b6f0845e5d44a673bbde",
+  "journal_digest": "70189f5d39b5140989016ef96c2daa3d5752501acff3127870303c703f5046c7",
   "available_at": "2026-12-26T04:32:05Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
  },
  "ghost6_memory_persisted": true,
  "memory_readback_verified": true,
- "learning_status": "PARTIAL"
+ "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
 }

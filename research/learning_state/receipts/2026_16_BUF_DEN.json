@@ -1,6 +1,6 @@
 {
  "game_id": "2026_16_BUF_DEN",
- "written_at": "2026-12-26T04:32:23Z",
+ "written_at": "2026-12-26T11:18:17Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
@@ -9,14 +9,17 @@
  "projection_review_complete": true,
  "forecast_records_available": 0,
  "forecast_records_graded": 0,
- "breakdown_written": false,
+ "breakdown_written": true,
  "defense_role_cards_updated": true,
  "usage_reliance_updated": true,
  "official_video_discovered": false,
  "visual_video_processing_completed": false,
  "film_comprehension_verified": false,
- "film_status": "NOT_STARTED",
- "film_missing_credentials": null,
+ "film_status": "PENDING_NO_CREDENTIAL",
+ "film_missing_credentials": [
+  "GEMINI_API_KEY",
+  "YOUTUBE_API_KEY"
+ ],
  "external_analyst_film": null,
  "external_analyst_film_verified": false,
  "native_ledger_cycle": "runs in tools.run_learning_cycle (daily cron); not claimed here",
@@ -24,9 +27,9 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-26T04:31:20Z",
+  "at": "2026-12-26T11:15:54Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-26T03:25:16Z had 109 lessons / 61 games; restored 109 / 61",
+  "restart_persistence": "PASS: my last save 2026-12-26T04:32:32Z had 109 lessons / 61 games; restored 109 / 61",
   "render_to_github": "PASS: read render's save from 2026-12-25T15:59:31Z (109 lessons, 61 games)"
  },
  "projection_ready": false,
@@ -81,12 +84,17 @@
    "settled": false
   },
   "STATISTICAL_MECHANISMS_GENERATED": {
-   "status": "PENDING",
-   "reason": "no postgame breakdown yet"
+   "status": "COMPLETE",
+   "reason": "breakdown written"
   },
   "FILM_ANALYZED": {
-   "status": "PENDING",
-   "reason": "NOT_STARTED"
+   "status": "BLOCKED",
+   "reason": "the film provider has no credential",
+   "needs": [
+    "GEMINI_API_KEY",
+    "YOUTUBE_API_KEY"
+   ],
+   "where": "GitHub repository Actions secrets (nfl-final-watch)"
   },
   "LESSONS_GENERATED": {
    "status": "PENDING",
@@ -115,7 +123,6 @@
  },
  "open_learning_gates": [
   "ORIGINAL_FORECASTS_GRADED",
-  "STATISTICAL_MECHANISMS_GENERATED",
   "FILM_ANALYZED",
   "LESSONS_GENERATED",
   "LESSONS_VALIDATED",
@@ -127,7 +134,6 @@
  "original_forecasts_settled": false,
  "outstanding_evidence_gaps": [
   "projections_graded",
-  "breakdown_written",
   "official_video_discovered",
   "visual_video_processing_completed",
   "film_comprehension_verified",
@@ -137,20 +143,20 @@
   "production_ready",
   "original_forecasts_settled"
  ],
- "statistical_learning_status": "PARTIAL",
+ "statistical_learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "fb1a7d82856c88a83ccbde63396a236514f5276beaf13f5d25d1aa9abeaa5248",
-   "13a258b03c1139be4e5e6b279a2b178b44e1f551faa320baf0e401919b56c12a"
+   "f16053937ecb7dcae3a1b63d1f1a66ac4e633330cc0bfd92a31771618297970f",
+   "6ccf42b59c6093fd2bf786ac2249183dec9ea23c00f4450c4c410a0624e34ef7"
   ],
-  "evidence_hash": "8ed4ce5ca8197ba31ad099cf3751a03e3c749e36c6e240bdef702d50311b54ad",
-  "journal_digest": "2e749bd2f3f493990ac04c5053529b617c20bb69defd762996c7424d903e9271",
+  "evidence_hash": "b4486091e5d78a015272b8caf06c36fdba71accc19fda40a96e78d7c762b6bbb",
+  "journal_digest": "fd64b54a99789e23f98ead20b43570c799f6825292caf3362c706af1977d9339",
   "available_at": "2026-12-26T03:24:15Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
  },
  "ghost6_memory_persisted": true,
  "memory_readback_verified": true,
- "learning_status": "PARTIAL"
+ "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
 }
