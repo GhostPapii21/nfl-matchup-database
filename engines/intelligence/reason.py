@@ -23,6 +23,7 @@ JUMP = 1.25                        # line against his usual
 VOLUME = {"receptions": "targets", "rec_yds": "targets", "rush_yds": "carries", "pass_yds": "pass_att"}
 WORD = {"targets": "targets", "carries": "carries", "pass_att": "passes"}
 NAME = {"targets": "targets", "receptions": "catches", "rec_yds": "receiving yards", "carries": "carries", "rush_yds": "rushing yards", "rush_rec_yds": "rushing plus receiving yards", "pass_att": "passes", "pass_yds": "passing yards"}
+CODES = {"HST": "HOU", "BLT": "BAL", "CLV": "CLE", "ARZ": "ARI", "LAR": "LA"}          # game book spelling to ours
 FEW = 30                           # new results needed before they can speak about a lesson
 
 # What was known before kickoff. Each is one yes or no question about a forecast.
@@ -58,6 +59,8 @@ def book(gid, root=Path(".")):
     if not all((f / f"{n}.csv").is_file() for n in ("participation", "passing", "receiving", "rushing")):
         return None
     out, p = {}, pd.read_csv(f / "participation.csv")
+    if (f / "lineups.csv").is_file():                                    # starters are listed apart from the substitutes
+        p = pd.concat([p, pd.read_csv(f / "lineups.csv").assign(list_name="starter")], ignore_index=True)
     cols = {"passing": {"att": "pass_att", "yds": "pass_yds"}, "receiving": {"tar": "targets", "rec": "receptions", "yds": "rec_yds"}, "rushing": {"att": "carries", "yds": "rush_yds"}}
     twice = set(p[p.duplicated(["team_abbr", "player"], keep=False) & p.position.isin(["QB", "RB", "FB", "WR", "TE"])].drop_duplicates(["team_abbr", "player", "number"]).loc[lambda q: q.duplicated(["team_abbr", "player"])][["team_abbr", "player"]].itertuples(index=False, name=None))
     for r in p[~p.list_name.astype(str).str.contains("not", case=False)].itertuples():
@@ -69,7 +72,7 @@ def book(gid, root=Path(".")):
             a.update({v: float(r[k]) for k, v in c.items()})
     for a in out.values():
         a["rush_rec_yds"] = a["rush_yds"] + a["rec_yds"]
-    return {k: v for k, v in out.items() if k not in twice}
+    return {(CODES.get(k[0], k[0]), k[1]): v for k, v in out.items() if k not in twice}
 
 
 def facts(r):

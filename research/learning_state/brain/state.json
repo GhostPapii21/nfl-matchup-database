@@ -668,17 +668,17 @@
  ],
  "forward": {
   "games": 4,
-  "forecasts": 179,
-  "range_holds": 0.905,
+  "forecasts": 205,
+  "range_holds": 0.863,
   "average_miss": {
-   "carries": 3.97,
-   "pass_att": 6.59,
-   "pass_yds": 51.6,
-   "rec_yds": 18.01,
-   "receptions": 1.44,
-   "rush_rec_yds": 21.69,
-   "rush_yds": 22.6,
-   "targets": 1.8
+   "carries": 3.99,
+   "pass_att": 6.3,
+   "pass_yds": 58.02,
+   "rec_yds": 19.58,
+   "receptions": 1.45,
+   "rush_rec_yds": 23.45,
+   "rush_yds": 23.53,
+   "targets": 1.86
   },
   "early_picks": 6,
   "early_hit": 0.5,
@@ -692,7 +692,7 @@
   "said": 0.592,
   "return": null
  },
- "at": "2026-12-26T13:30:58+00:00",
+ "at": "2026-12-26T13:31:46+00:00",
  "contract": {
   "beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)",
   "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
@@ -986,7 +986,7 @@
   "2026_16_WAS_MIN"
  ],
  "news": {
-  "at": "2026-12-26T13:30:25+00:00",
+  "at": "2026-12-26T13:31:24+00:00",
   "teams": 24,
   "problems": {},
   "changed": 0
@@ -1636,9 +1636,9 @@
   "games": [
    {
     "game_id": "2026_16_BUF_DEN",
-    "forecasts": 61,
-    "in_range": 0.902,
-    "with_a_line": 34,
+    "forecasts": 62,
+    "in_range": 0.903,
+    "with_a_line": 35,
     "right_side": 13,
     "graded_from": "game book"
    },
@@ -1652,10 +1652,10 @@
    },
    {
     "game_id": "2026_16_HOU_PHI",
-    "forecasts": 23,
-    "in_range": 0.957,
-    "with_a_line": 11,
-    "right_side": 6,
+    "forecasts": 48,
+    "in_range": 0.75,
+    "with_a_line": 22,
+    "right_side": 10,
     "graded_from": "game book"
    },
    {
@@ -1844,6 +1844,84 @@
    },
    {
     "game_id": "2026_16_HOU_PHI",
+    "player": "Dalton Schultz",
+    "market": "targets",
+    "projection": 4.1,
+    "actual": 1.0,
+    "side": "fewer",
+    "cause": "chances",
+    "say": "1 against 4.1 expected",
+    "known_before": []
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Dalton Schultz",
+    "market": "receptions",
+    "projection": 3.0,
+    "actual": 0.0,
+    "side": "fewer",
+    "cause": "chances",
+    "say": "1 targets against 4.1 expected",
+    "known_before": [
+     "the line was under five sixths of our number",
+     "the line was three quarters of his usual or less"
+    ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Marvin Harrison Jr.",
+    "market": "receptions",
+    "projection": 2.5,
+    "actual": 6.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "8 targets against 4.1 expected",
+    "known_before": [
+     "his snaps were down 10 points"
+    ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Dalton Schultz",
+    "market": "rec_yds",
+    "projection": 23.6,
+    "actual": 0.0,
+    "side": "fewer",
+    "cause": "yards per chance",
+    "say": "1 targets against 4.1 expected",
+    "known_before": [
+     "the line was three quarters of his usual or less",
+     "we were three quarters of his usual or less"
+    ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Nico Collins",
+    "market": "rec_yds",
+    "projection": 58.0,
+    "actual": 8.0,
+    "side": "fewer",
+    "cause": "yards per chance",
+    "say": "5 targets against 7.3 expected",
+    "known_before": [
+     "the line was three quarters of his usual or less"
+    ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Xavier Hutchinson",
+    "market": "rec_yds",
+    "projection": 35.1,
+    "actual": 5.0,
+    "side": "fewer",
+    "cause": "yards per chance",
+    "say": "6 targets against 5 expected",
+    "known_before": [
+     "his snaps were up 10 points"
+    ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
     "player": "A.J. Dillon",
     "market": "carries",
     "projection": 5.9,
@@ -1854,6 +1932,65 @@
     "known_before": [
      "the quarterback was new"
     ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Emari Demercado",
+    "market": "rush_yds",
+    "projection": 15.9,
+    "actual": 54.0,
+    "side": "more",
+    "cause": "mixed",
+    "say": "54 against 15.9 expected",
+    "known_before": [
+     "his snaps were down 10 points"
+    ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Dalton Schultz",
+    "market": "rush_rec_yds",
+    "projection": 28.5,
+    "actual": 0.0,
+    "side": "fewer",
+    "cause": "mixed",
+    "say": "0 against 28.5 expected",
+    "known_before": []
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Nico Collins",
+    "market": "rush_rec_yds",
+    "projection": 59.6,
+    "actual": 13.0,
+    "side": "fewer",
+    "cause": "mixed",
+    "say": "13 against 59.6 expected",
+    "known_before": []
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "Xavier Hutchinson",
+    "market": "rush_rec_yds",
+    "projection": 35.5,
+    "actual": 5.0,
+    "side": "fewer",
+    "cause": "mixed",
+    "say": "5 against 35.5 expected",
+    "known_before": [
+     "his snaps were up 10 points"
+    ]
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "C.J. Stroud",
+    "market": "pass_yds",
+    "projection": 217.0,
+    "actual": 114.0,
+    "side": "fewer",
+    "cause": "yards per chance",
+    "say": "28 passes against 32.3 expected",
+    "known_before": []
    },
    {
     "game_id": "2026_16_LA_SEA",
@@ -2645,9 +2782,140 @@
     },
     "verdict": "REJECTED",
     "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "his snaps were down 10 points|rush_yds|low",
+    "idea": "We are too low on rushing yards when his snaps were down 10 points.",
+    "from": [
+     "Emari Demercado (HOU at PHI)"
+    ],
+    "asked_with": 5,
+    "2025": {
+     "forecasts": 207,
+     "result": [
+      0.0241,
+      -0.0635,
+      0.1117
+     ]
+    },
+    "2026": {
+     "forecasts": 217,
+     "result": [
+      -0.0991,
+      -0.1617,
+      -0.0364
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:31:44+00:00"
+   },
+   {
+    "id": "his snaps were up 10 points|rec_yds|high",
+    "idea": "We are too high on receiving yards when his snaps were up 10 points.",
+    "from": [
+     "Xavier Hutchinson (HOU at PHI)"
+    ],
+    "asked_with": 5,
+    "2025": {
+     "forecasts": 475,
+     "result": [
+      0.0498,
+      -0.0085,
+      0.1081
+     ]
+    },
+    "2026": {
+     "forecasts": 576,
+     "result": [
+      0.0165,
+      -0.0276,
+      0.0605
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:31:44+00:00"
+   },
+   {
+    "id": "his snaps were up 10 points|rush_rec_yds|high",
+    "idea": "We are too high on rushing plus receiving yards when his snaps were up 10 points.",
+    "from": [
+     "Xavier Hutchinson (HOU at PHI)"
+    ],
+    "asked_with": 5,
+    "2025": {
+     "forecasts": 423,
+     "result": [
+      0.0036,
+      -0.058,
+      0.0652
+     ]
+    },
+    "2026": {
+     "forecasts": 566,
+     "result": [
+      0.0025,
+      -0.0362,
+      0.0413
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:31:44+00:00"
+   },
+   {
+    "id": "the line was three quarters of his usual or less|rec_yds|high",
+    "idea": "We are too high on receiving yards when the line was three quarters of his usual or less.",
+    "from": [
+     "Dalton Schultz (HOU at PHI)",
+     "Nico Collins (HOU at PHI)"
+    ],
+    "asked_with": 5,
+    "2025": {
+     "forecasts": 544,
+     "result": [
+      0.0187,
+      -0.0369,
+      0.0744
+     ]
+    },
+    "2026": {
+     "forecasts": 607,
+     "result": [
+      -0.0104,
+      -0.0512,
+      0.0304
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:31:44+00:00"
+   },
+   {
+    "id": "we were three quarters of his usual or less|rec_yds|high",
+    "idea": "We are too high on receiving yards when we were three quarters of his usual or less.",
+    "from": [
+     "Dalton Schultz (HOU at PHI)"
+    ],
+    "asked_with": 5,
+    "2025": {
+     "forecasts": 948,
+     "result": [
+      -0.0231,
+      -0.0654,
+      0.0192
+     ]
+    },
+    "2026": {
+     "forecasts": 1167,
+     "result": [
+      -0.0062,
+      -0.0344,
+      0.022
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:31:44+00:00"
    }
   ],
-  "new_ideas": 0,
+  "new_ideas": 5,
   "asks": [
    {
     "fact": "the quarterback was new",

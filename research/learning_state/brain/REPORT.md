@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-26T13:30:58+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-26T13:31:46+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -60,9 +60,9 @@ Rushing is in yards of average miss saved; the others are percentage points.
 
 | Game | Forecasts | Inside the 80% range | Right side of the line | Results from |
 |---|---|---|---|---|
-| 2026_16_BUF_DEN | 61 | 90% | 13 of 34 | game book |
+| 2026_16_BUF_DEN | 62 | 90% | 13 of 35 | game book |
 | 2026_16_GB_CHI | 50 | 86% | 16 of 29 | game book |
-| 2026_16_HOU_PHI | 23 | 96% | 6 of 11 | game book |
+| 2026_16_HOU_PHI | 48 | 75% | 10 of 22 | game book |
 | 2026_16_LA_SEA | 45 | 93% | 10 of 25 | game book |
 
 ### Outside the range, and why
@@ -82,14 +82,25 @@ Rushing is in yards of average miss saved; the others are percentage points.
 | GB_CHI | Rome Odunze | 58.1 rushing plus receiving yards | 16 | mixed | 16 against 58.1 expected | nothing we track |
 | GB_CHI | Savion Williams | 22 rushing plus receiving yards | 105 | mixed | 105 against 22 expected | his snaps were up 10 points; the line was 1.2 times our number or more; the line was 1.25 times his usual or more |
 | GB_CHI | Caleb Williams | 240.1 passing yards | 120 | yards per chance | 28 passes against 31.2 expected | nothing we track |
+| HOU_PHI | Dalton Schultz | 4.1 targets | 1 | chances | 1 against 4.1 expected | nothing we track |
+| HOU_PHI | Dalton Schultz | 3 catches | 0 | chances | 1 targets against 4.1 expected | the line was under five sixths of our number; the line was three quarters of his usual or less |
+| HOU_PHI | Marvin Harrison Jr. | 2.5 catches | 6 | chances | 8 targets against 4.1 expected | his snaps were down 10 points |
+| HOU_PHI | Dalton Schultz | 23.6 receiving yards | 0 | yards per chance | 1 targets against 4.1 expected | the line was three quarters of his usual or less; we were three quarters of his usual or less |
+| HOU_PHI | Nico Collins | 58 receiving yards | 8 | yards per chance | 5 targets against 7.3 expected | the line was three quarters of his usual or less |
+| HOU_PHI | Xavier Hutchinson | 35.1 receiving yards | 5 | yards per chance | 6 targets against 5 expected | his snaps were up 10 points |
 | HOU_PHI | A.J. Dillon | 5.9 carries | 14 | chances | 14 against 5.9 expected | the quarterback was new |
+| HOU_PHI | Emari Demercado | 15.9 rushing yards | 54 | mixed | 54 against 15.9 expected | his snaps were down 10 points |
+| HOU_PHI | Dalton Schultz | 28.5 rushing plus receiving yards | 0 | mixed | 0 against 28.5 expected | nothing we track |
+| HOU_PHI | Nico Collins | 59.6 rushing plus receiving yards | 13 | mixed | 13 against 59.6 expected | nothing we track |
+| HOU_PHI | Xavier Hutchinson | 35.5 rushing plus receiving yards | 5 | mixed | 5 against 35.5 expected | his snaps were up 10 points |
+| HOU_PHI | C.J. Stroud | 217 passing yards | 114 | yards per chance | 28 passes against 32.3 expected | nothing we track |
 | LA_SEA | Kyren Williams | 3 targets | 9 | chances | 9 against 3 expected | his snaps were down 10 points |
 | LA_SEA | Konata Mumpfield | 5.1 targets | 12 | chances | 12 against 5.1 expected | his snaps were up 10 points; we were 1.25 times his usual or more |
 | LA_SEA | Kyren Williams | 2 catches | 6 | chances | 9 targets against 3 expected | his snaps were down 10 points; the line was 1.2 times our number or more; we were three quarters of his usual or less |
 
 ### Ideas it formed from its own misses
 
-22 so far: 1 held in both seasons, 17 rejected, 4 with too few past cases. An idea that held changes no number until `judge` accepts a fix built on it.
+27 so far: 1 held in both seasons, 22 rejected, 4 with too few past cases. An idea that held changes no number until `judge` accepts a fix built on it.
 
 | Idea | Came from | 2025 | 2026 |
 |---|---|---|---|
@@ -221,7 +232,7 @@ Left to test: 11.
 
 ## Coming games
 
-Player status read 2026-12-26T13:30:25+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
+Player status read 2026-12-26T13:31:24+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
 
 - 2026_16_ARI_NO: ARI: out: Kedon Slovis (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at New Orleans; sleeper: Out)
 - 2026_16_ARI_NO: ARI: Jeremiyah Love still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices

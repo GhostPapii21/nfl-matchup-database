@@ -1,14 +1,14 @@
 # Christmas Day games: what we got right, wrong, and why
 
-Frozen forecasts against the official game books. 88 props had a line and a result: 39 on the right side (44%). Three games prove nothing.
+Frozen forecasts against the official game books. 89 props had a line and a result: 39 on the right side (44%). Three games prove nothing.
 
 | Game | Right side of the line | Inside the 80% range |
 |---|---|---|
 | Packers at Bears | 16 of 29 | 86% |
-| Bills at Broncos | 13 of 34 | 90% |
+| Bills at Broncos | 13 of 35 | 90% |
 | Rams at Seahawks | 10 of 25 | 93% |
 
-By market: catches 19 of 29, receiving yards 11 of 30, rushing yards 5 of 11, passing yards 2 of 6, rushing plus receiving 2 of 12.
+By market: catches 19 of 29, receiving yards 11 of 31, rushing yards 5 of 11, passing yards 2 of 6, rushing plus receiving 2 of 12.
 
 ## Why
 - **Cook, 56 of a projected 97.5.** 8 carries for 37 before halftime, 8 for 19 after. Buffalo threw on 72% of plays, its most this season, and 21 points above expected in the third quarter while ahead. Denver was 15th against the run, average, not soft.

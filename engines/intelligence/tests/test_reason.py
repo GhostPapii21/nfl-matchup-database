@@ -15,6 +15,8 @@ def test_names_match_the_game_book(name, want):
 def test_the_game_book_gives_the_box_score():
     b = R.book("2026_16_BUF_DEN")
     assert b["BUF", "J.Cook"]["rush_yds"] == 56 and b["BUF", "J.Cook"]["rush_rec_yds"] == 96 and b["DEN", "P.Bryant"]["targets"] == 11
+    assert b["BUF", "D.Knox"]["targets"] == 0                               # a starter with nothing in any table still counts as zero
+    assert R.book("2026_16_HOU_PHI")["HOU", "N.Collins"]["rec_yds"] == 8
     assert R.book("2026_16_NOT_YET") is None
 
 
