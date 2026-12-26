@@ -17,7 +17,7 @@ CATCH, RUN = {"targets", "receptions", "rec_yds"}, {"carries", "rush_yds"}
 def fits(e, market):
     """Does this evidence speak about this market? Evidence that names no market speaks about both."""
     m = set(e.get("markets") or ())
-    return not m or bool(m & (CATCH if market == "rec_yds" else RUN))
+    return not m or bool(m & (RUN if market in RUN else CATCH))
 
 
 def gather(ctx):

@@ -106,3 +106,14 @@ def test_saved_check_matches_what_the_live_part_reads():
     f = json.loads(S.FIT.read_text())
     assert len(f["weights"]) == 3 and f["weights"][1] > 0 and f["verdict"]
     assert all(x["used_for"] <= f["fitted_through"] for x in f["by_week"])
+
+
+def test_a_catch_reason_never_dresses_up_a_rushing_leg():
+    import pandas as pd
+    q = [float(v) for v in range(10, 105, 5)]
+    rows = [{"team": "MIN", "player": "Aaron Jones", "market": m, "q": q, "projection": 55.0} for m in ("rec_yds", "rush_yds")]
+    book = pd.DataFrame([dict(book="fanduel", stat=m, market="alt", player="Aaron Jones", side="Over", line=24.5, american=-250.0, alt=True) for m in ("rec_yds", "rush_yds")])
+    edges = {"data": {"ranking": [{"key": C.who("MIN", "Aaron Jones"), "market": "rec_yds", "score": 1, "for": ["about catches"], "against": []}]}, "players": {}}
+    c = C.Ctx("2026_16_WAS_MIN", C.utc("2026-12-27T01:00:00Z"), C.utc("2026-12-26T23:00:00Z"))
+    why = {x["market"]: x["why"] for x in S.price(c, rows, book, [0., 1., 0.], {}, edges)}
+    assert "about catches" in why["rec_yds"] and "about catches" not in why["rush_yds"]

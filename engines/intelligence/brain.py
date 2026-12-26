@@ -97,6 +97,7 @@ def measure(x, cfg, root=ROOT, write=False, jobs=None):
     if jobs == 1:                                       # the 2 GB production machine
         d = pd.concat(map(_one, work), ignore_index=True)
     else:
+        os.environ.setdefault("OMP_NUM_THREADS", "1")    # one thread a process: more fight over the cores, and 40 seconds becomes ten minutes
         with ProcessPoolExecutor(jobs) as ex:
             d = pd.concat(ex.map(_one, work), ignore_index=True)
     d = d.round(4)

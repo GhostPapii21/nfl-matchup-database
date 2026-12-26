@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from one_model import contract as C
+from one_model.edges import fits
 from rico_slips import coach, eligibility, prices as P
 from rico_slips.common import dec, to_american
 
@@ -121,7 +122,7 @@ def statuses(ctx):
 
 def price(ctx, rows, book, w, status, edges):
     """Every FanDuel over rung for a player with a frozen projection, with our chance and what the price needs."""
-    ranked = {r["key"]: r for r in (edges.get("data") or {}).get("ranking", [])}
+    ranked = {(r["key"], r.get("market", "rec_yds")): r for r in (edges.get("data") or {}).get("ranking", [])}
     says, out, names = edges.get("players") or {}, [], {}
     for p in (book[book.book == "fanduel"].player.unique() if len(book) else ()):
         names.setdefault(C.who("", p), p)
@@ -131,9 +132,9 @@ def price(ctx, rows, book, w, status, edges):
         if r["market"] not in MARKETS or not r.get("q") or name is None:
             continue
         main = P.fd_main(book, name, r["market"])
-        e = ranked.get(key) or {}
-        why = [str(x) for x in e.get("for") or []] or [x["text"] for x in says.get(key, []) if x["says"] == "up"]
-        no = [str(x) for x in e.get("against") or []] or [x["text"] for x in says.get(key, []) if x["says"] == "down"]
+        e = ranked.get((key, "rec_yds" if r["market"] == "receptions" else r["market"])) or {}       # a catch reason must not dress up a rushing leg
+        why = [str(x) for x in e.get("for") or []] or [x["text"] for x in says.get(key, []) if x["says"] == "up" and fits(x, r["market"])]
+        no = [str(x) for x in e.get("against") or []] or [x["text"] for x in says.get(key, []) if x["says"] == "down" and fits(x, r["market"])]
         for g in P.fd_ladder(book, name, r["market"]).itertuples():
             raw = raw_chance(r["q"], g.line)
             ours = float(chance(w, g.be, raw))

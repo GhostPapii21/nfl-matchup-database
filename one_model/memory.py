@@ -162,7 +162,7 @@ def build(ctx):
         if q["key"]:
             players.setdefault(q["key"], []).append({"says": "note", "kind": "lesson", "strength": .4, "text": f"{q['text']} (from {q['from']})"})
     warn = warnings(ctx, brain, lineup, ctx.root)
-    summary = [f"From {q['from'][5:].replace('_', ' ')}: {q['text'].rstrip('.')}. It applies because {q['why_it_applies'].rstrip('.')}." for q in ours[:6]]
+    summary = [f"From week {int(q['from'][5:7])}, {q['from'][8:].replace('_', ' at ')}: {q['text'].rstrip('.')}. It applies because {q['why_it_applies'].rstrip('.')}." for q in ours[:6]]
     summary += [f"{q['text'].rstrip('.')}. {q['why_it_applies'].rstrip('.')}. " + ("This is a fact, not a forecast." if q["verdict"] == "FACT" else "It held up when tested." if q["trust"] else f"{q['verdict'].capitalize()}, so do not lean on it.") for q in fits]
     if notes:
         summary.append(f"{len(notes)} saved research notes are about these teams. None carries weight in a projection.")

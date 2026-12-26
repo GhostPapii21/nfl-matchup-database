@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-26T13:42:13+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-26T18:19:33+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -112,26 +112,26 @@ Of 13 doubts tried, 0 really go with bigger misses in both seasons: none. Those,
 
 | Player | We say | Line | Doubt | Rests on |
 |---|---|---|---|---|
-| Darnell Washington (PIT) | 4.6 receiving yards | 12.5 | the line was 1.2 times our number or more (we are usually too low) | 2 targets. At 0 he gets about 0, at 4.9 about 11 |
-| Jaylen Warren (PIT) | 8.5 receiving yards | 17.5 | the line was 1.2 times our number or more (we are usually too low) | 2.9 targets. At 1 he gets about 3, at 5.9 about 17 |
-| Tez Johnson (TB) | 4.5 receiving yards | 7.5 | the line was 1.2 times our number or more (we are usually too low) |  |
-| Cyrus Allen (KC) | 10.8 receiving yards | 17.5 | the line was 1.2 times our number or more (we are usually too low) |  |
-| Breece Hall (NYJ) | 10 receiving yards | 15.5 | the line was 1.2 times our number or more (we are usually too low) | 2 targets. At 0 he gets about 0, at 5 about 25 |
-| Jordan Watkins (SF) | 20.6 receiving yards | 31.5 | the line was 1.2 times our number or more (we are usually too low) |  |
-| Kenyon Sadiq (NYJ) | 14.3 receiving yards | 20.5 | the line was 1.2 times our number or more (we are usually too low) | 2.1 targets. At 0 he gets about 0, at 5.2 about 35 |
+| Jordan Watkins (SF) | 16.6 receiving yards | 31.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Jaylen Warren (PIT) | 9.4 receiving yards | 17.5 | the line was 1.2 times our number or more (we are usually too low) | 2.5 targets. At 1 he gets about 4, at 6 about 23 |
+| Tez Johnson (TB) | 4.2 receiving yards | 7.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Breece Hall (NYJ) | 9.8 receiving yards | 15.5 | the line was 1.2 times our number or more (we are usually too low) | 2 targets. At 0 he gets about 0, at 4.9 about 24 |
+| Cyrus Allen (KC) | 11.2 receiving yards | 17.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Zachariah Branch (ATL) | 23.4 receiving yards | 35.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 1 he gets about 6, at 7.8 about 45 |
+| DeMarcus Robinson (SF) | 13.1 receiving yards | 19.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Kenyon Sadiq (NYJ) | 14.1 receiving yards | 20.5 | the line was 1.2 times our number or more (we are usually too low) | 2.1 targets. At 0 he gets about 0, at 5.2 about 35 |
 | Chuba Hubbard (CAR) | 13.8 receiving yards | 19.5 | the line was 1.2 times our number or more (we are usually too low) | 3.1 targets. At 1 he gets about 4, at 7.1 about 32 |
-| Zachariah Branch (ATL) | 25.3 receiving yards | 35.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 1 he gets about 6, at 7.8 about 48 |
-| DeMarcus Robinson (SF) | 14.4 receiving yards | 19.5 | the line was 1.2 times our number or more (we are usually too low) |  |
-| Travis Kelce (KC) | 44.2 receiving yards | 58.5 | the line was 1.2 times our number or more (we are usually too low) | 6.8 targets. At 3.1 he gets about 20, at 11 about 72 |
+| Mitchell Evans (CAR) | 10.3 receiving yards | 14.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Travis Kelce (KC) | 43.9 receiving yards | 58.5 | the line was 1.2 times our number or more (we are usually too low) | 6.8 targets. At 3 he gets about 19, at 11 about 71 |
+| Jahmyr Gibbs (DET) | 26.8 receiving yards | 35.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 2 he gets about 13, at 8 about 52 |
 | Travis Etienne (NO) | 9.6 receiving yards | 12.5 | the line was 1.2 times our number or more (we are usually too low) | 1.9 targets. At 0 he gets about 0, at 4.8 about 24 |
 | Josh Williams (TB) | 14.3 receiving yards | 18.5 | the line was 1.2 times our number or more (we are usually too low) |  |
-| Jahmyr Gibbs (DET) | 27.5 receiving yards | 35.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 2 he gets about 13, at 8 about 54 |
-| Omar Cooper Jr. (NYJ) | 20.3 receiving yards | 25.5 | the line was 1.2 times our number or more (we are usually too low) | 2.9 targets. At 1 he gets about 7, at 5.9 about 41 |
-| Kenneth Walker III (KC) | 13.2 receiving yards | 16.5 | the line was 1.2 times our number or more (we are usually too low) | 3.1 targets. At 1 he gets about 4, at 6.1 about 26 |
-| Anthony Gould (IND) | 27.7 receiving yards | 33.5 | the line was 1.2 times our number or more (we are usually too low) |  |
-| Parker Washington (JAX) | 60.8 receiving yards | 73.5 | the line was 1.2 times our number or more (we are usually too low) | 6.9 targets. At 3.1 he gets about 27, at 11.1 about 98 |
-| Josh Downs (KC) | 30.2 receiving yards | 36.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 2 he gets about 15, at 8.1 about 60 |
-| Ted Hurst (TB) | 30.3 receiving yards | 36.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 2 he gets about 15, at 7.9 about 58 |
+| Jalen McMillan (TB) | 20.6 receiving yards | 26.5 | the line was 1.2 times our number or more (we are usually too low) | 3 targets. At 1 he gets about 7, at 6.1 about 42 |
+| Tommy Tremble (CAR) | 27.6 receiving yards | 35.5 | the line was 1.2 times our number or more (we are usually too low) | 4.9 targets. At 2 he gets about 11, at 8 about 45 |
+| Kenneth Walker III (KC) | 13 receiving yards | 16.5 | the line was 1.2 times our number or more (we are usually too low) | 3.1 targets. At 1 he gets about 4, at 6.1 about 26 |
+| Omar Cooper Jr. (NYJ) | 20.2 receiving yards | 25.5 | the line was 1.2 times our number or more (we are usually too low) | 2.9 targets. At 0 he gets about 0, at 5.9 about 41 |
+| Roman Wilson (PIT) | 4.5 receiving yards | 5.5 | the line was 1.2 times our number or more (we are usually too low) | 1.1 targets. At 0 he gets about 0, at 3.6 about 15 |
+| Parker Washington (JAX) | 60.2 receiving yards | 73.5 | the line was 1.2 times our number or more (we are usually too low) | 6.9 targets. At 3.1 he gets about 27, at 11.1 about 97 |
 
 ## Why were our reads wrong, and does the pattern repeat?
 
@@ -159,7 +159,7 @@ Fits a pattern that is not proven, so do not lean on it:
 - Does a team throw more when the other passer is strong? PIT, IND, JAX, NYG, KC.
 - Does a team throw less on a defense that others run on? BAL, JAX, SF, WAS.
 - Does a lead back get more carries against a weak run defense? ARI, PIT, JAX, LAC, ATL, LV, TEN.
-- Is a top receiver below his usual when his team is favored by 3 to 7? NO, CAR, BAL, JAX, LAC, NYJ, DET, SF, TB, LV, MIN.
+- Is a top receiver below his usual when his team is favored by 3 to 7? NO, CAR, BAL, JAX, LAC, DET, TB, LV, MIN.
 
 ### Do the most alike past games predict the next one?
 
@@ -170,10 +170,10 @@ Points of pass rate against the team's own recent games, from the 40 most alike 
 | Leans to the run |  | Leans to the pass |  |
 |---|---|---|---|
 | WAS | -3.0 | MIA | +2.6 |
-| SF | -2.0 | LV | +2.3 |
-| CIN | -1.8 | CAR | +2.3 |
-| KC | -1.8 | ATL | +2.0 |
-| ARI | -1.3 | DET | +1.8 |
+| SF | -2.4 | LV | +2.3 |
+| CIN | -2.3 | CAR | +2.3 |
+| KC | -1.5 | DET | +1.6 |
+| ARI | -1.3 | IND | +1.5 |
 
 | Game | Team | Its own closest past games |
 |---|---|---|
@@ -181,7 +181,7 @@ Points of pass rate against the team's own recent games, from the 40 most alike 
 | 2026_16_ARI_NO | NO | 2025 week 16 vs NYJ, passed +19 points; 2024 week 14 at NYG: lead back -0 carries, passed -0 points; 2026 week 10 vs CAR: lead back -5 carries, passed +7 points |
 | 2026_16_CAR_PIT | CAR | 2026 week 2 at ATL: lead back +3 carries, passed +10 points; 2026 week 7 vs TB: lead back -8 carries, passed +2 points; 2026 week 11 vs BAL: lead back +10 carries, passed -5 points |
 | 2026_16_CAR_PIT | PIT | 2023 week 17 at SEA: lead back +13 carries, passed -11 points; 2023 week 16 vs CIN: lead back +6 carries, passed +7 points; 2024 week 18 vs CIN: lead back -2 carries, passed -2 points |
-| 2026_16_CIN_IND | CIN | 2024 week 16 vs CLE: lead back +2 carries, passed +6 points; 2024 week 9 vs LV: lead back +17 carries, passed +5 points; 2026 week 12 vs NO: lead back +1 carries, passed -12 points |
+| 2026_16_CIN_IND | CIN | 2024 week 16 vs CLE: lead back +2 carries, passed +6 points; 2026 week 8 vs TEN: lead back -2 carries, passed +10 points; 2024 week 9 vs LV: lead back +17 carries, passed +5 points |
 | 2026_16_CIN_IND | IND | 2026 week 9 vs DAL: lead back -5 carries, passed +8 points; 2026 week 14 at PHI: lead back +14 carries, passed -2 points; 2024 week 5 at JAX, passed +14 points |
 | 2026_16_CLE_BAL | BAL | 2025 week 8 vs CHI: lead back +4 carries, passed -2 points; 2023 week 6 at TEN: lead back +4 carries, passed -1 points; 2026 week 11 at CAR: lead back -4 carries, passed +9 points |
 | 2026_16_CLE_BAL | CLE | 2026 week 8 at PIT: lead back -4 carries, passed +6 points; 2024 week 15 vs KC: lead back -4 carries, passed +1 points; 2024 week 4 at LV: lead back -6 carries, passed +4 points |
@@ -207,7 +207,6 @@ Points of pass rate against the team's own recent games, from the 40 most alike 
 
 | Idea | Question | 2025 | 2026 | Verdict |
 |---|---|---|---|---|
-| only_since_2024 | Does 2023 hurt, because it has no snap counts? | 0.4% | -0.4% | REJECTED: no clear gain in 2026 |
 | ridge_only | Are the trees needed at all? | -0.6% | -0.7% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | more_trees | Is the model too simple to find how things combine? | -0.0% | 0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | tighter_neighbors | Should the range be learned from fewer, more similar players? | -0.2% | -0.1% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
@@ -227,25 +226,25 @@ Points of pass rate against the team's own recent games, from the 40 most alike 
 | rush_line_lean | Are rushing yards closer when the range moves a quarter of the way to the line? (research/miss_review) | 0.1% | 0.1% | ACCEPTED: beats the champion in both seasons |
 | alike_games | Are forecasts closer when the model recalls how much teams threw in the 40 most alike earlier games? (Bills at Broncos) | 0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | far_line_half | Are receiving yards closer when moved halfway to a line that is 1.2 times ours or more? (Pat Bryant) | 0.1% | 0.1% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
+| qb_runs_apart | Is a running quarterback's range closer when it is learned from quarterbacks' misses only? (we project QB rushing yards too high in the report) | 0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 
-Left to test: 11.
+Left to test: 13.
 
 ## Coming games
 
-Player status read 2026-12-26T13:41:50+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
+Player status read 2026-12-26T18:16:56+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
 
 - 2026_16_ARI_NO: ARI: out: Kedon Slovis (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at New Orleans; sleeper: Out)
 - 2026_16_ARI_NO: ARI: Jeremiyah Love still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
 - 2026_16_ARI_NO: ARI: no line yet for Bam Knight, Tyler Allgeier. This team's picks wait until that is settled
 - 2026_16_ARI_NO: ARI: the schedule feed lists Kedon Slovis. We use Carson Beck
-- 2026_16_CAR_PIT: PIT: out: Mason Rudolph (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 vs; sleeper: Out)
-- 2026_16_CAR_PIT: PIT: Pat Freiermuth is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Did Not Practice on Friday; sleeper: Questionable), players like this suit up 50% of the time
+- 2026_16_CAR_PIT: PIT: out: Mason Rudolph (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 vs; sleeper: Out); Pat Freiermuth (espn_injuries: Out; sleeper: Out)
+- 2026_16_CAR_PIT: PIT: Pat Freiermuth still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
 - 2026_16_CAR_PIT: CAR: Jalen Coker is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Did Not Practice on Friday; sleeper: Questionable), players like this suit up 50% of the time
-- 2026_16_CAR_PIT: CAR: no line yet for Tommy Tremble. This team's picks wait until that is settled
 - 2026_16_CIN_IND: CIN: Chase Brown is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Full Practice on Thursday; sleeper: Questionable), players like this suit up 87% of the time
 - 2026_16_JAX_DAL: DAL: no line yet for Kendre Miller. This team's picks wait until that is settled
 - 2026_16_JAX_DAL: JAX: no line yet for Ameer Abdullah. This team's picks wait until that is settled
-- 2026_16_LAC_MIA: MIA: no line yet for Jaylen Wright, Kaytron Allen, Ollie Gordon II. This team's picks wait until that is settled
+- 2026_16_LAC_MIA: MIA: no line yet for Jaylen Wright, Kaytron Allen. This team's picks wait until that is settled
 - 2026_16_LAC_MIA: MIA: the schedule feed lists Kyle McCord. We use Malik Willis
 - 2026_16_NE_NYJ: NE: Rhamondre Stevenson is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Limited Practice on Friday; sleeper: Questionable), players like this suit up 68% of the time
 - 2026_16_NE_NYJ: NE: Tommy DeVito is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Limited Practice on Friday; sleeper: Questionable), players like this suit up 68% of the time
@@ -258,7 +257,6 @@ Player status read 2026-12-26T13:41:50+00:00 from ESPN, NFL.com, CBS and Sleeper
 - 2026_16_TEN_LV: LV: out: Michael Mayer (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 vs; sleeper: Out)
 - 2026_16_TEN_LV: LV: Michael Mayer still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
 - 2026_16_TEN_LV: TEN: out: Carnell Tate (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at Las Vegas; sleeper: Out)
-- 2026_16_TEN_LV: TEN: no line yet for Gunnar Helm. This team's picks wait until that is settled
 - 2026_17_BAL_CIN: no board, spread or total
 
 ### Where our number and the price disagree most
@@ -267,26 +265,26 @@ EARLY picks use a price from more than two hours before kickoff. Nothing shows a
 
 | Read | Player | Pick | Projection (80% range) | Chance | Price | Needs | Why |
 |---|---|---|---|---|---|---|---|
-| EARLY | Kenyon Sadiq (NYJ) | under 2.5 receptions | 2 (0 to 4.1) | 60.4% | -122 draftkings | 55.0% | usual 3.0 targets, lately 2.9; team is favored by 3, expected to score 22 |
-| EARLY | Andrei Iosivas (CIN) | under 1.5 receptions | 0.8 (0 to 2.5) | 71.4% | -190 betmgm | 65.5% | usual 3.1 targets, lately 2.4; snap share down 27 points last game; team is favored by 7.5, expected to score 30 |
-| EARLY | Tyrone Tracy (NYG) | under 35.5 rush + rec yards | 15.1 (0 to 57.6) | 58.4% | -118 fanduel | 54.1% | usual 2.1 targets, lately 1.4; team is an underdog by 6, expected to score 22 |
-| EARLY | Tyrone Tracy (NYG) | under 22.5 rushing yards | 13.1 (0 to 55.4) | 53.9% | +100 betmgm | 50.0% | usual 8.2 carries, lately 6.9; team is an underdog by 6, expected to score 22 |
-| EARLY | KC Concepcion (CLE) | under 4.5 receptions | 4 (1 to 7) | 62.3% | -140 betmgm | 58.3% | usual 6.2 targets, lately 5.9; team is an underdog by 3, expected to score 19 |
-| EARLY | Adonai Mitchell (NYJ) | under 2.5 receptions | 2 (0 to 4.1) | 62.7% | -145 draftkings | 59.2% | usual 5.2 targets, lately 4.5; snap share down 9 points last game; team is favored by 3, expected to score 22 |
-| EARLY | Jahmyr Gibbs (DET) | under 4.5 receptions | 3.1 (1 to 6.9) | 59.7% | -129 draftkings | 56.3% | usual 5.4 targets, lately 4.8; snap share up 14 points last game; team is favored by 6, expected to score 28 |
-| EARLY | Josh Downs (KC) | under 3.5 receptions | 3 (1 to 5.9) | 62.5% | -144 draftkings | 59.0% | usual 5.7 targets, lately 4.9; snap share down 19 points last game; team is an underdog by 3, expected to score 22 |
-| EARLY | Xavier Worthy (KC) | under 1.5 receptions | 1 (0 to 3.9) | 64.7% | -157 draftkings | 61.1% | usual 4.5 targets, lately 3.1; snap share down 20 points last game; team is an underdog by 3, expected to score 22 |
-| EARLY | Travis Kelce (KC) | under 5.5 receptions | 4.9 (1 to 8) | 63.8% | -152 draftkings | 60.3% | usual 6.7 targets, lately 7.6; team is an underdog by 3, expected to score 22 |
-| EARLY | Jalen McMillan (TB) | under 2.5 receptions | 2 (0 to 4.1) | 53.9% | -105 betmgm | 51.2% | usual 3.9 targets, lately 4.0; team is favored by 3, expected to score 23 |
-| EARLY | Ted Hurst (TB) | under 3.5 receptions | 2.5 (1 to 5.1) | 62.8% | -148 draftkings | 59.7% | usual 4.4 targets, lately 5.6; team is favored by 3, expected to score 23 |
-| EARLY | Omar Cooper Jr. (NYJ) | under 2.5 receptions | 2 (0 to 4) | 62.3% | -147 draftkings | 59.5% | usual 3.7 targets, lately 3.2; team is favored by 3, expected to score 22 |
-| EARLY | Garrett Wilson (NYJ) | under 4.5 receptions | 4 (1 to 7.1) | 52.2% | +100 betmgm | 50.0% | usual 8.1 targets, lately 7.7; snap share down 11 points last game; team is favored by 3, expected to score 22 |
-| EARLY | Breece Hall (NYJ) | under 2.5 receptions | 2 (0 to 4.1) | 62.5% | -150 draftkings | 60.0% | usual 3.4 targets, lately 3.5; snap share down 17 points last game; team is favored by 3, expected to score 22 |
-| EARLY | Rachaad White (WAS) | under 1.5 receptions | 0.9 (0 to 2.6) | 66.1% | -174 fanduel | 63.5% | usual 2.2 targets, lately 1.5; snap share down 14 points last game; team is an underdog by 7, expected to score 18 |
-| EARLY | Tee Higgins (CIN) | under 4.5 receptions | 4.1 (1.9 to 7.8) | 47.0% | +121 draftkings | 45.2% | usual 7.2 targets, lately 6.6; team is favored by 7.5, expected to score 30 |
-| EARLY | Cade Otton (TB) | under 3.5 receptions | 3 (1 to 6.2) | 63.6% | -159 draftkings | 61.4% | usual 4.8 targets, lately 4.8; team is favored by 3, expected to score 23 |
-| EARLY | Malik Nabers (NYG) | under 5.5 receptions | 4.9 (2 to 8.6) | 56.3% | -120 betmgm | 54.5% | usual 9.2 targets, lately 8.2; team is an underdog by 6, expected to score 22 |
-| EARLY | Cyrus Allen (KC) | under 17.5 receiving yards | 10.8 (0 to 39.6) | 54.3% | -111 draftkings | 52.6% | usual 2.3 targets, lately 2.6; snap share up 12 points last game; team is an underdog by 3, expected to score 22 |
+| EARLY | Kenyon Sadiq (NYJ) | under 2.5 receptions | 2 (0 to 4.1) | 60.2% | -122 draftkings | 55.0% | usual 3.0 targets, lately 2.9; team is favored by 2.5, expected to score 22 |
+| EARLY | Andrei Iosivas (CIN) | under 1.5 receptions | 0.8 (0 to 2.5) | 71.4% | -188 draftkings | 65.3% | usual 3.1 targets, lately 2.4; snap share down 27 points last game; team is favored by 9.5, expected to score 32 |
+| EARLY | KC Concepcion (CLE) | under 4.5 receptions | 4 (1 to 7) | 62.3% | -135 betmgm | 57.4% | usual 6.2 targets, lately 5.9; team is an underdog by 3, expected to score 19 |
+| EARLY | Tyrone Tracy (NYG) | under 35.5 rush + rec yards | 15.1 (0 to 57.4) | 58.4% | -118 fanduel | 54.1% | usual 2.1 targets, lately 1.4; team is an underdog by 5.5, expected to score 22 |
+| EARLY | Tyrone Tracy (NYG) | under 22.5 rushing yards | 13.1 (0 to 55.3) | 53.9% | +100 betmgm | 50.0% | usual 8.2 carries, lately 6.9; team is an underdog by 5.5, expected to score 22 |
+| EARLY | Jahmyr Gibbs (DET) | under 4.5 receptions | 3.1 (1 to 6.9) | 59.9% | -129 draftkings | 56.3% | usual 5.4 targets, lately 4.8; snap share up 14 points last game; team is favored by 5.5, expected to score 28 |
+| EARLY | Adonai Mitchell (NYJ) | under 2.5 receptions | 2 (0 to 4.9) | 62.9% | -145 draftkings | 59.2% | usual 5.2 targets, lately 4.5; snap share down 9 points last game; team is favored by 2.5, expected to score 22 |
+| EARLY | Xavier Restrepo (TEN) | under 5.5 receptions | 4.8 (1 to 8) | 58.9% | -125 betmgm | 55.6% | usual 4.7 targets, lately 6.0; snap share up 42 points last game; teammates who had 22% of the targets are out or new; team is an underdog by 3, expected to score 24 |
+| EARLY | Josh Downs (KC) | under 3.5 receptions | 3 (1 to 5.9) | 62.5% | -144 draftkings | 59.0% | usual 5.7 targets, lately 4.9; snap share down 19 points last game; team is an underdog by 2.5, expected to score 22 |
+| EARLY | Xavier Worthy (KC) | under 1.5 receptions | 1 (0 to 3.9) | 64.7% | -157 draftkings | 61.1% | usual 4.5 targets, lately 3.1; snap share down 20 points last game; team is an underdog by 2.5, expected to score 22 |
+| EARLY | Travis Kelce (KC) | under 5.5 receptions | 4.9 (1 to 8) | 63.8% | -152 draftkings | 60.3% | usual 6.7 targets, lately 7.6; team is an underdog by 2.5, expected to score 22 |
+| EARLY | Jalen McMillan (TB) | under 2.5 receptions | 2 (0 to 4.1) | 54.1% | -105 betmgm | 51.2% | usual 3.9 targets, lately 4.0; team is favored by 3, expected to score 22 |
+| EARLY | Omar Cooper Jr. (NYJ) | under 2.5 receptions | 2 (0 to 4) | 62.5% | -147 draftkings | 59.5% | usual 3.7 targets, lately 3.2; team is favored by 2.5, expected to score 22 |
+| EARLY | Ted Hurst (TB) | under 3.5 receptions | 2.9 (1 to 5.1) | 62.5% | -148 draftkings | 59.7% | usual 4.4 targets, lately 5.6; team is favored by 3, expected to score 22 |
+| EARLY | Zachariah Branch (ATL) | under 3.5 receptions | 2.9 (1 to 5.2) | 56.4% | -117 draftkings | 53.9% | usual 2.7 targets, lately 3.5; snap share up 22 points last game; teammates who had 33% of the targets are out or new; team is an underdog by 3, expected to score 19; different starting quarterback than last game |
+| EARLY | Breece Hall (NYJ) | under 2.5 receptions | 1.9 (0 to 4.1) | 62.7% | -150 betmgm | 60.0% | usual 3.4 targets, lately 3.5; snap share down 17 points last game; team is favored by 2.5, expected to score 22 |
+| EARLY | Rachaad White (WAS) | under 1.5 receptions | 0.9 (0 to 2.6) | 66.9% | -180 fanduel | 64.3% | usual 2.2 targets, lately 1.5; snap share down 14 points last game; team is an underdog by 7, expected to score 18 |
+| EARLY | Tony Pollard (TEN) | under 3.5 receptions | 3 (1 to 5.1) | 65.0% | -167 draftkings | 62.5% | usual 3.3 targets, lately 3.9; snap share up 20 points last game; teammates who had 22% of the targets are out or new; team is an underdog by 3, expected to score 24 |
+| EARLY | Cade Otton (TB) | under 3.5 receptions | 3 (1 to 6.2) | 63.6% | -159 draftkings | 61.4% | usual 4.8 targets, lately 4.8; team is favored by 3, expected to score 22 |
+| EARLY | Tee Higgins (CIN) | under 4.5 receptions | 4.1 (1.9 to 7.9) | 46.8% | +121 draftkings | 45.2% | usual 7.2 targets, lately 6.6; team is favored by 9.5, expected to score 32 |
 
 ### Big-gap alarm
 
@@ -294,43 +292,49 @@ Picks 2 points or more from the price are checked a second time for injury and q
 
 | Result | Player | Pick | Gap | News | Role |
 |---|---|---|---|---|---|
-| EARLY, checked | Andrei Iosivas (CIN) | under 1.5 receptions | 5.9 points | nothing open | snap share down 27 points last game |
-| EARLY, checked | Kenyon Sadiq (NYJ) | under 2.5 receptions | 5.5 points | nothing open | no change |
+| EARLY, checked | Andrei Iosivas (CIN) | under 1.5 receptions | 6.1 points | nothing open | snap share down 27 points last game |
+| EARLY, checked | Kenyon Sadiq (NYJ) | under 2.5 receptions | 5.2 points | nothing open | no change |
+| EARLY, checked | KC Concepcion (CLE) | under 4.5 receptions | 4.9 points | nothing open | no change |
 | EARLY, checked | Tyrone Tracy (NYG) | under 35.5 rush + rec yards | 4.3 points | nothing open | no change |
-| EARLY, checked | KC Concepcion (CLE) | under 4.5 receptions | 4.0 points | nothing open | no change |
 | EARLY, checked | Tyrone Tracy (NYG) | under 22.5 rushing yards | 3.9 points | nothing open | no change |
+| EARLY, checked | Adonai Mitchell (NYJ) | under 2.5 receptions | 3.8 points | nothing open | snap share down 9 points last game |
+| EARLY, checked | Jahmyr Gibbs (DET) | under 4.5 receptions | 3.6 points | nothing open | snap share up 14 points last game |
 | EARLY, checked | Xavier Worthy (KC) | under 1.5 receptions | 3.6 points | nothing open | snap share down 20 points last game |
-| EARLY, checked | Adonai Mitchell (NYJ) | under 2.5 receptions | 3.5 points | nothing open | snap share down 9 points last game |
 | EARLY, checked | Josh Downs (KC) | under 3.5 receptions | 3.5 points | nothing open | snap share down 19 points last game |
 | EARLY, checked | Travis Kelce (KC) | under 5.5 receptions | 3.5 points | nothing open | no change |
-| EARLY, checked | Jahmyr Gibbs (DET) | under 4.5 receptions | 3.4 points | nothing open | snap share up 14 points last game |
-| EARLY, checked | Ted Hurst (TB) | under 3.5 receptions | 3.1 points | nothing open | no change |
-| EARLY, checked | Omar Cooper Jr. (NYJ) | under 2.5 receptions | 2.8 points | nothing open | no change |
-| EARLY, checked | Jalen McMillan (TB) | under 2.5 receptions | 2.7 points | nothing open | no change |
+| EARLY, checked | Xavier Restrepo (TEN) | under 5.5 receptions | 3.4 points | nothing open | snap share up 42 points last game; teammates who had a big share of the work are out or new |
+| EARLY, checked | Omar Cooper Jr. (NYJ) | under 2.5 receptions | 3.0 points | nothing open | no change |
+| CHECK | Romeo Doubs (NE) | under 2.5 receptions | 3.0 points | his quarterback is not certain to play | no change |
+| CHECK | DeMario Douglas (NE) | under 2.5 receptions | 2.9 points | his quarterback is not certain to play | no change |
+| EARLY, checked | Jalen McMillan (TB) | under 2.5 receptions | 2.9 points | nothing open | no change |
+| EARLY, checked | Ted Hurst (TB) | under 3.5 receptions | 2.9 points | nothing open | no change |
+| EARLY, checked | Breece Hall (NYJ) | under 2.5 receptions | 2.7 points | nothing open | snap share down 17 points last game |
+| CHECK | Hunter Henry (NE) | under 3.5 receptions | 2.7 points | his quarterback is not certain to play | no change |
 | EARLY, checked | Rachaad White (WAS) | under 1.5 receptions | 2.6 points | nothing open | snap share down 14 points last game |
-| EARLY, checked | Breece Hall (NYJ) | under 2.5 receptions | 2.5 points | nothing open | snap share down 17 points last game |
+| EARLY, checked | Zachariah Branch (ATL) | under 3.5 receptions | 2.5 points | nothing open | different starting quarterback than last game; snap share up 22 points last game; teammates who had a big share of the work are out or new |
+| EARLY, checked | Tony Pollard (TEN) | under 3.5 receptions | 2.5 points | nothing open | snap share up 20 points last game; teammates who had a big share of the work are out or new |
 | EARLY, checked | Cade Otton (TB) | under 3.5 receptions | 2.2 points | nothing open | no change |
-| EARLY, checked | Garrett Wilson (NYJ) | under 4.5 receptions | 2.2 points | nothing open | snap share down 11 points last game |
+| EARLY, checked | Jahan Dotson (ATL) | under 3.5 receptions | 2.0 points | nothing open | different starting quarterback than last game; snap share up 24 points last game; teammates who had a big share of the work are out or new |
 
 ### Most likely breakouts
 
 | Player | Breakout means | Chance | Projection | Why |
 |---|---|---|---|---|
-| Sean Tucker (TB) | 60+ rushing yards | 52.0% | 61.8 | usual 5.9 carries, lately 8.6; snap share up 42 points last game; teammates who had 61% of the carries are out or new; team is favored by 3, expected to score 23 |
-| Brian Robinson (ATL) | 60+ rushing yards | 42.0% | 50.3 | usual 7.4 carries, lately 8.0; teammates who had 44% of the carries are out or new; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
-| Omarion Hampton (LAC) | 86+ rushing yards | 37.0% | 70.4 | usual 14.3 carries, lately 15.0; snap share up 24 points last game; team is favored by 4.5, expected to score 24 |
-| Rhamondre Stevenson (NE) | 81+ rushing yards | 35.0% | 66.3 | usual 13.0 carries, lately 16.2; snap share up 21 points last game; team is an underdog by 3, expected to score 19 |
+| Sean Tucker (TB) | 60+ rushing yards | 54.0% | 62.8 | usual 5.9 carries, lately 8.6; snap share up 42 points last game; teammates who had 61% of the carries are out or new; team is favored by 3, expected to score 22 |
+| Brian Robinson (ATL) | 60+ rushing yards | 42.0% | 50.1 | usual 7.4 carries, lately 8.0; teammates who had 44% of the carries are out or new; team is an underdog by 3, expected to score 19; different starting quarterback than last game |
+| Rhamondre Stevenson (NE) | 81+ rushing yards | 37.0% | 67.2 | usual 13.0 carries, lately 16.2; snap share up 21 points last game; team is an underdog by 2.5, expected to score 19 |
+| Omarion Hampton (LAC) | 86+ rushing yards | 36.0% | 69.5 | usual 14.3 carries, lately 15.0; snap share up 24 points last game; team is favored by 3.5, expected to score 22 |
 | Xavier Restrepo (TEN) | 60+ receiving yards | 34.0% | 45.8 | usual 4.7 targets, lately 6.0; snap share up 42 points last game; teammates who had 22% of the targets are out or new; team is an underdog by 3, expected to score 24 |
+| Ollie Gordon (MIA) | 69+ rushing yards | 33.0% | 54.4 | usual 11.0 carries, lately 13.1; snap share down 17 points last game; team is an underdog by 3.5, expected to score 19 |
 | Elic Ayomanor (TEN) | 60+ receiving yards | 32.0% | 44.2 | usual 4.5 targets, lately 4.6; snap share up 27 points last game; teammates who had 22% of the targets are out or new; team is an underdog by 3, expected to score 24 |
-| Ladd McConkey (LAC) | 79+ receiving yards | 31.0% | 58.3 | usual 5.8 targets, lately 5.8; snap share up 14 points last game; team is favored by 4.5, expected to score 24 |
-| Ollie Gordon (MIA) | 69+ rushing yards | 30.0% | 48.6 | usual 11.0 carries, lately 13.1; snap share down 17 points last game; team is an underdog by 4.5, expected to score 19 |
+| Ladd McConkey (LAC) | 79+ receiving yards | 31.0% | 58.1 | usual 5.8 targets, lately 5.8; snap share up 14 points last game; team is favored by 3.5, expected to score 22 |
 | Tyler Allgeier (ARI) | 72+ rushing yards | 29.0% | 49.4 | usual 11.7 carries, lately 16.4; snap share up 11 points last game; team is an underdog by 6.5, expected to score 19; different starting quarterback than last game |
 | Jordan Addison (MIN) | 68+ receiving yards | 28.0% | 45.9 | usual 5.6 targets, lately 6.1; team is favored by 7, expected to score 25 |
 | Ashton Jeanty (LV) | 68+ rushing yards | 28.0% | 46.4 | usual 13.2 carries, lately 12.9; team is favored by 3, expected to score 27 |
-| Bhayshul Tuten (JAX) | 80+ rushing yards | 27.0% | 60 | usual 13.6 carries, lately 18.0; team is favored by 3.5, expected to score 29; different starting quarterback than last game |
+| Jahan Dotson (ATL) | 60+ receiving yards | 26.0% | 39.1 | usual 3.6 targets, lately 5.0; snap share up 24 points last game; teammates who had 33% of the targets are out or new; team is an underdog by 3, expected to score 19; different starting quarterback than last game |
+| Bhayshul Tuten (JAX) | 80+ rushing yards | 26.0% | 59.6 | usual 13.6 carries, lately 18.0; team is favored by 3.5, expected to score 30; different starting quarterback than last game |
 | Tony Pollard (TEN) | 121+ rushing yards | 26.0% | 92.4 | usual 18.7 carries, lately 23.0; snap share up 20 points last game; team is an underdog by 3, expected to score 24 |
-| Jahan Dotson (ATL) | 60+ receiving yards | 25.0% | 40.2 | usual 3.6 targets, lately 5.0; snap share up 24 points last game; teammates who had 33% of the targets are out or new; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
-| Emeka Egbuka (TB) | 63+ receiving yards | 25.0% | 42.7 | usual 6.9 targets, lately 5.9; team is favored by 3, expected to score 23 |
+| Tre Tucker (LV) | 66+ receiving yards | 25.0% | 43.3 | usual 5.4 targets, lately 4.7; snap share down 19 points last game; team is favored by 3, expected to score 27 |
 
 Which types of player we read well, every call of 20% or more since 2025. A weak type fell short of what we said in both seasons, so it is shown no higher than its own hit rate, and its middle projection is the number to use.
 
@@ -348,18 +352,20 @@ The book's line is at least 1.25 times the player's usual. Such players broke ou
 
 | Player | Usual | Line | Breakout means | Our chance |
 |---|---|---|---|---|
-| Sean Tucker (TB) | 25.9 | 75.5 rushing yards | 60+ | 52.0% |
+| Sean Tucker (TB) | 25.9 | 75.5 rushing yards | 60+ | 54.0% |
 | Brian Robinson (ATL) | 28.8 | 59.5 rushing yards | 60+ | 42.0% |
-| Rhamondre Stevenson (NE) | 53.7 | 69.5 rushing yards | 81+ | 35.0% |
+| Rhamondre Stevenson (NE) | 53.7 | 69.5 rushing yards | 81+ | 37.0% |
 | Xavier Restrepo (TEN) | 29.3 | 52.5 receiving yards | 60+ | 34.0% |
+| Ollie Gordon (MIA) | 45.8 | 57.5 rushing yards | 69+ | 33.0% |
 | Elic Ayomanor (TEN) | 35.9 | 51.5 receiving yards | 60+ | 32.0% |
-| Anthony Richardson (IND) | 35.7 | 49.5 rushing yards | 60+ | 28.0% |
-| Jahan Dotson (ATL) | 33.8 | 42.5 receiving yards | 60+ | 25.0% |
+| Anthony Richardson (IND) | 35.7 | 49.5 rushing yards | 60+ | 27.0% |
+| Jahan Dotson (ATL) | 33.8 | 42.5 receiving yards | 60+ | 26.0% |
+| Gunnar Helm (TEN) | 26.6 | 35.5 receiving yards | 60+ | 21.0% |
 | Laquon Treadwell (IND) | 18 | 29.5 receiving yards | 60+ | 17.0% |
 | Chris Bell (MIA) | 21.2 | 30.5 receiving yards | 60+ | 17.0% |
 | Anthony Gould (IND) | 19.1 | 33.5 receiving yards | 60+ | 14.0% |
-| Zachariah Branch (ATL) | 20.2 | 35.5 receiving yards | 60+ | 12.0% |
-| Jordan Watkins (SF) | 23.9 | 31.5 receiving yards | 60+ | 10.0% |
+| Zachariah Branch (ATL) | 20.2 | 35.5 receiving yards | 60+ | 11.0% |
+| Jordan Watkins (SF) | 23.9 | 31.5 receiving yards | 60+ | 6.0% |
 
 ### Breakouts we named before kickoff
 

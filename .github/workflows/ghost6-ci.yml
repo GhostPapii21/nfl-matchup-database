@@ -9,6 +9,7 @@ on:
       - "engines/sim_v7/cli.py"
       - "sim/sunday_slate_engine.py"
       - "engines/intelligence/**"
+      - "one_model/**"
       - "research/intelligence_pipeline/**"
       - "tools/ghost6_game_bundle.py"
       - "rico_slips/**"
@@ -42,4 +43,4 @@ jobs:
       - name: Ghost6 acceptance tests
         env:
           GHOST6_STATE_DIR: ${{ runner.temp }}/ghost6-state
-        run: python -m pytest -q -p no:cacheprovider -rs ghost6/tests sim/tests engines/sim_v7/tests engines/intelligence/tests rico_slips/tests analytics/week_intel/tests
+        run: python -m pytest -q -p no:cacheprovider -rs ghost6/tests sim/tests engines/sim_v7/tests engines/intelligence/tests rico_slips/tests analytics/week_intel/tests one_model/tests
