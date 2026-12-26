@@ -1,0 +1,48 @@
+{
+ "game_id": "2026_16_CIN_IND",
+ "forecast_at": "2026-12-26T18:16:13+00:00",
+ "teams_without_a_team_card": [],
+ "recall_dispositions": {
+  "rejected:not_active": 66,
+  "held:activation_timeline_unverified": 8,
+  "rejected:sign_flipped_disabled": 50
+ },
+ "simulation_input": {
+  "CIN": {
+   "scales_the_offense_facing": "CIN",
+   "inside_rb_shift": 0.0,
+   "lesson_rb_rush_factor": 1.0,
+   "applied": [],
+   "applied_but_read_by_no_simulation_input": []
+  },
+  "IND": {
+   "scales_the_offense_facing": "IND",
+   "inside_rb_shift": 0.0,
+   "lesson_rb_rush_factor": 1.0,
+   "applied": [],
+   "applied_but_read_by_no_simulation_input": []
+  }
+ },
+ "changes_the_simulation": false,
+ "if_activation_were_proven": {
+  "CIN": {
+   "scales_the_offense_facing": "CIN",
+   "inside_rb_shift": 0.03,
+   "lesson_rb_rush_factor": 0.97,
+   "applied": [
+    "inside_receiving_back_strength_persists"
+   ],
+   "applied_but_read_by_no_simulation_input": []
+  },
+  "IND": {
+   "scales_the_offense_facing": "IND",
+   "inside_rb_shift": 0.03,
+   "lesson_rb_rush_factor": 0.97,
+   "applied": [
+    "inside_receiving_back_strength_persists"
+   ],
+   "applied_but_read_by_no_simulation_input": []
+  }
+ },
+ "ledger_sha256": "4cb18f6312b2b41d6327badbbae33944183cfdb598801ac48558904359934e6a"
+}
