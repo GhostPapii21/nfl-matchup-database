@@ -39,8 +39,9 @@ GROUPS = {
     "book": [f"{a}_{m}" for a in ("L", "O") for m in L.MARKETS.values()],
     "air": ["ays_e2", "ays_e8"],
     "redzone": ["rz_e2", "rz_e8"],
+    "alike": ["alike_lean"],                            # pass rate over expected in the 40 most alike earlier games (situations.py)
 }
-DEFAULT = {"groups": ["usage", "recent", "snaps", "teammates", "script", "team", "defense", "qb", "book"], "trees": 90, "leaves": 8, "ridge": 300, "near": 500, "blend": 0.5, "since": 2023, "lean": {}}
+DEFAULT = {"groups": ["usage", "recent", "snaps", "teammates", "script", "team", "defense", "qb", "book"], "trees": 90, "leaves": 8, "ridge": 300, "near": 500, "blend": 0.5, "since": 2023, "lean": {}, "far": {}}
 
 
 def logit(p):
@@ -128,6 +129,8 @@ def frame(hist, snap, lines, coming=None):
         key = z.opp + z.pos
         z[f"dv_{m}"] = _ewm(z[m], key, 8) / (_ewm(z[per], key, 8).clip(lower=.5) if per else 1)
         g = g.merge(z[["game_id", "opp", "pos", f"dv_{m}"]], on=["game_id", "opp", "pos"], how="left")
+    from engines.intelligence import situations as S
+    g = g.merge(S.recall(hist, coming), on=["game_id", "team"], how="left")
     g["posn"] = g.pos.map({"QB": 0, "RB": 1, "WR": 2, "TE": 3})
     ln = lines.assign(lo=logit(lines.fair_over).clip(-3, 3))
     for a, v in (("L_", "line"), ("O_", "lo")):
@@ -180,11 +183,12 @@ def forecast(cfg, tr, te):
 
 def lean(q, te, cfg):
     """Move a market's whole range part way to the book's line, keeping its shape. No line, no move."""
-    w = te.market.map(cfg.get("lean") or {}).fillna(0).to_numpy(float)
-    if not w.any():
+    w, far = te.market.map(cfg.get("lean") or {}).fillna(0).to_numpy(float), te.market.map(cfg.get("far") or {}).fillna(0).to_numpy(float)
+    if not w.any() and not far.any():
         return q
     line = np.array([r.get(f"L_{r['market']}", np.nan) for r in te.to_dict("records")], float)
     mid = q[:, 49]
+    w = np.where((far > 0) & (np.nan_to_num(line) >= 1.2 * mid), np.maximum(w, far), w)          # "far": only where the line is 1.2 times ours or more
     return q * np.where(np.isfinite(line) & (w > 0), ((1 - w) * mid + w * np.nan_to_num(line)) / np.maximum(mid, .5), 1.0)[:, None]
 
 

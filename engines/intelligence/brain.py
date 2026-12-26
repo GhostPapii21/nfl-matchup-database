@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from engines.intelligence import availability as V, breakouts as K, history as H, learner as M, line_results as L
+from engines.intelligence import availability as V, breakouts as K, history as H, learner as M, line_results as L, reason as R, situations as S
 
 ROOT = H.ROOT
 STORE = "research/learning_state/brain"
@@ -444,7 +444,7 @@ def project(x, coming, cfg, weights, lines, prices):
     for r in pd.concat(out, ignore_index=True).to_dict("records"):
         q = np.array([r[c] for c in M.QC])
         o = {"game_id": r["game_id"], "player_id": r["player_id"], "player": names.get(r["player_id"]) or coming["names"].get(r["player_id"]), "team": r["team"], "pos": r["pos"], "market": r["market"], "usual": round(r["usual"], 1),
-             "projection": round(q[49], 1), "low": round(q[9], 1), "high": round(q[89], 1), "three_in_four": round(q[24], 1), "why": reasons(r), "role": role_questions(r), "q": [round(float(v), 1) for v in q[4:95:5]]}
+             "projection": round(q[49], 1), "low": round(q[9], 1), "high": round(q[89], 1), "three_in_four": round(q[24], 1), "why": reasons(r), "role": role_questions(r), "facts": {c: None if r[c] != r[c] else round(float(r[c]), 3) for c in ("new_qb", "games", "gap", "snap_trend", "spread")}, "q": [round(float(v), 1) for v in q[4:95:5]]}
         if r["market"] in ("rec_yds", "rush_yds"):
             bar = max(1.5 * r["usual"], 60)
             o |= {"breakout_is": round(bar), "breakout_chance": round(float((q >= bar).mean()), 2)}
@@ -484,16 +484,19 @@ def grade(hist, snap, root=ROOT):
     truth, done = hist.players.set_index(["game_id", "player_id"]), set(hist.teams.game_id)
     for f in sorted((Path(root) / STORE / "frozen").glob("*.json")):
         d = json.loads(f.read_text())
-        if d["game_id"] not in done or d["made_at"] >= d["kickoff_utc"].replace("Z", "+00:00"):
+        off = None if d["game_id"] in done else R.book(d["game_id"], root)          # the official game book, until the play data has the game
+        if (d["game_id"] not in done and off is None) or d["made_at"] >= d["kickoff_utc"].replace("Z", "+00:00"):
             continue
         for r in d["players"]:
             k = (d["game_id"], r["player_id"])
-            if k in played:
-                y = float(truth.loc[k, r["market"]]) if k in truth.index else 0.0
+            b = off.get((r["team"], R.short(r["player"]))) if off and r["player"] else None
+            if b is not None or (off is None and k in played):
+                y = b[r["market"]] if b else float(truth.loc[k, r["market"]]) if k in truth.index else 0.0
                 won = None if r.get("line") is None or y == r["line"] else bool((y > r["line"]) == (r["side"] == "OVER"))
-                rows.append({**{c: r.get(c) for c in ("game_id", "player_id", "player", "market", "projection", "usual", "low", "high", "line", "side", "chance", "price_needs", "edge", "gap", "read")}, "actual": y, "won": won})
+                rows.append({**{c: r.get(c) for c in ("game_id", "player_id", "player", "market", "projection", "usual", "low", "high", "line", "side", "chance", "price_needs", "edge", "gap", "read", "breakout_chance")}, "actual": y, "won": won, "kickoff_utc": d["kickoff_utc"], "source": "game book" if off else "play data", "doubted": (r.get("doubt") or {}).get("level"), "facts": R.facts(r), "leaned": d["champion"] == "rush_line_lean",
+                             "right": None if r.get("line") is None or y == r["line"] or r["projection"] == r["line"] else bool((y > r["line"]) == (r["projection"] > r["line"]))})
     if not rows:
-        return {"games": 0, "note": "no frozen game has finished in the pinned play data yet"}
+        return {"games": 0, "note": "no frozen game has finished yet"}, []
     d = pd.DataFrame(rows)
     v = d[(d.read == "VALUE") & d.won.notna()]
     early = d[(d.read == "EARLY") & d.won.notna()]
@@ -506,7 +509,7 @@ def grade(hist, snap, root=ROOT):
             "held_by_alarm": len(held), "held_hit": round(float((held.won == True).mean()), 3) if len(held) else None, "held_said": round(float(held.chance.mean()), 3) if len(held) else None,                     # noqa: E712
             "big_gap_passed": len(clean), "passed_hit": round(float((clean.won == True).mean()), 3) if len(clean) else None,                     # noqa: E712
             "value_picks": len(v), "hit": round(float((v.won == True).mean()), 3) if len(v) else None, "said": round(float(v.chance.mean()), 3) if len(v) else None,                     # noqa: E712
-            "return": interval(ret, v.game_id) if len(v) > 20 else None}
+            "return": interval(ret, v.game_id) if len(v) > 20 else None}, rows
 
 
 # -- report -----------------------------------------------------------------------------------------------------------
@@ -529,7 +532,7 @@ def report(state, rows):
                                                                                              for n, r in ((s, p[s]) for s in (str(DEV), str(CHECK), "together") if s in p)])
     o += [f"{_pct(t.get('overs'))} of these picks are overs. Frozen before kickoff and graded since: {f.get('value_picks', 0)} picks in {f['games']} games" + (f", hit {_pct(f['hit'])}." if f.get("hit") is not None else "."), "", "## What are we getting wrong?", ""]
     o += [f"- {q['question']} (leans {abs(q['lean']):.2f} of a typical miss, {q['forecasts']:,} forecasts)" for q in state["questions"]] or ["- Nothing leans the same way in both seasons."]
-    o += ["", "## Ideas tested", ""]
+    o += ["", *(R.report(state["reason"], rows, L._table) if state.get("reason") else []), *(S.report(state["situations"], L._table) if state.get("situations") else []), "", "## Ideas tested", ""]
     o += L._table(["Idea", "Question", "2025", "2026", "Verdict"], [(q["name"], q["question"], _pct(q["gain_2025"][0]) if "gain_2025" in q else "", _pct(q["gain_2026_99"][0]) if "gain_2026_99" in q else "", f"{q['verdict']}: {'; '.join(q['why'])}") for q in state["tests"][-20:]]) if state["tests"] else ["None yet.", ""]
     o += [f"Left to test: {state['ideas_left']}." if state["ideas_left"] else "EXHAUSTED: every idea in the list has been tested. New ones are needed.", "", "## Coming games", "", f"Player status read {state['news']['at']} from ESPN, NFL.com, CBS and Sleeper for {state['news']['teams']} teams." + (f" Could not read: {', '.join(state['news']['problems'])}." if state["news"]["problems"] else "") if state.get("news") else "Player status comes from the boards.", ""]
     o += [f"- {g}: {n}" for g, v in sorted({**state["notes"], **{g: [n] for g, n in state["skipped"].items()}}.items()) for n in v]
@@ -582,7 +585,7 @@ def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None, live=T
     known = pd.concat([results[[*M.KEY, "line", "fair_over"]], lines.rename(columns={"fair": "fair_over"}).dropna(subset=["player_id"])[[*M.KEY, "line", "fair_over"]]]).drop_duplicates(M.KEY)
     x = M.frame(hist, snap, known, coming)
     past = x if coming is None else x[~x.game_id.isin(coming["teams"].game_id)]
-    state["forward"] = grade(hist, snap, root)
+    state["forward"], graded = grade(hist, snap, root)
     state["breakout_calls"] = K.track(hist, root)
     best = measure(past, state["champion"]["settings"], root, write, jobs)
     best = test_next(past, state, best, root, write, ideas, jobs=jobs, results=results)
@@ -597,6 +600,8 @@ def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None, live=T
         rows = alarm(rows, coming, avail, second)
     else:
         rows = alarm(rows, coming) if coming else rows
+    state["reason"] = R.step(best, p, state["champion"]["settings"], graded, rows, root, _now(), write)
+    state["situations"] = S.step(hist, coming)
     done = {(t["name"], t["against"]) for t in state["tests"]}
     against = key(state["champion"]["settings"], root)
     state |= {"at": _now(), "contract": CONTRACT, "accuracy": accuracy(best), "profit": profit(p, ko), "questions": questions(best), "chance_weights": [round(float(w), 4) for w in weights], "projection_ready": False, "through": int(best.k.max()),

@@ -121,9 +121,9 @@ def test_a_projection_is_frozen_at_kickoff_and_graded_later(tmp_path):
     assert saved["players"][0]["projection"] == 50.0 and saved["projection_ready"] is False
     players = pd.DataFrame([dict(game_id=g, player_id="p1", rec_yds=60.0)])
     snap = pd.DataFrame([dict(game_id=g, player_id="p2")])
-    r = B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": [g]})), snap, tmp_path)
+    r = B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": [g]})), snap, tmp_path)[0]
     assert (r["forecasts"], r["value_picks"], r["hit"]) == (2, 2, 1.0)                  # p3 did not play; p2 played and caught nothing
-    assert B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": ["x"]})), snap, tmp_path)["games"] == 0
+    assert B.grade(SimpleNamespace(players=players, teams=pd.DataFrame({"game_id": ["x"]})), snap, tmp_path)[0]["games"] == 0
 
 
 def test_a_regular_without_any_line_is_noticed_only_when_teammates_have_lines():

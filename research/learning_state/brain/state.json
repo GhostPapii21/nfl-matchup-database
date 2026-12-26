@@ -604,13 +604,95 @@
     -0.0181,
     0.0753
    ]
+  },
+  {
+   "name": "alike_games",
+   "question": "Are forecasts closer when the model recalls how much teams threw in the 40 most alike earlier games? (Bills at Broncos)",
+   "against": "6f4fada98b14e085",
+   "at": "2026-12-26T13:27:10+00:00",
+   "gain_2025": [
+    0.0001,
+    -0.0007,
+    0.001
+   ],
+   "gain_2026_99": [
+    -0.0,
+    -0.0013,
+    0.0011
+   ],
+   "range_holds": [
+    0.827,
+    0.813
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0267,
+    -0.0168,
+    0.0701
+   ]
+  },
+  {
+   "name": "far_line_half",
+   "question": "Are receiving yards closer when moved halfway to a line that is 1.2 times ours or more? (Pat Bryant)",
+   "against": "6f4fada98b14e085",
+   "at": "2026-12-26T13:27:49+00:00",
+   "gain_2025": [
+    0.0007,
+    0.0,
+    0.0014
+   ],
+   "gain_2026_99": [
+    0.0007,
+    -0.0001,
+    0.0016
+   ],
+   "range_holds": [
+    0.829,
+    0.816
+   ],
+   "verdict": "REJECTED",
+   "why": [
+    "no clear gain in 2025",
+    "no clear gain in 2026"
+   ],
+   "return_together": [
+    0.0033,
+    -0.044,
+    0.0484
+   ]
   }
  ],
  "forward": {
-  "games": 0,
-  "note": "no frozen game has finished in the pinned play data yet"
+  "games": 4,
+  "forecasts": 179,
+  "range_holds": 0.905,
+  "average_miss": {
+   "carries": 3.97,
+   "pass_att": 6.59,
+   "pass_yds": 51.6,
+   "rec_yds": 18.01,
+   "receptions": 1.44,
+   "rush_rec_yds": 21.69,
+   "rush_yds": 22.6,
+   "targets": 1.8
+  },
+  "early_picks": 6,
+  "early_hit": 0.5,
+  "held_by_alarm": 0,
+  "held_hit": null,
+  "held_said": null,
+  "big_gap_passed": 3,
+  "passed_hit": 0.667,
+  "value_picks": 3,
+  "hit": 0.667,
+  "said": 0.592,
+  "return": null
  },
- "at": "2026-12-26T10:34:27+00:00",
+ "at": "2026-12-26T13:30:58+00:00",
  "contract": {
   "beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)",
   "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
@@ -904,7 +986,7 @@
   "2026_16_WAS_MIN"
  ],
  "news": {
-  "at": "2026-12-26T10:34:08+00:00",
+  "at": "2026-12-26T13:30:25+00:00",
   "teams": 24,
   "problems": {},
   "changed": 0
@@ -1548,6 +1630,2016 @@
     0,
     0
    ]
+  }
+ },
+ "reason": {
+  "games": [
+   {
+    "game_id": "2026_16_BUF_DEN",
+    "forecasts": 61,
+    "in_range": 0.902,
+    "with_a_line": 34,
+    "right_side": 13,
+    "graded_from": "game book"
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "forecasts": 50,
+    "in_range": 0.86,
+    "with_a_line": 29,
+    "right_side": 16,
+    "graded_from": "game book"
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "forecasts": 23,
+    "in_range": 0.957,
+    "with_a_line": 11,
+    "right_side": 6,
+    "graded_from": "game book"
+   },
+   {
+    "game_id": "2026_16_LA_SEA",
+    "forecasts": 45,
+    "in_range": 0.933,
+    "with_a_line": 25,
+    "right_side": 10,
+    "graded_from": "game book"
+   }
+  ],
+  "misses": [
+   {
+    "game_id": "2026_16_BUF_DEN",
+    "player": "Pat Bryant",
+    "market": "targets",
+    "projection": 6.0,
+    "actual": 11.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "11 against 6 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "we were 1.25 times his usual or more"
+    ]
+   },
+   {
+    "game_id": "2026_16_BUF_DEN",
+    "player": "Evan Engram",
+    "market": "receptions",
+    "projection": 2.0,
+    "actual": 0.0,
+    "side": "fewer",
+    "cause": "yards per chance",
+    "say": "4 targets against 3 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "the line was under five sixths of our number",
+     "the line was three quarters of his usual or less"
+    ]
+   },
+   {
+    "game_id": "2026_16_BUF_DEN",
+    "player": "Dalton Kincaid",
+    "market": "receptions",
+    "projection": 3.0,
+    "actual": 7.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "8 targets against 5 expected",
+    "known_before": []
+   },
+   {
+    "game_id": "2026_16_BUF_DEN",
+    "player": "Pat Bryant",
+    "market": "receptions",
+    "projection": 3.9,
+    "actual": 10.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "11 targets against 6 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "the line was 1.25 times his usual or more"
+    ]
+   },
+   {
+    "game_id": "2026_16_BUF_DEN",
+    "player": "Pat Bryant",
+    "market": "rec_yds",
+    "projection": 44.4,
+    "actual": 131.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "11 targets against 6 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "the line was 1.2 times our number or more",
+     "the line was 1.25 times his usual or more"
+    ]
+   },
+   {
+    "game_id": "2026_16_BUF_DEN",
+    "player": "Pat Bryant",
+    "market": "rush_rec_yds",
+    "projection": 45.1,
+    "actual": 131.0,
+    "side": "more",
+    "cause": "mixed",
+    "say": "131 against 45.1 expected",
+    "known_before": [
+     "his snaps were up 10 points"
+    ]
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "player": "Rome Odunze",
+    "market": "targets",
+    "projection": 6.1,
+    "actual": 2.0,
+    "side": "fewer",
+    "cause": "chances",
+    "say": "2 against 6.1 expected",
+    "known_before": []
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "player": "Savion Williams",
+    "market": "receptions",
+    "projection": 3.0,
+    "actual": 6.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "8 targets against 4.1 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "the line was under five sixths of our number",
+     "the line was 1.25 times his usual or more",
+     "we were 1.25 times his usual or more"
+    ]
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "player": "Savion Williams",
+    "market": "rec_yds",
+    "projection": 29.2,
+    "actual": 105.0,
+    "side": "more",
+    "cause": "yards per chance",
+    "say": "8 targets against 4.1 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "the line was 1.25 times his usual or more",
+     "we were 1.25 times his usual or more"
+    ]
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "player": "D'Andre Swift",
+    "market": "carries",
+    "projection": 10.2,
+    "actual": 19.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "19 against 10.2 expected",
+    "known_before": [
+     "we were three quarters of his usual or less"
+    ]
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "player": "Rome Odunze",
+    "market": "rush_rec_yds",
+    "projection": 58.1,
+    "actual": 16.0,
+    "side": "fewer",
+    "cause": "mixed",
+    "say": "16 against 58.1 expected",
+    "known_before": []
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "player": "Savion Williams",
+    "market": "rush_rec_yds",
+    "projection": 22.0,
+    "actual": 105.0,
+    "side": "more",
+    "cause": "mixed",
+    "say": "105 against 22 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "the line was 1.2 times our number or more",
+     "the line was 1.25 times his usual or more"
+    ]
+   },
+   {
+    "game_id": "2026_16_GB_CHI",
+    "player": "Caleb Williams",
+    "market": "pass_yds",
+    "projection": 240.1,
+    "actual": 120.0,
+    "side": "fewer",
+    "cause": "yards per chance",
+    "say": "28 passes against 31.2 expected",
+    "known_before": []
+   },
+   {
+    "game_id": "2026_16_HOU_PHI",
+    "player": "A.J. Dillon",
+    "market": "carries",
+    "projection": 5.9,
+    "actual": 14.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "14 against 5.9 expected",
+    "known_before": [
+     "the quarterback was new"
+    ]
+   },
+   {
+    "game_id": "2026_16_LA_SEA",
+    "player": "Kyren Williams",
+    "market": "targets",
+    "projection": 3.0,
+    "actual": 9.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "9 against 3 expected",
+    "known_before": [
+     "his snaps were down 10 points"
+    ]
+   },
+   {
+    "game_id": "2026_16_LA_SEA",
+    "player": "Konata Mumpfield",
+    "market": "targets",
+    "projection": 5.1,
+    "actual": 12.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "12 against 5.1 expected",
+    "known_before": [
+     "his snaps were up 10 points",
+     "we were 1.25 times his usual or more"
+    ]
+   },
+   {
+    "game_id": "2026_16_LA_SEA",
+    "player": "Kyren Williams",
+    "market": "receptions",
+    "projection": 2.0,
+    "actual": 6.0,
+    "side": "more",
+    "cause": "chances",
+    "say": "9 targets against 3 expected",
+    "known_before": [
+     "his snaps were down 10 points",
+     "the line was 1.2 times our number or more",
+     "we were three quarters of his usual or less"
+    ]
+   }
+  ],
+  "lessons": [
+   {
+    "id": "line_jump_breakout",
+    "lesson": "A line at least 1.25 times a player's usual marks a breakout more often than our chance says.",
+    "from": "Packers at Bears, Rams at Seahawks (H52)",
+    "learned_at": "2026-12-26T10:30:00+00:00",
+    "changes": "Listed in the report and logged as a breakout call",
+    "2025": {
+     "forecasts": 196,
+     "result": [
+      0.0495,
+      -0.013,
+      0.1121
+     ]
+    },
+    "2026": {
+     "forecasts": 180,
+     "result": [
+      0.0854,
+      0.0177,
+      0.153
+     ]
+    },
+    "since": {
+     "forecasts": 0,
+     "average": null,
+     "result": null
+    },
+    "verdict": "NOT PROVEN"
+   },
+   {
+    "id": "line_far_above_us",
+    "lesson": "When the line is at least 1.2 times our number, the player usually beats our number: we are too low.",
+    "from": "Bryant, Savion Williams, Bigsby (H54)",
+    "learned_at": "2026-12-26T14:00:00+00:00",
+    "changes": "Marks the projection as doubted",
+    "2025": {
+     "forecasts": 1064,
+     "result": [
+      0.0545,
+      0.0241,
+      0.085
+     ]
+    },
+    "2026": {
+     "forecasts": 1079,
+     "result": [
+      0.0829,
+      0.0493,
+      0.1166
+     ]
+    },
+    "since": {
+     "forecasts": 0,
+     "average": null,
+     "result": null
+    },
+    "verdict": "HOLDS IN BOTH SEASONS"
+   },
+   {
+    "id": "far_line_is_not_a_bet",
+    "lesson": "The gap is not a bet. Those players finish under the line a little more than half the time, but the price already asks for it.",
+    "from": "Same players (H54)",
+    "learned_at": "2026-12-26T14:00:00+00:00",
+    "changes": "Stops a pick made only because our number is far from the line",
+    "2025": {
+     "forecasts": 845,
+     "result": [
+      0.0217,
+      -0.0476,
+      0.091
+     ]
+    },
+    "2026": {
+     "forecasts": 1079,
+     "result": [
+      0.0162,
+      -0.0434,
+      0.0758
+     ]
+    },
+    "since": {
+     "forecasts": 0,
+     "average": null,
+     "result": null
+    },
+    "verdict": "HOLDS IN BOTH SEASONS"
+   },
+   {
+    "id": "rushing_leans_to_line",
+    "lesson": "Rushing yards are closer when moved a quarter of the way to the line. (Measured here by average miss; the judge accepted it on the whole range.)",
+    "from": "Jacobs, Cook (H53)",
+    "learned_at": "2026-12-26T10:30:00+00:00",
+    "changes": "Changes every rushing-yards number",
+    "2025": {
+     "forecasts": 860,
+     "result": [
+      0.1038,
+      -0.0193,
+      0.2268
+     ]
+    },
+    "2026": {
+     "forecasts": 779,
+     "result": [
+      0.2964,
+      0.1678,
+      0.425
+     ]
+    },
+    "since": {
+     "forecasts": 0,
+     "average": null,
+     "result": null
+    },
+    "verdict": "NOT PROVEN"
+   },
+   {
+    "id": "big_gap_says_too_much",
+    "lesson": "Picks 2 points or more from the price hit less often than we say.",
+    "from": "Texans at Eagles slips (H45)",
+    "learned_at": "2026-12-25T12:00:00+00:00",
+    "changes": "Runs the news check a second time and can hold the pick",
+    "2025": {
+     "forecasts": 298,
+     "result": [
+      -0.0404,
+      -0.1029,
+      0.0222
+     ]
+    },
+    "2026": {
+     "forecasts": 267,
+     "result": [
+      -0.0262,
+      -0.0891,
+      0.0368
+     ]
+    },
+    "since": {
+     "forecasts": 5,
+     "average": 0.0234,
+     "result": null
+    },
+    "verdict": "NOT PROVEN"
+   },
+   {
+    "id": "top_three_are_honest",
+    "lesson": "The model's top three breakout chances in a game come true about as often as it says.",
+    "from": "Ours went 2 for 10, the model's 5 for 12 (H52)",
+    "learned_at": "2026-12-26T10:30:00+00:00",
+    "changes": "Sets who is named as a breakout",
+    "2025": {
+     "forecasts": 624,
+     "result": [
+      -0.0348,
+      -0.0645,
+      -0.0051
+     ]
+    },
+    "2026": {
+     "forecasts": 672,
+     "result": [
+      0.003,
+      -0.0294,
+      0.0354
+     ]
+    },
+    "since": {
+     "forecasts": 0,
+     "average": null,
+     "result": null
+    },
+    "verdict": "DOUBTED"
+   }
+  ],
+  "ideas": [
+   {
+    "id": "his snaps were down 10 points|receptions|low",
+    "idea": "We are too low on catches when his snaps were down 10 points.",
+    "from": [
+     "Kyren Williams (LA at SEA)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 462,
+     "result": [
+      0.0134,
+      -0.0553,
+      0.0821
+     ]
+    },
+    "2026": {
+     "forecasts": 501,
+     "result": [
+      0.0312,
+      -0.01,
+      0.0723
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "his snaps were down 10 points|targets|low",
+    "idea": "We are too low on targets when his snaps were down 10 points.",
+    "from": [
+     "Kyren Williams (LA at SEA)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 476,
+     "result": [
+      0.0043,
+      -0.0661,
+      0.0747
+     ]
+    },
+    "2026": {
+     "forecasts": 526,
+     "result": [
+      0.0168,
+      -0.0266,
+      0.0602
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "his snaps were up 10 points|rec_yds|low",
+    "idea": "We are too low on receiving yards when his snaps were up 10 points.",
+    "from": [
+     "Pat Bryant (BUF at DEN)",
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 475,
+     "result": [
+      -0.0498,
+      -0.1189,
+      0.0193
+     ]
+    },
+    "2026": {
+     "forecasts": 576,
+     "result": [
+      -0.0165,
+      -0.0605,
+      0.0276
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "his snaps were up 10 points|receptions|high",
+    "idea": "We are too high on catches when his snaps were up 10 points.",
+    "from": [
+     "Evan Engram (BUF at DEN)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 400,
+     "result": [
+      -0.0214,
+      -0.096,
+      0.0532
+     ]
+    },
+    "2026": {
+     "forecasts": 502,
+     "result": [
+      0.0063,
+      -0.036,
+      0.0485
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "his snaps were up 10 points|receptions|low",
+    "idea": "We are too low on catches when his snaps were up 10 points.",
+    "from": [
+     "Pat Bryant (BUF at DEN)",
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 400,
+     "result": [
+      0.0214,
+      -0.0532,
+      0.096
+     ]
+    },
+    "2026": {
+     "forecasts": 502,
+     "result": [
+      -0.0063,
+      -0.0485,
+      0.036
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "his snaps were up 10 points|rush_rec_yds|low",
+    "idea": "We are too low on rushing plus receiving yards when his snaps were up 10 points.",
+    "from": [
+     "Pat Bryant (BUF at DEN)",
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 423,
+     "result": [
+      -0.0036,
+      -0.0766,
+      0.0694
+     ]
+    },
+    "2026": {
+     "forecasts": 566,
+     "result": [
+      -0.0025,
+      -0.0413,
+      0.0362
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "his snaps were up 10 points|targets|low",
+    "idea": "We are too low on targets when his snaps were up 10 points.",
+    "from": [
+     "Konata Mumpfield (LA at SEA)",
+     "Pat Bryant (BUF at DEN)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 400,
+     "result": [
+      0.0114,
+      -0.0645,
+      0.0874
+     ]
+    },
+    "2026": {
+     "forecasts": 522,
+     "result": [
+      -0.0102,
+      -0.055,
+      0.0346
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was 1.2 times our number or more|rec_yds|low",
+    "idea": "We are too low on receiving yards when the line was 1.2 times our number or more.",
+    "from": [
+     "Pat Bryant (BUF at DEN)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 416,
+     "result": [
+      0.1346,
+      0.0594,
+      0.2099
+     ]
+    },
+    "2026": {
+     "forecasts": 431,
+     "result": [
+      0.0645,
+      0.0164,
+      0.1126
+     ]
+    },
+    "verdict": "HELD",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was 1.2 times our number or more|receptions|low",
+    "idea": "We are too low on catches when the line was 1.2 times our number or more.",
+    "from": [
+     "Kyren Williams (LA at SEA)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 450,
+     "result": [
+      0.0444,
+      -0.0256,
+      0.1145
+     ]
+    },
+    "2026": {
+     "forecasts": 346,
+     "result": [
+      0.0515,
+      -0.0012,
+      0.1042
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was 1.2 times our number or more|rush_rec_yds|low",
+    "idea": "We are too low on rushing plus receiving yards when the line was 1.2 times our number or more.",
+    "from": [
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 0,
+     "result": null
+    },
+    "2026": {
+     "forecasts": 108,
+     "result": [
+      0.1407,
+      0.0518,
+      0.2296
+     ]
+    },
+    "verdict": "TOO FEW",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was 1.25 times his usual or more|rec_yds|low",
+    "idea": "We are too low on receiving yards when the line was 1.25 times his usual or more.",
+    "from": [
+     "Pat Bryant (BUF at DEN)",
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 102,
+     "result": [
+      0.145,
+      -0.0003,
+      0.2903
+     ]
+    },
+    "2026": {
+     "forecasts": 89,
+     "result": [
+      0.0457,
+      -0.0677,
+      0.1591
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was 1.25 times his usual or more|receptions|low",
+    "idea": "We are too low on catches when the line was 1.25 times his usual or more.",
+    "from": [
+     "Pat Bryant (BUF at DEN)",
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 171,
+     "result": [
+      0.1468,
+      0.0315,
+      0.2621
+     ]
+    },
+    "2026": {
+     "forecasts": 107,
+     "result": [
+      0.014,
+      -0.0877,
+      0.1157
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was 1.25 times his usual or more|rush_rec_yds|low",
+    "idea": "We are too low on rushing plus receiving yards when the line was 1.25 times his usual or more.",
+    "from": [
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 0,
+     "result": null
+    },
+    "2026": {
+     "forecasts": 50,
+     "result": [
+      0.2011,
+      0.0685,
+      0.3337
+     ]
+    },
+    "verdict": "TOO FEW",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was three quarters of his usual or less|receptions|high",
+    "idea": "We are too high on catches when the line was three quarters of his usual or less.",
+    "from": [
+     "Evan Engram (BUF at DEN)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 281,
+     "result": [
+      0.0385,
+      -0.0503,
+      0.1274
+     ]
+    },
+    "2026": {
+     "forecasts": 239,
+     "result": [
+      -0.0639,
+      -0.1239,
+      -0.0039
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was under five sixths of our number|receptions|high",
+    "idea": "We are too high on catches when the line was under five sixths of our number.",
+    "from": [
+     "Evan Engram (BUF at DEN)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 215,
+     "result": [
+      0.0588,
+      -0.0421,
+      0.1597
+     ]
+    },
+    "2026": {
+     "forecasts": 170,
+     "result": [
+      -0.0262,
+      -0.1032,
+      0.0508
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the line was under five sixths of our number|receptions|low",
+    "idea": "We are too low on catches when the line was under five sixths of our number.",
+    "from": [
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 215,
+     "result": [
+      -0.0588,
+      -0.1597,
+      0.0421
+     ]
+    },
+    "2026": {
+     "forecasts": 170,
+     "result": [
+      0.0262,
+      -0.0508,
+      0.1032
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "the quarterback was new|carries|low",
+    "idea": "We are too low on carries when the quarterback was new.",
+    "from": [
+     "A.J. Dillon (HOU at PHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 106,
+     "result": [
+      0.0567,
+      -0.108,
+      0.2214
+     ]
+    },
+    "2026": {
+     "forecasts": 125,
+     "result": [
+      0.0845,
+      0.0001,
+      0.1689
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "we were 1.25 times his usual or more|rec_yds|low",
+    "idea": "We are too low on receiving yards when we were 1.25 times his usual or more.",
+    "from": [
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 59,
+     "result": [
+      0.0648,
+      -0.1386,
+      0.2682
+     ]
+    },
+    "2026": {
+     "forecasts": 42,
+     "result": [
+      0.0304,
+      -0.1241,
+      0.1848
+     ]
+    },
+    "verdict": "TOO FEW",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "we were 1.25 times his usual or more|receptions|low",
+    "idea": "We are too low on catches when we were 1.25 times his usual or more.",
+    "from": [
+     "Savion Williams (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 81,
+     "result": [
+      0.1631,
+      0.0032,
+      0.323
+     ]
+    },
+    "2026": {
+     "forecasts": 56,
+     "result": [
+      -0.0295,
+      -0.1711,
+      0.1121
+     ]
+    },
+    "verdict": "TOO FEW",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "we were 1.25 times his usual or more|targets|low",
+    "idea": "We are too low on targets when we were 1.25 times his usual or more.",
+    "from": [
+     "Konata Mumpfield (LA at SEA)",
+     "Pat Bryant (BUF at DEN)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 69,
+     "result": [
+      0.1846,
+      0.0176,
+      0.3515
+     ]
+    },
+    "2026": {
+     "forecasts": 64,
+     "result": [
+      -0.0941,
+      -0.2282,
+      0.04
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "we were three quarters of his usual or less|carries|low",
+    "idea": "We are too low on carries when we were three quarters of his usual or less.",
+    "from": [
+     "D'Andre Swift (GB at CHI)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 249,
+     "result": [
+      -0.0202,
+      -0.1034,
+      0.0629
+     ]
+    },
+    "2026": {
+     "forecasts": 305,
+     "result": [
+      0.0309,
+      -0.0234,
+      0.0852
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   },
+   {
+    "id": "we were three quarters of his usual or less|receptions|low",
+    "idea": "We are too low on catches when we were three quarters of his usual or less.",
+    "from": [
+     "Kyren Williams (LA at SEA)"
+    ],
+    "asked_with": 22,
+    "2025": {
+     "forecasts": 443,
+     "result": [
+      0.0231,
+      -0.0509,
+      0.0971
+     ]
+    },
+    "2026": {
+     "forecasts": 620,
+     "result": [
+      -0.0197,
+      -0.0564,
+      0.017
+     ]
+    },
+    "verdict": "REJECTED",
+    "at": "2026-12-26T13:25:32+00:00"
+   }
+  ],
+  "new_ideas": 0,
+  "asks": [
+   {
+    "fact": "the quarterback was new",
+    "2025": [
+     -0.0298,
+     -0.1382,
+     0.0786
+    ],
+    "2026": [
+     0.0293,
+     -0.0608,
+     0.1195
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "he had under six earlier games",
+    "2025": [
+     0.0774,
+     -0.1121,
+     0.2669
+    ],
+    "2026": [
+     0.076,
+     -0.062,
+     0.214
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "his snaps were up 10 points",
+    "2025": [
+     0.0348,
+     -0.0467,
+     0.1162
+    ],
+    "2026": [
+     -0.0118,
+     -0.0656,
+     0.0419
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "his snaps were down 10 points",
+    "2025": [
+     0.0342,
+     -0.0464,
+     0.1147
+    ],
+    "2026": [
+     0.0165,
+     -0.0487,
+     0.0817
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "he had just missed time",
+    "2025": [
+     -0.0215,
+     -0.1138,
+     0.0709
+    ],
+    "2026": [
+     -0.101,
+     -0.1661,
+     -0.036
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "his team was favored by 7 or more",
+    "2025": [
+     -0.0526,
+     -0.1363,
+     0.0311
+    ],
+    "2026": [
+     -0.0426,
+     -0.1185,
+     0.0333
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "his team was an underdog by 7 or more",
+    "2025": [
+     -0.0265,
+     -0.1041,
+     0.0511
+    ],
+    "2026": [
+     0.0215,
+     -0.0659,
+     0.1088
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "the line was 1.2 times our number or more",
+    "2025": [
+     0.0812,
+     -0.0094,
+     0.1718
+    ],
+    "2026": [
+     0.1554,
+     0.0736,
+     0.2372
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "the line was under five sixths of our number",
+    "2025": [
+     -0.0656,
+     -0.1647,
+     0.0336
+    ],
+    "2026": [
+     -0.0536,
+     -0.1553,
+     0.0482
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "the line was 1.25 times his usual or more",
+    "2025": [
+     0.1272,
+     -0.0389,
+     0.2933
+    ],
+    "2026": [
+     -0.0217,
+     -0.125,
+     0.0815
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "the line was three quarters of his usual or less",
+    "2025": [
+     -0.0127,
+     -0.0978,
+     0.0724
+    ],
+    "2026": [
+     0.0516,
+     -0.0263,
+     0.1295
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "we were 1.25 times his usual or more",
+    "2025": [
+     0.133,
+     -0.0519,
+     0.318
+    ],
+    "2026": [
+     -0.1054,
+     -0.1805,
+     -0.0303
+    ],
+    "worth_asking": false
+   },
+   {
+    "fact": "we were three quarters of his usual or less",
+    "2025": [
+     0.0197,
+     -0.0491,
+     0.0884
+    ],
+    "2026": [
+     0.0915,
+     0.0424,
+     0.1406
+    ],
+    "worth_asking": false
+   }
+  ],
+  "doubt_record": {}
+ },
+ "situations": {
+  "tested": [
+   {
+    "id": "throws_with_a_strong_passer",
+    "game": "Bills at Broncos",
+    "read": "Cook has the matchup for a big rushing day",
+    "happened": "Buffalo threw on 72% of plays, its most of the season. Cook had 16 carries for 56",
+    "why": "Cook ran 8 times for 37 before halftime and 8 for 19 after it",
+    "question": "Does a team throw more when the other passer is strong?",
+    "when": {
+     "opp_pass": "high"
+    },
+    "outcome": "pass_lean",
+    "expect": "above",
+    "use": "Do not cut a lead back because the other quarterback is good",
+    "2023 to 2025": {
+     "games": 396,
+     "result": [
+      -0.0091,
+      -0.7062,
+      0.6879
+     ]
+    },
+    "2026": {
+     "games": 98,
+     "result": [
+      0.0887,
+      -1.27,
+      1.4474
+     ]
+    },
+    "verdict": "NOT PROVEN"
+   },
+   {
+    "id": "defense_teams_run_on",
+    "game": "Bills at Broncos",
+    "read": "Teams had thrown less than expected on Denver all year",
+    "happened": "Buffalo did the opposite",
+    "why": "It was a choice: in the third quarter it threw 21 points above expected while ahead by 1 to 4",
+    "question": "Does a team throw less on a defense that others run on?",
+    "when": {
+     "d_proe": "low"
+    },
+    "outcome": "pass_lean",
+    "expect": "below",
+    "use": "A small push toward the run, not a promise of carries",
+    "2023 to 2025": {
+     "games": 396,
+     "result": [
+      -1.7525,
+      -2.4642,
+      -1.0407
+     ]
+    },
+    "2026": {
+     "games": 112,
+     "result": [
+      -1.1532,
+      -2.4362,
+      0.1297
+     ]
+    },
+    "verdict": "NOT PROVEN"
+   },
+   {
+    "id": "weak_run_defense_more_carries",
+    "game": "Bills at Broncos",
+    "read": "A soft run defense means more carries",
+    "happened": "Cook had fewer than usual",
+    "why": "Denver was 15th against the run, average, not soft",
+    "question": "Does a lead back get more carries against a weak run defense?",
+    "when": {
+     "d_run": "high"
+    },
+    "outcome": "rb1_carries",
+    "expect": "above",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "2023 to 2025": {
+     "games": 366,
+     "result": [
+      0.6366,
+      0.0543,
+      1.2189
+     ]
+    },
+    "2026": {
+     "games": 110,
+     "result": [
+      -0.8748,
+      -1.922,
+      0.1723
+     ]
+    },
+    "verdict": "NOT PROVEN"
+   },
+   {
+    "id": "top_receiver_held_tight_end",
+    "game": "Rams at Seahawks",
+    "read": "Barner is the release valve when Smith-Njigba is covered",
+    "happened": "Smith-Njigba had 2 targets before halftime and 9 after. Barner had 3 for 12, all in the first quarter",
+    "why": "Seattle ran 37 times, and Smith-Njigba finished with 121, so he was not held",
+    "question": "When the top receiver is held, does the tight end gain?",
+    "when": {
+     "wr1_held": 1.0
+    },
+    "outcome": "te1_yards",
+    "expect": "above",
+    "use": "Pair a top-receiver under with the tight end over. Never play both overs for this reason. It cannot be seen before kickoff",
+    "2023 to 2025": {
+     "games": 236,
+     "result": [
+      8.5896,
+      4.7996,
+      12.3796
+     ]
+    },
+    "2026": {
+     "games": 71,
+     "result": [
+      11.1857,
+      4.7046,
+      17.6667
+     ]
+    },
+    "verdict": "HELD"
+   },
+   {
+    "id": "top_receiver_held_backs",
+    "game": "Rams at Seahawks",
+    "read": "Someone else gets the work",
+    "happened": "Kyren Williams had 6 of his 9 targets in the fourth quarter, behind",
+    "why": "Short throws when trailing",
+    "question": "When the top receiver is held, do the backs gain through the air?",
+    "when": {
+     "wr1_held": 1.0
+    },
+    "outcome": "rb_catch_yards",
+    "expect": "above",
+    "use": "Second place after the tight end",
+    "2023 to 2025": {
+     "games": 242,
+     "result": [
+      4.3753,
+      1.2737,
+      7.4768
+     ]
+    },
+    "2026": {
+     "games": 71,
+     "result": [
+      7.6473,
+      2.195,
+      13.0996
+     ]
+    },
+    "verdict": "HELD"
+   },
+   {
+    "id": "low_total_top_receiver",
+    "game": "Packers at Bears",
+    "read": "Chicago's receivers have a good day",
+    "happened": "Burden had no target until the fourth quarter, Odunze had 2",
+    "why": "Chicago ran 37 times, used 1.96 tight ends a play, its most this season, and Burden's snaps fell to 50%",
+    "question": "Is a top receiver below his usual when his team is favored by 3 to 7?",
+    "when": {
+     "spread": [
+      3,
+      7
+     ]
+    },
+    "outcome": "wr1_yards",
+    "expect": "below",
+    "use": "Small favorites do not need the pass",
+    "2023 to 2025": {
+     "games": 430,
+     "result": [
+      -2.8572,
+      -6.7484,
+      1.0339
+     ]
+    },
+    "2026": {
+     "games": 135,
+     "result": [
+      3.8018,
+      -3.4461,
+      11.0498
+     ]
+    },
+    "verdict": "NOT PROVEN"
+   },
+   {
+    "id": "two_tight_ends",
+    "game": "Packers at Bears",
+    "read": "Loveland returns on limited snaps",
+    "happened": "Loveland 63%, Roush 84%, Ismail 49% of snaps",
+    "why": "Teams getting a tight end back after two or more missed games used more of them, but only 21 cases are stored, 5 this season.",
+    "question": "Does a returning tight end take snaps from the receivers?",
+    "when": {},
+    "outcome": null,
+    "expect": null,
+    "use": "Lower the second and third receiver's certainty, not his number",
+    "verdict": "OPEN"
+   }
+  ],
+  "fits": [
+   {
+    "game_id": "2026_16_CAR_PIT",
+    "team": "PIT",
+    "opp": "CAR",
+    "id": "throws_with_a_strong_passer",
+    "verdict": "NOT PROVEN",
+    "use": "Do not cut a lead back because the other quarterback is good",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_CIN_IND",
+    "team": "IND",
+    "opp": "CIN",
+    "id": "throws_with_a_strong_passer",
+    "verdict": "NOT PROVEN",
+    "use": "Do not cut a lead back because the other quarterback is good",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_JAX_DAL",
+    "team": "JAX",
+    "opp": "DAL",
+    "id": "throws_with_a_strong_passer",
+    "verdict": "NOT PROVEN",
+    "use": "Do not cut a lead back because the other quarterback is good",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_NYG_DET",
+    "team": "NYG",
+    "opp": "DET",
+    "id": "throws_with_a_strong_passer",
+    "verdict": "NOT PROVEN",
+    "use": "Do not cut a lead back because the other quarterback is good",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_SF_KC",
+    "team": "KC",
+    "opp": "SF",
+    "id": "throws_with_a_strong_passer",
+    "verdict": "NOT PROVEN",
+    "use": "Do not cut a lead back because the other quarterback is good",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_CLE_BAL",
+    "team": "BAL",
+    "opp": "CLE",
+    "id": "defense_teams_run_on",
+    "verdict": "NOT PROVEN",
+    "use": "A small push toward the run, not a promise of carries",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_JAX_DAL",
+    "team": "JAX",
+    "opp": "DAL",
+    "id": "defense_teams_run_on",
+    "verdict": "NOT PROVEN",
+    "use": "A small push toward the run, not a promise of carries",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_SF_KC",
+    "team": "SF",
+    "opp": "KC",
+    "id": "defense_teams_run_on",
+    "verdict": "NOT PROVEN",
+    "use": "A small push toward the run, not a promise of carries",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_WAS_MIN",
+    "team": "WAS",
+    "opp": "MIN",
+    "id": "defense_teams_run_on",
+    "verdict": "NOT PROVEN",
+    "use": "A small push toward the run, not a promise of carries",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_ARI_NO",
+    "team": "ARI",
+    "opp": "NO",
+    "id": "weak_run_defense_more_carries",
+    "verdict": "NOT PROVEN",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_CAR_PIT",
+    "team": "PIT",
+    "opp": "CAR",
+    "id": "weak_run_defense_more_carries",
+    "verdict": "NOT PROVEN",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_JAX_DAL",
+    "team": "JAX",
+    "opp": "DAL",
+    "id": "weak_run_defense_more_carries",
+    "verdict": "NOT PROVEN",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_LAC_MIA",
+    "team": "LAC",
+    "opp": "MIA",
+    "id": "weak_run_defense_more_carries",
+    "verdict": "NOT PROVEN",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_TB_ATL",
+    "team": "ATL",
+    "opp": "TB",
+    "id": "weak_run_defense_more_carries",
+    "verdict": "NOT PROVEN",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_TEN_LV",
+    "team": "LV",
+    "opp": "TEN",
+    "id": "weak_run_defense_more_carries",
+    "verdict": "NOT PROVEN",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_TEN_LV",
+    "team": "TEN",
+    "opp": "LV",
+    "id": "weak_run_defense_more_carries",
+    "verdict": "NOT PROVEN",
+    "use": "Judge carries by the team and score, yards per carry by the defense",
+    "from": "Bills at Broncos"
+   },
+   {
+    "game_id": "2026_16_ARI_NO",
+    "team": "NO",
+    "opp": "ARI",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_CAR_PIT",
+    "team": "CAR",
+    "opp": "PIT",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_CLE_BAL",
+    "team": "BAL",
+    "opp": "CLE",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_JAX_DAL",
+    "team": "JAX",
+    "opp": "DAL",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_LAC_MIA",
+    "team": "LAC",
+    "opp": "MIA",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_NE_NYJ",
+    "team": "NYJ",
+    "opp": "NE",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_NYG_DET",
+    "team": "DET",
+    "opp": "NYG",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_SF_KC",
+    "team": "SF",
+    "opp": "KC",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_TB_ATL",
+    "team": "TB",
+    "opp": "ATL",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_TEN_LV",
+    "team": "LV",
+    "opp": "TEN",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   },
+   {
+    "game_id": "2026_16_WAS_MIN",
+    "team": "MIN",
+    "opp": "WAS",
+    "id": "low_total_top_receiver",
+    "verdict": "NOT PROVEN",
+    "use": "Small favorites do not need the pass",
+    "from": "Packers at Bears"
+   }
+  ],
+  "recall_worth": {
+   "pass_lean": {
+    "2025": [
+     0.2031,
+     0.1231,
+     0.2831
+    ],
+    "2026": [
+     0.1238,
+     0.0157,
+     0.2318
+    ],
+    "useful": true
+   },
+   "rb1_carries": {
+    "2025": [
+     0.0521,
+     -0.0334,
+     0.1376
+    ],
+    "2026": [
+     0.1266,
+     0.0268,
+     0.2265
+    ],
+    "useful": false
+   },
+   "wr1_yards": {
+    "2025": [
+     0.0181,
+     -0.06,
+     0.0961
+    ],
+    "2026": [
+     -0.0285,
+     -0.1234,
+     0.0665
+    ],
+    "useful": false
+   },
+   "te1_yards": {
+    "2025": [
+     0.0494,
+     -0.0292,
+     0.128
+    ],
+    "2026": [
+     0.0203,
+     -0.0637,
+     0.1044
+    ],
+    "useful": false
+   },
+   "rb_catch_yards": {
+    "2025": [
+     0.0768,
+     -0.0086,
+     0.1623
+    ],
+    "2026": [
+     -0.0149,
+     -0.1201,
+     0.0903
+    ],
+    "useful": false
+   }
+  },
+  "alike": {
+   "2026_16_ARI_NO|ARI": {
+    "team": "ARI",
+    "opp": "NO",
+    "its_closest": [
+     "2026 week 15 vs NYJ: lead back +0 carries, passed -1 points",
+     "2026 week 13 vs PHI: lead back +18 carries, passed -13 points",
+     "2023 week 6 at LA, passed +2 points"
+    ],
+    "league": {
+     "pass_lean": -1.3
+    }
+   },
+   "2026_16_ARI_NO|NO": {
+    "team": "NO",
+    "opp": "ARI",
+    "its_closest": [
+     "2025 week 16 vs NYJ, passed +19 points",
+     "2024 week 14 at NYG: lead back -0 carries, passed -0 points",
+     "2026 week 10 vs CAR: lead back -5 carries, passed +7 points"
+    ],
+    "league": {
+     "pass_lean": 1.4
+    }
+   },
+   "2026_16_CAR_PIT|CAR": {
+    "team": "CAR",
+    "opp": "PIT",
+    "its_closest": [
+     "2026 week 2 at ATL: lead back +3 carries, passed +10 points",
+     "2026 week 7 vs TB: lead back -8 carries, passed +2 points",
+     "2026 week 11 vs BAL: lead back +10 carries, passed -5 points"
+    ],
+    "league": {
+     "pass_lean": 2.3
+    }
+   },
+   "2026_16_CAR_PIT|PIT": {
+    "team": "PIT",
+    "opp": "CAR",
+    "its_closest": [
+     "2023 week 17 at SEA: lead back +13 carries, passed -11 points",
+     "2023 week 16 vs CIN: lead back +6 carries, passed +7 points",
+     "2024 week 18 vs CIN: lead back -2 carries, passed -2 points"
+    ],
+    "league": {
+     "pass_lean": 1.2
+    }
+   },
+   "2026_16_CIN_IND|CIN": {
+    "team": "CIN",
+    "opp": "IND",
+    "its_closest": [
+     "2024 week 16 vs CLE: lead back +2 carries, passed +6 points",
+     "2024 week 9 vs LV: lead back +17 carries, passed +5 points",
+     "2026 week 12 vs NO: lead back +1 carries, passed -12 points"
+    ],
+    "league": {
+     "pass_lean": -1.8
+    }
+   },
+   "2026_16_CIN_IND|IND": {
+    "team": "IND",
+    "opp": "CIN",
+    "its_closest": [
+     "2026 week 9 vs DAL: lead back -5 carries, passed +8 points",
+     "2026 week 14 at PHI: lead back +14 carries, passed -2 points",
+     "2024 week 5 at JAX, passed +14 points"
+    ],
+    "league": {
+     "pass_lean": 0.7
+    }
+   },
+   "2026_16_CLE_BAL|BAL": {
+    "team": "BAL",
+    "opp": "CLE",
+    "its_closest": [
+     "2025 week 8 vs CHI: lead back +4 carries, passed -2 points",
+     "2023 week 6 at TEN: lead back +4 carries, passed -1 points",
+     "2026 week 11 at CAR: lead back -4 carries, passed +9 points"
+    ],
+    "league": {
+     "pass_lean": 0.0
+    }
+   },
+   "2026_16_CLE_BAL|CLE": {
+    "team": "CLE",
+    "opp": "BAL",
+    "its_closest": [
+     "2026 week 8 at PIT: lead back -4 carries, passed +6 points",
+     "2024 week 15 vs KC: lead back -4 carries, passed +1 points",
+     "2024 week 4 at LV: lead back -6 carries, passed +4 points"
+    ],
+    "league": {
+     "pass_lean": -0.4
+    }
+   },
+   "2026_16_JAX_DAL|DAL": {
+    "team": "DAL",
+    "opp": "JAX",
+    "its_closest": [
+     "2026 week 4 at HOU: lead back +4 carries, passed +2 points",
+     "2023 week 16 at MIA: lead back -2 carries, passed +0 points",
+     "2026 week 15 at LA: lead back -3 carries, passed +1 points"
+    ],
+    "league": {
+     "pass_lean": 1.2
+    }
+   },
+   "2026_16_JAX_DAL|JAX": {
+    "team": "JAX",
+    "opp": "DAL",
+    "its_closest": [
+     "2025 week 12 at ARI: lead back -0 carries, passed +4 points",
+     "2025 week 1 vs CAR: lead back -6 carries, passed +5 points",
+     "2025 week 15 vs NYJ: lead back -3 carries, passed +13 points"
+    ],
+    "league": {
+     "pass_lean": -0.7
+    }
+   },
+   "2026_16_LAC_MIA|LAC": {
+    "team": "LAC",
+    "opp": "MIA",
+    "its_closest": [
+     "2026 week 11 vs NYJ: lead back +0 carries, passed -9 points",
+     "2026 week 14 at LV: lead back +1 carries, passed +15 points",
+     "2024 week 7 at ARI: lead back -2 carries, passed +5 points"
+    ],
+    "league": {
+     "pass_lean": 0.1
+    }
+   },
+   "2026_16_LAC_MIA|MIA": {
+    "team": "MIA",
+    "opp": "LAC",
+    "its_closest": [
+     "2026 week 7 at NYJ: lead back +16 carries, passed -1 points",
+     "2026 week 5 vs CIN, passed -11 points",
+     "2026 week 1 at LV: lead back -4 carries, passed +5 points"
+    ],
+    "league": {
+     "pass_lean": 2.6
+    }
+   },
+   "2026_16_NE_NYJ|NE": {
+    "team": "NE",
+    "opp": "NYJ",
+    "its_closest": [
+     "2024 week 17 vs LAC: lead back -12 carries, passed -3 points",
+     "2024 week 15 at ARI: lead back -2 carries, passed -3 points",
+     "2025 week 3 vs PIT: lead back -7 carries, passed +8 points"
+    ],
+    "league": {
+     "pass_lean": -0.1
+    }
+   },
+   "2026_16_NE_NYJ|NYJ": {
+    "team": "NYJ",
+    "opp": "NE",
+    "its_closest": [
+     "2026 week 14 vs DEN: lead back -4 carries, passed -1 points",
+     "2025 week 14 vs MIA: lead back -2 carries, passed +3 points",
+     "2024 week 9 vs HOU: lead back +0 carries, passed +4 points"
+    ],
+    "league": {
+     "pass_lean": 0.1
+    }
+   },
+   "2026_16_NYG_DET|DET": {
+    "team": "DET",
+    "opp": "NYG",
+    "its_closest": [
+     "2026 week 4 at CAR: lead back -2 carries, passed +5 points",
+     "2025 week 16 vs PIT: lead back -7 carries, passed +13 points",
+     "2024 week 16 at CHI: lead back +10 carries, passed +1 points"
+    ],
+    "league": {
+     "pass_lean": 1.8
+    }
+   },
+   "2026_16_NYG_DET|NYG": {
+    "team": "NYG",
+    "opp": "DET",
+    "its_closest": [
+     "2025 week 13 at NE: lead back -3 carries, passed -12 points",
+     "2026 week 2 at LA: lead back -2 carries, passed -1 points",
+     "2026 week 13 vs SF, passed +6 points"
+    ],
+    "league": {
+     "pass_lean": 0.4
+    }
+   },
+   "2026_16_SF_KC|KC": {
+    "team": "KC",
+    "opp": "SF",
+    "its_closest": [
+     "2024 week 7 at SF: lead back +10 carries, passed -5 points",
+     "2023 week 22 vs SF: lead back +0 carries, passed -3 points",
+     "2024 week 11 at BUF: lead back -2 carries, passed +6 points"
+    ],
+    "league": {
+     "pass_lean": -1.8
+    }
+   },
+   "2026_16_SF_KC|SF": {
+    "team": "SF",
+    "opp": "KC",
+    "its_closest": [
+     "2025 week 17 vs CHI: lead back +4 carries, passed -1 points",
+     "2026 week 13 at NYG: lead back +2 carries, passed +5 points",
+     "2026 week 14 vs LA: lead back +2 carries, passed +0 points"
+    ],
+    "league": {
+     "pass_lean": -2.0
+    }
+   },
+   "2026_16_TB_ATL|ATL": {
+    "team": "ATL",
+    "opp": "TB",
+    "its_closest": [
+     "2026 week 8 at TB: lead back +1 carries, passed -13 points",
+     "2024 week 3 vs KC: lead back +2 carries, passed -2 points",
+     "2026 week 15 at WAS: lead back +6 carries, passed -8 points"
+    ],
+    "league": {
+     "pass_lean": 2.0
+    }
+   },
+   "2026_16_TB_ATL|TB": {
+    "team": "TB",
+    "opp": "ATL",
+    "its_closest": [
+     "2026 week 8 vs ATL: lead back +9 carries, passed -36 points",
+     "2026 week 13 vs LAC: lead back +11 carries, passed -4 points",
+     "2026 week 12 vs CAR: lead back -4 carries, passed +13 points"
+    ],
+    "league": {
+     "pass_lean": 1.6
+    }
+   },
+   "2026_16_TEN_LV|LV": {
+    "team": "LV",
+    "opp": "TEN",
+    "its_closest": [
+     "2026 week 14 vs LAC: lead back +4 carries, passed -2 points",
+     "2025 week 6 vs TEN: lead back +7 carries, passed -1 points",
+     "2026 week 1 vs MIA: lead back +6 carries, passed -2 points"
+    ],
+    "league": {
+     "pass_lean": 2.3
+    }
+   },
+   "2026_16_TEN_LV|TEN": {
+    "team": "TEN",
+    "opp": "LV",
+    "its_closest": [
+     "2024 week 14 vs JAX: lead back +6 carries, passed -3 points",
+     "2024 week 17 at JAX, passed -12 points",
+     "2026 week 11 at DAL: lead back +5 carries, passed -13 points"
+    ],
+    "league": {
+     "pass_lean": 0.9
+    }
+   },
+   "2026_16_WAS_MIN|MIN": {
+    "team": "MIN",
+    "opp": "WAS",
+    "its_closest": [
+     "2025 week 11 vs CHI: lead back +6 carries, passed -13 points",
+     "2026 week 14 at NE: lead back +1 carries, passed -0 points",
+     "2025 week 4 at PIT: lead back +5 carries, passed -0 points"
+    ],
+    "league": {
+     "pass_lean": -1.1
+    }
+   },
+   "2026_16_WAS_MIN|WAS": {
+    "team": "WAS",
+    "opp": "MIN",
+    "its_closest": [
+     "2026 week 1 at PHI: lead back +5 carries, passed +1 points",
+     "2025 week 18 at PHI: lead back +3 carries, passed -7 points",
+     "2026 week 10 at NYG, passed +7 points"
+    ],
+    "league": {
+     "pass_lean": -3.0
+    }
+   }
   }
  }
 }

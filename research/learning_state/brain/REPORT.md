@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-26T10:34:27+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-26T13:30:58+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -33,7 +33,7 @@ Rule: our chance beats the price by 2% or more, one book, last saved price befor
 | 2026 | 818 | 56.6% | 56.1% | 54.7% | 2.9% (-4.0% to 9.9%) |
 | together | 1,838 | 55.9% | 55.7% | 54.1% | 2.8% (-1.8% to 7.5%) |
 
-0.1% of these picks are overs. Frozen before kickoff and graded since: 0 picks in 0 games.
+0.1% of these picks are overs. Frozen before kickoff and graded since: 3 picks in 4 games, hit 66.7%.
 
 ## What are we getting wrong?
 
@@ -41,12 +41,161 @@ Rule: our chance beats the price by 2% or more, one book, last saved price befor
 - Why do we project rush + rec yards, RB too low? (leans 0.06 of a typical miss, 1,585 forecasts)
 - Why do we project carries, RB too low? (leans 0.05 of a typical miss, 1,603 forecasts)
 
+## What did it learn, and does it still hold?
+
+Fixed rules, not thought: every lesson is measured again each run. Points above or below what was expected, 95% interval. "New games" are only those played after the lesson was learned.
+
+| Lesson | 2025 | 2026 | New games | Verdict | What it changes |
+|---|---|---|---|---|---|
+| A line at least 1.25 times a player's usual marks a breakout more often than our chance says. | +5.0 (-1.3 to +11.2) | +8.5 (+1.8 to +15.3) | 0 | NOT PROVEN | Listed in the report and logged as a breakout call |
+| When the line is at least 1.2 times our number, the player usually beats our number: we are too low. | +5.5 (+2.4 to +8.5) | +8.3 (+4.9 to +11.7) | 0 | HOLDS IN BOTH SEASONS | Marks the projection as doubted |
+| The gap is not a bet. Those players finish under the line a little more than half the time, but the price already asks for it. | +2.2 (-4.8 to +9.1) | +1.6 (-4.3 to +7.6) | 0 | HOLDS IN BOTH SEASONS | Stops a pick made only because our number is far from the line |
+| Rushing yards are closer when moved a quarter of the way to the line. (Measured here by average miss; the judge accepted it on the whole range.) | +0.10 (-0.02 to +0.23) | +0.30 (+0.17 to +0.42) | 0 | NOT PROVEN | Changes every rushing-yards number |
+| Picks 2 points or more from the price hit less often than we say. | -4.0 (-10.3 to +2.2) | -2.6 (-8.9 to +3.7) | 5 | NOT PROVEN | Runs the news check a second time and can hold the pick |
+| The model's top three breakout chances in a game come true about as often as it says. | -3.5 (-6.5 to -0.5) | +0.3 (-2.9 to +3.5) | 0 | DOUBTED | Sets who is named as a breakout |
+
+Rushing is in yards of average miss saved; the others are percentage points.
+
+### Finished games, frozen forecasts
+
+| Game | Forecasts | Inside the 80% range | Right side of the line | Results from |
+|---|---|---|---|---|
+| 2026_16_BUF_DEN | 61 | 90% | 13 of 34 | game book |
+| 2026_16_GB_CHI | 50 | 86% | 16 of 29 | game book |
+| 2026_16_HOU_PHI | 23 | 96% | 6 of 11 | game book |
+| 2026_16_LA_SEA | 45 | 93% | 10 of 25 | game book |
+
+### Outside the range, and why
+
+| Game | Player | Said | Got | Cause | Detail | Known before kickoff |
+|---|---|---|---|---|---|---|
+| BUF_DEN | Pat Bryant | 6 targets | 11 | chances | 11 against 6 expected | his snaps were up 10 points; we were 1.25 times his usual or more |
+| BUF_DEN | Evan Engram | 2 catches | 0 | yards per chance | 4 targets against 3 expected | his snaps were up 10 points; the line was under five sixths of our number; the line was three quarters of his usual or less |
+| BUF_DEN | Dalton Kincaid | 3 catches | 7 | chances | 8 targets against 5 expected | nothing we track |
+| BUF_DEN | Pat Bryant | 3.9 catches | 10 | chances | 11 targets against 6 expected | his snaps were up 10 points; the line was 1.25 times his usual or more |
+| BUF_DEN | Pat Bryant | 44.4 receiving yards | 131 | chances | 11 targets against 6 expected | his snaps were up 10 points; the line was 1.2 times our number or more; the line was 1.25 times his usual or more |
+| BUF_DEN | Pat Bryant | 45.1 rushing plus receiving yards | 131 | mixed | 131 against 45.1 expected | his snaps were up 10 points |
+| GB_CHI | Rome Odunze | 6.1 targets | 2 | chances | 2 against 6.1 expected | nothing we track |
+| GB_CHI | Savion Williams | 3 catches | 6 | chances | 8 targets against 4.1 expected | his snaps were up 10 points; the line was under five sixths of our number; the line was 1.25 times his usual or more; we were 1.25 times his usual or more |
+| GB_CHI | Savion Williams | 29.2 receiving yards | 105 | yards per chance | 8 targets against 4.1 expected | his snaps were up 10 points; the line was 1.25 times his usual or more; we were 1.25 times his usual or more |
+| GB_CHI | D'Andre Swift | 10.2 carries | 19 | chances | 19 against 10.2 expected | we were three quarters of his usual or less |
+| GB_CHI | Rome Odunze | 58.1 rushing plus receiving yards | 16 | mixed | 16 against 58.1 expected | nothing we track |
+| GB_CHI | Savion Williams | 22 rushing plus receiving yards | 105 | mixed | 105 against 22 expected | his snaps were up 10 points; the line was 1.2 times our number or more; the line was 1.25 times his usual or more |
+| GB_CHI | Caleb Williams | 240.1 passing yards | 120 | yards per chance | 28 passes against 31.2 expected | nothing we track |
+| HOU_PHI | A.J. Dillon | 5.9 carries | 14 | chances | 14 against 5.9 expected | the quarterback was new |
+| LA_SEA | Kyren Williams | 3 targets | 9 | chances | 9 against 3 expected | his snaps were down 10 points |
+| LA_SEA | Konata Mumpfield | 5.1 targets | 12 | chances | 12 against 5.1 expected | his snaps were up 10 points; we were 1.25 times his usual or more |
+| LA_SEA | Kyren Williams | 2 catches | 6 | chances | 9 targets against 3 expected | his snaps were down 10 points; the line was 1.2 times our number or more; we were three quarters of his usual or less |
+
+### Ideas it formed from its own misses
+
+22 so far: 1 held in both seasons, 17 rejected, 4 with too few past cases. An idea that held changes no number until `judge` accepts a fix built on it.
+
+| Idea | Came from | 2025 | 2026 |
+|---|---|---|---|
+| We are too low on receiving yards when the line was 1.2 times our number or more. | Pat Bryant (BUF at DEN) | +13.5 (+5.9 to +21.0) | +6.5 (+1.6 to +11.3) |
+
+### Questions it asks its own projections
+
+Of 13 doubts tried, 0 really go with bigger misses in both seasons: none. Those, and the ideas above that held, raise the doubt to HIGH.
+
+| Player | We say | Line | Doubt | Rests on |
+|---|---|---|---|---|
+| Darnell Washington (PIT) | 4.6 receiving yards | 12.5 | the line was 1.2 times our number or more (we are usually too low) | 2 targets. At 0 he gets about 0, at 4.9 about 11 |
+| Jaylen Warren (PIT) | 8.5 receiving yards | 17.5 | the line was 1.2 times our number or more (we are usually too low) | 2.9 targets. At 1 he gets about 3, at 5.9 about 17 |
+| Tez Johnson (TB) | 4.5 receiving yards | 7.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Cyrus Allen (KC) | 10.8 receiving yards | 17.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Breece Hall (NYJ) | 10 receiving yards | 15.5 | the line was 1.2 times our number or more (we are usually too low) | 2 targets. At 0 he gets about 0, at 5 about 25 |
+| Jordan Watkins (SF) | 20.6 receiving yards | 31.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Kenyon Sadiq (NYJ) | 14.3 receiving yards | 20.5 | the line was 1.2 times our number or more (we are usually too low) | 2.1 targets. At 0 he gets about 0, at 5.2 about 35 |
+| Chuba Hubbard (CAR) | 13.8 receiving yards | 19.5 | the line was 1.2 times our number or more (we are usually too low) | 3.1 targets. At 1 he gets about 4, at 7.1 about 32 |
+| Zachariah Branch (ATL) | 25.3 receiving yards | 35.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 1 he gets about 6, at 7.8 about 48 |
+| DeMarcus Robinson (SF) | 14.4 receiving yards | 19.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Travis Kelce (KC) | 44.2 receiving yards | 58.5 | the line was 1.2 times our number or more (we are usually too low) | 6.8 targets. At 3.1 he gets about 20, at 11 about 72 |
+| Travis Etienne (NO) | 9.6 receiving yards | 12.5 | the line was 1.2 times our number or more (we are usually too low) | 1.9 targets. At 0 he gets about 0, at 4.8 about 24 |
+| Josh Williams (TB) | 14.3 receiving yards | 18.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Jahmyr Gibbs (DET) | 27.5 receiving yards | 35.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 2 he gets about 13, at 8 about 54 |
+| Omar Cooper Jr. (NYJ) | 20.3 receiving yards | 25.5 | the line was 1.2 times our number or more (we are usually too low) | 2.9 targets. At 1 he gets about 7, at 5.9 about 41 |
+| Kenneth Walker III (KC) | 13.2 receiving yards | 16.5 | the line was 1.2 times our number or more (we are usually too low) | 3.1 targets. At 1 he gets about 4, at 6.1 about 26 |
+| Anthony Gould (IND) | 27.7 receiving yards | 33.5 | the line was 1.2 times our number or more (we are usually too low) |  |
+| Parker Washington (JAX) | 60.8 receiving yards | 73.5 | the line was 1.2 times our number or more (we are usually too low) | 6.9 targets. At 3.1 he gets about 27, at 11.1 about 98 |
+| Josh Downs (KC) | 30.2 receiving yards | 36.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 2 he gets about 15, at 8.1 about 60 |
+| Ted Hurst (TB) | 30.3 receiving yards | 36.5 | the line was 1.2 times our number or more (we are usually too low) | 4.1 targets. At 2 he gets about 15, at 7.9 about 58 |
+
+## Why were our reads wrong, and does the pattern repeat?
+
+Each question came from a finished game. It is tested on all past games, then matched to the coming ones. Difference from other games, 95% interval, number of team games.
+
+| Question | From | 2023 to 2025 | 2026 | Verdict | How to use it |
+|---|---|---|---|---|---|
+| Does a team throw more when the other passer is strong? | Bills at Broncos | -0.0 (-0.7 to +0.7), 396 | +0.1 (-1.3 to +1.4), 98 | NOT PROVEN | Do not cut a lead back because the other quarterback is good |
+| Does a team throw less on a defense that others run on? | Bills at Broncos | -1.8 (-2.5 to -1.0), 396 | -1.2 (-2.4 to +0.1), 112 | NOT PROVEN | A small push toward the run, not a promise of carries |
+| Does a lead back get more carries against a weak run defense? | Bills at Broncos | +0.6 (+0.1 to +1.2), 366 | -0.9 (-1.9 to +0.2), 110 | NOT PROVEN | Judge carries by the team and score, yards per carry by the defense |
+| When the top receiver is held, does the tight end gain? | Rams at Seahawks | +8.6 (+4.8 to +12.4), 236 | +11.2 (+4.7 to +17.7), 71 | HELD | Pair a top-receiver under with the tight end over. Never play both overs for this reason. It cannot be seen before kickoff |
+| When the top receiver is held, do the backs gain through the air? | Rams at Seahawks | +4.4 (+1.3 to +7.5), 242 | +7.6 (+2.2 to +13.1), 71 | HELD | Second place after the tight end |
+| Is a top receiver below his usual when his team is favored by 3 to 7? | Packers at Bears | -2.9 (-6.7 to +1.0), 430 | +3.8 (-3.4 to +11.0), 135 | NOT PROVEN | Small favorites do not need the pass |
+
+### Still open
+
+- Packers at Bears: Does a returning tight end take snaps from the receivers? Teams getting a tight end back after two or more missed games used more of them, but only 21 cases are stored, 5 this season.
+
+### Coming games in a situation we have learned about
+
+None fits a pattern that held.
+
+Fits a pattern that is not proven, so do not lean on it:
+
+- Does a team throw more when the other passer is strong? PIT, IND, JAX, NYG, KC.
+- Does a team throw less on a defense that others run on? BAL, JAX, SF, WAS.
+- Does a lead back get more carries against a weak run defense? ARI, PIT, JAX, LAC, ATL, LV, TEN.
+- Is a top receiver below his usual when his team is favored by 3 to 7? NO, CAR, BAL, JAX, LAC, NYJ, DET, SF, TB, LV, MIN.
+
+### Do the most alike past games predict the next one?
+
+Yes for: pass rate over expected, against its own recent games.
+
+Points of pass rate against the team's own recent games, from the 40 most alike games. A weak signal: it explains 1 to 4% of what happens, and the judge rejected it as a model input.
+
+| Leans to the run |  | Leans to the pass |  |
+|---|---|---|---|
+| WAS | -3.0 | MIA | +2.6 |
+| SF | -2.0 | LV | +2.3 |
+| CIN | -1.8 | CAR | +2.3 |
+| KC | -1.8 | ATL | +2.0 |
+| ARI | -1.3 | DET | +1.8 |
+
+| Game | Team | Its own closest past games |
+|---|---|---|
+| 2026_16_ARI_NO | ARI | 2026 week 15 vs NYJ: lead back +0 carries, passed -1 points; 2026 week 13 vs PHI: lead back +18 carries, passed -13 points; 2023 week 6 at LA, passed +2 points |
+| 2026_16_ARI_NO | NO | 2025 week 16 vs NYJ, passed +19 points; 2024 week 14 at NYG: lead back -0 carries, passed -0 points; 2026 week 10 vs CAR: lead back -5 carries, passed +7 points |
+| 2026_16_CAR_PIT | CAR | 2026 week 2 at ATL: lead back +3 carries, passed +10 points; 2026 week 7 vs TB: lead back -8 carries, passed +2 points; 2026 week 11 vs BAL: lead back +10 carries, passed -5 points |
+| 2026_16_CAR_PIT | PIT | 2023 week 17 at SEA: lead back +13 carries, passed -11 points; 2023 week 16 vs CIN: lead back +6 carries, passed +7 points; 2024 week 18 vs CIN: lead back -2 carries, passed -2 points |
+| 2026_16_CIN_IND | CIN | 2024 week 16 vs CLE: lead back +2 carries, passed +6 points; 2024 week 9 vs LV: lead back +17 carries, passed +5 points; 2026 week 12 vs NO: lead back +1 carries, passed -12 points |
+| 2026_16_CIN_IND | IND | 2026 week 9 vs DAL: lead back -5 carries, passed +8 points; 2026 week 14 at PHI: lead back +14 carries, passed -2 points; 2024 week 5 at JAX, passed +14 points |
+| 2026_16_CLE_BAL | BAL | 2025 week 8 vs CHI: lead back +4 carries, passed -2 points; 2023 week 6 at TEN: lead back +4 carries, passed -1 points; 2026 week 11 at CAR: lead back -4 carries, passed +9 points |
+| 2026_16_CLE_BAL | CLE | 2026 week 8 at PIT: lead back -4 carries, passed +6 points; 2024 week 15 vs KC: lead back -4 carries, passed +1 points; 2024 week 4 at LV: lead back -6 carries, passed +4 points |
+| 2026_16_JAX_DAL | DAL | 2026 week 4 at HOU: lead back +4 carries, passed +2 points; 2023 week 16 at MIA: lead back -2 carries, passed +0 points; 2026 week 15 at LA: lead back -3 carries, passed +1 points |
+| 2026_16_JAX_DAL | JAX | 2025 week 12 at ARI: lead back -0 carries, passed +4 points; 2025 week 1 vs CAR: lead back -6 carries, passed +5 points; 2025 week 15 vs NYJ: lead back -3 carries, passed +13 points |
+| 2026_16_LAC_MIA | LAC | 2026 week 11 vs NYJ: lead back +0 carries, passed -9 points; 2026 week 14 at LV: lead back +1 carries, passed +15 points; 2024 week 7 at ARI: lead back -2 carries, passed +5 points |
+| 2026_16_LAC_MIA | MIA | 2026 week 7 at NYJ: lead back +16 carries, passed -1 points; 2026 week 5 vs CIN, passed -11 points; 2026 week 1 at LV: lead back -4 carries, passed +5 points |
+| 2026_16_NE_NYJ | NE | 2024 week 17 vs LAC: lead back -12 carries, passed -3 points; 2024 week 15 at ARI: lead back -2 carries, passed -3 points; 2025 week 3 vs PIT: lead back -7 carries, passed +8 points |
+| 2026_16_NE_NYJ | NYJ | 2026 week 14 vs DEN: lead back -4 carries, passed -1 points; 2025 week 14 vs MIA: lead back -2 carries, passed +3 points; 2024 week 9 vs HOU: lead back +0 carries, passed +4 points |
+| 2026_16_NYG_DET | DET | 2026 week 4 at CAR: lead back -2 carries, passed +5 points; 2025 week 16 vs PIT: lead back -7 carries, passed +13 points; 2024 week 16 at CHI: lead back +10 carries, passed +1 points |
+| 2026_16_NYG_DET | NYG | 2025 week 13 at NE: lead back -3 carries, passed -12 points; 2026 week 2 at LA: lead back -2 carries, passed -1 points; 2026 week 13 vs SF, passed +6 points |
+| 2026_16_SF_KC | KC | 2024 week 7 at SF: lead back +10 carries, passed -5 points; 2023 week 22 vs SF: lead back +0 carries, passed -3 points; 2024 week 11 at BUF: lead back -2 carries, passed +6 points |
+| 2026_16_SF_KC | SF | 2025 week 17 vs CHI: lead back +4 carries, passed -1 points; 2026 week 13 at NYG: lead back +2 carries, passed +5 points; 2026 week 14 vs LA: lead back +2 carries, passed +0 points |
+| 2026_16_TB_ATL | ATL | 2026 week 8 at TB: lead back +1 carries, passed -13 points; 2024 week 3 vs KC: lead back +2 carries, passed -2 points; 2026 week 15 at WAS: lead back +6 carries, passed -8 points |
+| 2026_16_TB_ATL | TB | 2026 week 8 vs ATL: lead back +9 carries, passed -36 points; 2026 week 13 vs LAC: lead back +11 carries, passed -4 points; 2026 week 12 vs CAR: lead back -4 carries, passed +13 points |
+| 2026_16_TEN_LV | LV | 2026 week 14 vs LAC: lead back +4 carries, passed -2 points; 2025 week 6 vs TEN: lead back +7 carries, passed -1 points; 2026 week 1 vs MIA: lead back +6 carries, passed -2 points |
+| 2026_16_TEN_LV | TEN | 2024 week 14 vs JAX: lead back +6 carries, passed -3 points; 2024 week 17 at JAX, passed -12 points; 2026 week 11 at DAL: lead back +5 carries, passed -13 points |
+| 2026_16_WAS_MIN | MIN | 2025 week 11 vs CHI: lead back +6 carries, passed -13 points; 2026 week 14 at NE: lead back +1 carries, passed -0 points; 2025 week 4 at PIT: lead back +5 carries, passed -0 points |
+| 2026_16_WAS_MIN | WAS | 2026 week 1 at PHI: lead back +5 carries, passed +1 points; 2025 week 18 at PHI: lead back +3 carries, passed -7 points; 2026 week 10 at NYG, passed +7 points |
+
+
 ## Ideas tested
 
 | Idea | Question | 2025 | 2026 | Verdict |
 |---|---|---|---|---|
-| air_yards | Does knowing how deep his targets are improve yards? | 0.1% | 0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
-| red_zone | Does red-zone usage say anything recent usage does not? | 0.0% | 0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | only_since_2024 | Does 2023 hurt, because it has no snap counts? | 0.4% | -0.4% | REJECTED: no clear gain in 2026 |
 | ridge_only | Are the trees needed at all? | -0.6% | -0.7% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | more_trees | Is the model too simple to find how things combine? | -0.0% | 0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
@@ -65,12 +214,14 @@ Rule: our chance beats the price by 2% or more, one book, last saved price befor
 | stronger_ridge | Does the regression chase noise? | 0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | no_qb | Does the quarterback group matter after team volume? | -0.0% | 0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | rush_line_lean | Are rushing yards closer when the range moves a quarter of the way to the line? (research/miss_review) | 0.1% | 0.1% | ACCEPTED: beats the champion in both seasons |
+| alike_games | Are forecasts closer when the model recalls how much teams threw in the 40 most alike earlier games? (Bills at Broncos) | 0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
+| far_line_half | Are receiving yards closer when moved halfway to a line that is 1.2 times ours or more? (Pat Bryant) | 0.1% | 0.1% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 
 Left to test: 11.
 
 ## Coming games
 
-Player status read 2026-12-26T10:34:08+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
+Player status read 2026-12-26T13:30:25+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
 
 - 2026_16_ARI_NO: ARI: out: Kedon Slovis (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at New Orleans; sleeper: Out)
 - 2026_16_ARI_NO: ARI: Jeremiyah Love still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
