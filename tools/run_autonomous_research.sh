@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Render cron start command. Every stage writes a receipt (tools/execution_receipts.py), and the run ends with one line:
+# Daily learning run: GitHub Actions (.github/workflows/autonomous-learning.yml) or the Render cron. Every stage writes a receipt (tools/execution_receipts.py), and the run ends with one line:
 #   PRODUCTION_CERTIFICATION=ELIGIBLE|BLOCKED
 # A failed continuity check or a lesson store that could not be rebuilt blocks certification. Research still continues,
 # and says so. Exit codes: 1 tests, 2 sim tests, 3 engine audit, 4 calibration, 5 film gamebook, 6 learning cycle,
 # 7 durable state, 8 finished but continuity, the lesson store or durable artifacts failed; otherwise the refresh code.
 set -uo pipefail
 export PYTHONPATH="$PWD"
-export GHOST6_RUN_ID="${GHOST6_RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)-render}"
+if [ "${GITHUB_ACTIONS:-}" = true ]; then LEARNING_ENV=github; else LEARNING_ENV=render; fi
+export GHOST6_RUN_ID="${GHOST6_RUN_ID:-$(date -u +%Y%m%dT%H%M%SZ)-$LEARNING_ENV}"
 OUT=$(mktemp -d)
 OPERATIONAL_FAILURE=0
 stage() { python -m tools.execution_receipts run "$@"; }
@@ -43,7 +44,7 @@ stage --component film_gamebook --certifies -- python -m tools.phase1_film_gameb
 stage --component learning_tests --certifies -- python -m pytest -q tests/test_autonomous_learning.py tests/test_autonomous_engine_adapters.py tests/test_learning_memory.py tests/test_qb_learning.py tests/test_gradient_adapt.py tests/test_gamebook_intelligence.py tests/test_big_game_study.py tests/test_player_tier_study.py tests/test_target_share_study.py tests/test_throw_location_study.py tests/test_defense_side_study.py tests/test_pregame_board.py tests/test_player_allowed.py tests/test_team_identity.py tests/test_clearance_study.py tests/test_defense_rankings.py tests/test_forecast_accuracy.py tests/test_positional_memory.py tests/test_production_safety.py || exit 1
 stage --component learning_state_restore --certifies --retries 2 --output research/learning_memory/ledger.json -- bash tools/persist_learning_state.sh restore || exit 7
 # Strict: an unproven round trip blocks certification. Research goes on so the evidence is still collected.
-stage --component continuity_check --certifies --output research/learning_state/continuity.json -- python -m tools.verify_durable_store check --env render --strict || OPERATIONAL_FAILURE=1
+stage --component continuity_check --certifies --output research/learning_state/continuity.json -- python -m tools.verify_durable_store check --env "$LEARNING_ENV" --strict || OPERATIONAL_FAILURE=1
 python -m tools.verify_durable_store stalled
 stage --component learning_cycle --certifies --output research/learning_memory/ledger.json -- python -m tools.run_learning_cycle --ledger research/learning_memory/ledger.json || exit 6
 stage --component lesson_store --certifies --input research/learning_memory/ledger.json --output learning/lessons_store/lessons_shadow.json -- python -m tools.lesson_store_guard build || OPERATIONAL_FAILURE=1
@@ -52,8 +53,8 @@ WEEK=$(python -c "from datetime import datetime, timezone; from ghost6.core impo
 if [ -n "$WEEK" ]; then
   stage --component lesson_application --output research/learning_state/lesson_application.json -- python -m postgame_review.lesson_application --season "${WEEK% *}" --week "${WEEK#* }" --out research/learning_state/lesson_application.json || echo "LESSON_APPLICATION_TRACE_FAILED"
 fi
-python -m tools.verify_durable_store mark --env render
-# Ghost6 continuity marker (writer "render" via RENDER_SERVICE_ID); saved to data/learning-state with the journal.
+python -m tools.verify_durable_store mark --env "$LEARNING_ENV"
+# Ghost6 continuity marker (writer "render" via RENDER_SERVICE_ID, GHOST6_WRITER_ID on GitHub Actions); saved to data/learning-state with the journal.
 stage --component ghost6_continuity_marker -- python -m ghost6 continuity-marker || echo "GHOST6_MARKER_FAILED"
 python -m ghost6 health >/dev/null 2>&1 || echo "GHOST6_HEALTH_FAILED"
 # What the finished games say about our saved pregame decisions. Observations only: nothing here changes a model.
