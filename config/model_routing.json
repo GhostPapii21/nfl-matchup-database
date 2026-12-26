@@ -1,0 +1,48 @@
+{
+  "_doc": "Which Claude model and effort runs which job. Read by tools/model_routing.py. Prices checked 2026-12-21 against platform.claude.com/docs/en/about-claude/pricing (USD per million tokens). Math never runs in the model: probabilities, de-vig, Kelly, pod pricing and slip pricing come from Python (betmath/, rico_slips/). The model only reads Python outputs, writes judgment and formats.",
+  "checked_utc": "2026-12-21T13:00:00Z",
+  "prices_per_mtok": {
+    "claude-opus-5-5":   {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write_5m": 5.00,  "batch_input": 2.00, "batch_output": 10.00},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write_5m": 2.50,  "batch_input": 1.00, "batch_output": 5.00},
+    "claude-haiku-5-5":  {"input": 0.10, "output": 0.50,  "cache_read": 0.01, "cache_write_5m": 0.125, "batch_input": 0.05, "batch_output": 0.25,
+                          "_note": "prices for prompts up to 100,000 tokens; above that the whole request is billed at 0.50 / 2.50 (5x). Keep Haiku prompts under 100K."},
+    "claude-fable-5-2":  {"input": 8.00, "output": 40.00, "cache_read": 0.20, "cache_write_5m": 10.00, "batch_input": 4.00, "batch_output": 20.00}
+  },
+  "routes": {
+    "engine_build": {
+      "what": "Writing or changing engines, features, backtests, the slip generator code, pod pricer (Claude Code sessions in this project).",
+      "model": "claude-opus-5-5", "effort": "high",
+      "why": "Opus 5.5 defaults to effort medium, so high must be set explicitly. Use xhigh for long multi-file refactors."
+    },
+    "hard_escalation": {
+      "what": "Only when an Opus 5.5 high session has failed a specific hard statistical problem (correlation structure, self-tuning loop) on its own evals.",
+      "model": "claude-fable-5-2", "effort": "high",
+      "why": "2x Opus price. Start at high; xhigh only where a gain is measured."
+    },
+    "slip_assembly": {
+      "what": "Pre-lock: read the Python slip/pod output, check news and inactives against it, drop legs that the news breaks, write the card. Never price a leg or a slip in text.",
+      "model": "claude-sonnet-5-5", "effort": "high",
+      "why": "Half the Opus price, fast, strong tool use. high is Sonnet 5.5's default."
+    },
+    "news_parse": {
+      "what": "Beat-writer posts, injury reports, inactives lists, line snapshots -> clean JSON for Python.",
+      "model": "claude-haiku-5-5", "effort": "low",
+      "why": "Cheapest. Structured outputs for the JSON. No server-side refusal fallback on Haiku: handle stop_reason refusal in code."
+    },
+    "miss_audit": {
+      "what": "Post-slate error taxonomy: why each leg and slip missed (script, snap shift, injury, variance). Not time-sensitive.",
+      "model": "claude-opus-5-5", "effort": "high", "batch": true,
+      "why": "Message Batches API = 50% off every token (2 / 10 per MTok on Opus 5.5)."
+    }
+  },
+  "api_rules": [
+    "Put static text (MASTER_PROMPT rules, schemas, slip constraints) first and mark it with cache_control; volatile text (today's lines, timestamps) after it.",
+    "Opus 5.5 and Sonnet 5.5: send fallbacks 'default' with beta server-side-fallback-2026-07-01; always check stop_reason before reading content.",
+    "Opus 5.5 and Sonnet 5.5: forced tool_choice any/tool returns 400; use auto + strict tools or structured outputs.",
+    "No temperature/top_p/top_k and no assistant prefill on these models."
+  ],
+  "slips": {
+    "default_structure": "current",
+    "pod_option": "--structure pods_222 or pods_221 (rico_slips/pods.py). Stays an option until it beats the current generator in research/slip_pods_2026-12-21."
+  }
+}
