@@ -1,0 +1,109 @@
+{
+ "actual_sources": {
+  "espn_summary": {
+   "retrieved_utc": "2026-12-26T03:24:18+00:00",
+   "sha256": "9722b3f5442c653e8ba971514b2d6fd828542bfdeebe9f1633321590c60e6621",
+   "status": "STATUS_FINAL",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873142"
+  }
+ },
+ "counts": {
+  "flagged_prop": {
+   "actual_known": 206,
+   "closing_known": 246,
+   "edges": 0,
+   "rows": 246
+  },
+  "player_projection": {
+   "actual_known": 38,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 41
+  },
+  "team_market": {
+   "actual_known": 6,
+   "closing_known": 4,
+   "edges": 0,
+   "rows": 6
+  },
+  "team_projection": {
+   "actual_known": 8,
+   "closing_known": 0,
+   "edges": 0,
+   "rows": 8
+  }
+ },
+ "final_score": {
+  "BUF": 24,
+  "DEN": 20,
+  "pulled_utc": "2026-12-26T03:24:18+00:00",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873142 saved grading/results/sources/espn_summary_2026_16_BUF_DEN_401873142.json sha256_full_response=9722b3f5442c653e8ba971514b2d6fd828542bfdeebe9f1633321590c60e6621"
+ },
+ "freeze_ref": "working tree",
+ "game_id": "2026_16_BUF_DEN",
+ "graded_utc": "2026-12-26T03:24:18+00:00",
+ "holdout_by_market_type": {
+  "moneyline": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "receiving_yards": {
+   "beat_close": 14,
+   "did_not_beat": 35,
+   "holdout_ready": true,
+   "min_n": 30,
+   "n": 49,
+   "positive": false
+  },
+  "receptions": {
+   "beat_close": 13,
+   "did_not_beat": 24,
+   "holdout_ready": true,
+   "min_n": 30,
+   "n": 37,
+   "positive": false
+  },
+  "rush_rec_yards": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "rushing_yards": {
+   "beat_close": 11,
+   "did_not_beat": 12,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 23,
+   "positive": false
+  },
+  "spread": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  },
+  "total": {
+   "beat_close": 0,
+   "did_not_beat": 0,
+   "holdout_ready": false,
+   "min_n": 30,
+   "n": 0,
+   "positive": false
+  }
+ },
+ "kickoff_utc": "2026-12-25T21:30:00+00:00",
+ "packet_source": "git:8427d47f0c8782006952481232ebf958e87d639e:pregame/packets/2026_16_BUF_DEN/packet.json",
+ "projection_ready": false,
+ "research_artifacts": {},
+ "schema": "grading.summary.v1",
+ "validation": "holdout met for some market types"
+}
