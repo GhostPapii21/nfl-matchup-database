@@ -1,10 +1,10 @@
 {
  "game_id": "2026_16_BUF_DEN",
- "written_at": "2026-12-26T03:24:36Z",
+ "written_at": "2026-12-26T04:32:23Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
- "gamebook_ingested": false,
+ "gamebook_ingested": true,
  "projections_graded": false,
  "projection_review_complete": true,
  "forecast_records_available": 0,
@@ -24,9 +24,9 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-26T03:23:35Z",
+  "at": "2026-12-26T04:31:20Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-25T23:30:38Z had 109 lessons / 61 games; restored 109 / 61",
+  "restart_persistence": "PASS: my last save 2026-12-26T03:25:16Z had 109 lessons / 61 games; restored 109 / 61",
   "render_to_github": "PASS: read render's save from 2026-12-25T15:59:31Z (109 lessons, 61 games)"
  },
  "projection_ready": false,
@@ -48,8 +48,8 @@
    "reason": "play-by-play stored"
   },
   "GAMEBOOK_INGESTED": {
-   "status": "PENDING",
-   "reason": "official game book not stored yet"
+   "status": "COMPLETE",
+   "reason": "official game book stored"
   },
   "ORIGINAL_FORECASTS_LOCATED": {
    "status": "COMPLETE",
@@ -114,7 +114,6 @@
   }
  },
  "open_learning_gates": [
-  "GAMEBOOK_INGESTED",
   "ORIGINAL_FORECASTS_GRADED",
   "STATISTICAL_MECHANISMS_GENERATED",
   "FILM_ANALYZED",
@@ -127,7 +126,6 @@
  ],
  "original_forecasts_settled": false,
  "outstanding_evidence_gaps": [
-  "gamebook_ingested",
   "projections_graded",
   "breakdown_written",
   "official_video_discovered",
@@ -143,11 +141,11 @@
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "db45b678d7b97897edc92a4e06ebfb2d9ca8b67dc24f234a1c40b0c9c50835e2",
-   "5e7efad77bd8af376e839f74d5c434af5d36d3aaea991fbc9b4b1d6d4fcd9013"
+   "fb1a7d82856c88a83ccbde63396a236514f5276beaf13f5d25d1aa9abeaa5248",
+   "13a258b03c1139be4e5e6b279a2b178b44e1f551faa320baf0e401919b56c12a"
   ],
-  "evidence_hash": "35b306ade26f2d05f57e702eaf4c658969d90fdbdc05b634a31aedf4df6045c1",
-  "journal_digest": "d2cc0fcfe7165ff020fa97bf65d8254465917653b797c985a0dc0f8706d5c139",
+  "evidence_hash": "8ed4ce5ca8197ba31ad099cf3751a03e3c749e36c6e240bdef702d50311b54ad",
+  "journal_digest": "2e749bd2f3f493990ac04c5053529b617c20bb69defd762996c7424d903e9271",
   "available_at": "2026-12-26T03:24:15Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0

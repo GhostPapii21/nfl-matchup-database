@@ -1,60 +1,60 @@
 {
  "schema": "learning-backlog/1",
  "season": 2026,
- "finished_games": 227,
+ "finished_games": 228,
  "games_learning_complete": 0,
  "summary": {
   "FINAL_GAME_DETECTED": {
-   "COMPLETE": 227
+   "COMPLETE": 228
   },
   "OFFICIAL_RESULTS_INGESTED": {
-   "COMPLETE": 227
+   "COMPLETE": 228
   },
   "GAMEBOOK_INGESTED": {
-   "COMPLETE": 227
+   "COMPLETE": 228
   },
   "ORIGINAL_FORECASTS_LOCATED": {
-   "COMPLETE": 91,
+   "COMPLETE": 92,
    "NOT_APPLICABLE": 136
   },
   "ORIGINAL_FORECASTS_GRADED": {
    "COMPLETE": 1,
-   "PARTIAL": 90,
+   "PARTIAL": 91,
    "NOT_APPLICABLE": 136
   },
   "STATISTICAL_MECHANISMS_GENERATED": {
    "COMPLETE": 46,
-   "PENDING": 181
+   "PENDING": 182
   },
   "FILM_ANALYZED": {
    "PARTIAL": 1,
-   "PENDING": 181,
+   "PENDING": 182,
    "BLOCKED": 45
   },
   "LESSONS_GENERATED": {
    "COMPLETE": 175,
-   "PENDING": 52
+   "PENDING": 53
   },
   "LESSONS_VALIDATED": {
    "COMPLETE": 175,
-   "PENDING": 52
+   "PENDING": 53
   },
   "LESSONS_PERSISTED": {
    "COMPLETE": 175,
-   "PENDING": 52
+   "PENDING": 53
   },
   "LESSONS_RECALLED": {
    "COMPLETE": 175,
-   "PENDING": 52
+   "PENDING": 53
   },
   "LESSONS_NUMERICALLY_APPLIED": {
    "COMPLETE": 134,
-   "PENDING": 79,
+   "PENDING": 80,
    "NOT_APPLICABLE": 14
   },
   "EFFECTIVENESS_MEASURED": {
    "COMPLETE": 134,
-   "PENDING": 79,
+   "PENDING": 80,
    "NOT_APPLICABLE": 14
   }
  },
@@ -18843,6 +18843,99 @@
        "actual_known": 258,
        "player_projections": 41,
        "player_projections_graded": 38
+      },
+      "snapshot_scores": 0,
+      "thesis_rows": 0
+     },
+     "settled": false
+    },
+    "STATISTICAL_MECHANISMS_GENERATED": {
+     "status": "PENDING",
+     "reason": "no postgame breakdown yet"
+    },
+    "FILM_ANALYZED": {
+     "status": "PENDING",
+     "reason": "NOT_STARTED"
+    },
+    "LESSONS_GENERATED": {
+     "status": "PENDING",
+     "reason": "no lesson in the ledger uses this game as evidence yet"
+    },
+    "LESSONS_VALIDATED": {
+     "status": "PENDING",
+     "reason": "no lesson from this game yet"
+    },
+    "LESSONS_PERSISTED": {
+     "status": "PENDING",
+     "reason": "no lesson from this game yet"
+    },
+    "LESSONS_RECALLED": {
+     "status": "PENDING",
+     "reason": "no lesson from this game yet"
+    },
+    "LESSONS_NUMERICALLY_APPLIED": {
+     "status": "PENDING",
+     "reason": "no lesson from this game yet"
+    },
+    "EFFECTIVENESS_MEASURED": {
+     "status": "PENDING",
+     "reason": "no lesson from this game yet"
+    }
+   },
+   "learning_complete": false,
+   "open_gates": [
+    "ORIGINAL_FORECASTS_GRADED",
+    "STATISTICAL_MECHANISMS_GENERATED",
+    "FILM_ANALYZED",
+    "LESSONS_GENERATED",
+    "LESSONS_VALIDATED",
+    "LESSONS_PERSISTED",
+    "LESSONS_RECALLED",
+    "LESSONS_NUMERICALLY_APPLIED",
+    "EFFECTIVENESS_MEASURED"
+   ],
+   "projection_ready": false
+  },
+  "2026_16_LA_SEA": {
+   "schema": "learning-gates/1",
+   "game_id": "2026_16_LA_SEA",
+   "gates": {
+    "FINAL_GAME_DETECTED": {
+     "status": "COMPLETE",
+     "reason": "final status recorded",
+     "source": "espn_scoreboard"
+    },
+    "OFFICIAL_RESULTS_INGESTED": {
+     "status": "COMPLETE",
+     "reason": "play-by-play stored"
+    },
+    "GAMEBOOK_INGESTED": {
+     "status": "COMPLETE",
+     "reason": "official game book stored"
+    },
+    "ORIGINAL_FORECASTS_LOCATED": {
+     "status": "COMPLETE",
+     "reason": "published before kickoff",
+     "counts": {
+      "ORIGINAL_PACKET": 1,
+      "ORIGINAL_LOCKED_SNAPSHOT": 0,
+      "ORIGINAL_BLUEPRINT_THESIS": 1
+     },
+     "proofs": [
+      "GIT_COMMIT_TIME"
+     ],
+     "retrospective": 0
+    },
+    "ORIGINAL_FORECASTS_GRADED": {
+     "status": "PARTIAL",
+     "reason": "blueprint thesis not graded; 24 of 276 packet rows have no actual (did not play or no name match)",
+     "graded": {
+      "packet": {
+       "source": "git:8427d47f0c8782006952481232ebf958e87d639e:pregame/packets/2026_16_LA_SEA/packet.json",
+       "rows": 276,
+       "actual_known": 252,
+       "player_projections": 38,
+       "player_projections_graded": 34
       },
       "snapshot_scores": 0,
       "thesis_rows": 0
