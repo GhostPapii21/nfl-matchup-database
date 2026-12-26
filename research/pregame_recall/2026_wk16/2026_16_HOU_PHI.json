@@ -85,15 +85,6 @@
     },
     {
      "role": "WR3",
-     "name": "Tank Dell",
-     "prior_target_share": 0.079,
-     "prior_rec_avg": 47.9,
-     "prior_rush_avg": 0.2,
-     "new": false,
-     "roster_week": 16
-    },
-    {
-     "role": "WR4",
      "name": "Marvin Harrison Jr.",
      "prior_target_share": 0.069,
      "prior_rec_avg": 38.1,
@@ -102,7 +93,7 @@
      "roster_week": 16
     },
     {
-     "role": "WR5",
+     "role": "WR4",
      "name": "Kayshon Boutte",
      "prior_target_share": 0.063,
      "prior_rec_avg": 35.9,
@@ -111,7 +102,7 @@
      "roster_week": 16
     },
     {
-     "role": "WR6",
+     "role": "WR5",
      "name": "Nikko Remigio",
      "prior_target_share": 0.002,
      "prior_rec_avg": 2.0,
@@ -139,19 +130,28 @@
     },
     {
      "role": "TE3",
-     "name": "Marlin Klein",
-     "prior_target_share": 0.022,
-     "prior_rec_avg": 16.8,
+     "name": "Brevin Jordan",
+     "prior_target_share": 0.006,
+     "prior_rec_avg": 4.0,
      "prior_rush_avg": 0.0,
      "new": false,
      "roster_week": 16
     },
     {
      "role": "TE4",
-     "name": "Brevin Jordan",
+     "name": "Cade Stover",
      "prior_target_share": 0.006,
-     "prior_rec_avg": 4.0,
-     "prior_rush_avg": 0.0,
+     "prior_rec_avg": 4.2,
+     "prior_rush_avg": 1.2,
+     "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "RB1",
+     "name": "Woody Marks",
+     "prior_target_share": 0.085,
+     "prior_rec_avg": 14.3,
+     "prior_rush_avg": 38.2,
      "new": false,
      "roster_week": 16
     }
@@ -571,15 +571,6 @@
     },
     {
      "role": "WR3",
-     "name": "Darius Cooper",
-     "prior_target_share": 0.114,
-     "prior_rec_avg": 27.7,
-     "prior_rush_avg": 0.0,
-     "new": false,
-     "roster_week": 16
-    },
-    {
-     "role": "WR4",
      "name": "Elijah Moore",
      "prior_target_share": 0.031,
      "prior_rec_avg": 16.0,
@@ -588,12 +579,21 @@
      "roster_week": 16
     },
     {
-     "role": "WR5",
+     "role": "WR4",
      "name": "Britain Covey",
      "prior_target_share": 0.007,
      "prior_rec_avg": 5.0,
      "prior_rush_avg": 3.7,
      "new": false,
+     "roster_week": 16
+    },
+    {
+     "role": "WR5",
+     "name": "Erik Ezukanma",
+     "prior_target_share": 0.0,
+     "prior_rec_avg": NaN,
+     "prior_rush_avg": NaN,
+     "new": true,
      "roster_week": 16
     },
     {
@@ -633,11 +633,11 @@
      "roster_week": 16
     },
     {
-     "role": "TE5",
-     "name": "Grant Calcaterra",
-     "prior_target_share": 0.005,
-     "prior_rec_avg": 3.0,
-     "prior_rush_avg": 0.0,
+     "role": "RB1",
+     "name": "Tank Bigsby",
+     "prior_target_share": 0.012,
+     "prior_rec_avg": 1.7,
+     "prior_rush_avg": 18.2,
      "new": false,
      "roster_week": 16
     }
@@ -991,36 +991,6 @@
   }
  ],
  "research_intake": [
-  {
-   "id": "cov-map-hou-wk15",
-   "lesson_id": "CM-HOU-wk15",
-   "teams": [
-    "HOU"
-   ],
-   "status": "research_only",
-   "claim": "Coverage map of the HOU defense, weeks 13, 14, 15: no zone leaked more than once.",
-   "verified_finding": "wk15 vs JAX: Parker Washington got open but was not paid: 4.3 yards of separation on 8 targets, only 33 yards against a 77 average. wk15 vs JAX: -0.97 points a dropback for JAX when HOU blitzed (13 plays), +0.36 when they did not (12). wk15 vs JAX: -0.56 points a dropback for JAX with JAX motion before the snap (14 plays), -0.05 without it (11). wk15 vs JAX: Quinn Ewers completed 16 points fewer than the throws called for, holding the ball 2.33 seconds.",
-   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
-   "available_at": "2026-12-22T19:58:56Z",
-   "observed_at": "2026-12-22T19:58:56Z",
-   "evidence_class": "descriptive_postgame_map",
-   "source_file": "research/learning_memory/research_intake/coverage_map_recent_games.json"
-  },
-  {
-   "id": "cov-map-phi-wk15",
-   "lesson_id": "CM-PHI-wk15",
-   "teams": [
-    "PHI"
-   ],
-   "status": "research_only",
-   "claim": "Coverage map of the PHI defense, weeks 13, 14, 15: no zone leaked more than once.",
-   "verified_finding": "wk15 vs SEA: 43 air yards of catchable balls to Cooper Kupp hit the ground. wk15 vs SEA: SEA went at Quinyon Mitchell: 6 of 9 for 53 yards. wk15 vs SEA: Sam Darnold completed 8 points more than the throws called for, holding the ball 2.98 seconds. wk14 vs IND: Anthony Gould got open but was not paid: 5.1 yards of separation on 5 targets, only 24 yards against a 31 average.",
-   "caveats": "Descriptive, weight 0. Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than before in the next game, and the season average already picks that up. Nothing else listed here was shown to repeat, so read it as what happened, not what will happen.",
-   "available_at": "2026-12-22T19:58:56Z",
-   "observed_at": "2026-12-22T19:58:56Z",
-   "evidence_class": "descriptive_postgame_map",
-   "source_file": "research/learning_memory/research_intake/coverage_map_recent_games.json"
-  },
   {
    "id": "W14-INTRA-01",
    "teams": [
@@ -2071,8 +2041,8 @@
  ],
  "receipt": {
   "status": "RECALLED",
-  "recalled_at": "2026-12-25T02:56:24Z",
-  "memory_snapshot_id": "12525c4269b2fbf2",
+  "recalled_at": "2026-12-26T15:13:15Z",
+  "memory_snapshot_id": "50709759c74b977f",
   "kickoff_utc": "2026-12-25T01:15:00+00:00",
   "intake_cutoff_utc": "2026-12-25T01:15:00+00:00",
   "cards_as_of_week": 15,
@@ -2080,7 +2050,7 @@
   "evidence_cutoff": "games before week 16",
   "lessons_recalled": 1,
   "lessons_rejected": 0,
-  "intake_notes": 19,
+  "intake_notes": 17,
   "numeric_adjustments_applied": 0
  }
 }

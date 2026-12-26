@@ -1,6 +1,6 @@
 # 2026_16_ARI_NO: coverage map
 
-Data through week 15, pulled 2026-12-25T02:50+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 16, pulled 2026-12-26T15:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 The map has Carson Beck at quarterback for ARI, but the schedule file lists Kedon Slovis. ESPN on 2026-12-21: Head coach Mike LaFleur confirmed Monday that Beck will start the Cardinals' Week 16 game against the Saints, Darren Urban of the team's official site reports.
 
@@ -8,22 +8,22 @@ The map has Carson Beck at quarterback for ARI, but the schedule file lists Kedo
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 144.1 yards (12), 10.0 catches (7); TE 60.9 yards (24), 5.3 catches (17); RB 37.1 yards (26), 4.2 catches (15). Slot 9.5 yards per target (24), outside 8.7 (17). Pass 242.1 (19), rush 133.9 (30).
+Allowed per game: WR 144.1 yards (12), 10.0 catches (7); TE 60.9 yards (24), 5.3 catches (18); RB 37.1 yards (26), 4.2 catches (16). Slot 9.5 yards per target (24), outside 8.7 (17). Pass 242.1 (20), rush 133.9 (30).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
-| deep left | 24.9 | 0.6 | 32 | 1.65 | 13 |
-| intermediate left | 26.9 | 1.4 | 29 | 1.25 | 30 |
+| deep left | 24.9 | 0.6 | 32 | 1.66 | 13 |
+| intermediate left | 26.9 | 1.4 | 29 | 1.26 | 30 |
 | behind the line right | 16.3 | 2.1 | 29 | 1.17 | 34 |
 | deep right | 15.0 | 0.3 | 22 | 1.12 | 9 |
-| behind the line left | 14.1 | 1.8 | 24 | 1.08 | 34 |
-| deep middle | 5.5 | 0.1 | 19 | 0.96 | 4 |
-| short left | 40.7 | 4.4 | 11 | 0.96 | 92 |
-| behind the line middle | 0.8 | 0.4 | 11 | 0.95 | 7 |
-| intermediate middle | 11.9 | 0.5 | 11 | 0.93 | 13 |
+| behind the line left | 14.1 | 1.8 | 26 | 1.09 | 34 |
+| deep middle | 5.5 | 0.1 | 18 | 0.96 | 4 |
+| short left | 40.7 | 4.4 | 11 | 0.95 | 92 |
+| behind the line middle | 0.8 | 0.4 | 12 | 0.95 | 7 |
+| intermediate middle | 11.9 | 0.5 | 10 | 0.92 | 13 |
 | short middle | 31.7 | 3.5 | 9 | 0.91 | 62 |
 | short right | 40.6 | 3.7 | 4 | 0.90 | 77 |
-| intermediate right | 13.7 | 0.7 | 11 | 0.85 | 28 |
+| intermediate right | 13.7 | 0.7 | 10 | 0.85 | 28 |
 
 ### In coverage, each defender's last seven games (Pro Football Reference charting)
 
@@ -32,20 +32,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Carl Granderson | WLB | 7 | 1 | 0.0 | 0.0 | 0.0 | 0 | 0 | 39.6 | 2 | too few throws | -0.2 |  |
-| Kaden Elliss | LILB | 7 | 24 | 3.0 | 33.0 | 9.6 | 1 | 0 | 120.7 | 4 | 61 of 65 | 35.4 | weak |
+| Kaden Elliss | LILB | 7 | 24 | 3.0 | 33.0 | 9.6 | 1 | 0 | 120.7 | 4 | 60 of 65 | 35.4 | weak |
 | Pete Werner | RILB | 7 | 17 | 1.4 | 14.1 | 5.8 | 1 | 0 | 95.0 | 4 | 14 of 65 | 19.9 |  |
 | Chase Young | SLB | 7 | 3 | 0.1 | 1.7 | 4.0 | 0 | 1 | 6.9 | 0 | too few throws | 1.7 |  |
-| Kool-Aid McKinstry | LCB | 7 | 39 | 3.1 | 38.6 | 6.9 | 0 | 0 | 77.9 | 0 | 60 of 92 | 35.8 |  |
-| Jordan Howden | SS | 7 | 18 | 1.7 | 21.6 | 8.4 | 1 | 0 | 111.1 | 0 | 28 of 62 | 18.9 |  |
-| Julian Blackmon | FS | 7 | 18 | 1.7 | 28.3 | 11.0 | 3 | 1 | 119.9 | 6 | 43 of 62 | 28.1 |  |
-| Martin Emerson Jr. | RCB | 7 | 27 | 2.0 | 40.0 | 10.4 | 1 | 2 | 70.0 | 7 | 64 of 92 | 36.6 | *** |
-| Quincy Riley | NB | 7 | 25 | 2.1 | 31.6 | 8.8 | 1 | 1 | 85.6 | 1 | 46 of 92 | 34.2 |  |
+| Kool-Aid McKinstry | LCB | 7 | 39 | 3.1 | 38.6 | 6.9 | 0 | 0 | 77.9 | 0 | 60 of 91 | 35.8 | *** |
+| Jordan Howden | SS | 7 | 18 | 1.7 | 21.6 | 8.4 | 1 | 0 | 111.1 | 0 | 28 of 61 | 18.9 |  |
+| Julian Blackmon | FS | 7 | 18 | 1.7 | 28.3 | 11.0 | 3 | 1 | 119.9 | 6 | 43 of 61 | 28.1 |  |
+| Quincy Riley | RCB | 7 | 25 | 2.1 | 31.6 | 8.8 | 1 | 1 | 85.6 | 1 | 47 of 91 | 34.2 |  |
+| Jonas Sanker | NB | 7 | 26 | 1.9 | 21.0 | 5.7 | 2 | 0 | 92.9 | 2 | 16 of 91 | 30.1 |  |
 
-- Cornerbacks: average 36.7 yards and 2.4 catches a man each game, 8.5 yards a target, rank 24 of 32 teams (3 men).
-- Linebackers: average 23.6 yards and 2.2 catches a man each game, 8.0 yards a target, rank 24 of 32 teams (2 men).
-- Safeties: average 24.9 yards and 1.7 catches a man each game, 9.7 yards a target, rank 19 of 32 teams (2 men).
+- Cornerbacks: average 30.4 yards and 2.4 catches a man each game, 7.1 yards a target, rank 12 of 32 teams (3 men).
+- Linebackers: average 23.6 yards and 2.2 catches a man each game, 8.0 yards a target, rank 23 of 32 teams (2 men).
+- Safeties: average 24.9 yards and 1.7 catches a man each game, 9.7 yards a target, rank 18 of 32 teams (2 men).
 
-The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 32.9 yards and 2.7 catches a game, linebacker 21.2 yards and 2.3 catches a game, safety 24.8 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -55,9 +55,8 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Simi Fehoko (WR) | Z | -3% | deep right | 11% | 20.0 | 4.0 | 80% |
 | Harrison Wallace III (WR) | SLOT | +1% | deep left | 6% | 58.6 | 6.6 | 77% |
 | Trey McBride (TE) | TE1 | +3% | behind the line right | 6% | 58.6 | 8.6 | 90% |
-| Elijah Higgins (TE) | TE2 | +5% | behind the line right | 19% | 5.4 | 1.0 | 40% |
+| Elijah Higgins (TE) | TE2 | +6% | behind the line right | 19% | 5.4 | 1.0 | 40% |
 | Tyler Allgeier (RB) | RB1 | +10% | behind the line right | 36% | 5.2 | 1.0 | 72% |
-| Bam Knight (RB) | RB2 | +9% | behind the line right | 19% | 5.2 | 1.2 | 27% |
 
 The numbers pick: breakout Reggie Virgil; edge Trey McBride.
 Personnel: 11 58%, 13 32%, 12 8%.
@@ -70,25 +69,25 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 15 | TB | 12 yards, 1 of 1 | Josh Williams (RB) 35 yards; Cade Otton (TE21) 32 yards |
-| 14 | CAR | 55 yards, 5 of 5, 1 TD | Tommy Tremble (TE27) 87 yards; Jonathon Brooks (RB21) 34 yards |
-| 13 | GB | 29 yards, 1 of 1 | Chris Brooks (RB45) 29 yards; Tucker Kraft (TE17) 17 yards |
+| 15 | TB | 12 yards, 1 of 1 | Josh Williams (RB) 35 yards; Cade Otton (TE20) 32 yards |
+| 14 | CAR | 55 yards, 5 of 5, 1 TD | Tommy Tremble (TE27) 87 yards; Jonathon Brooks (RB20) 34 yards |
+| 13 | GB | 29 yards, 1 of 1 | Chris Brooks (RB46) 29 yards; Tucker Kraft (TE16) 17 yards |
 | 12 | CIN | 13 yards, 1 of 2 | Jack Endries (TE61) 45 yards; Mike Gesicki (TE26) 11 yards |
-| 11 | CHI | 0 yards, 0 of 0 | Colston Loveland (TE15) 29 yards; Sam Roush (TE48) 19 yards |
-| 10 | CAR | 98 yards, 8 of 9 | Chuba Hubbard (RB11) 80 yards; Tommy Tremble (TE27) 48 yards |
+| 11 | CHI | 0 yards, 0 of 0 | Colston Loveland (TE17) 29 yards; Sam Roush (TE48) 19 yards |
+| 10 | CAR | 98 yards, 8 of 9 | Chuba Hubbard (RB10) 80 yards; Tommy Tremble (TE27) 48 yards |
 | 9 | CLE | 24 yards, 5 of 6 | Harold Fannin Jr. (TE4) 42 yards; Dylan Sampson (RB6) 27 yards |
 
-**Martin Emerson Jr. (RCB)**: 26 yards a game in 2 against offenses where a top-12 receiver led the way, 46 in the other 5.
+**Kool-Aid McKinstry (LCB)**: 21 yards a game in 4 against offenses where a top-12 receiver led the way, 62 in the other 3.
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 12 | CIN | 46 yards, 2 of 2 | Andrei Iosivas (WR97) 51 yards; Ja'Marr Chase (WR4) 15 yards |
-| 10 | CAR | 6 yards, 1 of 2 | Tetairoa McMillan (WR9) 35 yards; John Metchie III (WR99) 4 yards |
-| 9 | CLE | 94 yards, 2 of 5, 1 TD | Denzel Boston (WR50) 98 yards; KC Concepcion (WR37) 85 yards |
-| 7 | PIT | 35 yards, 3 of 6 | DK Metcalf (WR41) 56 yards; Germie Bernard (WR74) 27 yards |
-| 6 | NYG | 38 yards, 4 of 10 | Malik Nabers (WR18) 165 yards; Charlie Jones (WR) 66 yards |
-| 5 | MIN | 0 yards, 0 of 0 | Justin Jefferson (WR16) 79 yards; Jeshaun Jones (WR) 32 yards |
-| 2 | BAL | 61 yards, 2 of 2 | Rashod Bateman (WR83) 88 yards; Devontez Walker (WR105) 47 yards |
+| 15 | TB | 39 yards, 3 of 7 | Ted Hurst III (WR83) 29 yards; Jalen McMillan (WR145) 25 yards |
+| 14 | CAR | 51 yards, 4 of 5 | Jalen Coker (WR32) 90 yards; Tetairoa McMillan (WR8) 71 yards |
+| 13 | GB | 8 yards, 1 of 5 | Matthew Golden (WR9) 136 yards; Christian Watson (WR7) 103 yards |
+| 12 | CIN | 11 yards, 2 of 6 | Andrei Iosivas (WR97) 51 yards; Ja'Marr Chase (WR4) 15 yards |
+| 11 | CHI | 50 yards, 5 of 7 | Zavion Thomas (WR116) 56 yards; Rome Odunze (WR24) 45 yards |
+| 10 | CAR | 13 yards, 2 of 3 | Tetairoa McMillan (WR8) 35 yards; John Metchie III (WR99) 4 yards |
+| 9 | CLE | 98 yards, 5 of 6 | Denzel Boston (WR50) 98 yards; KC Concepcion (WR37) 85 yards |
 
 ### Who is likely to draw NO's weak defenders (estimated coverage)
 
@@ -98,16 +97,15 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- Quincy Riley is drawn ahead of Jonas Sanker, who is higher on the depth chart: 99% of snaps last game against 71%, and a gap that wide over the last two.
 - NO Nathan Shepherd (NT): did not play a snap in the last game.
 - NO Kaden Elliss (LILB): smaller role, 19% of snaps last game against 100% before.
-- NO Pete Werner (RILB): did not play a snap in the last game; questionable (ESPN 2026-12-24: Werner (hamstring) was a limited participant at practice Wednesday.).
-- NO Martin Emerson Jr. (RCB): did not play a snap in the last game; questionable (ESPN 2026-12-22).
-- NO Quincy Riley (NB): bigger role, 99% of snaps last game against 62% before.
+- NO Pete Werner (RILB): did not play a snap in the last game.
+- NO Quincy Riley (RCB): bigger role, 99% of snaps last game against 62% before.
 - ARI Reggie Virgil (X): bigger role, 74% of snaps last game against 30% before.
 - ARI Harrison Wallace III (SLOT): bigger role, 80% of snaps last game against 46% before.
 - ARI Elijah Higgins (TE2): smaller role, 36% of snaps last game against 59% before.
 - ARI Hunter Long (TE3): smaller role, 29% of snaps last game against 50% before.
+- ARI Jeremiyah Love (RB2): did not play a snap in the last game.
 
 ### Carson Beck, last 2 games (measured)
 
@@ -119,10 +117,10 @@ Splits (FTN): not blitzed -0.23 EPA on 38; no play action -0.16 EPA on 40.
 | short left | 32% | 8 of 13 | 58 | 1 | 0 | +0.05 | 40.7 | 11 |
 | short right | 25% | 8 of 10 | 58 | 0 | 1 | -0.14 | 40.6 | 4 |
 | short middle | 12% | 2 of 5 | 20 | 0 | 2 | -1.56 | 31.7 | 9 |
-| intermediate middle | 10% | 2 of 4 | 47 | 0 | 0 | +0.30 | 11.9 | 11 |
+| intermediate middle | 10% | 2 of 4 | 47 | 0 | 0 | +0.30 | 11.9 | 10 |
 | intermediate left | 8% | 1 of 3 | 31 | 0 | 0 | +0.29 | 26.9 | 29 |
 | deep right | 5% | 1 of 2 | 42 | 1 | 0 | +1.33 | 15.0 | 22 |
-| behind the line middle | 2% | 1 of 1 | -1 | 0 | 0 | -0.51 | 0.8 | 11 |
+| behind the line middle | 2% | 1 of 1 | -1 | 0 | 0 | -0.51 | 0.8 | 12 |
 | behind the line right | 2% | 1 of 1 | 4 | 0 | 0 | -0.06 | 16.3 | 29 |
 | deep left | 2% | 0 of 1 | 0 | 0 | 0 | -0.99 | 24.9 | 32 |
 
@@ -130,14 +128,13 @@ Splits (FTN): not blitzed -0.23 EPA on 38; no play action -0.16 EPA on 40.
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Reggie Virgil (X) | none charted | Kool-Aid McKinstry (LCB) 26%, Quincy Riley (NB) 21%, Martin Emerson Jr. (RCB) 19% |
-| Simi Fehoko (Z) | none charted | Kool-Aid McKinstry (LCB) 24%, Quincy Riley (NB) 23%, Martin Emerson Jr. (RCB) 20% |
-| Harrison Wallace III (SLOT) | none charted | Kool-Aid McKinstry (LCB) 24%, Quincy Riley (NB) 21%, Martin Emerson Jr. (RCB) 18% |
+| Reggie Virgil (X) | none charted | Kool-Aid McKinstry (LCB) 24%, Jonas Sanker (NB) 22%, Quincy Riley (RCB) 20% |
+| Simi Fehoko (Z) | none charted | Jonas Sanker (NB) 24%, Kool-Aid McKinstry (LCB) 22%, Quincy Riley (RCB) 21% |
+| Harrison Wallace III (SLOT) | none charted | Kool-Aid McKinstry (LCB) 22%, Jonas Sanker (NB) 20%, Quincy Riley (RCB) 19% |
 | Trey McBride (TE1) | 2025, 169 targets: quick out 20% (28 for 210 yards), hitch 19% (25 for 193 yards), screen 15% (24 for 182 yards), deep out 9% (9 for 163 yards) | Pete Werner (RILB) 18%, Julian Blackmon (FS) 17%, Jordan Howden (SS) 17% |
 | Elijah Higgins (TE2) | 2025, 36 targets: quick out 33% (10 for 95 yards), hitch 19% (7 for 58 yards), drag 11% (3 for 57 yards), dig 11% (2 for 29 yards) | Pete Werner (RILB) 20%, Kaden Elliss (LILB) 18%, Julian Blackmon (FS) 16% |
 | Hunter Long (TE3) | 2025 with JAX, 17 targets: quick out 41% (4 for 22 yards), hitch 29% (4 for 34 yards), slant 18% (2 for 17 yards), drag 6% (1 for 8 yards) | Kaden Elliss (LILB) 18%, Julian Blackmon (FS) 17%, Jordan Howden (SS) 16% |
 | Tyler Allgeier (RB1) | 2025 with ATL, 16 targets: swing 44% (6 for 56 yards), quick out 31% (5 for 16 yards), screen 12% (2 for 18 yards), hitch 6% (1 for 6 yards) | Pete Werner (RILB) 31%, Kaden Elliss (LILB) 28%, Julian Blackmon (FS) 8% |
-| Bam Knight (RB2) | 2025, 31 targets: quick out 42% (10 for 108 yards), hitch 19% (4 for 20 yards), swing 13% (3 for 6 yards), slant 10% (2 for 16 yards) | Kaden Elliss (LILB) 31%, Pete Werner (RILB) 27%, Kool-Aid McKinstry (LCB) 8% |
 
 ### What the NO defense's last 3 finished maps showed (weeks 13, 14, 15)
 
@@ -158,20 +155,20 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 140.9 yards (8), 10.0 catches (7); TE 56.2 yards (19), 5.5 catches (22); RB 30.6 yards (13), 3.6 catches (4). Slot 9.3 yards per target (22), outside 10.1 (30). Pass 227.6 (9), rush 125.1 (25).
+Allowed per game: WR 140.9 yards (9), 10.0 catches (7); TE 56.2 yards (19), 5.5 catches (22); RB 30.6 yards (13), 3.6 catches (4). Slot 9.3 yards per target (22), outside 10.1 (30). Pass 227.6 (10), rush 125.1 (25).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
-| deep right | 20.1 | 0.4 | 30 | 1.32 | 13 |
-| behind the line left | 14.4 | 1.7 | 28 | 1.10 | 28 |
-| intermediate middle | 16.6 | 0.7 | 22 | 1.09 | 17 |
-| short left | 48.1 | 4.5 | 25 | 1.07 | 95 |
+| deep right | 20.1 | 0.4 | 29 | 1.32 | 13 |
+| behind the line left | 14.4 | 1.7 | 29 | 1.10 | 28 |
+| intermediate middle | 16.6 | 0.7 | 21 | 1.09 | 17 |
+| short left | 48.1 | 4.5 | 24 | 1.07 | 95 |
 | short middle | 40.1 | 3.5 | 22 | 1.05 | 66 |
-| behind the line right | 12.9 | 2.3 | 22 | 1.04 | 32 |
-| short right | 42.3 | 4.4 | 6 | 0.92 | 90 |
-| intermediate left | 15.4 | 0.6 | 8 | 0.91 | 16 |
-| behind the line middle | -0.2 | 0.3 | 1 | 0.86 | 6 |
-| deep left | 6.6 | 0.2 | 10 | 0.85 | 12 |
+| behind the line right | 12.9 | 2.3 | 21 | 1.03 | 32 |
+| short right | 42.3 | 4.4 | 7 | 0.92 | 90 |
+| intermediate left | 15.4 | 0.6 | 8 | 0.92 | 16 |
+| behind the line middle | -0.2 | 0.3 | 1 | 0.87 | 6 |
+| deep left | 6.6 | 0.2 | 12 | 0.85 | 12 |
 | intermediate right | 11.1 | 0.4 | 3 | 0.78 | 16 |
 | deep middle | 0.0 | 0.0 | 1 | 0.66 | 3 |
 
@@ -182,19 +179,19 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Jack Gibbens | WLB | 7 | 21 | 1.3 | 10.7 | 3.6 | 0 | 0 | 52.7 | 3 | 8 of 65 | 18.1 |  |
-| Mack Wilson Sr. | MLB | 7 | 28 | 2.4 | 29.6 | 7.4 | 1 | 3 | 55.8 | 4 | 58 of 65 | 30.9 | weak |
+| Mack Wilson Sr. | MLB | 7 | 28 | 2.4 | 29.6 | 7.4 | 1 | 3 | 55.8 | 4 | 57 of 65 | 30.9 | weak |
 | Zaven Collins | SLB | 7 | 4 | 0.4 | 4.4 | 7.8 | 1 | 0 | 136.5 | 3 | too few throws | 4.2 |  |
-| Kalen King | LCB | 7 | 24 | 2.6 | 24.7 | 7.2 | 1 | 0 | 108.5 | 3 | 26 of 92 | 28.8 |  |
-| Budda Baker | SS | 7 | 25 | 2.9 | 37.0 | 10.4 | 3 | 0 | 149.4 | 6 | 57 of 62 | 36.9 | *** weak |
-| Wydett Williams Jr. | FS | 5 | 15 | 1.6 | 28.2 | 9.4 | 1 | 0 | 107.9 | 5 | 42 of 62 | 28.2 |  |
-| Denzel Burke | RCB | 7 | 37 | 2.9 | 35.3 | 6.7 | 2 | 0 | 93.0 | 1 | 50 of 92 | 29.9 |  |
-| Kei'Trel Clark | NB | 7 | 27 | 2.3 | 28.7 | 7.4 | 1 | 0 | 94.8 | 3 | 39 of 92 | 18.7 |  |
+| Kalen King | LCB | 7 | 24 | 2.6 | 24.7 | 7.2 | 1 | 0 | 108.5 | 3 | 28 of 91 | 28.8 |  |
+| Budda Baker | SS | 7 | 25 | 2.9 | 37.0 | 10.4 | 3 | 0 | 149.4 | 6 | 56 of 61 | 36.9 | *** weak |
+| Wydett Williams Jr. | FS | 5 | 15 | 1.6 | 28.2 | 9.4 | 1 | 0 | 107.9 | 5 | 42 of 61 | 28.2 |  |
+| Denzel Burke | RCB | 7 | 37 | 2.9 | 35.3 | 6.7 | 2 | 0 | 93.0 | 1 | 50 of 91 | 29.9 |  |
+| Kei'Trel Clark | NB | 7 | 27 | 2.3 | 28.7 | 7.4 | 1 | 0 | 94.8 | 3 | 40 of 91 | 18.7 |  |
 
-- Cornerbacks: average 29.6 yards and 2.6 catches a man each game, 7.1 yards a target, rank 10 of 32 teams (3 men).
-- Linebackers: average 20.1 yards and 1.9 catches a man each game, 5.8 yards a target, rank 14 of 32 teams (2 men).
+- Cornerbacks: average 29.6 yards and 2.6 catches a man each game, 7.1 yards a target, rank 11 of 32 teams (3 men).
+- Linebackers: average 20.1 yards and 1.9 catches a man each game, 5.8 yards a target, rank 13 of 32 teams (2 men).
 - Safeties: average 32.6 yards and 2.2 catches a man each game, 10.0 yards a target, rank 29 of 32 teams (2 men).
 
-The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 32.9 yards and 2.7 catches a game, linebacker 21.2 yards and 2.3 catches a game, safety 24.8 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -218,23 +215,23 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 15 | NYJ | 27 yards, 1 of 3 | Jeremy Ruckert (TE42) 49 yards; Kenyon Sadiq (TE35) 48 yards |
-| 13 | PHI | 27 yards, 3 of 7 | Eli Stowers (TE45) 17 yards; AJ Dillon (RB) 16 yards |
-| 12 | WAS | 34 yards, 3 of 3 | Chig Okonkwo (TE22) 28 yards; Austin Ekeler (RB45) 9 yards |
+| 15 | NYJ | 27 yards, 1 of 3 | Jeremy Ruckert (TE43) 49 yards; Kenyon Sadiq (TE35) 48 yards |
+| 13 | PHI | 27 yards, 3 of 7 | Eli Stowers (TE55) 17 yards; AJ Dillon (RB73) 16 yards |
+| 12 | WAS | 34 yards, 3 of 3 | Chig Okonkwo (TE21) 28 yards; Austin Ekeler (RB46) 9 yards |
 | 11 | KC | 29 yards, 3 of 5, 1 TD | Travis Kelce (TE3) 74 yards; Emmett Johnson (RB5) 38 yards |
-| 10 | LA | 0 yards, 0 of 1 | Davis Allen (TE59) 19 yards; Blake Corum (RB47) 19 yards |
-| 9 | SEA | 43 yards, 4 of 6 | Jadarian Price (RB39) 54 yards; Zach Charbonnet (RB51) 9 yards |
-| 8 | DAL | 47 yards, 3 of 3 | Brevyn Spann-Ford (TE47) 31 yards; Tyler Goodson (RB80) 19 yards |
+| 10 | LA | 0 yards, 0 of 1 | Blake Corum (RB51) 19 yards; Davis Allen (TE59) 19 yards |
+| 9 | SEA | 43 yards, 4 of 6 | Jadarian Price (RB38) 54 yards; Zach Charbonnet (RB52) 9 yards |
+| 8 | DAL | 47 yards, 3 of 3 | Brevyn Spann-Ford (TE46) 31 yards; Tyler Goodson (RB81) 19 yards |
 
 **Budda Baker (SS)**
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 15 | NYJ | 123 yards, 6 of 6 | Garrett Wilson (WR20) 77 yards; Jeremy Ruckert (TE42) 49 yards |
-| 13 | PHI | 17 yards, 2 of 2, 1 TD | DeVonta Smith (WR14) 60 yards; Darius Cooper (WR92) 30 yards |
+| 15 | NYJ | 123 yards, 6 of 6 | Garrett Wilson (WR20) 77 yards; Jeremy Ruckert (TE43) 49 yards |
+| 13 | PHI | 17 yards, 2 of 2, 1 TD | DeVonta Smith (WR16) 60 yards; Darius Cooper (WR91) 30 yards |
 | 12 | WAS | 41 yards, 4 of 4 | Stefon Diggs (WR39) 66 yards; Antonio Williams (WR51) 32 yards |
 | 11 | KC | 52 yards, 4 of 6, 1 TD | Travis Kelce (TE3) 74 yards; Josh Downs (WR66) 59 yards |
-| 10 | LA | 8 yards, 1 of 2 | Konata Mumpfield (WR77) 81 yards; Xavier Smith (WR153) 40 yards |
+| 10 | LA | 8 yards, 1 of 2 | Konata Mumpfield (WR70) 81 yards; Xavier Smith (WR153) 40 yards |
 | 9 | SEA | 18 yards, 3 of 5, 1 TD | Jaxon Smith-Njigba (WR1) 51 yards; Cooper Kupp (WR96) 32 yards |
 | 8 | DAL | 0 yards, 0 of 0 | CeeDee Lamb (WR3) 58 yards; George Pickens (WR17) 48 yards |
 
@@ -246,7 +243,6 @@ Tested on 2,509 player-games from 2025 and 2026: players with the softest covera
 
 ### Role changes and questionable players (snap counts, ESPN)
 
-- Quincy Riley is drawn ahead of Jonas Sanker, who is higher on the depth chart: 99% of snaps last game against 71%, and a gap that wide over the last two.
 - ARI Wydett Williams Jr. (FS): did not play a snap in the last game; questionable (ESPN 2026-12-22).
 - ARI Denzel Burke (RCB): smaller role, 69% of snaps last game against 93% before.
 - ARI Kei'Trel Clark (NB): smaller role, 44% of snaps last game against 82% before.
@@ -259,16 +255,16 @@ Splits (FTN): blitzed -0.26 EPA on 76; not blitzed +0.05 EPA on 147; play action
 
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | ARI yards allowed a game | ARI rank |
 |---|---|---|---|---|---|---|---|---|
-| short left | 24% | 37 of 49 | 374 | 2 | 1 | +0.05 | 48.1 | 25 |
-| short right | 23% | 30 of 47 | 229 | 1 | 1 | +0.04 | 42.3 | 6 |
+| short left | 24% | 37 of 49 | 374 | 2 | 1 | +0.05 | 48.1 | 24 |
+| short right | 23% | 30 of 47 | 229 | 1 | 1 | +0.04 | 42.3 | 7 |
 | short middle | 18% | 31 of 37 | 296 | 1 | 2 | +0.05 | 40.1 | 22 |
-| behind the line right | 10% | 16 of 21 | 89 | 1 | 1 | -0.37 | 12.9 | 22 |
-| deep right | 5% | 5 of 11 | 234 | 2 | 1 | +0.96 | 20.1 | 30 |
+| behind the line right | 10% | 16 of 21 | 89 | 1 | 1 | -0.37 | 12.9 | 21 |
+| deep right | 5% | 5 of 11 | 234 | 2 | 1 | +0.96 | 20.1 | 29 |
 | intermediate right | 5% | 3 of 10 | 58 | 0 | 0 | +0.03 | 11.1 | 3 |
-| behind the line left | 3% | 6 of 7 | 9 | 0 | 0 | -0.32 | 14.4 | 28 |
+| behind the line left | 3% | 6 of 7 | 9 | 0 | 0 | -0.32 | 14.4 | 29 |
 | intermediate left | 3% | 1 of 7 | 18 | 0 | 1 | -0.73 | 15.4 | 8 |
-| intermediate middle | 2% | 3 of 5 | 71 | 1 | 0 | +0.72 | 16.6 | 22 |
-| deep left | 2% | 0 of 4 | 0 | 0 | 1 | -1.01 | 6.6 | 10 |
+| intermediate middle | 2% | 3 of 5 | 71 | 1 | 0 | +0.72 | 16.6 | 21 |
+| deep left | 2% | 0 of 4 | 0 | 0 | 1 | -1.01 | 6.6 | 12 |
 | deep middle | 1% | 2 of 3 | 122 | 1 | 0 | +2.62 | 0.0 | 1 |
 | behind the line middle | 1% | 2 of 2 | 3 | 0 | 0 | -0.34 | -0.2 | 1 |
 
@@ -304,9 +300,9 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 | Layer | Label | Current to | Notes |
 |---|---|---|---|
-| Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
+| Zones a defense gives up | Measured | 2026 season through week 16 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-25 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
-| Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
+| Lineups | Listed | Depth charts posted 2026-12-26 | Injuries from ESPN's live list on 2026-12-26 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Starting quarterback, last seven games | Measured | Through week 16 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
-| Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |
+| Who covers whom | Estimated | Through week 16 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |

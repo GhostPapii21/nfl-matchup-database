@@ -1,0 +1,764 @@
+{
+ "schema": "blueprint-thesis/1",
+ "game_id": "2026_16_WAS_MIN",
+ "kickoff_ts": "2026-12-27 01:00:00+00:00",
+ "created_at": "2026-12-26T15:12:11+00:00",
+ "as_of": "2026-12-26T15:11:55.098427+00:00",
+ "max_data_ts": "2026-12-26T05:45:00+00:00",
+ "teams": {
+  "MIN": {
+   "points": {
+    "p25": 17.0,
+    "p50": 22.0,
+    "p75": 28.0,
+    "mean": 22.28
+   },
+   "plays": {
+    "p25": 55.0,
+    "p50": 60.0,
+    "p75": 64.0,
+    "mean": 59.41
+   },
+   "implied_total_market": 24.8,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.4,
+     "p50": 0.4,
+     "p75": 0.5,
+     "mean": 0.44
+    },
+    "pressure_rate": {
+     "p25": 0.1,
+     "p50": 0.1,
+     "p75": 0.2,
+     "mean": 0.15
+    },
+    "sacks": {
+     "p25": 1.0,
+     "p50": 2.0,
+     "p75": 3.0,
+     "mean": 1.92
+    },
+    "short_share_under_stress": {
+     "p25": 0.5,
+     "p50": 0.6,
+     "p75": 0.7,
+     "mean": 0.62
+    },
+    "third_down_conv": {
+     "p25": 0.3,
+     "p50": 0.4,
+     "p75": 0.5,
+     "mean": 0.38
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.3,
+     "mean": 0.25
+    }
+   },
+   "top_zones": [
+    [
+     "R_SHORT",
+     0.195
+    ],
+    [
+     "L_SHORT",
+     0.168
+    ],
+    [
+     "M_SHORT",
+     0.111
+    ],
+    [
+     "R_INT",
+     0.088
+    ]
+   ]
+  },
+  "WAS": {
+   "points": {
+    "p25": 14.0,
+    "p50": 20.0,
+    "p75": 27.0,
+    "mean": 20.15
+   },
+   "plays": {
+    "p25": 51.0,
+    "p50": 56.0,
+    "p75": 61.0,
+    "mean": 56.19
+   },
+   "implied_total_market": 17.8,
+   "mechanisms": {
+    "blitz_rate_faced": {
+     "p25": 0.6,
+     "p50": 0.7,
+     "p75": 0.7,
+     "mean": 0.67
+    },
+    "pressure_rate": {
+     "p25": 0.2,
+     "p50": 0.2,
+     "p75": 0.2,
+     "mean": 0.21
+    },
+    "sacks": {
+     "p25": 2.0,
+     "p50": 4.0,
+     "p75": 5.0,
+     "mean": 3.74
+    },
+    "short_share_under_stress": {
+     "p25": 0.6,
+     "p50": 0.7,
+     "p75": 0.7,
+     "mean": 0.65
+    },
+    "third_down_conv": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.33
+    },
+    "three_and_out_rate": {
+     "p25": 0.2,
+     "p50": 0.3,
+     "p75": 0.4,
+     "mean": 0.29
+    }
+   },
+   "top_zones": [
+    [
+     "L_SHORT",
+     0.207
+    ],
+    [
+     "R_SHORT",
+     0.195
+    ],
+    [
+     "M_SHORT",
+     0.123
+    ],
+    [
+     "R_INT",
+     0.087
+    ]
+   ]
+  }
+ },
+ "edges": [
+  {
+   "kind": "blitz_struggler",
+   "game_id": "2026_16_WAS_MIN",
+   "subject": "00-0035228",
+   "subject_name": "K.Murray",
+   "team": "MIN",
+   "cause": "WAS sends 5+ on 42% of dropbacks (league 31%)",
+   "mechanism": "K.Murray drops -0.23 EPA/dropback vs 5+ (shrunk, n=50)",
+   "effect_stat": "epa_db",
+   "direction": -1,
+   "strength": 1.0,
+   "n": 50,
+   "p_hit": 0.405,
+   "rel_n": 35,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "PRESSURE_LIMITED",
+   "status": "NOT_PROVEN",
+   "baseline": -0.231
+  },
+  {
+   "kind": "script_boost_rb",
+   "game_id": "2026_16_WAS_MIN",
+   "subject": "00-0033293",
+   "subject_name": "A.Jones",
+   "team": "MIN",
+   "cause": "MIN is a -7.0 favourite",
+   "mechanism": "leading scripts add 4th-quarter clock-killing carries",
+   "effect_stat": "rush_yds",
+   "direction": 1,
+   "strength": 0.3,
+   "n": 14,
+   "p_hit": 0.542,
+   "rel_n": 118,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "BREAKOUT_SPOT",
+   "status": "NOT_PROVEN",
+   "baseline": 50.929
+  },
+  {
+   "kind": "script_boost_rb",
+   "game_id": "2026_16_WAS_MIN",
+   "subject": "00-0037525",
+   "subject_name": "J.Mason",
+   "team": "MIN",
+   "cause": "MIN is a -7.0 favourite",
+   "mechanism": "leading scripts add 4th-quarter clock-killing carries",
+   "effect_stat": "rush_yds",
+   "direction": 1,
+   "strength": 0.3,
+   "n": 10,
+   "p_hit": 0.542,
+   "rel_n": 118,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "BREAKOUT_SPOT",
+   "status": "NOT_PROVEN",
+   "baseline": 45.6
+  },
+  {
+   "kind": "blitz_beater",
+   "game_id": "2026_16_WAS_MIN",
+   "subject": "00-0039910",
+   "subject_name": "J.Daniels",
+   "team": "WAS",
+   "cause": "MIN sends 5+ on 63% of dropbacks (league 31%)",
+   "mechanism": "J.Daniels is +0.11 EPA/dropback better vs 5+ than vs 4 (shrunk, n=120)",
+   "effect_stat": "epa_db",
+   "direction": 1,
+   "strength": 0.6773333333333333,
+   "n": 120,
+   "p_hit": 0.351,
+   "rel_n": 35,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "BLITZ_BEATER",
+   "status": "NOT_PROVEN",
+   "baseline": -0.095
+  },
+  {
+   "kind": "checkdown_volume",
+   "game_id": "2026_16_WAS_MIN",
+   "subject": "00-0031588",
+   "subject_name": "S.Diggs",
+   "team": "WAS",
+   "cause": "MIN creates stress (5+ rush or 4-man sack/hit) on 71% of dropbacks vs league 41%",
+   "mechanism": "S.Diggs (WR) takes 18% of J.Daniels's checkdowns under stress",
+   "effect_stat": "receptions",
+   "direction": 1,
+   "strength": 0.4685,
+   "n": 30,
+   "p_hit": 0.5,
+   "rel_n": 126,
+   "held_out": "fails",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "CHECKDOWN_VOLUME",
+   "status": "NOT_PROVEN",
+   "baseline": 4.538
+  },
+  {
+   "kind": "script_limited_rb",
+   "game_id": "2026_16_WAS_MIN",
+   "subject": "00-0040242",
+   "subject_name": "J.Croskey-Merritt",
+   "team": "WAS",
+   "cause": "WAS is a +7.0 underdog",
+   "mechanism": "trailing scripts cut early-down rushing; carries move to passes",
+   "effect_stat": "rush_yds",
+   "direction": -1,
+   "strength": 0.3,
+   "n": 10,
+   "p_hit": 0.51,
+   "rel_n": 98,
+   "held_out": "too_small",
+   "confounders": [],
+   "weight": 0.0,
+   "tag": "SCRIPT_LIMITED",
+   "status": "NOT_PROVEN",
+   "baseline": 51.6
+  }
+ ],
+ "clash": {
+  "MIN": "MIN vs WAS: not enough charted dropbacks to describe the matchup.",
+  "WAS": "MIN is a blitz-heavy front (5+ rushers 67%, 4-man sack/hit 22%, 86.1% zone / 66.6% two-high (Sharp snapshot)); J.Daniels (pocket, average, 2.782s to throw) shreds the blitz."
+ },
+ "weather": {
+  "retrieved_at": "2026-12-26T15:11:50+00:00",
+  "source": "weather_file",
+  "source_url": null,
+  "forecast_status": "INDOOR",
+  "point_in_time_validated": true,
+  "indoor": true,
+  "roof_status": "fixed dome",
+  "surface": "sportturf",
+  "wind_mph_max": 0.0,
+  "gust_mph_max": null,
+  "grid_sustained_wind_mph_max": null,
+  "temperature_f_min": null,
+  "precipitation_chance_pct_max": null,
+  "qpf_mm_total": null,
+  "humidity_pct_max": null,
+  "empirical_wind_bucket": null,
+  "empirical_wind_curves": {},
+  "production_adjustment": "none",
+  "context_only_fields": [
+   "precipitation",
+   "temperature",
+   "gusts",
+   "surface",
+   "roof"
+  ],
+  "note": "indoor"
+ },
+ "players": [
+  {
+   "gsis": "00-0033293",
+   "name": "A.Jones",
+   "team": "MIN",
+   "pos": "RB",
+   "tags": [
+    "BREAKOUT_SPOT (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 20.0,
+    "p50": 32.0,
+    "p75": 46.0,
+    "mean": 34.58
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 9.0,
+    "p75": 19.0,
+    "mean": 12.76
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.35
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.96
+   }
+  },
+  {
+   "gsis": "00-0035229",
+   "name": "T.Hockenson",
+   "team": "MIN",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 15.0,
+    "p50": 30.0,
+    "p75": 53.0,
+    "mean": 36.68
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.78
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 6.0,
+    "mean": 4.46
+   }
+  },
+  {
+   "gsis": "00-0036322",
+   "name": "J.Jefferson",
+   "team": "MIN",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 38.0,
+    "p50": 60.5,
+    "p75": 87.0,
+    "mean": 64.97
+   },
+   "receptions": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.71
+   },
+   "targets": {
+    "p25": 6.0,
+    "p50": 8.0,
+    "p75": 10.0,
+    "mean": 7.72
+   }
+  },
+  {
+   "gsis": "00-0037525",
+   "name": "J.Mason",
+   "team": "MIN",
+   "pos": "RB",
+   "tags": [
+    "BREAKOUT_SPOT (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 25.8,
+    "p50": 39.0,
+    "p75": 55.0,
+    "mean": 41.89
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 11.0,
+    "mean": 7.65
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 1.0,
+    "mean": 0.68
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.03
+   }
+  },
+  {
+   "gsis": "00-0038994",
+   "name": "J.Addison",
+   "team": "MIN",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 1.0,
+    "mean": 1.83
+   },
+   "rec_yds": {
+    "p25": 13.0,
+    "p50": 30.0,
+    "p75": 52.0,
+    "mean": 35.46
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.31
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 4.09
+   }
+  },
+  {
+   "gsis": "00-0040154",
+   "name": "T.Felton",
+   "team": "MIN",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 1.0,
+    "mean": 1.7
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 12.0,
+    "p75": 27.0,
+    "mean": 17.8
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.37
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 2.25
+   }
+  },
+  {
+   "gsis": "00-0031588",
+   "name": "S.Diggs",
+   "team": "WAS",
+   "pos": "WR",
+   "tags": [
+    "CHECKDOWN_VOLUME (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 26.0,
+    "p50": 44.0,
+    "p75": 67.0,
+    "mean": 49.43
+   },
+   "receptions": {
+    "p25": 3.0,
+    "p50": 4.0,
+    "p75": 5.0,
+    "mean": 3.92
+   },
+   "targets": {
+    "p25": 5.0,
+    "p50": 6.0,
+    "p75": 8.0,
+    "mean": 6.45
+   }
+  },
+  {
+   "gsis": "00-0033699",
+   "name": "A.Ekeler",
+   "team": "WAS",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 5.0,
+    "p50": 11.0,
+    "p75": 20.0,
+    "mean": 14.55
+   },
+   "rec_yds": {
+    "p25": 4.0,
+    "p50": 14.0,
+    "p75": 27.0,
+    "mean": 18.25
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.81
+   },
+   "targets": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.8
+   }
+  },
+  {
+   "gsis": "00-0037256",
+   "name": "R.White",
+   "team": "WAS",
+   "pos": "RB",
+   "tags": [],
+   "rush_yds": {
+    "p25": 6.0,
+    "p50": 12.0,
+    "p75": 22.0,
+    "mean": 16.27
+   },
+   "rec_yds": {
+    "p25": 4.0,
+    "p50": 12.0,
+    "p75": 25.0,
+    "mean": 16.67
+   },
+   "receptions": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 3.0,
+    "mean": 1.78
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 4.0,
+    "mean": 2.65
+   }
+  },
+  {
+   "gsis": "00-0037742",
+   "name": "T.Burks",
+   "team": "WAS",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 17.0,
+    "p75": 37.0,
+    "mean": 23.47
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.27
+   },
+   "targets": {
+    "p25": 1.0,
+    "p50": 2.0,
+    "p75": 4.0,
+    "mean": 2.56
+   }
+  },
+  {
+   "gsis": "00-0037809",
+   "name": "C.Okonkwo",
+   "team": "WAS",
+   "pos": "TE",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 15.0,
+    "p50": 30.0,
+    "p75": 52.0,
+    "mean": 36.38
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 3.02
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.94
+   }
+  },
+  {
+   "gsis": "00-0040242",
+   "name": "J.Croskey-Merritt",
+   "team": "WAS",
+   "pos": "RB",
+   "tags": [
+    "SCRIPT_LIMITED (unproven)"
+   ],
+   "rush_yds": {
+    "p25": 25.0,
+    "p50": 40.0,
+    "p75": 59.0,
+    "mean": 45.57
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 13.0,
+    "mean": 8.36
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 1.0,
+    "mean": 0.78
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 1.0,
+    "p75": 2.0,
+    "mean": 1.26
+   }
+  },
+  {
+   "gsis": "00-0041040",
+   "name": "A.Williams",
+   "team": "WAS",
+   "pos": "WR",
+   "tags": [],
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "rec_yds": {
+    "p25": 16.0,
+    "p50": 32.0,
+    "p75": 54.0,
+    "mean": 38.58
+   },
+   "receptions": {
+    "p25": 2.0,
+    "p50": 3.0,
+    "p75": 4.0,
+    "mean": 2.75
+   },
+   "targets": {
+    "p25": 3.0,
+    "p50": 5.0,
+    "p75": 6.0,
+    "mean": 4.77
+   }
+  },
+  {
+   "gsis": "00-0039910",
+   "name": "J.Daniels",
+   "team": "WAS",
+   "pos": "QB",
+   "tags": [
+    "BLITZ_BEATER (unproven)"
+   ],
+   "pass_yds": {
+    "p25": 200.0,
+    "p50": 243.0,
+    "p75": 285.0,
+    "mean": 244.59
+   },
+   "rush_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 3.0,
+    "mean": 2.92
+   },
+   "rec_yds": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "receptions": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   },
+   "targets": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "mean": 0.0
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 
 Market (schedule consensus, not a timestamped quote): LV -3, total 51.5.
 
-Generated 2026-12-25T02:50:19+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
+Generated 2026-12-26T15:07:59+00:00 UTC. **Research only. `projection_ready` is false. Not betting advice.** Every number below is a count of recorded plays; a missing value is unknown, not zero.
 
 ## Weather
 
@@ -12,82 +12,82 @@ INDOOR
 
 ## Book prices and no-vig
 
-Retrieved 2026-12-25T02:43:24Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
+Retrieved 2026-12-26T15:01:46Z UTC from direct pulls (pregame/direct_lines) + Grok files when present; no Odds API. No-vig = each side's share of the two implied probabilities. Pinnacle is the sharp reference; books with prices here: bet365, betmgm, betonlineag, betrivers, bovada, circasports, consensus, draftkings, fanatics, fanduel, open, williamhill_us.
 
 | Market | Book | Side A / line | Price A | Price B | No-vig A | No-vig B | Hold | Book updated |
 |---|---|---|---|---|---|---|---|---|
-| spread | fanduel | LV -3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-25T02:43:24+00:00 |
-| spread | pinnacle | LV -3 | -103 | -110 | 49.2% | 50.8% | 3.1% | 2026-12-25T02:43:24+00:00 |
-| spread | consensus | LV -3 | -104 | -115 | 48.8% | 51.2% | 4.5% | 2026-12-25T02:43:24+00:00 |
-| spread | draftkings | LV -3 | -104 | -115 | 48.8% | 51.2% | 4.5% | 2026-12-25T02:43:24+00:00 |
-| spread | betmgm | LV -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-25T02:43:24+00:00 |
-| spread | williamhill_us | LV -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-25T02:43:24+00:00 |
-| spread | betrivers | LV -2.5 | -122 | +100 | 52.4% | 47.6% | 5.0% | 2026-12-25T02:43:24+00:00 |
-| spread | bet365 | LV -2.5 | -127 | +107 | 53.7% | 46.3% | 4.3% | 2026-12-25T02:43:24+00:00 |
-| spread | open | LV -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-25T02:43:24+00:00 |
-| total | fanduel | Over 51.5 | -115 | -111 | 50.4% | 49.6% | 6.1% | 2026-12-25T02:43:24+00:00 |
-| total | pinnacle | Over 51.5 | -107 | -107 | 50.0% | 50.0% | 3.4% | 2026-12-25T02:43:24+00:00 |
-| total | consensus | Over 51.5 | -115 | -108 | 50.7% | 49.3% | 5.4% | 2026-12-25T02:43:24+00:00 |
-| total | draftkings | Over 51.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-25T02:43:24+00:00 |
-| total | betrivers | Over 51.5 | -115 | -107 | 50.8% | 49.1% | 5.2% | 2026-12-25T02:43:24+00:00 |
-| total | bet365 | Over 51.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-25T02:43:24+00:00 |
-| total | williamhill_us | Over 51.5 | -114 | -107 | 50.7% | 49.2% | 5.0% | 2026-12-25T02:43:24+00:00 |
-| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-25T02:43:24+00:00 |
-| total | betmgm | Over 52 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-25T02:43:24+00:00 |
-| moneyline | fanduel | LV | -148 | +126 | 57.4% | 42.6% | 3.9% | 2026-12-25T02:43:24+00:00 |
-| moneyline | pinnacle | LV | -157 | +138 | 59.2% | 40.8% | 3.1% | 2026-12-25T02:43:24+00:00 |
-| moneyline | consensus | LV | -155 | +129 | 58.2% | 41.8% | 4.5% | 2026-12-25T02:43:24+00:00 |
-| moneyline | open | LV | -122 | +102 | 52.6% | 47.4% | 4.5% | 2026-12-25T02:43:24+00:00 |
-| moneyline | draftkings | LV | -154 | +130 | 58.2% | 41.8% | 4.1% | 2026-12-25T02:43:24+00:00 |
-| moneyline | betrivers | LV | -157 | +125 | 57.9% | 42.1% | 5.5% | 2026-12-25T02:43:24+00:00 |
-| moneyline | betmgm | LV | -155 | +130 | 58.3% | 41.7% | 4.3% | 2026-12-25T02:43:24+00:00 |
-| moneyline | bet365 | LV | -154 | +129 | 58.1% | 41.9% | 4.3% | 2026-12-25T02:43:24+00:00 |
-| moneyline | williamhill_us | LV | -150 | +127 | 57.7% | 42.3% | 4.0% | 2026-12-25T02:43:24+00:00 |
+| spread | fanduel | LV -3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-26T15:01:46+00:00 |
+| spread | pinnacle | LV -3 | -102 | -112 | 48.9% | 51.1% | 3.3% | 2026-12-26T15:01:46+00:00 |
+| spread | consensus | LV -3 | -105 | -115 | 48.9% | 51.1% | 4.7% | 2026-12-26T15:01:46+00:00 |
+| spread | draftkings | LV -3 | -105 | -114 | 49.0% | 51.0% | 4.5% | 2026-12-26T15:01:46+00:00 |
+| spread | betmgm | LV -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-26T15:01:46+00:00 |
+| spread | williamhill_us | LV -3 | -102 | -118 | 48.3% | 51.7% | 4.6% | 2026-12-26T15:01:46+00:00 |
+| spread | betrivers | LV -2.5 | -122 | -103 | 52.0% | 48.0% | 5.7% | 2026-12-26T15:01:46+00:00 |
+| spread | bet365 | LV -2.5 | -127 | +107 | 53.7% | 46.3% | 4.3% | 2026-12-26T15:01:46+00:00 |
+| spread | open | LV -1.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-26T15:01:46+00:00 |
+| total | fanduel | Over 52.5 | -106 | -120 | 48.5% | 51.5% | 6.0% | 2026-12-26T15:01:46+00:00 |
+| total | pinnacle | Over 51.5 | -110 | -104 | 50.7% | 49.3% | 3.4% | 2026-12-26T15:01:46+00:00 |
+| total | consensus | Over 51.5 | -116 | -107 | 50.9% | 49.0% | 5.4% | 2026-12-26T15:01:46+00:00 |
+| total | draftkings | Over 51.5 | -118 | -102 | 51.7% | 48.3% | 4.6% | 2026-12-26T15:01:46+00:00 |
+| total | betrivers | Over 51.5 | -115 | -107 | 50.8% | 49.1% | 5.2% | 2026-12-26T15:01:46+00:00 |
+| total | bet365 | Over 51.5 | -112 | -108 | 50.4% | 49.6% | 4.8% | 2026-12-26T15:01:46+00:00 |
+| total | williamhill_us | Over 51.5 | -114 | -107 | 50.7% | 49.2% | 5.0% | 2026-12-26T15:01:46+00:00 |
+| total | open | Over 42.5 | -110 | -110 | 50.0% | 50.0% | 4.8% | 2026-12-26T15:01:46+00:00 |
+| total | betmgm | Over 52 | -108 | -110 | 49.8% | 50.2% | 4.3% | 2026-12-26T15:01:46+00:00 |
+| moneyline | fanduel | LV | -154 | +130 | 58.2% | 41.8% | 4.1% | 2026-12-26T15:01:46+00:00 |
+| moneyline | pinnacle | LV | -155 | +137 | 59.0% | 41.0% | 3.0% | 2026-12-26T15:01:46+00:00 |
+| moneyline | consensus | LV | -155 | +130 | 58.3% | 41.7% | 4.3% | 2026-12-26T15:01:46+00:00 |
+| moneyline | open | LV | -122 | +102 | 52.6% | 47.4% | 4.5% | 2026-12-26T15:01:46+00:00 |
+| moneyline | draftkings | LV | -157 | +132 | 58.6% | 41.4% | 4.2% | 2026-12-26T15:01:46+00:00 |
+| moneyline | betrivers | LV | -155 | +123 | 57.6% | 42.4% | 5.6% | 2026-12-26T15:01:46+00:00 |
+| moneyline | betmgm | LV | -155 | +130 | 58.3% | 41.7% | 4.3% | 2026-12-26T15:01:46+00:00 |
+| moneyline | bet365 | LV | -154 | +129 | 58.1% | 41.9% | 4.3% | 2026-12-26T15:01:46+00:00 |
+| moneyline | williamhill_us | LV | -157 | +132 | 58.6% | 41.4% | 4.2% | 2026-12-26T15:01:46+00:00 |
 
 ### Player props beside the research baseline
 
 | Player | Stat | Book | Line | Over / Under | No-vig over | Pinnacle no-vig over (same line) | Baseline mean | Baseline median | G | Baseline - line |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Tony Pollard | rushing yards | betrivers | 84.5 | -114 / -115 | 49.9% | n/a | 107.3 | 119.2 | 8 | 22.8 |
-| Tony Pollard | rushing yards | fanduel | 87.5 | -114 / -114 | 50.0% | n/a | 107.3 | 119.2 | 8 | 19.8 |
-| Tony Pollard | rushing yards | williamhill_us | 87.5 | -114 / -115 | 49.9% | n/a | 107.3 | 119.2 | 8 | 19.8 |
-| Tony Pollard | rushing yards | betmgm | 87.5 | -115 / -115 | 50.0% | n/a | 107.3 | 119.2 | 8 | 19.8 |
-| Tony Pollard | rushing yards | draftkings | 88.5 | -112 / -112 | 50.0% | n/a | 107.3 | 119.2 | 8 | 18.8 |
-| Tony Pollard | rushing yards | betonlineag | 88.5 | -114 / -114 | 50.0% | n/a | 107.3 | 119.2 | 8 | 18.8 |
-| Tony Pollard | rushing yards | bovada | 88.5 | -115 / -115 | 50.0% | n/a | 107.3 | 119.2 | 8 | 18.8 |
-| Tre Tucker | receiving yards | betrivers | 29.5 | -112 / -118 | 49.4% | n/a | 46.8 | 42.5 | 8 | 17.3 |
-| Tre Tucker | receiving yards | fanduel | 30.5 | -114 / -114 | 50.0% | n/a | 46.8 | 42.5 | 8 | 16.3 |
-| Tre Tucker | receiving yards | draftkings | 30.5 | -112 / -112 | 50.0% | n/a | 46.8 | 42.5 | 8 | 16.3 |
-| Tre Tucker | receiving yards | williamhill_us | 30.5 | -114 / -115 | 49.9% | n/a | 46.8 | 42.5 | 8 | 16.3 |
-| Tre Tucker | receiving yards | betonlineag | 30.5 | -115 / -112 | 50.3% | n/a | 46.8 | 42.5 | 8 | 16.3 |
-| Tre Tucker | receiving yards | fanatics | 30.5 | -115 / -115 | 50.0% | n/a | 46.8 | 42.5 | 8 | 16.3 |
-| Tre Tucker | receiving yards | betmgm | 30.5 | -115 / -115 | 50.0% | n/a | 46.8 | 42.5 | 8 | 16.3 |
-| Tre Tucker | receiving yards | bovada | 30.5 | -125 / -105 | 52.0% | n/a | 46.8 | 42.5 | 8 | 16.3 |
-| Ashton Jeanty | rushing yards | betrivers | 45.5 | -112 / -118 | 49.4% | n/a | 36.4 | 30.6 | 8 | -9.1 |
-| Ashton Jeanty | rushing yards | draftkings | 44.5 | -115 / -109 | 50.6% | n/a | 36.4 | 30.6 | 8 | -8.1 |
+| Xavier Restrepo | receiving yards | bovada | 61.5 | +135 / -180 | 39.8% | n/a | 35.2 | 27.2 | 6 | -26.3 |
+| Brock Bowers | receiving yards | bovada | 98.5 | +180 / -245 | 33.5% | n/a | 77.4 | 83.7 | 6 | -21.1 |
+| Tony Pollard | rushing yards | betmgm | 86.5 | -140 / +105 | 54.5% | n/a | 107.3 | 119.2 | 8 | 20.8 |
+| Ashton Jeanty | rushing yards | bovada | 56.5 | +155 / -210 | 36.7% | n/a | 36.4 | 30.6 | 8 | -20.1 |
+| Tony Pollard | rushing yards | fanduel | 87.5 | -114 / -114 | 50.0% | 52.1% | 107.3 | 119.2 | 8 | 19.8 |
+| Tony Pollard | rushing yards | williamhill_us | 87.5 | -114 / -115 | 49.9% | 52.1% | 107.3 | 119.2 | 8 | 19.8 |
+| Tony Pollard | rushing yards | betrivers | 87.5 | -113 / -117 | 49.6% | 52.1% | 107.3 | 119.2 | 8 | 19.8 |
+| Tony Pollard | rushing yards | circasports | 87.5 | -110 / -110 | 50.0% | 52.1% | 107.3 | 119.2 | 8 | 19.8 |
+| Tony Pollard | rushing yards | draftkings | 88.5 | -113 / -111 | 50.2% | n/a | 107.3 | 119.2 | 8 | 18.8 |
+| Tony Pollard | rushing yards | betonlineag | 88.5 | -115 / -112 | 50.3% | n/a | 107.3 | 119.2 | 8 | 18.8 |
+| Xavier Restrepo | receiving yards | fanduel | 52.5 | -114 / -114 | 50.0% | n/a | 35.2 | 27.2 | 6 | -17.3 |
+| Xavier Restrepo | receiving yards | williamhill_us | 52.5 | -117 / -112 | 50.5% | n/a | 35.2 | 27.2 | 6 | -17.3 |
+| Xavier Restrepo | receiving yards | draftkings | 51.5 | -112 / -112 | 50.0% | n/a | 35.2 | 27.2 | 6 | -16.3 |
+| Elic Ayomanor | receiving yards | bovada | 62.5 | +135 / -180 | 39.8% | n/a | 46.9 | 39.1 | 8 | -15.6 |
+| Xavier Restrepo | receiving yards | betmgm | 50.5 | -115 / -115 | 50.0% | n/a | 35.2 | 27.2 | 6 | -15.3 |
+| Tre Tucker | receiving yards | betrivers | 31.5 | -118 / -112 | 50.6% | n/a | 46.8 | 42.5 | 8 | 15.3 |
+| Tre Tucker | receiving yards | draftkings | 32.5 | -115 / -109 | 50.6% | n/a | 46.8 | 42.5 | 8 | 14.3 |
+| Tre Tucker | receiving yards | betonlineag | 33.5 | -114 / -114 | 50.0% | n/a | 46.8 | 42.5 | 8 | 13.3 |
+| Tre Tucker | receiving yards | betmgm | 33.5 | -115 / -115 | 50.0% | n/a | 46.8 | 42.5 | 8 | 13.3 |
+| Tre Tucker | receiving yards | williamhill_us | 34.5 | -114 / -115 | 49.9% | n/a | 46.8 | 42.5 | 8 | 12.3 |
+| Tre Tucker | receiving yards | fanduel | 36.5 | -114 / -114 | 50.0% | n/a | 46.8 | 42.5 | 8 | 10.3 |
+| Tre Tucker | receiving yards | circasports | 36.5 | -110 / -110 | 50.0% | n/a | 46.8 | 42.5 | 8 | 10.3 |
+| Ashton Jeanty | rushing yards | draftkings | 46.5 | -114 / -110 | 50.4% | n/a | 36.4 | 30.6 | 8 | -10.1 |
+| Ashton Jeanty | rushing yards | betonlineag | 46.5 | -115 / -112 | 50.3% | n/a | 36.4 | 30.6 | 8 | -10.1 |
 | Ashton Jeanty | rushing yards | williamhill_us | 44.5 | -115 / -113 | 50.2% | n/a | 36.4 | 30.6 | 8 | -8.1 |
-| Ashton Jeanty | rushing yards | betonlineag | 44.5 | -119 / -109 | 51.0% | n/a | 36.4 | 30.6 | 8 | -8.1 |
-| Ashton Jeanty | rushing yards | bovada | 44.5 | -120 / -110 | 51.0% | n/a | 36.4 | 30.6 | 8 | -8.1 |
-| Ashton Jeanty | rushing yards | fanduel | 43.5 | -114 / -114 | 50.0% | n/a | 36.4 | 30.6 | 8 | -7.1 |
-| Ashton Jeanty | rushing yards | betmgm | 43.5 | -115 / -115 | 50.0% | n/a | 36.4 | 30.6 | 8 | -7.1 |
-| Michael Mayer | receiving yards | betrivers | 26.5 | -112 / -118 | 49.4% | n/a | 32.2 | 29.9 | 8 | 5.7 |
-| Michael Mayer | receiving yards | fanduel | 28.5 | -114 / -114 | 50.0% | n/a | 32.2 | 29.9 | 8 | 3.7 |
-| Michael Mayer | receiving yards | draftkings | 28.5 | -109 / -115 | 49.4% | n/a | 32.2 | 29.9 | 8 | 3.7 |
-| Michael Mayer | receiving yards | williamhill_us | 28.5 | -113 / -115 | 49.8% | n/a | 32.2 | 29.9 | 8 | 3.7 |
-| Michael Mayer | receiving yards | betonlineag | 28.5 | -111 / -116 | 49.5% | n/a | 32.2 | 29.9 | 8 | 3.7 |
-| Michael Mayer | receiving yards | bovada | 28.5 | -110 / -120 | 49.0% | n/a | 32.2 | 29.9 | 8 | 3.7 |
-| Brock Bowers | receiving yards | fanduel | 78.5 | -114 / -114 | 50.0% | n/a | 77.4 | 83.7 | 6 | -1.1 |
-| Brock Bowers | receptions | betonlineag | 6.5 | +117 / -152 | 43.3% | n/a | 5.7 | 6.5 | 6 | -0.8 |
-| Michael Mayer | receptions | fanduel | 3.5 | +134 / -180 | 39.9% | n/a | 2.9 | 3.0 | 8 | -0.6 |
-| Michael Mayer | receptions | draftkings | 3.5 | +128 / -164 | 41.4% | n/a | 2.9 | 3.0 | 8 | -0.6 |
-| Michael Mayer | receptions | williamhill_us | 3.5 | +131 / -173 | 40.6% | n/a | 2.9 | 3.0 | 8 | -0.6 |
-| Michael Mayer | receptions | betonlineag | 3.5 | +130 / -169 | 40.9% | n/a | 2.9 | 3.0 | 8 | -0.6 |
-| Michael Mayer | receptions | bovada | 3.5 | +125 / -165 | 41.6% | n/a | 2.9 | 3.0 | 8 | -0.6 |
-| Tre Tucker | receptions | fanduel | 2.5 | -106 / -125 | 48.1% | n/a | 2.8 | 2.3 | 8 | 0.3 |
-| Tre Tucker | receptions | draftkings | 2.5 | -102 / -125 | 47.6% | n/a | 2.8 | 2.3 | 8 | 0.3 |
-| Tre Tucker | receptions | williamhill_us | 2.5 | -103 / -129 | 47.4% | n/a | 2.8 | 2.3 | 8 | 0.3 |
-| Tre Tucker | receptions | betonlineag | 2.5 | -106 / -122 | 48.4% | n/a | 2.8 | 2.3 | 8 | 0.3 |
-| Tre Tucker | receptions | fanatics | 2.5 | -105 / -125 | 48.0% | n/a | 2.8 | 2.3 | 8 | 0.3 |
+| Ashton Jeanty | rushing yards | betrivers | 44.5 | -120 / -110 | 51.0% | n/a | 36.4 | 30.6 | 8 | -8.1 |
+| Ashton Jeanty | rushing yards | betmgm | 44.5 | -115 / -115 | 50.0% | n/a | 36.4 | 30.6 | 8 | -8.1 |
+| Ashton Jeanty | rushing yards | fanduel | 43.5 | -114 / -114 | 50.0% | 50.0% | 36.4 | 30.6 | 8 | -7.1 |
+| Ashton Jeanty | rushing yards | circasports | 43.5 | -110 / -110 | 50.0% | 50.0% | 36.4 | 30.6 | 8 | -7.1 |
+| Elic Ayomanor | receiving yards | draftkings | 52.5 | -112 / -112 | 50.0% | n/a | 46.9 | 39.1 | 8 | -5.6 |
+| Elic Ayomanor | receiving yards | betmgm | 52.5 | -115 / -115 | 50.0% | n/a | 46.9 | 39.1 | 8 | -5.6 |
+| Brock Bowers | receiving yards | betrivers | 82.5 | -114 / -115 | 49.9% | n/a | 77.4 | 83.7 | 6 | -5.1 |
+| Brock Bowers | receiving yards | circasports | 82.5 | -110 / -110 | 50.0% | n/a | 77.4 | 83.7 | 6 | -5.1 |
+| Michael Mayer | receiving yards | betonlineag | 27.5 | -112 / -115 | 49.7% | n/a | 32.2 | 29.9 | 8 | 4.7 |
+| Elic Ayomanor | receiving yards | fanduel | 51.5 | -114 / -114 | 50.0% | n/a | 46.9 | 39.1 | 8 | -4.6 |
+| Elic Ayomanor | receiving yards | williamhill_us | 51.5 | -115 / -114 | 50.1% | n/a | 46.9 | 39.1 | 8 | -4.6 |
+| Tre Tucker | receiving yards | bovada | 42.5 | +135 / -180 | 39.8% | n/a | 46.8 | 42.5 | 8 | 4.3 |
+| Brock Bowers | receiving yards | fanduel | 79.5 | -114 / -114 | 50.0% | n/a | 77.4 | 83.7 | 6 | -2.1 |
+| Brock Bowers | receiving yards | fanatics | 75.5 | -135 / +100 | 53.5% | n/a | 77.4 | 83.7 | 6 | 1.9 |
+| Tony Pollard | rushing yards | bovada | 108.5 | +200 / -275 | 31.2% | n/a | 107.3 | 119.2 | 8 | -1.2 |
 
 baseline_minus_line is the research baseline against the book line. It is NOT an edge: the baseline has not beaten the market in testing, uses 3-8 games, and ignores injuries and script. Use it to find props worth a full review.
 
@@ -373,7 +373,7 @@ Neutral-situation pass rate 51.0%; 65.4 plays per game; target share WR 63% / TE
 | defense allows | Deep middle | 11 | 4% | 55% | 17.45 | 6 |
 | defense allows | Deep right | 24 | 9% | 46% | 11.17 | 7 |
 
-### TEN lines (depth chart as of 2026-12-24T17:01:17Z)
+### TEN lines (depth chart as of 2026-12-26T07:01:15Z)
 
 Offensive line: LT Dan Moore Jr., LG Peter Skoronski, C Austin Schlottmann, RG Atonio Mafi, RT JC Latham.  
 Defensive front: LDE Jacob Martin, LDT John Franklin-Myers, RDT Solomon Thomas, RDE Jermaine Johnson II, WLB Cedric Gray, SLB Cody Barton.
@@ -382,13 +382,14 @@ Defensive front: LDE Jacob Martin, LDT John Franklin-Myers, RDT Solomon Thomas, 
 
 | Player | Pos | Starter | Game status | Practice | Injury |
 |---|---|---|---|---|---|
-| John Franklin-Myers | DE | yes | none listed | Did Not Participate In Practice |  |
-| Carnell Tate | WR | yes | none listed | Did Not Participate In Practice |  |
-| Truman Jones | DE |  | none listed | Did Not Participate In Practice |  |
-| James Williams | LB |  | none listed | Full Participation in Practice |  |
-| Tommy Townsend | P |  | none listed | Limited Participation in Practice |  |
+| John Franklin-Myers | DE | yes | Out | Did Not Participate In Practice | Concussion |
+| Tony Pollard | RB | yes | none listed | Full Participation in Practice |  |
+| Carnell Tate | WR | yes | Out | Did Not Participate In Practice | Ankle |
+| Truman Jones | DE |  | Out | Did Not Participate In Practice | Hamstring |
+| James Williams | LB |  | Questionable | Full Participation in Practice | Hamstring |
+| Tommy Townsend | P |  | Questionable | Limited Participation in Practice | Achilles |
 
-ESPN live list (designations only): James Williams Sr. (LB) Injured Reserve; Tommy Townsend (P) Injured Reserve; John Franklin-Myers (DE) Questionable; Truman Jones (DE) Questionable; Wan'Dale Robinson (WR) Injured Reserve; Jackson Slater (G) Injured Reserve; Carnell Tate (WR) Questionable.
+ESPN live list (designations only): James Williams Sr. (LB) Injured Reserve; Tommy Townsend (P) Injured Reserve; Wan'Dale Robinson (WR) Injured Reserve; Jackson Slater (G) Injured Reserve; Carnell Tate (WR) Out; John Franklin-Myers (DE) Out; Truman Jones (DE) Out.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -593,7 +594,7 @@ Neutral-situation pass rate 45.4%; 60.5 plays per game; target share WR 41% / TE
 | defense allows | Deep middle | 17 | 7% | 47% | 15.41 | 6 |
 | defense allows | Deep right | 22 | 9% | 46% | 10.45 | 7 |
 
-### LV lines (depth chart as of 2026-12-24T17:01:17Z)
+### LV lines (depth chart as of 2026-12-26T07:01:15Z)
 
 Offensive line: LT Kolton Miller, LG Spencer Burford, C Tyler Linderbaum, RG Trey Zuhn III, RT DJ Glaze.  
 Defensive front: LDE Folorunso Fatukasi, NT Adam Butler, RDE Tonka Hemingway, WLB Maxx Crosby, SLB Kwity Paye.
@@ -602,18 +603,19 @@ Defensive front: LDE Folorunso Fatukasi, NT Adam Butler, RDE Tonka Hemingway, WL
 
 | Player | Pos | Starter | Game status | Practice | Injury |
 |---|---|---|---|---|---|
-| Maxx Crosby | DE | yes | none listed | Did Not Participate In Practice |  |
-| Folorunso Fatukasi | DT | yes | none listed | Did Not Participate In Practice |  |
+| Maxx Crosby | DE | yes | Questionable | Did Not Participate In Practice | Shoulder |
+| Adam Butler | DT | yes | none listed | Full Participation in Practice |  |
+| Folorunso Fatukasi | DT | yes | none listed | Limited Participation in Practice |  |
 | Quay Walker | LB | yes | none listed | Full Participation in Practice |  |
-| Jeremy Chinn | S | yes | none listed | Did Not Participate In Practice |  |
-| Brock Bowers | TE | yes | none listed | Limited Participation in Practice |  |
+| Jeremy Chinn | S | yes | Out | Did Not Participate In Practice | Back |
+| Brock Bowers | TE | yes | none listed | Full Participation in Practice |  |
 | Darrell Luter Jr. | CB |  | none listed | Full Participation in Practice |  |
 | JJ Pegues | DT |  | none listed | Full Participation in Practice |  |
-| Michael Mayer | TE |  | none listed | Did Not Participate In Practice |  |
+| Michael Mayer | TE |  | Out | Did Not Participate In Practice | Knee |
 | Dareke Young | WR |  | none listed | Full Participation in Practice |  |
 | Jack Bech | WR |  | none listed | Full Participation in Practice |  |
 
-ESPN live list (designations only): Michael Mayer (TE) Questionable; Folorunso Fatukasi (DT) Questionable; Adam Butler (DT) Questionable; Maxx Crosby (DE) Questionable; Jeremy Chinn (S) Questionable.
+ESPN live list (designations only): Michael Mayer (TE) Out; Maxx Crosby (DE) Questionable; Jeremy Chinn (S) Out.
 ESPN returns at most 25 entries per team, newest first; older entries (long-term injured reserve) can be cut off. 'Active' means ESPN lists the player with no game designation.
 
 A player missing from the report is UNKNOWN, not healthy. Final inactives post about 90 minutes before kickoff and are not in this file.
@@ -636,25 +638,25 @@ Scheduled runs only see GitHub repository secrets. A key connected inside a chat
 <!-- coverage map -->
 ## Coverage map
 
-Data through week 15, pulled 2026-12-25T02:50+00:00. Player spots are estimates. Matchup % is not a projection.
+Data through week 16, pulled 2026-12-26T15:08+00:00. Player spots are estimates. Matchup % is not a projection.
 
 ### Las Vegas Raiders defense vs Tennessee Titans offense
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 167.4 yards (28), 10.6 catches (13); TE 56.5 yards (20), 6.1 catches (27); RB 30.4 yards (12), 3.8 catches (7). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 254.2 (29), rush 135.9 (31).
+Allowed per game: WR 167.4 yards (27), 10.6 catches (13); TE 56.5 yards (21), 6.1 catches (27); RB 30.4 yards (12), 3.8 catches (7). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 254.2 (28), rush 135.9 (31).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
 | deep left | 19.6 | 0.5 | 31 | 1.42 | 19 |
-| deep middle | 13.1 | 0.3 | 28 | 1.39 | 13 |
-| intermediate left | 26.1 | 1.0 | 28 | 1.23 | 32 |
-| behind the line right | 15.9 | 2.1 | 28 | 1.16 | 33 |
-| intermediate middle | 17.1 | 0.7 | 25 | 1.11 | 15 |
+| deep middle | 13.1 | 0.3 | 28 | 1.38 | 13 |
+| intermediate left | 26.1 | 1.0 | 28 | 1.24 | 32 |
+| behind the line right | 15.9 | 2.1 | 28 | 1.15 | 33 |
+| intermediate middle | 17.1 | 0.7 | 26 | 1.11 | 15 |
 | deep right | 13.5 | 0.4 | 18 | 1.06 | 19 |
-| short left | 46.1 | 4.8 | 21 | 1.04 | 92 |
+| short left | 46.1 | 4.8 | 21 | 1.03 | 92 |
 | short right | 49.4 | 5.6 | 23 | 1.02 | 91 |
-| intermediate right | 19.4 | 0.9 | 17 | 1.02 | 23 |
+| intermediate right | 19.4 | 0.9 | 17 | 1.01 | 23 |
 | behind the line left | 11.6 | 1.9 | 16 | 0.99 | 28 |
 | behind the line middle | 0.6 | 0.2 | 9 | 0.94 | 5 |
 | short middle | 21.6 | 2.2 | 1 | 0.73 | 44 |
@@ -669,30 +671,29 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 | Nakobe Dean | LILB | 7 | 24 | 2.7 | 22.7 | 6.6 | 1 | 0 | 108.2 | 2 | 39 of 65 | 23.3 |  |
 | Quay Walker | RILB | 7 | 15 | 1.6 | 18.9 | 8.8 | 1 | 0 | 122.1 | 0 | 26 of 65 | 22.6 |  |
 | Kwity Paye | SLB | 7 | 1 | 0.0 | 0.0 | 0.0 | 0 | 0 | 39.6 | 2 | too few throws | 1.3 |  |
-| Eric Stokes | LCB | 7 | 32 | 3.1 | 39.0 | 8.5 | 3 | 0 | 126.2 | 1 | 62 of 92 | 37.7 | *** |
-| Jeremy Chinn | SS | 7 | 20 | 2.1 | 36.4 | 12.8 | 1 | 1 | 112.5 | 8 | 56 of 62 | 29.8 | weak |
-| Treydan Stukes | FS | 7 | 25 | 2.1 | 34.3 | 9.6 | 1 | 1 | 88.8 | 3 | 54 of 62 | 33.8 | weak |
-| Jermod McCoy | RCB | 7 | 27 | 1.7 | 28.9 | 7.5 | 2 | 3 | 55.4 | 0 | 40 of 92 | 27.1 |  |
-| Taron Johnson | NB | 7 | 29 | 3.4 | 38.0 | 9.2 | 2 | 0 | 127.9 | 3 | 58 of 92 | 31.6 |  |
+| Eric Stokes | LCB | 7 | 32 | 3.1 | 39.0 | 8.5 | 3 | 0 | 126.2 | 1 | 62 of 91 | 37.7 | *** |
+| Treydan Stukes | FS | 7 | 25 | 2.1 | 34.3 | 9.6 | 1 | 1 | 88.8 | 3 | 54 of 61 | 33.8 | weak |
+| Jermod McCoy | RCB | 7 | 27 | 1.7 | 28.9 | 7.5 | 2 | 3 | 55.4 | 0 | 41 of 91 | 27.1 |  |
+| Taron Johnson | NB | 7 | 29 | 3.4 | 38.0 | 9.2 | 2 | 0 | 127.9 | 3 | 58 of 91 | 31.6 |  |
 
-- Cornerbacks: average 35.3 yards and 2.8 catches a man each game, 8.4 yards a target, rank 21 of 32 teams (3 men).
+- Cornerbacks: average 35.3 yards and 2.8 catches a man each game, 8.4 yards a target, rank 22 of 32 teams (3 men).
 - Linebackers: average 20.8 yards and 2.1 catches a man each game, 7.5 yards a target, rank 17 of 32 teams (2 men).
-- Safeties: average 35.4 yards and 2.1 catches a man each game, 11.0 yards a target, rank 30 of 32 teams (2 men).
+- Safeties: average 34.3 yards and 2.1 catches a man each game, 9.6 yards a target, rank 30 of 32 teams (1 men).
 
-The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 32.9 yards and 2.7 catches a game, linebacker 21.2 yards and 2.3 catches a game, safety 24.8 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
 | Offense player | Spot | Matchup | Best zone | Share of targets there | Last 5 yards | Last 5 targets | Snaps, last 2 |
 |---|---|---|---|---|---|---|---|
-| Carnell Tate (WR) | X | +9% | intermediate left | 10% | 103.8 | 7.4 | 61% |
+| Calvin Ridley (WR) | X | +5% | short left | 31% | 17.8 | 2.0 | 45% |
 | Elic Ayomanor (WR) | Z | +6% | intermediate left | 4% | 37.4 | 3.8 | 89% |
 | Xavier Restrepo (WR) | SLOT | +6% | behind the line right | 14% | 29.2 | 5.0 | 76% |
 | Gunnar Helm (TE) | TE1 | +0% | short left | 34% | 31.6 | 5.0 | 80% |
-| Daniel Bellinger (TE) | TE2 | +3% | deep middle | 3% | 7.8 | 2.2 | 45% |
+| Daniel Bellinger (TE) | TE2 | +4% | deep middle | 3% | 7.8 | 2.2 | 45% |
 | Tony Pollard (RB) | RB1 | -3% | behind the line right | 20% | 10.0 | 3.4 | 92% |
 
-The numbers pick: breakout Xavier Restrepo; edge Carnell Tate.
+The numbers pick: breakout Xavier Restrepo; edge Elic Ayomanor.
 Personnel: 11 74%, 12 20%, 13 5%.
 
 #### Who produced against LV's weak defenders
@@ -703,53 +704,39 @@ Allowed is his own charting. The names are that offense's top two that day at th
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 15 | DEN | 7 yards, 2 of 3, 1 TD | Pat Bryant (WR33) 84 yards; Troy Franklin (WR132) 46 yards |
+| 15 | DEN | 7 yards, 2 of 3, 1 TD | Pat Bryant (WR26) 84 yards; Troy Franklin (WR128) 46 yards |
 | 14 | LAC | 20 yards, 2 of 3 | Quentin Johnston (WR65) 136 yards; Ladd McConkey (WR36) 60 yards |
 | 12 | CLE | 50 yards, 4 of 6 | Jerry Jeudy (WR86) 70 yards; KC Concepcion (WR37) 62 yards |
-| 11 | DEN | 43 yards, 3 of 3 | Jaylen Waddle (WR61) 61 yards; Marvin Mims Jr. (WR108) 36 yards |
+| 11 | DEN | 43 yards, 3 of 3 | Jaylen Waddle (WR60) 61 yards; Marvin Mims Jr. (WR110) 36 yards |
 | 10 | SEA | 54 yards, 3 of 5, 1 TD | Jaxon Smith-Njigba (WR1) 171 yards; Cooper Kupp (WR96) 34 yards |
-| 9 | SF | 35 yards, 2 of 2 | Jordan Watkins (WR63) 86 yards; Brandin Cooks (WR147) 25 yards |
+| 9 | SF | 35 yards, 2 of 2 | Jordan Watkins (WR63) 86 yards; Brandin Cooks (WR146) 25 yards |
 | 8 | NYJ | 64 yards, 6 of 10, 1 TD | Adonai Mitchell (WR46) 142 yards; Garrett Wilson (WR20) 83 yards |
-
-**Jeremy Chinn (SS)**
-
-| Week | Opponent | He allowed | Their top producers |
-|---|---|---|---|
-| 15 | DEN | 26 yards, 2 of 3 | Pat Bryant (WR33) 84 yards; Adam Trautman (TE55) 53 yards |
-| 14 | LAC | 79 yards, 3 of 3, 1 TD | Quentin Johnston (WR65) 136 yards; Ladd McConkey (WR36) 60 yards |
-| 12 | CLE | 69 yards, 3 of 3 | Jerry Jeudy (WR86) 70 yards; KC Concepcion (WR37) 62 yards |
-| 11 | DEN | 31 yards, 2 of 4 | Evan Engram (TE37) 74 yards; Jaylen Waddle (WR61) 61 yards |
-| 10 | SEA | 7 yards, 1 of 1 | Jaxon Smith-Njigba (WR1) 171 yards; Cooper Kupp (WR96) 34 yards |
-| 9 | SF | 6 yards, 1 of 1 | Jordan Watkins (WR63) 86 yards; George Kittle (TE6) 58 yards |
-| 8 | NYJ | 37 yards, 3 of 5 | Adonai Mitchell (WR46) 142 yards; Garrett Wilson (WR20) 83 yards |
 
 **Treydan Stukes (FS)**
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 15 | DEN | 32 yards, 1 of 1 | Pat Bryant (WR33) 84 yards; Adam Trautman (TE55) 53 yards |
+| 15 | DEN | 32 yards, 1 of 1 | Pat Bryant (WR26) 84 yards; Adam Trautman (TE58) 53 yards |
 | 14 | LAC | 36 yards, 2 of 4, 1 TD | Quentin Johnston (WR65) 136 yards; Ladd McConkey (WR36) 60 yards |
 | 12 | CLE | 40 yards, 3 of 5 | Jerry Jeudy (WR86) 70 yards; KC Concepcion (WR37) 62 yards |
-| 11 | DEN | 5 yards, 1 of 4 | Evan Engram (TE37) 74 yards; Jaylen Waddle (WR61) 61 yards |
+| 11 | DEN | 5 yards, 1 of 4 | Evan Engram (TE38) 74 yards; Jaylen Waddle (WR60) 61 yards |
 | 10 | SEA | 0 yards, 0 of 0 | Jaxon Smith-Njigba (WR1) 171 yards; Cooper Kupp (WR96) 34 yards |
 | 9 | SF | 56 yards, 5 of 6 | Jordan Watkins (WR63) 86 yards; George Kittle (TE6) 58 yards |
 | 8 | NYJ | 71 yards, 3 of 5 | Adonai Mitchell (WR46) 142 yards; Garrett Wilson (WR20) 83 yards |
 
 #### Who is likely to draw LV's weak defenders (estimated coverage)
 
-- **Carnell Tate (WR)**: 24% likely near Eric Stokes (CB), who allows 39.0 yards a game against 33.3 for the average, 62 of 92. All his likely coverage gives up 12% more than average.
-- **Gunnar Helm (TE)**: 15% likely near Jeremy Chinn (S), who allows 36.4 yards a game against 24.9 for the average, 56 of 62. All his likely coverage gives up 16% more than average.
+- **Xavier Restrepo (WR)**: 16% likely near Treydan Stukes (S), who allows 34.3 yards a game against 24.8 for the average, 54 of 61. All his likely coverage gives up 11% more than average.
+- **Gunnar Helm (TE)**: 31% likely near Treydan Stukes (S), who allows 34.3 yards a game against 24.8 for the average, 54 of 61. All his likely coverage gives up 14% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 #### Role changes and questionable players (snap counts, ESPN)
 
-- LV Folorunso Fatukasi (LDE): questionable (ESPN 2026-12-23).
-- LV Adam Butler (NT): questionable (ESPN 2026-12-24).
-- LV Maxx Crosby (WLB): questionable (ESPN 2026-12-24: Crosby (shoulder) did not participate in Thursday's practice, Ryan McFadden of ESPN.com reports.).
-- LV Jeremy Chinn (SS): smaller role, 70% of snaps last game against 96% before; questionable (ESPN 2026-12-24: Chinn (back) didn't practice Thursday, Ryan McFadden of ESPN.com reports.).
+- LV Maxx Crosby (WLB): questionable (ESPN 2026-12-26: Crosby (shoulder) did not practice Friday and is listed as questionable for Sunday's game versus the Titans.).
+- LV Dalton Johnson (SS): no snaps for this team yet.
 - LV Jermod McCoy (RCB): bigger role, 100% of snaps last game against 62% before.
-- TEN Carnell Tate (X): smaller role, 24% of snaps last game against 85% before; questionable (ESPN 2026-12-24: Tate (ankle) remained sidelined at practice Thursday.).
+- TEN Calvin Ridley (X): bigger role, 69% of snaps last game against 32% before.
 - TEN Elic Ayomanor (Z): bigger role, 99% of snaps last game against 60% before.
 - TEN Xavier Restrepo (SLOT): bigger role, 85% of snaps last game against 37% before.
 
@@ -767,7 +754,7 @@ Splits (FTN): blitzed +0.04 EPA on 78; not blitzed +0.06 EPA on 187; play action
 | behind the line left | 9% | 18 of 21 | 99 | 1 | 0 | -0.16 | 11.6 | 16 |
 | intermediate right | 4% | 5 of 10 | 117 | 1 | 0 | +0.50 | 19.4 | 17 |
 | intermediate left | 2% | 4 of 6 | 154 | 0 | 0 | +1.50 | 26.1 | 28 |
-| intermediate middle | 2% | 3 of 6 | 59 | 0 | 0 | +0.62 | 17.1 | 25 |
+| intermediate middle | 2% | 3 of 6 | 59 | 0 | 0 | +0.62 | 17.1 | 26 |
 | behind the line middle | 2% | 4 of 5 | 1 | 0 | 0 | -0.78 | 0.6 | 9 |
 | deep right | 2% | 1 of 5 | 44 | 0 | 0 | -0.13 | 13.5 | 18 |
 | deep middle | 2% | 0 of 4 | 0 | 0 | 0 | -0.87 | 13.1 | 28 |
@@ -777,13 +764,13 @@ Splits (FTN): blitzed +0.04 EPA on 78; not blitzed +0.06 EPA on 187; play action
 
 | Player | Routes thrown to him | Likely defenders |
 |---|---|---|
-| Carnell Tate (X) | none charted | Eric Stokes (LCB) 24%, Taron Johnson (NB) 21%, Jermod McCoy (RCB) 20% |
-| Elic Ayomanor (Z) | 2025, 89 targets: go 18% (3 for 64 yards), hitch 17% (11 for 76 yards), dig 12% (6 for 86 yards), deep out 12% (6 for 67 yards) | Eric Stokes (LCB) 25%, Taron Johnson (NB) 23%, Jermod McCoy (RCB) 16% |
-| Xavier Restrepo (SLOT) | 2025, 6 targets: post 33% (1 for 14 yards), hitch 17% (1 for 15 yards), dig 17% (1 for 12 yards), corner 17% (0 for 0 yards) | Eric Stokes (LCB) 23%, Taron Johnson (NB) 20%, Jermod McCoy (RCB) 16% |
-| Gunnar Helm (TE1) | 2025, 55 targets: hitch 25% (13 for 86 yards), quick out 24% (11 for 77 yards), screen 11% (6 for 20 yards), go 9% (2 for 56 yards) | Nakobe Dean (LILB) 19%, Treydan Stukes (FS) 18%, Jeremy Chinn (SS) 15% |
-| Daniel Bellinger (TE2) | 2025 with NYG, 26 targets: quick out 27% (5 for 43 yards), corner 15% (2 for 39 yards), go 12% (2 for 73 yards), post 8% (2 for 28 yards) | Nakobe Dean (LILB) 21%, Treydan Stukes (FS) 18%, Quay Walker (RILB) 15% |
-| Tony Pollard (RB1) | 2025, 41 targets: quick out 44% (14 for 77 yards), swing 17% (5 for 46 yards), screen 15% (5 for 11 yards), hitch 12% (5 for 45 yards) | Nakobe Dean (LILB) 33%, Quay Walker (RILB) 25%, Treydan Stukes (FS) 8% |
-| Nicholas Singleton (RB2) | none charted | Nakobe Dean (LILB) 33%, Quay Walker (RILB) 24%, Treydan Stukes (FS) 8% |
+| Calvin Ridley (X) | 2025, 36 targets: post 19% (4 for 112 yards), deep out 17% (3 for 65 yards), hitch 14% (4 for 39 yards), dig 11% (1 for 13 yards) | Eric Stokes (LCB) 24%, Taron Johnson (NB) 23%, Jermod McCoy (RCB) 17% |
+| Elic Ayomanor (Z) | 2025, 89 targets: go 18% (3 for 64 yards), hitch 17% (11 for 76 yards), dig 12% (6 for 86 yards), deep out 12% (6 for 67 yards) | Eric Stokes (LCB) 25%, Taron Johnson (NB) 23%, Treydan Stukes (FS) 17% |
+| Xavier Restrepo (SLOT) | 2025, 6 targets: post 33% (1 for 14 yards), hitch 17% (1 for 15 yards), dig 17% (1 for 12 yards), corner 17% (0 for 0 yards) | Eric Stokes (LCB) 23%, Taron Johnson (NB) 20%, Treydan Stukes (FS) 16% |
+| Gunnar Helm (TE1) | 2025, 55 targets: hitch 25% (13 for 86 yards), quick out 24% (11 for 77 yards), screen 11% (6 for 20 yards), go 9% (2 for 56 yards) | Treydan Stukes (FS) 31%, Nakobe Dean (LILB) 19%, Quay Walker (RILB) 14% |
+| Daniel Bellinger (TE2) | 2025 with NYG, 26 targets: quick out 27% (5 for 43 yards), corner 15% (2 for 39 yards), go 12% (2 for 73 yards), post 8% (2 for 28 yards) | Treydan Stukes (FS) 30%, Nakobe Dean (LILB) 21%, Quay Walker (RILB) 15% |
+| Tony Pollard (RB1) | 2025, 41 targets: quick out 44% (14 for 77 yards), swing 17% (5 for 46 yards), screen 15% (5 for 11 yards), hitch 12% (5 for 45 yards) | Nakobe Dean (LILB) 32%, Quay Walker (RILB) 25%, Treydan Stukes (FS) 14% |
+| Nicholas Singleton (RB2) | none charted | Nakobe Dean (LILB) 33%, Quay Walker (RILB) 24%, Treydan Stukes (FS) 14% |
 
 #### What the LV defense's last 3 finished maps showed (weeks 12, 14, 15)
 
@@ -804,21 +791,21 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 Ranks: 1 allows the least, 32 the most. Left and right are the offense's.
 
-Allowed per game: WR 194.4 yards (32), 14.6 catches (32); TE 44.1 yards (6), 4.9 catches (13); RB 32.8 yards (18), 4.0 catches (10). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 271.3 (32), rush 121.3 (20).
+Allowed per game: WR 194.4 yards (32), 14.6 catches (32); TE 44.1 yards (7), 4.9 catches (13); RB 32.8 yards (18), 4.0 catches (10). Slot 11.4 yards per target (31), outside 9.3 (24). Pass 271.3 (32), rush 121.3 (20).
 
 | Zone | Yards a game | Catches | Rank | vs league | Targets |
 |---|---|---|---|---|---|
 | intermediate right | 33.2 | 1.6 | 31 | 1.42 | 34 |
-| short left | 59.1 | 6.6 | 32 | 1.24 | 119 |
-| deep left | 14.0 | 0.4 | 25 | 1.18 | 16 |
-| intermediate left | 21.5 | 0.9 | 24 | 1.09 | 22 |
-| behind the line left | 13.5 | 1.6 | 21 | 1.06 | 25 |
+| short left | 59.1 | 6.6 | 32 | 1.23 | 119 |
+| deep left | 14.0 | 0.4 | 26 | 1.18 | 16 |
+| intermediate left | 21.5 | 0.9 | 24 | 1.10 | 22 |
+| behind the line left | 13.5 | 1.6 | 22 | 1.07 | 25 |
 | behind the line middle | 1.9 | 0.2 | 22 | 1.04 | 4 |
-| behind the line right | 12.5 | 2.5 | 20 | 1.02 | 37 |
-| short middle | 38.4 | 3.4 | 18 | 1.02 | 66 |
+| short middle | 38.4 | 3.4 | 19 | 1.02 | 66 |
+| behind the line right | 12.5 | 2.5 | 18 | 1.02 | 37 |
 | short right | 48.9 | 5.4 | 22 | 1.01 | 95 |
-| deep middle | 5.7 | 0.1 | 20 | 0.97 | 4 |
-| intermediate middle | 12.9 | 0.5 | 13 | 0.96 | 12 |
+| deep middle | 5.7 | 0.1 | 19 | 0.97 | 4 |
+| intermediate middle | 12.9 | 0.5 | 12 | 0.96 | 12 |
 | deep right | 9.6 | 0.2 | 12 | 0.91 | 13 |
 
 #### In coverage, each defender's last seven games (Pro Football Reference charting)
@@ -827,20 +814,20 @@ Rank 1 allows the fewest yards a game at his position among this week's drawn de
 
 | Defender | Spot | Games | Targets | Catches a game | Yards a game | Yards a target | TD | INT | Rating allowed | Missed tackles | Rank | Season yards a game | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cedric Gray | WLB | 7 | 27 | 3.3 | 26.7 | 6.9 | 2 | 1 | 104.8 | 6 | 48 of 65 | 18.5 |  |
-| Anthony Hill Jr. | MLB | 7 | 29 | 3.3 | 26.1 | 6.3 | 0 | 0 | 93.0 | 2 | 47 of 65 | 31.0 |  |
+| Cedric Gray | WLB | 7 | 27 | 3.3 | 26.7 | 6.9 | 2 | 1 | 104.8 | 6 | 49 of 65 | 18.5 | weak |
+| Anthony Hill Jr. | MLB | 7 | 29 | 3.3 | 26.1 | 6.3 | 0 | 0 | 93.0 | 2 | 48 of 65 | 31.0 |  |
 | Cody Barton | SLB | 7 | 15 | 1.3 | 18.1 | 8.5 | 1 | 0 | 109.6 | 0 | 24 of 65 | 22.7 |  |
-| Joshua Williams | LCB | 7 | 45 | 4.4 | 61.4 | 9.6 | 2 | 0 | 114.1 | 6 | 90 of 92 | 54.8 | *** weak |
-| Tony Adams | SS | 7 | 15 | 1.3 | 19.7 | 9.2 | 0 | 0 | 90.4 | 2 | 21 of 62 | 15.6 |  |
-| Kevin Winston Jr. | FS | 7 | 20 | 2.0 | 28.6 | 10.0 | 3 | 0 | 141.7 | 1 | 44 of 62 | 23.2 |  |
-| Cor'Dale Flott | RCB | 7 | 49 | 3.9 | 53.0 | 7.6 | 4 | 1 | 98.3 | 3 | 86 of 92 | 42.0 | *** weak |
-| Marcus Harris | NB | 7 | 25 | 2.6 | 34.6 | 9.7 | 0 | 0 | 102.4 | 3 | 48 of 92 | 32.6 |  |
+| Joshua Williams | LCB | 7 | 45 | 4.4 | 61.4 | 9.6 | 2 | 0 | 114.1 | 6 | 89 of 91 | 54.8 | *** weak |
+| Tony Adams | SS | 7 | 15 | 1.3 | 19.7 | 9.2 | 0 | 0 | 90.4 | 2 | 21 of 61 | 15.6 |  |
+| Kevin Winston Jr. | FS | 7 | 20 | 2.0 | 28.6 | 10.0 | 3 | 0 | 141.7 | 1 | 44 of 61 | 23.2 |  |
+| Cor'Dale Flott | RCB | 7 | 49 | 3.9 | 53.0 | 7.6 | 4 | 1 | 98.3 | 3 | 85 of 91 | 42.0 | *** weak |
+| Marcus Harris | NB | 7 | 25 | 2.6 | 34.6 | 9.7 | 0 | 0 | 102.4 | 3 | 48 of 91 | 32.6 |  |
 
 - Cornerbacks: average 49.7 yards and 3.6 catches a man each game, 8.8 yards a target, rank 32 of 32 teams (3 men).
-- Linebackers: average 23.7 yards and 2.6 catches a man each game, 7.0 yards a target, rank 25 of 32 teams (3 men).
-- Safeties: average 24.1 yards and 1.6 catches a man each game, 9.7 yards a target, rank 17 of 32 teams (2 men).
+- Linebackers: average 23.7 yards and 2.6 catches a man each game, 7.0 yards a target, rank 24 of 32 teams (3 men).
+- Safeties: average 24.1 yards and 1.6 catches a man each game, 9.7 yards a target, rank 16 of 32 teams (2 men).
 
-The average starter allows: corner 33.3 yards and 2.8 catches a game, linebacker 21.1 yards and 2.4 catches a game, safety 24.9 yards and 1.8 catches a game.
+The average starter allows: corner 32.9 yards and 2.7 catches a game, linebacker 21.2 yards and 2.3 catches a game, safety 24.8 yards and 1.8 catches a game.
 
 Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 37.7 yards against 33.9 for the rest, linebackers allowed 28.3 yards against 21.2 for the rest, safeties allowed 27.2 yards against 26.0 for the rest. So most of a bad stretch does not carry over, and seven games predicted no better than the season average. A man who has only just started playing more ranks well on yards a game because he was rarely on the field, so read yards a target with it.
 
@@ -850,8 +837,7 @@ Checked on 2022 to 2026: in their next game, worst-quarter cornerbacks allowed 3
 | Jalen Nailor (WR) | Z | +19% | short left | 22% | 4.4 | 2.6 | 60% |
 | Jack Bech (WR) | SLOT | +19% | short left | 25% | 32.8 | 4.2 | 41% |
 | Brock Bowers (TE) | TE1 | -1% | short left | 18% | 77.2 | 7.4 | 68% |
-| Michael Mayer (TE) | TE2 | -2% | short left | 18% | 27.6 | 4.6 | 78% |
-| Ian Thomas (TE) | TE3 | -2% | short left | 21% | 9.0 | 1.0 | 36% |
+| Ian Thomas (TE) | TE2 | -1% | short left | 21% | 9.0 | 1.0 | 36% |
 | Ashton Jeanty (RB) | RB1 | +7% | short left | 17% | 63.4 | 5.8 | 67% |
 
 The numbers pick: breakout Jack Bech; edge Tre Tucker.
@@ -861,45 +847,56 @@ Personnel: 12 41%, 11 23%, 21 15%, 22 13%, 13 7%.
 
 Allowed is his own charting. The names are that offense's top two that day at the positions he covers, with season rank in receiving yards a game. Charting does not say who he allowed the yards to, so do not write that a player beat him unless you have watched it or read it.
 
+**Cedric Gray (WLB)**
+
+| Week | Opponent | He allowed | Their top producers |
+|---|---|---|---|
+| 15 | IND | 30 yards, 5 of 6 | Tyler Warren (TE12) 65 yards; Jonathan Taylor (RB14) 30 yards |
+| 14 | DET | 11 yards, 2 of 2 | Sam LaPorta (TE9) 28 yards; Isiah Pacheco (RB) 20 yards |
+| 13 | WAS | 61 yards, 6 of 8 | Ben Sinnott (TE56) 29 yards; Austin Ekeler (RB46) 27 yards |
+| 12 | JAX | 40 yards, 5 of 5 | Brenton Strange (TE15) 58 yards; Ameer Abdullah (RB69) 22 yards |
+| 11 | DAL | 13 yards, 2 of 2, 2 TD | James Mitchell (TE) 40 yards; Javonte Williams (RB33) 24 yards |
+| 10 | JAX | 22 yards, 2 of 3 | Bhayshul Tuten (RB19) 25 yards; Nate Boerkircher (TE54) 12 yards |
+| 8 | CIN | 10 yards, 1 of 1 | Mike Gesicki (TE26) 76 yards; Chase Brown (RB15) 46 yards |
+
 **Joshua Williams (LCB)**: 83 yards a game in 3 against offenses where a top-12 receiver led the way, 46 in the other 4.
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 15 | IND | 19 yards, 1 of 5 | Anthony Gould (WR76) 26 yards; Laquon Treadwell (WR104) 12 yards |
-| 14 | DET | 10 yards, 2 of 5 | Jameson Williams (WR24) 132 yards; Amon-Ra St. Brown (WR10) 92 yards |
-| 13 | WAS | 76 yards, 2 of 3 | Treylon Burks (WR72) 76 yards; Dyami Brown (WR122) 35 yards |
-| 12 | JAX | 23 yards, 3 of 5 | Jakobi Meyers (WR35) 60 yards; Josh Cameron (WR81) 58 yards |
+| 15 | IND | 19 yards, 1 of 5 | Anthony Gould (WR79) 26 yards; Laquon Treadwell (WR103) 12 yards |
+| 14 | DET | 10 yards, 2 of 5 | Jameson Williams (WR23) 132 yards; Amon-Ra St. Brown (WR10) 92 yards |
+| 13 | WAS | 76 yards, 2 of 3 | Treylon Burks (WR73) 76 yards; Dyami Brown (WR121) 35 yards |
+| 12 | JAX | 23 yards, 3 of 5 | Jakobi Meyers (WR35) 60 yards; Josh Cameron (WR82) 58 yards |
 | 11 | DAL | 105 yards, 9 of 11 | CeeDee Lamb (WR3) 132 yards; George Pickens (WR17) 102 yards |
-| 10 | JAX | 64 yards, 5 of 6 | Parker Washington (WR19) 152 yards; Josh Cameron (WR81) 67 yards |
-| 8 | CIN | 133 yards, 9 of 10, 2 TD | Tee Higgins (WR7) 155 yards; Ja'Marr Chase (WR4) 141 yards |
+| 10 | JAX | 64 yards, 5 of 6 | Parker Washington (WR19) 152 yards; Josh Cameron (WR82) 67 yards |
+| 8 | CIN | 133 yards, 9 of 10, 2 TD | Tee Higgins (WR6) 155 yards; Ja'Marr Chase (WR4) 141 yards |
 
 **Cor'Dale Flott (RCB)**: 88 yards a game in 3 against offenses where a top-12 receiver led the way, 27 in the other 4.
 
 | Week | Opponent | He allowed | Their top producers |
 |---|---|---|---|
-| 15 | IND | 24 yards, 1 of 3 | Anthony Gould (WR76) 26 yards; Laquon Treadwell (WR104) 12 yards |
-| 14 | DET | 116 yards, 9 of 13, 1 TD | Jameson Williams (WR24) 132 yards; Amon-Ra St. Brown (WR10) 92 yards |
-| 13 | WAS | 0 yards, 0 of 7 | Treylon Burks (WR72) 76 yards; Dyami Brown (WR122) 35 yards |
+| 15 | IND | 24 yards, 1 of 3 | Anthony Gould (WR79) 26 yards; Laquon Treadwell (WR103) 12 yards |
+| 14 | DET | 116 yards, 9 of 13, 1 TD | Jameson Williams (WR23) 132 yards; Amon-Ra St. Brown (WR10) 92 yards |
+| 13 | WAS | 0 yards, 0 of 7 | Treylon Burks (WR73) 76 yards; Dyami Brown (WR121) 35 yards |
 | 11 | DAL | 53 yards, 4 of 5, 1 TD | CeeDee Lamb (WR3) 132 yards; George Pickens (WR17) 102 yards |
-| 10 | JAX | 63 yards, 5 of 8, 1 TD | Parker Washington (WR19) 152 yards; Josh Cameron (WR81) 67 yards |
-| 8 | CIN | 94 yards, 7 of 10, 1 TD | Tee Higgins (WR7) 155 yards; Ja'Marr Chase (WR4) 141 yards |
+| 10 | JAX | 63 yards, 5 of 8, 1 TD | Parker Washington (WR19) 152 yards; Josh Cameron (WR82) 67 yards |
+| 8 | CIN | 94 yards, 7 of 10, 1 TD | Tee Higgins (WR6) 155 yards; Ja'Marr Chase (WR4) 141 yards |
 | 7 | CLE | 21 yards, 1 of 3 | KC Concepcion (WR37) 129 yards; Denzel Boston (WR50) 27 yards |
 
 #### Who is likely to draw TEN's weak defenders (estimated coverage)
 
-- **Tre Tucker (WR)**: 25% likely near Joshua Williams (CB), who allows 61.4 yards a game against 33.3 for the average, 90 of 92. All his likely coverage gives up 37% more than average.
-- **Brock Bowers (TE)**: 16% likely near Anthony Hill Jr. (LB), who allows 26.1 yards a game against 21.1 for the average, 47 of 65. All his likely coverage gives up 19% more than average.
-- **Ashton Jeanty (RB)**: 29% likely near Anthony Hill Jr. (LB), who allows 26.1 yards a game against 21.1 for the average, 47 of 65. All his likely coverage gives up 19% more than average.
+- **Tre Tucker (WR)**: 25% likely near Joshua Williams (CB), who allows 61.4 yards a game against 32.9 for the average, 89 of 91. All his likely coverage gives up 38% more than average.
+- **Brock Bowers (TE)**: 16% likely near Anthony Hill Jr. (LB), who allows 26.1 yards a game against 21.2 for the average, 48 of 65. All his likely coverage gives up 19% more than average.
+- **Ashton Jeanty (RB)**: 29% likely near Anthony Hill Jr. (LB), who allows 26.1 yards a game against 21.2 for the average, 48 of 65. All his likely coverage gives up 19% more than average.
 
 Tested on 2,509 player-games from 2025 and 2026: players with the softest coverage did not reliably beat their own average (-1.7 yards against -1.0 for everyone else; the gap could be anywhere from -3.5 to +2.0). Use it as a place to look, not a pick.
 
 #### Role changes and questionable players (snap counts, ESPN)
 
-- TEN John Franklin-Myers (LDT): smaller role, 30% of snaps last game against 50% before; questionable (ESPN 2026-12-20: Franklin-Myers (concussion) has been ruled out for the remainder of Sunday's clash against the Colts.).
 - TEN Marcus Harris (NB): bigger role, 79% of snaps last game against 55% before.
 - LV Tre Tucker (X): smaller role, 57% of snaps last game against 77% before.
 - LV Jack Bech (SLOT): did not play a snap in the last game.
-- LV Michael Mayer (TE2): questionable (ESPN 2026-12-23: Mayer didn't practice Wednesday due to a knee injury.).
+- LV Carter Runyon (TE3): did not play a snap in the last game.
 
 #### Fernando Mendoza, last 5 games (measured)
 
@@ -909,17 +906,17 @@ Splits (FTN): blitzed -0.21 EPA on 57; not blitzed +0.01 EPA on 108; play action
 | Where he throws | Share | Completions | Yards | TD | INT | EPA | TEN yards allowed a game | TEN rank |
 |---|---|---|---|---|---|---|---|---|
 | short right | 22% | 20 of 31 | 231 | 1 | 1 | +0.18 | 48.9 | 22 |
-| short middle | 21% | 16 of 29 | 156 | 0 | 0 | +0.10 | 38.4 | 18 |
+| short middle | 21% | 16 of 29 | 156 | 0 | 0 | +0.10 | 38.4 | 19 |
 | short left | 17% | 12 of 23 | 87 | 3 | 1 | -0.26 | 59.1 | 32 |
-| behind the line right | 9% | 10 of 13 | 61 | 0 | 0 | -0.14 | 12.5 | 20 |
+| behind the line right | 9% | 10 of 13 | 61 | 0 | 0 | -0.14 | 12.5 | 18 |
 | intermediate right | 7% | 6 of 9 | 201 | 2 | 0 | +1.82 | 33.2 | 31 |
-| behind the line left | 6% | 8 of 8 | 51 | 0 | 0 | -0.03 | 13.5 | 21 |
+| behind the line left | 6% | 8 of 8 | 51 | 0 | 0 | -0.03 | 13.5 | 22 |
 | intermediate left | 5% | 2 of 7 | 41 | 0 | 0 | -0.10 | 21.5 | 24 |
-| intermediate middle | 5% | 3 of 7 | 101 | 0 | 0 | +0.16 | 12.9 | 13 |
+| intermediate middle | 5% | 3 of 7 | 101 | 0 | 0 | +0.16 | 12.9 | 12 |
 | behind the line middle | 4% | 2 of 6 | 51 | 1 | 0 | +0.68 | 1.9 | 22 |
 | deep right | 2% | 0 of 3 | 0 | 0 | 0 | -0.59 | 9.6 | 12 |
-| deep left | 1% | 1 of 1 | 39 | 0 | 0 | +2.26 | 14.0 | 25 |
-| deep middle | 1% | 0 of 1 | 0 | 0 | 0 | -0.46 | 5.7 | 20 |
+| deep left | 1% | 1 of 1 | 39 | 0 | 0 | +2.26 | 14.0 | 26 |
+| deep middle | 1% | 0 of 1 | 0 | 0 | 0 | -0.46 | 5.7 | 19 |
 
 #### Routes (measured, targeted routes only) and likely coverage (estimated)
 
@@ -929,8 +926,7 @@ Splits (FTN): blitzed -0.21 EPA on 57; not blitzed +0.01 EPA on 108; play action
 | Jalen Nailor (Z) | 2025 with MIN, 51 targets: deep out 20% (5 for 71 yards), hitch 14% (6 for 95 yards), quick out 14% (4 for 17 yards), post 12% (3 for 53 yards) | Joshua Williams (LCB) 27%, Cor'Dale Flott (RCB) 21%, Marcus Harris (NB) 18% |
 | Jack Bech (SLOT) | 2025, 28 targets: hitch 21% (5 for 41 yards), slant 18% (3 for 23 yards), quick out 18% (3 for 19 yards), deep out 11% (3 for 57 yards) | Joshua Williams (LCB) 24%, Cor'Dale Flott (RCB) 21%, Marcus Harris (NB) 18% |
 | Brock Bowers (TE1) | 2025, 86 targets: quick out 24% (19 for 120 yards), hitch 20% (14 for 112 yards), dig 10% (6 for 94 yards), slant 8% (5 for 67 yards) | Kevin Winston Jr. (FS) 18%, Tony Adams (SS) 17%, Anthony Hill Jr. (MLB) 16% |
-| Michael Mayer (TE2) | 2025, 50 targets: quick out 30% (11 for 79 yards), hitch 26% (9 for 89 yards), go 10% (3 for 54 yards), screen 10% (4 for 20 yards) | Anthony Hill Jr. (MLB) 17%, Kevin Winston Jr. (FS) 17%, Tony Adams (SS) 16% |
-| Ian Thomas (TE3) | 2025, 13 targets: hitch 54% (7 for 55 yards), quick out 15% (2 for 17 yards), corner 8% (1 for 20 yards), dig 8% (1 for 12 yards) | Anthony Hill Jr. (MLB) 18%, Kevin Winston Jr. (FS) 17%, Tony Adams (SS) 15% |
+| Ian Thomas (TE2) | 2025, 13 targets: hitch 54% (7 for 55 yards), quick out 15% (2 for 17 yards), corner 8% (1 for 20 yards), dig 8% (1 for 12 yards) | Anthony Hill Jr. (MLB) 18%, Kevin Winston Jr. (FS) 17%, Tony Adams (SS) 15% |
 | Ashton Jeanty (RB1) | 2025, 73 targets: swing 30% (19 for 48 yards), screen 23% (15 for 86 yards), quick out 18% (9 for 67 yards), hitch 15% (7 for 37 yards) | Anthony Hill Jr. (MLB) 29%, Cedric Gray (WLB) 21%, Cody Barton (SLB) 17% |
 | Mike Washington Jr. (RB2) | none charted | Anthony Hill Jr. (MLB) 29%, Cedric Gray (WLB) 22%, Cody Barton (SLB) 17% |
 
@@ -953,12 +949,12 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 | Layer | Label | Current to | Notes |
 |---|---|---|---|
-| Zones a defense gives up | Measured | 2026 season through week 15 | nflverse play-by-play. |
+| Zones a defense gives up | Measured | 2026 season through week 16 | nflverse play-by-play. |
 | Defenders, last seven games | Measured | Each man's own last seven | Pro Football Reference charting, which lands a day or two after each game. Not PFF: its terms do not allow its data to be pulled, republished or used with AI tools. |
-| Lineups | Listed | Depth charts posted 2026-12-24 | Injuries from ESPN's live list on 2026-12-25 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
-| Starting quarterback, last seven games | Measured | Through week 15 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
+| Lineups | Listed | Depth charts posted 2026-12-26 | Injuries from ESPN's live list on 2026-12-26 and the official report. Recent snaps move a man up only when they clearly beat the chart. Where each man lines up on a snap is not public, so spots are standard ones. |
+| Starting quarterback, last seven games | Measured | Through week 16 | Games with 10 or more dropbacks. nflverse, FTN and Next Gen Stats. |
 | Receiver routes | Measured | 2025 season | The 2026 route file is not posted yet. Only routes he was thrown at on are charted, so rookies can have none. Drawn shapes are standard, not tracked paths. |
-| Who covers whom | Estimated | Through week 15 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |
+| Who covers whom | Estimated | Through week 16 | Real assignments are not public. Built from who gets thrown at (PFR), who breaks up passes to that position and depth, and on which side. Checked on 937 break-ups from week 6 on: the right man was in the top three 56% of the time, against 46% for naming the most targeted men. |
 <!-- /coverage map -->
 
 ## Phase ledger
@@ -985,20 +981,20 @@ Tested on 2024 to 2026: after a zone leaks, it gives up about 2 more yards than 
 
 | Dataset | Status | Retrieved (UTC) | SHA-256 (first 12) |
 |---|---|---|---|
-| games | OK | 2026-12-25T02:49:40+00:00 | 2f2874e7e954 |
-| pbp | OK | 2026-12-25T02:49:41+00:00 | 4b2cb902ae67 |
-| rosters | OK | 2026-12-25T02:49:41+00:00 | 85d6753ef790 |
-| injuries | OK | 2026-12-25T02:49:41+00:00 | 0c518ad70b7d |
-| depth_charts | OK | 2026-12-25T02:49:41+00:00 | c15c2838fcc2 |
-| snap_counts | OK | 2026-12-25T02:49:42+00:00 | 5f8ae7e45f10 |
-| ftn | OK | 2026-12-25T02:49:42+00:00 | 5ba27add8d1f |
-| pfr_def | OK | 2026-12-25T02:49:42+00:00 | 6ecfcb8495e5 |
-| pfr_rec | OK | 2026-12-25T02:49:42+00:00 | 6cdb3e601840 |
-| pfr_rush | OK | 2026-12-25T02:49:43+00:00 | 708991c7e02f |
-| ngs_receiving | OK | 2026-12-25T02:49:43+00:00 | a766ebab06a4 |
-| ngs_rushing | OK | 2026-12-25T02:49:43+00:00 | 35df1a3164e7 |
-| ngs_passing | OK | 2026-12-25T02:49:44+00:00 | da3f05e1d1b1 |
-| espn_injuries | OK | 2026-12-25T02:49:45+00:00 |  |
+| games | OK | 2026-12-26T15:07:32+00:00 | b0346d465c5b |
+| pbp | OK | 2026-12-26T15:07:32+00:00 | 489555f5fd23 |
+| rosters | OK | 2026-12-26T15:07:32+00:00 | 7bf30bf13124 |
+| injuries | OK | 2026-12-26T15:07:32+00:00 | 41b9cda5b443 |
+| depth_charts | OK | 2026-12-26T15:07:32+00:00 | 2201ba68031e |
+| snap_counts | OK | 2026-12-26T15:07:32+00:00 | 0a03bf854d30 |
+| ftn | OK | 2026-12-26T15:07:33+00:00 | 5ba27add8d1f |
+| pfr_def | OK | 2026-12-26T15:07:33+00:00 | 6ecfcb8495e5 |
+| pfr_rec | OK | 2026-12-26T15:07:33+00:00 | 6cdb3e601840 |
+| pfr_rush | OK | 2026-12-26T15:07:33+00:00 | 708991c7e02f |
+| ngs_receiving | OK | 2026-12-26T15:07:33+00:00 | 590272492c0e |
+| ngs_rushing | OK | 2026-12-26T15:07:33+00:00 | 88d60cbc4315 |
+| ngs_passing | OK | 2026-12-26T15:07:34+00:00 | c916c4c8e149 |
+| espn_injuries | OK | 2026-12-26T15:07:35+00:00 |  |
 | nfl_savant | SAME_DATA_AS_NFLVERSE_PBP: its season download is the nflverse play-by-play (checked 2026-11-11), so no second download is made |  |  |
 | book_odds | UNAVAILABLE: HTTPError: HTTP Error 401: Unauthorized |  |  |
 

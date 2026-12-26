@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25T02:55:45Z",
+ "as_of": "2026-12-26T15:12:35Z",
  "blockers": [],
  "checks": [
   {
@@ -31,8 +31,8 @@
    "game_week": 16,
    "mandatory": true,
    "provenance": {
-    "commit": "a259010f17aaaab2b97d4e8543882eec22302a72",
-    "committed_at": "2026-12-22T08:19:49-05:00",
+    "commit": "82a32ebd3dcc6724451da61ac4d3b70f64b4b3bc",
+    "committed_at": "2026-12-23T18:12:45-05:00",
     "internal_stamps": [],
     "path": "research/positional_memory_2026.json",
     "time_basis": "git commit time < as_of"
@@ -600,14 +600,14 @@
  "native_lessons": [
   {
    "activation": "recall_only",
-   "available_at": "2026-11-23T21:00:00Z",
+   "available_at": "2026-11-30T21:00:00Z",
    "engine": "touchdowns",
-   "lesson_id": "a20c065cc53112b7a03f81612d9bc1f57b8153cd2c202505f9aea2ac8a5908df",
+   "lesson_id": "1a8e0cacc75de024d7f18b946fca9503d1be7e8774404b6ccfd0db9bf8f6f756",
    "lesson_key": "02a99994eb215c318b8d05438b73469cc1ae9236f166d9b6b4d859785688ba79",
    "signal_id": "prior_td_rate_above_league",
    "status": "quarantined",
-   "version": 9,
-   "weight": 0.00607
+   "version": 10,
+   "weight": 0.0063
   },
   {
    "activation": "recall_only",
@@ -1381,14 +1381,14 @@
   },
   {
    "activation": "recall_only",
-   "available_at": "2026-11-23T21:00:00Z",
+   "available_at": "2026-11-30T21:00:00Z",
    "engine": "passing_yards",
-   "lesson_id": "321183845d12372c1fcd784d8630e20624ed441965ebd597712ceb6d12497e4a",
+   "lesson_id": "d2b7b48a529135abd2ae5c8f4e3a6ba6f77e3462e698cafecd5cef8f3616a46b",
    "lesson_key": "e6396edcf6fc607d662238bfcb4189037d973d876a4aae671bbf8ded3743bd11",
    "signal_id": "prior_sack_rate_above_league",
    "status": "quarantined",
-   "version": 9,
-   "weight": -0.006906
+   "version": 10,
+   "weight": -0.007154
   },
   {
    "activation": "recall_only",
@@ -1515,13 +1515,13 @@
     "projection_ready",
     "production_ready"
    ],
-   "evidence_hash": "b3d78c1bbbf7c82ba9af0c93d1f058f631820ba8e3dd4e74b69569926a8527ab",
+   "evidence_hash": "1b9f4784dde8896442d620696b17467dc03d809eb705cd191ed55bf990051ff4",
    "final_source": "nflverse_schedule_result (recovery)",
    "game_id": "2026_13_CIN_CLE",
    "learning_status": "PARTIAL",
    "numerical_weight": 0,
-   "record_id": "6ded1429c67de958769c22da5b88a74e4fd407aebff50baea7ceb9e2addca3b3",
-   "recorded_at": "2026-12-24T04:49:59Z",
+   "record_id": "2f7860a67cddd89186e3a7b77fb8ccda23b7bde2786f804b685af4ebfe95b8f7",
+   "recorded_at": "2026-12-25T18:30:45Z",
    "team": "CIN"
   },
   {
@@ -1591,7 +1591,7 @@
   }
  ],
  "projection_ready": false,
- "receipt_id": "fca726f33cc2fef3431f8a34a51adc3e8b3eb18507bced4a543233b8269744d9",
+ "receipt_id": "ec238214f08be4a93903be71daedbfa9329a3e9f8a565ecea095bed1a56644f8",
  "schema": "ghost6-recall-receipt/1",
  "silent_bypass": false,
  "slot": "saturday",
@@ -1600,5 +1600,5 @@
   "CIN",
   "IND"
  ],
- "trigger": "scheduled"
+ "trigger": "actions_workflow_dispatch"
 }
