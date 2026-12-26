@@ -3,7 +3,9 @@ name: Autonomous learning research
 on:
   workflow_dispatch:
   schedule:
-    # Sundays in January 2027, 13:00 UTC. That month is the domain-transfer run.
+    # Daily full learning run (job `daily`). After the final watch's 11:17 UTC reconciliation and the Render cron's 12:00.
+    - cron: "40 12 * * *"
+    # Sundays in January 2027, 13:00 UTC. That month is the domain-transfer run (job `learn`).
     - cron: "0 13 * 1 0"
   push:
     branches: [research/autonomous-learning-20261206, research/codex-engine-integration-20261208]
@@ -56,7 +58,49 @@ permissions:
   contents: read
 
 jobs:
+  # The whole daily run Render did (restore, learn, save to data/learning-state, boards, simulations, receipts).
+  # Render has 2 GB and is killed in the simulations; this runner has 16 GB.
+  daily:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 12 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write   # the state branch data/learning-state only; nothing is committed to main
+    concurrency:
+      group: daily-learning-run
+      cancel-in-progress: false
+    env:
+      LEARNING_STATE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GHOST6_WRITER_ID: github_actions_daily_learning
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-test.txt
+            requirements-ghost6.txt
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null && python -m pip install --disable-pip-version-check -q -r requirements-test.txt -r requirements-ghost6.txt 'psycopg[binary]'
+      - name: Daily learning run
+        run: |
+          set -o pipefail
+          bash tools/run_autonomous_research.sh 2>&1 | tee "$RUNNER_TEMP/daily-learning.log"
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; grep -E '^(EXECUTION_RECEIPT|LEARNING_PERSIST|DURABLE_PUBLISH|PRODUCTION_CERTIFICATION|REFRESH_|BUNDLE_SLATE|GAME_BUNDLE|OPERATIONAL_FAILURE)' "$RUNNER_TEMP/daily-learning.log" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: daily-learning-log
+          path: ${{ runner.temp }}/daily-learning.log
+
   learn:
+    if: github.event_name == 'push' || github.event.schedule == '0 13 * 1 0'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -4,10 +4,11 @@
 
 | Item | Value |
 |---|---|
+| GitHub Actions | `autonomous-learning.yml`, job `daily`, `40 12 * * *` UTC; same script, saves to `data/learning-state` |
 | Render service | `nfl-autonomous-learning-research` (cron, `0 12 * * *` UTC), deploys on every commit to `main` |
 | Build | `pip install -r requirements-test.txt -r requirements-ghost6.txt 'psycopg[binary]'` |
 | Start | `bash tools/run_autonomous_research.sh` |
-| Memory | 2 GB. Simulations peak near 1.8 GB, so they run one at a time |
+| Memory | 16 GB on GitHub Actions. Render has 2 GB and has been killed in the simulations since Dec 24, 2026 |
 | Secret names on Render | `LEARNING_STATE_TOKEN`, `WEEK14_ORIGINAL_GRADES` |
 | Secret names in GitHub Actions | `GEMINI_API_KEY`, `YOUTUBE_API_KEY` for film (not set), plus the odds keys the workflows name |
 
@@ -39,8 +40,8 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 
 | File | Status | Runs on | Schedule (UTC) | Purpose |
 |---|---|---|---|---|
-| [tools/run_autonomous_research.sh](../../../tools/run_autonomous_research.sh) | ACTIVE | Render cron `nfl-autonomous-learning-research` | 0 12 * * * | Learning cycle, boards, simulations, receipts |
-| [.github/workflows/autonomous-learning.yml](../../../.github/workflows/autonomous-learning.yml) | ACTIVE | GitHub Actions (workflow_dispatch, schedule, push) | 0 13 * 1 0 | Autonomous learning research |
+| [tools/run_autonomous_research.sh](../../../tools/run_autonomous_research.sh) | ACTIVE | GitHub Actions autonomous-learning.yml; Render cron `nfl-autonomous-learning-research` | 0 12 * * * | Learning cycle, boards, simulations, receipts |
+| [.github/workflows/autonomous-learning.yml](../../../.github/workflows/autonomous-learning.yml) | ACTIVE | GitHub Actions (workflow_dispatch, schedule, push) | 40 12 * * *; 0 13 * 1 0 | Daily learning run (learning cycle, boards, simulations, receipts) and research tests |
 | [.github/workflows/cin-atl-live-tracker.yml](../../../.github/workflows/cin-atl-live-tracker.yml) | LEGACY | GitHub Actions (schedule, workflow_dispatch) | */15 14-19 8 11 * | Bengals-Falcons live tracker. One-off from November, kept for its tests |
 | [.github/workflows/ghost6-ci.yml](../../../.github/workflows/ghost6-ci.yml) | ACTIVE | GitHub Actions (workflow_dispatch, pull_request) |  | Ghost6 infrastructure tests |
 | [.github/workflows/ghost6-reliability.yml](../../../.github/workflows/ghost6-reliability.yml) | ACTIVE | GitHub Actions (schedule, workflow_dispatch) | 17 */3 * * * | Ghost6 reliability (reconcile, continuity marker, health) |
@@ -53,7 +54,7 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 | [.github/workflows/nfl-mnf-route-opportunity-audit.yml](../../../.github/workflows/nfl-mnf-route-opportunity-audit.yml) | LEGACY | GitHub Actions (push, workflow_dispatch) |  | MNF Week 9 verified Hockenson routes and opportunity scenarios. One-off from November, kept for its tests |
 | [.github/workflows/nfl-odds-api-verify.yml](../../../.github/workflows/nfl-odds-api-verify.yml) | ACTIVE | GitHub Actions (workflow_dispatch) |  | Verify NFL Odds API credentials and quote freshness |
 | [.github/workflows/nfl-odds-backfill.yml](../../../.github/workflows/nfl-odds-backfill.yml) | ACTIVE | GitHub Actions (workflow_dispatch, push) |  | NFL odds history backfill (The Odds API historical) |
-| [.github/workflows/nfl-pbp-log.yml](../../../.github/workflows/nfl-pbp-log.yml) | ACTIVE | GitHub Actions (workflow_dispatch, schedule) | */20 17-23 * * 0; */20 0-4 * * 1; */20 1-4 * * 2; */20 1-4 * * 5; 30 21 * * 0; 45 0 * * 1; 30 4 * * 1; 30 4 * * 2; 30 13 * * 2; 30 13 * * 3; 30 13 * * 4; 30 4 * * 5 | NFL play-by-play log + same-night game reviews |
+| [.github/workflows/nfl-pbp-log.yml](../../../.github/workflows/nfl-pbp-log.yml) | ACTIVE | GitHub Actions (workflow_dispatch, schedule) | */20 17-23 * * 0; */20 0-4 * * 1; */20 1-4 * * 2; */20 1-4 * * 5; 30 21 * * 0; 45 0 * * 1; 30 4 * * 1; 30 4 * * 2; 30 13 * * 2; 30 13 * * 3; 30 13 * * 4; 30 4 * * 5; 5 11 * * * | NFL play-by-play log + same-night game reviews |
 | [.github/workflows/nfl-pregame-packets.yml](../../../.github/workflows/nfl-pregame-packets.yml) | ACTIVE | GitHub Actions (workflow_dispatch, schedule) | 0 14 * * 2; 0 15 * * 3; 0 14 * * 4; 30 22 * * 4; 0 15 * * 6; 30 14 * * 0; 30 19 * * 0; 30 23 * * 0; 0 15 * * 1; 30 22 * * 1 | NFL pregame packets (every game day) |
 | [.github/workflows/nfl-provider-connectors.yml](../../../.github/workflows/nfl-provider-connectors.yml) | ACTIVE | GitHub Actions (pull_request, push, workflow_dispatch) |  | NFL provider connector boundary tests |
 | [.github/workflows/nfl-season-data.yml](../../../.github/workflows/nfl-season-data.yml) | ACTIVE | GitHub Actions (workflow_dispatch, push, schedule) | 0 12 * * 2; 0 12 * * 3; 30 15 * * 3 | NFL season data (game books, season context database, audit) |

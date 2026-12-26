@@ -1100,7 +1100,7 @@
    "path": "tools/run_autonomous_research.sh",
    "category": "10_production_operations",
    "status": "ACTIVE",
-   "runs_on": "Render cron `nfl-autonomous-learning-research`",
+   "runs_on": "GitHub Actions autonomous-learning.yml; Render cron `nfl-autonomous-learning-research`",
    "schedule": "0 12 * * *",
    "purpose": "Learning cycle, boards, simulations, receipts"
   },
@@ -1109,8 +1109,8 @@
    "category": "10_production_operations",
    "status": "ACTIVE",
    "runs_on": "GitHub Actions (workflow_dispatch, schedule, push)",
-   "schedule": "0 13 * 1 0",
-   "purpose": "Autonomous learning research"
+   "schedule": "40 12 * * *; 0 13 * 1 0",
+   "purpose": "Daily learning run (learning cycle, boards, simulations, receipts) and research tests"
   },
   {
    "path": ".github/workflows/cin-atl-live-tracker.yml",
@@ -1213,7 +1213,7 @@
    "category": "10_production_operations",
    "status": "ACTIVE",
    "runs_on": "GitHub Actions (workflow_dispatch, schedule)",
-   "schedule": "*/20 17-23 * * 0; */20 0-4 * * 1; */20 1-4 * * 2; */20 1-4 * * 5; 30 21 * * 0; 45 0 * * 1; 30 4 * * 1; 30 4 * * 2; 30 13 * * 2; 30 13 * * 3; 30 13 * * 4; 30 4 * * 5",
+   "schedule": "*/20 17-23 * * 0; */20 0-4 * * 1; */20 1-4 * * 2; */20 1-4 * * 5; 30 21 * * 0; 45 0 * * 1; 30 4 * * 1; 30 4 * * 2; 30 13 * * 2; 30 13 * * 3; 30 13 * * 4; 30 4 * * 5; 5 11 * * *",
    "purpose": "NFL play-by-play log + same-night game reviews"
   },
   {

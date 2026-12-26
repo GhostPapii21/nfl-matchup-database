@@ -119,13 +119,13 @@ def test_no_usable_store_is_unavailable(paths):
 # --- the Render script ------------------------------------------------------------------------------------------
 
 def test_script_orders_safety_before_risk():
-    order = [SCRIPT.index(x) for x in ("persist_learning_state.sh restore || exit 7", "check --env render --strict", "tools.run_learning_cycle", "lesson_store_guard build",
+    order = [SCRIPT.index(x) for x in ("persist_learning_state.sh restore || exit 7", 'check --env "$LEARNING_ENV" --strict', "tools.run_learning_cycle", "lesson_store_guard build",
                                        "persist_learning_state.sh save || exit 7", "publish game_boards ||", "GHOST6_BUNDLE_SIMS")]
     assert order == sorted(order)
 
 
 def test_continuity_and_lesson_store_failures_are_not_swallowed():
-    assert "check --env render --strict || OPERATIONAL_FAILURE=1" in SCRIPT
+    assert 'check --env "$LEARNING_ENV" --strict || OPERATIONAL_FAILURE=1' in SCRIPT
     assert "lesson_store_guard build || OPERATIONAL_FAILURE=1" in SCRIPT
     assert "LESSON_STORE_BUILD_FAILED" not in SCRIPT and "exit 8" in SCRIPT
     assert "trap on_exit EXIT" in SCRIPT
