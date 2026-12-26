@@ -80,6 +80,12 @@ def rain(text):
     return bool(re.search(r"rain|shower|drizzle|storm", str(text or ""), re.I))
 
 
+def wind_mph(text):
+    """Wind from the weather text ("Wind: NE 8 mph"). The wind column is empty for most outdoor 2026 games; empty is not calm."""
+    m = re.search(r"Wind:[^,]*?(\d+)(?:\s*-\s*\d+)?\s*mph", str(text or ""), re.I)
+    return float(m[1]) if m else np.nan
+
+
 def team_games(d):
     d = d.assign(att=(d.pass_attempt == 1) & (d.sack != 1), tgt=(d.pass_attempt == 1) & (d.sack != 1) & d.receiver_player_id.notna(),
                  car=(d.rush_attempt == 1), sk=d.sack == 1, home=d.posteam == d.home_team)
@@ -95,7 +101,7 @@ def team_games(d):
     t["plays"] = t.att + t.car + t.sacks
     t["indoor"] = t.roof.isin(["dome", "closed"])
     t["wet"] = t.weather.map(rain) & ~t.indoor
-    t["wind"] = np.where(t.indoor, 0, t.wind.fillna(0))
+    t["wind"] = np.where(t.indoor, 0, t.wind.fillna(t.weather.map(wind_mph)).fillna(0))
     return t.drop(columns=["spread_line", "result", "hc", "ac", "weather"]).sort_values(["season", "week", "game_id", "team"]).reset_index(drop=True)
 
 

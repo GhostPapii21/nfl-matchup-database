@@ -197,7 +197,7 @@ def _card(ctx, pid, team):
             "log": V.season_log(ctx["cur"], ctx["snaps"], pid, name, team) if ctx["cur"] is not None else []}
 
 
-def add_visuals(sides: dict, pk: dict, data: X.Data, season: int, games: pd.DataFrame) -> None:
+def add_visuals(sides: dict, pk: dict, data: X.Data, season: int, games: pd.DataFrame, depth: dict) -> None:
     ctx = _vis_context(data, season, int(pk["game"]["week"]))
     for key, sd in sides.items():
         off, dfn = sd["offense"], sd["defense"]
@@ -205,8 +205,8 @@ def add_visuals(sides: dict, pk: dict, data: X.Data, season: int, games: pd.Data
         vis = {"receivers": {}, "rushers": {},
                "personnel": V.personnel(ctx["part"], ctx["prev"], off),
                "shell": V.defense_shell(ctx["part"], ctx["prev"], dfn),
-               "offense_starters": V.defense_front(pk["teams"][off].get("depth_chart", {})),
-               "defense_starters": V.defense_front(pk["teams"][dfn].get("depth_chart", {}))}
+               "offense_starters": V.defense_front(depth.get(off) or {}),
+               "defense_starters": V.defense_front(depth.get(dfn) or {})}
         cov = (sd.get("defenders") or {}).get("coverage", [])
         for r in (sd.get("roles") or {}).get("receivers", []):
             pid = r.get("player_id")
@@ -265,6 +265,9 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
             "quarters": X.quarter_scoring(data.get("pbp", season), team, weeks),
             "depth_chart": tp.get("depth_chart", {}),
         }
+        hurt = ex_team[team]["injuries"]
+        ex_team[team]["depth_chart"] = X.lineup_without_out(ex_team[team]["depth_chart"], hurt)
+        ex_team[team]["defenders"] = X.without_out(ex_team[team]["defenders"], hurt)
     sides = {}
     for off, dfn in ((away, home), (home, away)):
         e_off, e_def = ex_team[off], ex_team[dfn]
@@ -335,7 +338,7 @@ def build_game(pk: dict, data: X.Data, games: pd.DataFrame, *, offline: bool) ->
         for sd in sides.values():
             sd["best_bets"] = {"error": f"{type(e).__name__}: {e}"[:200]}
     try:
-        add_visuals(sides, pk, data, season, games)
+        add_visuals(sides, pk, data, season, games, {t: e["depth_chart"] for t, e in ex_team.items()})
     except Exception as e:  # noqa: BLE001 - the board still renders without the visual views
         for sd in sides.values():
             sd["visual_error"] = f"{type(e).__name__}: {e}"[:200]

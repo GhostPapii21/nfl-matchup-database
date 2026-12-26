@@ -7,7 +7,7 @@
 | Render service | `nfl-autonomous-learning-research` (cron, `0 12 * * *` UTC), deploys on every commit to `main` |
 | Build | `pip install -r requirements-test.txt -r requirements-ghost6.txt 'psycopg[binary]'` |
 | Start | `bash tools/run_autonomous_research.sh` |
-| Memory | 2 GB. Simulations peak near 1.8 GB, so they run one at a time |
+| Memory | 2 GB. Simulations peak near 1.5 GB, so they run one at a time, and the three methods inside each run one after another |
 | Secret names on Render | `LEARNING_STATE_TOKEN`, `WEEK14_ORIGINAL_GRADES` |
 | Secret names in GitHub Actions | `GEMINI_API_KEY`, `YOUTUBE_API_KEY` for film (not set), plus the odds keys the workflows name |
 
@@ -81,6 +81,8 @@ Each run also saves `research/learning_state/execution_receipts/<run>.json` on `
 | `.gitignore` | ACTIVE | Git configuration |
 | `requirements*.txt` | ACTIVE | Pinned dependencies |
 | `scripts/` | by use | Workflow helper scripts |
+| `.claude/agents/` | by use | Helper roles for the daily model session: news scout, idea researcher, skeptic |
+| `.claude/skills/` | by use | How to run, click through and screenshot the boards, server and command-line tools locally |
 | `.github/` | by use | GitHub Actions workflows |
 | `tools/` | by use | Command-line tools and Render scripts |
 | `phase15/` | by use | Official inactives and phase status |

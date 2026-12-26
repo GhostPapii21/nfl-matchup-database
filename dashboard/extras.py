@@ -8,6 +8,7 @@ receiver and running-back roles, players working back from injury, injury impact
 from __future__ import annotations
 
 import math
+import re
 import urllib.parse
 from pathlib import Path
 
@@ -682,6 +683,43 @@ def injury_impact(team_pk: dict, snap_share: dict, def_snaps: dict, reserve: dic
         out.append(x)
     out.sort(key=lambda r: ({"high": 0, "medium": 1, "low": 2}[r["impact"]], -r["status_level"], -(r["snap_share"] or 0)))
     return out
+
+
+def lineup_without_out(depth: dict, injuries: list[dict]) -> dict:
+    """The depth chart with every starter who is ruled out replaced by his backup, or left empty when the backup is out too."""
+    out = {x["player"] for x in injuries or [] if x.get("status_level", 0) >= 3}
+    if not out or not (depth or {}).get("starters"):
+        return depth
+    backup = {}
+    for s in depth.get("second_string") or []:
+        if s["player"] not in out:
+            backup.setdefault(s["slot"], s["player"])
+    starters, moved = [], []
+    for s in depth["starters"]:
+        if s["player"] in out:
+            moved.append({"slot": s["slot"], "out": s["player"], "in": backup.get(s["slot"])})
+            if s["slot"] not in backup:
+                continue
+            s = dict(s, player=backup[s["slot"]])
+        starters.append(s)
+    return dict(depth, starters=starters, replaced_out=moved)
+
+
+def without_out(defenders: dict, injuries: list[dict]) -> dict:
+    """Coverage defenders who can play; the ones ruled out move to coverage_out so no board calls one of them the weak spot."""
+    out = {x["player"] for x in injuries or [] if x.get("status_level", 0) >= 3}
+    cov = (defenders or {}).get("coverage")
+    if not out or not cov:
+        return defenders
+    # sources differ on suffixes and short first names: Clark Phillips / Clark Phillips III, Cam / Cameron Lewis
+    def parts(n):
+        w = re.sub(r"[.']", "", n.lower()).split()
+        while len(w) > 2 and w[-1] in ("jr", "sr", "ii", "iii", "iv", "v"):
+            w.pop()
+        return w[0], " ".join(w[1:])
+    gone = [parts(n) for n in out]
+    is_out = lambda c: any(last == l and (first.startswith(f) or f.startswith(first)) for first, last in [parts(c["player"])] for f, l in gone)
+    return dict(defenders, coverage=[c for c in cov if not is_out(c)], coverage_out=[c for c in cov if is_out(c)])
 
 
 def defense_snap_share(snaps: pd.DataFrame | None, team: str, game_ids, rosters: pd.DataFrame | None = None) -> dict:
