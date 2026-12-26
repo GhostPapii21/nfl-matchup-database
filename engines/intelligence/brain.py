@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from engines.intelligence import availability as V, history as H, learner as M, line_results as L
+from engines.intelligence import availability as V, breakouts as K, history as H, learner as M, line_results as L
 
 ROOT = H.ROOT
 STORE = "research/learning_state/brain"
@@ -540,6 +540,10 @@ def report(state, rows):
     u = sorted((r for r in rows if r.get("breakout_chance") and r["player"]), key=lambda r: -r["breakout_chance"])[:15]
     o += ["### Most likely breakouts", ""]
     o += L._table(["Player", "Breakout means", "Chance", "Projection", "Why"], [(f"{r['player']} ({r['team']})", f"{r['breakout_is']}+ {NAMES[r['market']].lower()}", _pct(r["breakout_chance"]), f"{r['projection']:g}", "; ".join(r["why"])) for r in u]) if u else ["None.", ""]
+    c = state.get("breakout_calls") or {}
+    if c.get("calls"):
+        o += ["### Breakouts we named before kickoff", "", f"{c['hit']} of {c['graded']} graded calls got there; the chances we froze for them add up to {c['expected']}. Misses stay in.", ""]
+        o += L._table(["Game", "Player", "Needed", "Got", "Result"], [(r["game_id"], r["player"], f"{r['bar']:g} {NAMES[r['market']].lower()}", "" if r["yards"] is None else f"{r['yards']:g}", {None: "waiting", True: "hit", False: "miss"}[r["hit"]]) for r in c["calls"]])
     return "\n".join(o)
 
 
@@ -574,6 +578,7 @@ def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None, live=T
     x = M.frame(hist, snap, known, coming)
     past = x if coming is None else x[~x.game_id.isin(coming["teams"].game_id)]
     state["forward"] = grade(hist, snap, root)
+    state["breakout_calls"] = K.track(hist, root)
     best = measure(past, state["champion"]["settings"], root, write, jobs)
     best = test_next(past, state, best, root, write, ideas, jobs=jobs, results=results)
     p = priced(best, results)

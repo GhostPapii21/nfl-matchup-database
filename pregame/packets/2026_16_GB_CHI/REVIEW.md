@@ -28,3 +28,6 @@ Named at 16:40Z and dropped before kickoff: Savion Williams under 35.5 receiving
 - Savion Williams was called a breakout from rising targets (1, 5, 6), but his number moved only from 24.6 to 24.7 because the wind cut cancelled the raise.
 - Jacobs was raised on Chicago's yards per carry allowed; he ran for 1.8 a carry.
 - Jonnu Smith (5 catches) had no projection.
+
+## Breakout calls
+Savion Williams needed 60 and had 105: hit. Christian Watson 57 of 109, Luther Burden 22 of 89, Rome Odunze 16 of 99: missed. One of four. Tracked in `research/learning_state/breakouts/calls.csv`.
