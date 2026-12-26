@@ -1,0 +1,256 @@
+{
+ "rungs": 8876,
+ "games": 56,
+ "weeks": [
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "tilted_share": 1.0,
+ "log_loss": {
+  "fanduel_break_even": 0.50639,
+  "R0_current": 0.50059,
+  "R1_v51_gap": 0.50192,
+  "R2_both": 0.50164,
+  "R3_v51_prob": 0.50015,
+  "R1_v51_gap_minus_R0": {
+   "diff": 0.00133,
+   "ci90": [
+    -0.00036,
+    0.0029
+   ]
+  },
+  "R2_both_minus_R0": {
+   "diff": 0.00105,
+   "ci90": [
+    -0.0001,
+    0.0022
+   ]
+  },
+  "R3_v51_prob_minus_R0": {
+   "diff": -0.00044,
+   "ci90": [
+    -0.0028,
+    0.00185
+   ]
+  }
+ },
+ "calibration_R3": [
+  {
+   "bucket": "(0.0, 0.1]",
+   "n": 1464,
+   "pred": 0.069,
+   "hit": 0.061
+  },
+  {
+   "bucket": "(0.1, 0.2]",
+   "n": 1630,
+   "pred": 0.145,
+   "hit": 0.129
+  },
+  {
+   "bucket": "(0.2, 0.3]",
+   "n": 1120,
+   "pred": 0.249,
+   "hit": 0.268
+  },
+  {
+   "bucket": "(0.3, 0.4]",
+   "n": 883,
+   "pred": 0.348,
+   "hit": 0.368
+  },
+  {
+   "bucket": "(0.4, 0.5]",
+   "n": 735,
+   "pred": 0.448,
+   "hit": 0.46
+  },
+  {
+   "bucket": "(0.5, 0.6]",
+   "n": 729,
+   "pred": 0.549,
+   "hit": 0.55
+  },
+  {
+   "bucket": "(0.6, 0.7]",
+   "n": 719,
+   "pred": 0.651,
+   "hit": 0.655
+  },
+  {
+   "bucket": "(0.7, 0.8]",
+   "n": 698,
+   "pred": 0.75,
+   "hit": 0.735
+  },
+  {
+   "bucket": "(0.8, 0.9]",
+   "n": 703,
+   "pred": 0.851,
+   "hit": 0.825
+  },
+  {
+   "bucket": "(0.9, 1.0]",
+   "n": 195,
+   "pred": 0.914,
+   "hit": 0.913
+  }
+ ],
+ "slips": {
+  "anchor_3leg (read>=.75)": {
+   "R0_current": {
+    "slips": 24,
+    "hits": 15,
+    "hit_rate": 0.625,
+    "predicted": 0.628,
+    "leg_hit_rate": 0.847,
+    "avg_payout": 1.7,
+    "roi": -0.008
+   },
+   "R1_v51_gap": {
+    "slips": 24,
+    "hits": 15,
+    "hit_rate": 0.625,
+    "predicted": 0.627,
+    "leg_hit_rate": 0.819,
+    "avg_payout": 1.75,
+    "roi": -0.069
+   },
+   "R2_both": {
+    "slips": 24,
+    "hits": 14,
+    "hit_rate": 0.583,
+    "predicted": 0.601,
+    "leg_hit_rate": 0.819,
+    "avg_payout": 1.83,
+    "roi": -0.022
+   },
+   "R3_v51_prob": {
+    "slips": 24,
+    "hits": 15,
+    "hit_rate": 0.625,
+    "predicted": 0.634,
+    "leg_hit_rate": 0.819,
+    "avg_payout": 1.77,
+    "roi": 0.001
+   }
+  },
+  "anchor_3leg_step_up (read>=.75, STEP_UP)": {
+   "R0_current": {
+    "slips": 21,
+    "hits": 14,
+    "hit_rate": 0.667,
+    "predicted": 0.574,
+    "leg_hit_rate": 0.857,
+    "avg_payout": 1.84,
+    "roi": 0.142
+   },
+   "R1_v51_gap": {
+    "slips": 24,
+    "hits": 12,
+    "hit_rate": 0.5,
+    "predicted": 0.583,
+    "leg_hit_rate": 0.778,
+    "avg_payout": 1.83,
+    "roi": -0.183
+   },
+   "R2_both": {
+    "slips": 23,
+    "hits": 14,
+    "hit_rate": 0.609,
+    "predicted": 0.574,
+    "leg_hit_rate": 0.841,
+    "avg_payout": 1.88,
+    "roi": 0.048
+   },
+   "R3_v51_prob": {
+    "slips": 24,
+    "hits": 13,
+    "hit_rate": 0.542,
+    "predicted": 0.588,
+    "leg_hit_rate": 0.764,
+    "avg_payout": 1.85,
+    "roi": -0.044
+   }
+  },
+  "read_2leg (read>=.50)": {
+   "R0_current": {
+    "slips": 24,
+    "hits": 10,
+    "hit_rate": 0.417,
+    "predicted": 0.393,
+    "leg_hit_rate": 0.646,
+    "avg_payout": 3.3,
+    "roi": 0.095
+   },
+   "R1_v51_gap": {
+    "slips": 24,
+    "hits": 14,
+    "hit_rate": 0.583,
+    "predicted": 0.479,
+    "leg_hit_rate": 0.708,
+    "avg_payout": 3.1,
+    "roi": 0.438
+   },
+   "R2_both": {
+    "slips": 24,
+    "hits": 5,
+    "hit_rate": 0.208,
+    "predicted": 0.357,
+    "leg_hit_rate": 0.542,
+    "avg_payout": 3.48,
+    "roi": -0.32
+   },
+   "R3_v51_prob": {
+    "slips": 24,
+    "hits": 13,
+    "hit_rate": 0.542,
+    "predicted": 0.524,
+    "leg_hit_rate": 0.708,
+    "avg_payout": 3.08,
+    "roi": 0.324
+   }
+  },
+  "read_3leg (read>=.50)": {
+   "R0_current": {
+    "slips": 24,
+    "hits": 7,
+    "hit_rate": 0.292,
+    "predicted": 0.307,
+    "leg_hit_rate": 0.681,
+    "avg_payout": 5.3,
+    "roi": -0.081
+   },
+   "R1_v51_gap": {
+    "slips": 24,
+    "hits": 10,
+    "hit_rate": 0.417,
+    "predicted": 0.366,
+    "leg_hit_rate": 0.694,
+    "avg_payout": 5.21,
+    "roi": 0.021
+   },
+   "R2_both": {
+    "slips": 24,
+    "hits": 2,
+    "hit_rate": 0.083,
+    "predicted": 0.273,
+    "leg_hit_rate": 0.569,
+    "avg_payout": 5.73,
+    "roi": -0.756
+   },
+   "R3_v51_prob": {
+    "slips": 24,
+    "hits": 12,
+    "hit_rate": 0.5,
+    "predicted": 0.432,
+    "leg_hit_rate": 0.722,
+    "avg_payout": 5.08,
+    "roi": 0.555
+   }
+  }
+ }
+}

@@ -45,6 +45,7 @@ A board may show opportunity by game state only when that evidence was reviewed.
 | `docs/ghost6/04_opportunity_intelligence/` | ACTIVE | Navigation and records for this category |
 | `engines/intelligence/` | ACTIVE | Mandatory intelligence chain, decision stages and decision board |
 | `engines/dooe/` | EXPERIMENTAL | Snap-by-snap opportunity engine |
+| `engines/coaching/` | RESEARCH_ONLY | Coaching behaviour profiles and production-mechanism holdouts |
 | `engines/equations/` | EXPERIMENTAL | Opt-in volume and yardage candidates, off by default |
 | `core/` | RESEARCH_ONLY | Possession and period engines v0 |
 <!-- /generated -->

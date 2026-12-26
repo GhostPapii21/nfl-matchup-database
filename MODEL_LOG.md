@@ -27,3 +27,13 @@ it beats it on out-of-sample CLV and log loss over a meaningful sample (CLAUDE.m
 - CLV: zero by construction at the close. 2026 open-line test (n=58): lean vs line move r = 0.37. Bets at the open beat
   the close 46% (n=24).
 - Champion remains: the market (no game-side model bets).
+
+## Scenario layer v1 (GHOST6 V5.1, 2026-12-21), status: validated as a weighting method; does NOT beat the market
+- Code: engines/scenarios/ (trials, scenarios, conservation, market, validate, card, status). Results and write-up:
+  research/ghost6_v51/README.md, validation.json.
+- Engines: DOOE V4_full (champion possession sim, unchanged), spatial sp, blueprint bp. Walk-forward cutoff = first game
+  date of each week; dev 2025 wk10-18 (137 games), eval 2026 wk4-12 (131), 2,000 trials per game.
+- Mixture of environments vs single script: team points CRPS -0.22 / -0.41, rush yds -0.30 / -0.36 (CIs exclude 0).
+- Market-tilted trials vs raw DOOE: team points CRPS -0.45 / -0.56; vs the market itself +0.009 / +0.007 (tie).
+- Coaching profiles and production-mechanism features: research_only (no chronological gain over baselines, except
+  current-season no-huddle rate and explosive-dependency regression, both production weight 0 pending a market test).

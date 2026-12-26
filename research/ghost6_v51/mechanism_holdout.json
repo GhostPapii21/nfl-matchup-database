@@ -1,0 +1,37 @@
+{
+ "start": "2026-09-24",
+ "weeks": 12,
+ "n_player_games": 2024,
+ "T1_target_share": {
+  "mae_all_snaps": 0.05316,
+  "mae_competitive_only": 0.05424,
+  "diff": 0.00107,
+  "ci90": [
+   0.0005,
+   0.00178
+  ],
+  "verdict": "not_promoted"
+ },
+ "T2_explosive_regression": {
+  "n": 1296,
+  "slope_yds_per_unit_share": -17.649,
+  "partial_slope_given_trailing_mean": -11.565,
+  "partial_ci90": [
+   -18.346,
+   -4.549
+  ],
+  "ci90": [
+   -24.554,
+   -10.985
+  ],
+  "mean_residual": -1.678,
+  "verdict": "signal"
+ },
+ "status": "research_only",
+ "not_measurable": {
+  "catchable_target_rate": "no free charting of target catchability in 2026",
+  "route_compatibility": "no 2026 route participation",
+  "first_read_share": "not charted in free data",
+  "routes_run": "no 2026 route participation"
+ }
+}
