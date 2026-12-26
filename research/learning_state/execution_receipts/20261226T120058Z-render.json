@@ -188,6 +188,86 @@
    },
    "required_for_certification": false,
    "certification_eligible": true
+  },
+  {
+   "component": "learning_state_save",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-26T12:01:49Z",
+   "seconds": 9.1,
+   "tested_commit": "724fac4a2f0acc8fb3668fba5836f9ec74555e81",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "sim_engine_tests",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-26T12:05:00Z",
+   "seconds": 191.2,
+   "tested_commit": "724fac4a2f0acc8fb3668fba5836f9ec74555e81",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "calibration_replay",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-26T12:05:01Z",
+   "seconds": 0.1,
+   "tested_commit": "724fac4a2f0acc8fb3668fba5836f9ec74555e81",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
+  },
+  {
+   "component": "game_boards",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "game_artifacts",
+   "output_sha256": "ab3c900b3785aebf0b09c5ca16617a5e919e7d0238bdf50fd4c89b28c6afe2ca",
+   "recorded_at": "2026-12-26T12:11:01Z",
+   "seconds": 4.3,
+   "tested_commit": "724fac4a2f0acc8fb3668fba5836f9ec74555e81",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": false,
+   "certification_eligible": true
   }
  ]
 }
