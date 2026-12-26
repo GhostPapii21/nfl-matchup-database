@@ -40,7 +40,7 @@ GROUPS = {
     "air": ["ays_e2", "ays_e8"],
     "redzone": ["rz_e2", "rz_e8"],
 }
-DEFAULT = {"groups": ["usage", "recent", "snaps", "teammates", "script", "team", "defense", "qb", "book"], "trees": 90, "leaves": 8, "ridge": 300, "near": 500, "blend": 0.5, "since": 2023}
+DEFAULT = {"groups": ["usage", "recent", "snaps", "teammates", "script", "team", "defense", "qb", "book"], "trees": 90, "leaves": 8, "ridge": 300, "near": 500, "blend": 0.5, "since": 2023, "lean": {}}
 
 
 def logit(p):
@@ -174,7 +174,18 @@ def forecast(cfg, tr, te):
         out[fold == i] = _point(cfg, tr[fold != i], tr[fold == i])
     m, miss, size, k = _point(cfg, tr, te), tr.actual.to_numpy(float) / out, np.log(out), min(cfg["near"], len(tr) // 3)
     q = np.array([np.quantile(miss[np.argpartition(np.abs(size - np.log(v)), k)[:k]], U) * v for v in m])
+    q = lean(q, te, cfg)
     return te[[*KEY, "season", "week", "k", "team", "actual"]].assign(point=m, **{c: q[:, i] for i, c in enumerate(QC)})
+
+
+def lean(q, te, cfg):
+    """Move a market's whole range part way to the book's line, keeping its shape. No line, no move."""
+    w = te.market.map(cfg.get("lean") or {}).fillna(0).to_numpy(float)
+    if not w.any():
+        return q
+    line = np.array([r.get(f"L_{r['market']}", np.nan) for r in te.to_dict("records")], float)
+    mid = q[:, 49]
+    return q * np.where(np.isfinite(line) & (w > 0), ((1 - w) * mid + w * np.nan_to_num(line)) / np.maximum(mid, .5), 1.0)[:, None]
 
 
 def walk(x, cfg, blocks):

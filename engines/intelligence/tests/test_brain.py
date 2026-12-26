@@ -175,3 +175,11 @@ def test_a_big_gap_is_checked_again_before_it_counts():
         raise TimeoutError
     r = {"game_id": "g", "team": "AA", "player_id": "p", "read": "VALUE", "gap": .03, "role": []}
     assert B.alarm([r], coming, {}, broken)[0]["read"] == "CHECK"
+
+
+def test_the_lean_moves_the_range_only_where_there_is_a_line():
+    q = np.tile(np.linspace(1, 99, 99), (3, 1))
+    te = pd.DataFrame({"market": ["rush_yds", "rush_yds", "rec_yds"], "L_rush_yds": [70.0, np.nan, 70.0], "L_rec_yds": [np.nan, np.nan, 70.0]})
+    out = M.lean(q, te, {"lean": {"rush_yds": .25}})
+    assert out[0, 49] == pytest.approx(55) and out[0, 98] / out[0, 49] == pytest.approx(99 / 50)
+    assert (out[1:] == q[1:]).all() and M.lean(q, te, {}) is q

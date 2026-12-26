@@ -32,6 +32,13 @@ Stop after one question. Do not retry an idea that failed unless its data change
 5. **Improve one thing.** Take the largest repeating miss. Write one new entry in `ideas.json`, or a new group of inputs in `learner.py` with a test that it uses nothing from the game itself. `judge()` decides. Never loosen it, and never edit it in the same change as an idea.
 6. **Record** the result in `HYPOTHESES.md`, failures too. A new champion also goes in `MODEL_LOG.md`.
 
+## Rules from the week 16 misses (`research/miss_review/`)
+
+- **Breakouts:** name the model's top three by chance in each game, and anyone in the report's "The line jumped" table. Anything else is marked as opinion. Ours went 2 for 10 while the model's top three went 5 for 12.
+- **No hand changes to a locked number.** On the Packers and Bears they landed closer 10 times and farther 9. A news report about roles is shown beside the number; it does not remove it.
+- **An under on a player whose line jumped needs its own reason.** The book has priced a bigger role.
+- **Wrong chances are half of a yards miss,** and mostly the player's share, not the team's total. Say the role question first.
+
 ## Boosts and mixed tickets
 
 The owner bets FanDuel tickets that mix sides, totals, halves, quarters and props, often with a 30% or 50% profit boost. `rico_slips/boost.py` gives the hit rate a boosted ticket needs, and `cheap_legs()` ranks game, half and quarter legs by how close FanDuel is to Pinnacle. Use the price the book shows for a same-game parlay. Ask for the boost's own terms: top stake, lowest odds, number of legs.

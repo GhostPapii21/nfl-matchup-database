@@ -8,7 +8,8 @@ from pathlib import Path
 import pandas as pd
 
 CALLS = "research/learning_state/breakouts/calls.csv"
-FROZEN = "research/learning_state/brain/frozen"
+JUMP = 1.25                                             # line against his usual, set before the results were looked at (research/miss_review)
+JUMP_RECORD = "Such players broke out 28% of the time in 2025 (196) and 34% in 2026 through week 15 (180), 6 and 10 points more often than we said. It is a breakout sign, not an over: they beat the line itself about half the time."
 
 
 def track(hist, root=Path(".")):
@@ -27,5 +28,7 @@ def track(hist, root=Path(".")):
         if r["game_id"] in done:
             y = float(truth.loc[k, r["market"]]) if k in truth.index else 0.0
         rows.append({**{c: r[c] for c in ("game_id", "player", "market", "bar", "chance", "called_utc", "why")}, "yards": y, "hit": None if y is None else bool(y >= r["bar"])})
+        rows[-1]["who"] = r.get("who", "hand")
     g = [r for r in rows if r["hit"] is not None]
-    return {"calls": rows, "graded": len(g), "hit": sum(r["hit"] for r in g), "expected": round(sum(r["chance"] for r in g), 1)}
+    return {"calls": rows, "graded": len(g), "hit": sum(r["hit"] for r in g), "expected": round(sum(r["chance"] for r in g), 1),
+            "by": {w: [sum(r["hit"] for r in g if r["who"] == w), sum(r["who"] == w for r in g)] for w in sorted({r["who"] for r in rows})}}

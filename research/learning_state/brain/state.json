@@ -1,7 +1,7 @@
 {
  "schema": "ghost6-brain/1",
  "champion": {
-  "name": "first",
+  "name": "rush_line_lean",
   "settings": {
    "groups": [
     "usage",
@@ -19,10 +19,13 @@
    "ridge": 300,
    "near": 500,
    "blend": 0.5,
-   "since": 2023
+   "since": 2023,
+   "lean": {
+    "rush_yds": 0.25
+   }
   },
-  "since": "2026-12-24T13:34:16+00:00",
-  "replaced": null
+  "since": "2026-12-26T10:30:03+00:00",
+  "replaced": "first"
  },
  "tests": [
   {
@@ -572,13 +575,42 @@
     -0.0389,
     0.0508
    ]
+  },
+  {
+   "name": "rush_line_lean",
+   "question": "Are rushing yards closer when the range moves a quarter of the way to the line? (research/miss_review)",
+   "against": "1ae118e198705619",
+   "at": "2026-12-26T10:30:03+00:00",
+   "gain_2025": [
+    0.0006,
+    0.0001,
+    0.0011
+   ],
+   "gain_2026_99": [
+    0.0009,
+    0.0004,
+    0.0015
+   ],
+   "range_holds": [
+    0.827,
+    0.814
+   ],
+   "verdict": "ACCEPTED",
+   "why": [
+    "beats the champion in both seasons"
+   ],
+   "return_together": [
+    0.0283,
+    -0.0181,
+    0.0753
+   ]
   }
  ],
  "forward": {
   "games": 0,
   "note": "no frozen game has finished in the pinned play data yet"
  },
- "at": "2026-12-26T04:18:42+00:00",
+ "at": "2026-12-26T10:32:16+00:00",
  "contract": {
   "beats_champion": "less error than the champion in 2025 (95% sure) and again in 2026 (99% sure)",
   "honest_range": "the 80% range holds 77 to 85% of results in both seasons",
@@ -588,7 +620,7 @@
   "seasons": {
    "2025": {
     "forecasts": 11291,
-    "range_holds": 0.826
+    "range_holds": 0.827
    },
    "2026": {
     "forecasts": 12217,
@@ -628,7 +660,7 @@
    },
    "rush_yds": {
     "forecasts": 1083,
-    "average_miss": 20.51,
+    "average_miss": 20.29,
     "last_8_games_average_miss": 22.94
    },
    "targets": {
@@ -639,78 +671,78 @@
   },
   "breakouts": {
    "how_often": 0.136,
-   "our_top_tenth": 0.298,
-   "we_said": 0.282
+   "our_top_tenth": 0.303,
+   "we_said": 0.285
   }
  },
  "profit": {
   "rule": "our chance beats the price by 2% or more, one book, last saved price before kickoff",
   "2025": {
-   "picks": 1062,
-   "said": 0.555,
-   "hit": 0.545,
-   "price_needs": 0.535,
+   "picks": 1020,
+   "said": 0.554,
+   "hit": 0.553,
+   "price_needs": 0.536,
    "overs": 0.0,
    "return": [
-    0.0155,
-    -0.046,
-    0.0772
+    0.028,
+    -0.0356,
+    0.0886
    ]
   },
   "2026": {
-   "picks": 844,
-   "said": 0.565,
-   "hit": 0.562,
-   "price_needs": 0.545,
-   "overs": 0.002,
+   "picks": 818,
+   "said": 0.566,
+   "hit": 0.561,
+   "price_needs": 0.547,
+   "overs": 0.001,
    "return": [
-    0.0312,
-    -0.0344,
-    0.0965
+    0.0286,
+    -0.0401,
+    0.0993
    ]
   },
   "together": {
-   "picks": 1906,
+   "picks": 1838,
    "said": 0.559,
-   "hit": 0.552,
-   "price_needs": 0.54,
+   "hit": 0.557,
+   "price_needs": 0.541,
    "overs": 0.001,
    "return": [
-    0.0225,
-    -0.0235,
-    0.0679
+    0.0283,
+    -0.0181,
+    0.0753
    ]
   },
   "by_price_time": {
    "last two hours": {
-    "picks": 1747,
+    "picks": 1680,
     "said": 0.558,
-    "hit": 0.556,
-    "price_needs": 0.538,
+    "hit": 0.561,
+    "price_needs": 0.539,
     "overs": 0.001,
     "return": [
-     0.0305,
-     -0.0148,
-     0.0769
+     0.0388,
+     -0.0085,
+     0.0863
     ]
    },
    "earlier": {
-    "picks": 159,
+    "picks": 158,
     "said": 0.574,
-    "hit": 0.516,
+    "hit": 0.506,
     "price_needs": 0.554,
     "overs": 0.0,
     "return": [
-     -0.0656,
-     -0.2175,
-     0.1038
+     -0.0835,
+     -0.2669,
+     0.1106
     ]
    }
   },
   "by_market": {
    "pass_yds": {
     "picks": 33,
-    "said": 0.558,
+    "said": 0.56,
     "hit": 0.606,
     "price_needs": 0.531,
     "overs": 0.0,
@@ -721,51 +753,51 @@
     ]
    },
    "rec_yds": {
-    "picks": 743,
+    "picks": 769,
     "said": 0.547,
-    "hit": 0.544,
+    "hit": 0.54,
     "price_needs": 0.529,
     "overs": 0.0,
     "return": [
-     0.0271,
-     -0.0444,
-     0.0955
+     0.0194,
+     -0.0481,
+     0.087
     ]
    },
    "receptions": {
-    "picks": 537,
-    "said": 0.585,
-    "hit": 0.574,
-    "price_needs": 0.565,
+    "picks": 566,
+    "said": 0.586,
+    "hit": 0.571,
+    "price_needs": 0.566,
     "overs": 0.002,
     "return": [
-     0.0088,
-     -0.0686,
-     0.086
+     0.0033,
+     -0.0745,
+     0.079
     ]
    },
    "rush_rec_yds": {
-    "picks": 118,
+    "picks": 125,
     "said": 0.553,
-    "hit": 0.585,
+    "hit": 0.568,
     "price_needs": 0.53,
     "overs": 0.0,
     "return": [
-     0.103,
-     -0.0502,
-     0.2578
+     0.0714,
+     -0.0872,
+     0.2322
     ]
    },
    "rush_yds": {
-    "picks": 475,
-    "said": 0.55,
-    "hit": 0.531,
+    "picks": 345,
+    "said": 0.546,
+    "hit": 0.562,
     "price_needs": 0.529,
-    "overs": 0.002,
+    "overs": 0.0,
     "return": [
-     0.0024,
-     -0.0851,
-     0.0867
+     0.0627,
+     -0.036,
+     0.1704
     ]
    }
   },
@@ -777,34 +809,42 @@
  },
  "questions": [
   {
+   "where": "rushing yards, QB",
+   "forecasts": 472,
+   "lean": 0.179,
+   "error_against_average": -0.302,
+   "question": "Why do we project rushing yards, QB too high?"
+  },
+  {
    "where": "rush + rec yards, RB",
    "forecasts": 1585,
    "lean": -0.062,
-   "error_against_average": 0.035,
+   "error_against_average": 0.036,
    "question": "Why do we project rush + rec yards, RB too low?"
   },
   {
    "where": "carries, RB",
    "forecasts": 1603,
    "lean": -0.052,
-   "error_against_average": 0.003,
+   "error_against_average": 0.004,
    "question": "Why do we project carries, RB too low?"
   }
  ],
  "chance_weights": [
-  -0.047,
-  1.3093,
-  0.1779
+  -0.0473,
+  1.308,
+  0.1947
  ],
  "projection_ready": false,
  "through": 202615,
- "ideas_left": 10,
+ "ideas_left": 11,
  "skipped": {
   "2026_17_BAL_CIN": "no board, spread or total"
  },
  "notes": {
   "2026_16_ARI_NO": [
    "ARI: out: Kedon Slovis (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at New Orleans; sleeper: Out)",
+   "ARI: Jeremiyah Love still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices",
    "ARI: no line yet for Bam Knight, Tyler Allgeier. This team's picks wait until that is settled",
    "ARI: the schedule feed lists Kedon Slovis. We use Carson Beck"
   ],
@@ -844,7 +884,8 @@
   "2026_16_TEN_LV": [
    "LV: out: Michael Mayer (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 vs; sleeper: Out)",
    "LV: Michael Mayer still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices",
-   "TEN: out: Carnell Tate (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at Las Vegas; sleeper: Out)"
+   "TEN: out: Carnell Tate (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at Las Vegas; sleeper: Out)",
+   "TEN: no line yet for Gunnar Helm. This team's picks wait until that is settled"
   ]
  },
  "projected": 668,
@@ -863,10 +904,10 @@
   "2026_16_WAS_MIN"
  ],
  "news": {
-  "at": "2026-12-26T04:18:17+00:00",
+  "at": "2026-12-26T10:31:30+00:00",
   "teams": 24,
   "problems": {},
-  "changed": 2
+  "changed": 0
  },
  "breakout_calls": {
   "calls": [

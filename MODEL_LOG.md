@@ -3,6 +3,13 @@
 Every model version, its features, training window and scores. Champion = production; a challenger replaces it only if
 it beats it on out-of-sample CLV and log loss over a meaningful sample (CLAUDE.md).
 
+## Learner 1, rushing lean (2026-12-26), status: champion of the player forecast, research only; no bets recommended
+- Change: the whole rushing-yards range moves a quarter of the way to the book's line. Nothing else changed. Setting `lean` in `engines/intelligence/learner.py`.
+- Same window and method as Learner 1. Rushing error 0.7% lower in 2025 (0.2 to 1.2), 1.1% lower in 2026 (99% interval 0.4 to 1.7). 2026 average miss 20.29 yards, was 20.51.
+- Three sizes were tried (a quarter, half, three quarters); only the quarter passed both seasons, so expect less than the test shows.
+- Return on a 2% edge +2.8% (-1.8 to 7.5), 1,838 picks at closing prices: not proven. Nearly every pick is an under.
+- projection_ready stays false.
+
 ## Learner 1 (2026-12-24), status: best player forecast so far, research only; no bets recommended
 - Code: `engines/intelligence/learner.py`, run daily by `brain.py`. Average of boosted trees and a ridge regression, with the range learned from earlier misses. Inputs: usage, recent form, snaps, teammates in or out, game script, team and defense volume, quarterback, book line.
 - Window: 2025 weeks 5 to 18 and 2026 weeks 4 to 15, each block of three weeks from earlier weeks, data from 2023 on. Who played and which quarterback threw first are taken as known.

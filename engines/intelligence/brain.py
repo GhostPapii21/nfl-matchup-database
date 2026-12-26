@@ -456,6 +456,8 @@ def project(x, coming, cfg, weights, lines, prices):
             need = {s: float(L.prob(v[0])) for s, v in quote.items()}
             side = "OVER" if p / need["OVER"] >= (1 - p) / need["UNDER"] else "UNDER"
             said = p if side == "OVER" else 1 - p
+            if "breakout_is" in o:
+                o["line_jump"] = bool(z.line >= K.JUMP * r["usual"])
             o |= {"line": float(z.line), "chance_over": round(p, 3), "side": side, "chance": round(said, 3), "price": quote[side][0], "book": quote[side][1], "price_needs": round(need[side], 3), "edge": round(said / need[side] - 1, 3), "gap": round(said - need[side], 4),
                   "price_time": z.snapshot_utc, "read": read(said / need[side] - 1, (r["game_id"], r["team"]), z.snapshot_utc, coming)}
         rows.append(o)
@@ -540,10 +542,13 @@ def report(state, rows):
     u = sorted((r for r in rows if r.get("breakout_chance") and r["player"]), key=lambda r: -r["breakout_chance"])[:15]
     o += ["### Most likely breakouts", ""]
     o += L._table(["Player", "Breakout means", "Chance", "Projection", "Why"], [(f"{r['player']} ({r['team']})", f"{r['breakout_is']}+ {NAMES[r['market']].lower()}", _pct(r["breakout_chance"]), f"{r['projection']:g}", "; ".join(r["why"])) for r in u]) if u else ["None.", ""]
+    j = sorted((r for r in rows if r.get("line_jump") and r["player"]), key=lambda r: -r["breakout_chance"])
+    o += ["### The line jumped", "", f"The book's line is at least {K.JUMP:g} times the player's usual. {K.JUMP_RECORD}", ""]
+    o += L._table(["Player", "Usual", "Line", "Breakout means", "Our chance"], [(f"{r['player']} ({r['team']})", f"{r['usual']:g}", f"{r['line']:g} {NAMES[r['market']].lower()}", f"{r['breakout_is']}+", _pct(r["breakout_chance"])) for r in j]) if j else ["None.", ""]
     c = state.get("breakout_calls") or {}
     if c.get("calls"):
-        o += ["### Breakouts we named before kickoff", "", f"{c['hit']} of {c['graded']} graded calls got there; the chances we froze for them add up to {c['expected']}. Misses stay in.", ""]
-        o += L._table(["Game", "Player", "Needed", "Got", "Result"], [(r["game_id"], r["player"], f"{r['bar']:g} {NAMES[r['market']].lower()}", "" if r["yards"] is None else f"{r['yards']:g}", {None: "waiting", True: "hit", False: "miss"}[r["hit"]]) for r in c["calls"]])
+        o += ["### Breakouts we named before kickoff", "", f"{c['hit']} of {c['graded']} graded calls got there; the chances we froze for them add up to {c['expected']}. Hits by who named them: {'; '.join(f"{w} {h} of {n}" for w, (h, n) in c['by'].items())}. Misses stay in.", ""]
+        o += L._table(["Game", "Player", "Named by", "Needed", "Got", "Result"], [(r["game_id"], r["player"], r["who"], f"{r['bar']:g} {NAMES[r['market']].lower()}", "" if r["yards"] is None else f"{r['yards']:g}", {None: "waiting", True: "hit", False: "miss"}[r["hit"]]) for r in c["calls"]])
     return "\n".join(o)
 
 
