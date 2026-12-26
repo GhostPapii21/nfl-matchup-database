@@ -29,5 +29,6 @@ Everything GHOST6 runs is listed in [the component registry](../../ghost6_compon
 | `README.md` | ACTIVE | Repository front page |
 | `CLAUDE.md` | ACTIVE | Standing project instructions |
 | `MASTER_PROMPT.md` | ACTIVE | Full breakdown policy |
+| `config/` | ACTIVE | Single versioned standing rules config |
 | `AUDIT.md` | RESEARCH_ONLY | Deliverable 1 audit |
 <!-- /generated -->

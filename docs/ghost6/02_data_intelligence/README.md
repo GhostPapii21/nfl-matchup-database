@@ -40,7 +40,7 @@ A corrected source is added as a new dated file. Game book revisions follow [the
 
 | Component | Status | Authoritative file | What it does | Inputs | Output | Tests |
 |---|---|---|---|---|---|---|
-| `weather` | ACTIVE | [pregame/weather.py](../../../pregame/weather.py) | NWS kickoff forecast | api.weather.gov | packet weather block | [pregame/tests/test_pregame.py](../../../pregame/tests/test_pregame.py), [pregame/tests/test_wind_and_best_price.py](../../../pregame/tests/test_wind_and_best_price.py) |
+| `weather` | ACTIVE | [pregame/weather.py](../../../pregame/weather.py) | NWS kickoff forecast | api.weather.gov | packet weather block | [pregame/tests/test_pregame.py](../../../pregame/tests/test_pregame.py), [pregame/tests/test_wind_and_best_price.py](../../../pregame/tests/test_wind_and_best_price.py), [tools/tests/test_weekly_pipeline.py](../../../tools/tests/test_weekly_pipeline.py) |
 | `sportsbook_quotes` | ACTIVE | [pregame/sportsbooks.py](../../../pregame/sportsbooks.py) | Direct quotes from several books, timestamped | book endpoints | pregame/direct_lines/ | none found |
 | `line_history` | ACTIVE | [pregame/line_history](../../../pregame/line_history) | Line movement per game, open to close | direct quotes | CSV | none found |
 | `odds_math` | ACTIVE | [betmath](../../../betmath) | Implied probability, de-vig, EV, Kelly, CLV, key numbers | odds | functions | none found |

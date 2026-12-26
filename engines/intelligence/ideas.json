@@ -1,0 +1,12 @@
+[
+ {"name": "no_defense", "question": "Do defense rankings against his position earn their place once the book's line is known?", "change": {"drop": ["defense"]}},
+ {"name": "air_yards", "question": "Does knowing how deep his targets are improve yards?", "change": {"add": ["air"]}},
+ {"name": "red_zone", "question": "Does red-zone usage say anything recent usage does not?", "change": {"add": ["redzone"]}},
+ {"name": "only_since_2024", "question": "Does 2023 hurt, because it has no snap counts?", "change": {"set": {"since": 2024}}},
+ {"name": "ridge_only", "question": "Are the trees needed at all?", "change": {"set": {"blend": 0.0}}},
+ {"name": "more_trees", "question": "Is the model too simple to find how things combine?", "change": {"set": {"trees": 180, "leaves": 14}}},
+ {"name": "tighter_neighbors", "question": "Should the range be learned from fewer, more similar players?", "change": {"set": {"near": 250}}},
+ {"name": "wider_neighbors", "question": "Is the range too noisy?", "change": {"set": {"near": 900}}},
+ {"name": "stronger_ridge", "question": "Does the regression chase noise?", "change": {"set": {"ridge": 1000}}},
+ {"name": "no_qb", "question": "Does the quarterback group matter after team volume?", "change": {"drop": ["qb"]}}
+]
