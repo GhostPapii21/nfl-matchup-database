@@ -1,6 +1,6 @@
 {
  "game_id": "2026_16_BUF_DEN",
- "written_at": "2026-12-26T18:00:49Z",
+ "written_at": "2026-12-26T18:26:35Z",
  "official_final_verified": true,
  "final_source": "espn_scoreboard",
  "play_by_play_ingested": true,
@@ -27,9 +27,9 @@
  "durable_store_continuity": "PASS",
  "durable_store_detail": {
   "env": "github",
-  "at": "2026-12-26T17:59:34Z",
+  "at": "2026-12-26T18:25:51Z",
   "token_present": true,
-  "restart_persistence": "PASS: my last save 2026-12-26T16:53:39Z had 111 lessons / 61 games; restored 111 / 61",
+  "restart_persistence": "PASS: my last save 2026-12-26T18:24:33Z had 111 lessons / 61 games; restored 111 / 61",
   "render_to_github": "PASS: read render's save from 2026-12-26T12:01:23Z (111 lessons, 61 games)"
  },
  "projection_ready": false,
@@ -69,7 +69,7 @@
   },
   "ORIGINAL_FORECASTS_GRADED": {
    "status": "PARTIAL",
-   "reason": "blueprint thesis not graded; 43 of 301 packet rows have no actual (did not play or no name match)",
+   "reason": "43 of 301 packet rows have no actual (did not play or no name match)",
    "graded": {
     "packet": {
      "source": "git:8427d47f0c8782006952481232ebf958e87d639e:pregame/packets/2026_16_BUF_DEN/packet.json",
@@ -79,9 +79,9 @@
      "player_projections_graded": 38
     },
     "snapshot_scores": 0,
-    "thesis_rows": 0
+    "thesis_rows": 35
    },
-   "settled": false
+   "settled": true
   },
   "STATISTICAL_MECHANISMS_GENERATED": {
    "status": "COMPLETE",
@@ -131,7 +131,7 @@
   "LESSONS_NUMERICALLY_APPLIED",
   "EFFECTIVENESS_MEASURED"
  ],
- "original_forecasts_settled": false,
+ "original_forecasts_settled": true,
  "outstanding_evidence_gaps": [
   "projections_graded",
   "official_video_discovered",
@@ -140,23 +140,22 @@
   "external_analyst_film_verified",
   "numeric_adaptations_promoted",
   "projection_ready",
-  "production_ready",
-  "original_forecasts_settled"
+  "production_ready"
  ],
- "statistical_learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+ "statistical_learning_status": "STATS_COMPLETE",
  "ghost6_memory": {
   "status": "PERSISTED_AND_READ_BACK",
   "record_ids": [
-   "f16053937ecb7dcae3a1b63d1f1a66ac4e633330cc0bfd92a31771618297970f",
-   "6ccf42b59c6093fd2bf786ac2249183dec9ea23c00f4450c4c410a0624e34ef7"
+   "8306b4b652583ecdeefd14f75cccddc3dfd1d2ac4dc663fa41ff14e9dacd5d4c",
+   "e275c4c998bb7e3675ae92bb67e61a353dbcf665796016c1973fdd5d0a87ad71"
   ],
-  "evidence_hash": "b4486091e5d78a015272b8caf06c36fdba71accc19fda40a96e78d7c762b6bbb",
-  "journal_digest": "7819b9c0166a8bdb2d536c35fdf1bd9a0507b695b82a13da3964c11f4411a64f",
+  "evidence_hash": "fef0f3f9c228d84ce852cc28b5f3decd2b8e99305b18210c5338265a6645c49e",
+  "journal_digest": "4658760ffd811c1288311c3847f70e6788276e0e7da5a6e7d92ad5fe0c795793",
   "available_at": "2026-12-26T03:24:15Z",
   "activation_status": "episodic_recall_only",
   "numerical_weight": 0
  },
  "ghost6_memory_persisted": true,
  "memory_readback_verified": true,
- "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
+ "learning_status": "STATS_COMPLETE_FILM_PENDING"
 }

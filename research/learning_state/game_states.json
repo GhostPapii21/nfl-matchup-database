@@ -6262,12 +6262,12 @@
    "espn_id": "401873142",
    "espn_status": "STATUS_FINAL",
    "film": {
-    "checked_at": "2026-12-26T18:00:49Z",
+    "checked_at": "2026-12-26T18:26:35Z",
     "missing": [
      "GEMINI_API_KEY",
      "YOUTUBE_API_KEY"
     ],
-    "next_retry_at": "2026-12-27T00:00:49Z",
+    "next_retry_at": "2026-12-27T00:26:35Z",
     "status": "PENDING_NO_CREDENTIAL"
    },
    "final_detected_at": "2026-12-26T03:24:15Z",
@@ -6319,10 +6319,16 @@
      "from": "MEMORY_UPDATED",
      "note": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
      "to": "RESULTS_COMPLETE_FORECASTS_UNGRADED"
+    },
+    {
+     "at": "2026-12-26T18:26:36Z",
+     "from": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "note": "STATS_COMPLETE_FILM_PENDING",
+     "to": "STATS_LEARNING_COMPLETE"
     }
    ],
    "kickoff": "2026-12-25T21:30Z",
-   "state": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+   "state": "STATS_LEARNING_COMPLETE",
    "steps": {
     "BREAKDOWN_WRITTEN": {
      "attempts": 3,
@@ -6380,8 +6386,8 @@
      ]
     },
     "RECEIPT_WRITTEN": {
-     "last_at": "2026-12-26T18:00:49Z",
-     "learning_status": "RESULTS_COMPLETE_FORECASTS_UNGRADED",
+     "last_at": "2026-12-26T18:26:36Z",
+     "learning_status": "STATS_COMPLETE_FILM_PENDING",
      "ok": true
     }
    }
@@ -8729,6 +8735,16 @@
    "owner": "github:51989229737:2622",
    "todo": [
     "2026_16_GB_CHI"
+   ],
+   "week": 16
+  },
+  {
+   "at": "2026-12-26T18:26:35Z",
+   "espn": true,
+   "new_final": [],
+   "owner": "github:51989485929:2422",
+   "todo": [
+    "2026_16_BUF_DEN"
    ],
    "week": 16
   }
