@@ -5,11 +5,40 @@ Calls live in research/learning_state/breakouts/calls.csv. A row is added before
 `box_score` holds the yards from the public box score until the play data has the game; the play data wins once it does."""
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 CALLS = "research/learning_state/breakouts/calls.csv"
 JUMP = 1.25                                             # line against his usual, set before the results were looked at (research/miss_review)
 JUMP_RECORD = "Such players broke out 28% of the time in 2025 (196) and 34% in 2026 through week 15 (180), 6 and 10 points more often than we said. It is a breakout sign, not an over: they beat the line itself about half the time."
+
+
+CALLED, SHORT = .2, .02                                 # a call; and how far below its claim a type must fall, in both seasons, to be weak
+
+
+def kind(market, pos):
+    return ("quarterback runs" if pos == "QB" else "running back rushing") if market == "rush_yds" else {"WR": "wide receiver", "TE": "tight end", "RB": "running back catching"}.get(pos, "other")
+
+
+def strength(past):
+    """How each type of player did when we gave him a 20% chance or better. A type that fell short in both seasons is weak, and `most` is its real hit rate."""
+    z = past[past.breakout_chance.notna() & past.market.isin(["rec_yds", "rush_yds"])]
+    z = z.assign(hit=(z.actual >= np.maximum(1.5 * z.usual, 60)).astype(float), kind=[kind(m, p) for m, p in zip(z.market, z.pos)])
+    out, base = {}, float(z.hit.mean())
+    for k, g in z[z.breakout_chance >= CALLED].groupby("kind"):
+        s = {str(y): [len(q), round(float(q.hit.mean()), 3), round(float(q.breakout_chance.mean()), 3)] for y, q in g.groupby("season")}
+        top = g[g.breakout_chance >= .39]
+        out[k] = {"seasons": s, "calls": len(g), "hit": int(g.hit.sum()), "calls_39": len(top), "hit_39": int(top.hit.sum()),
+                  "weak": len(s) > 1 and all(n >= 5 and h < c - SHORT for n, h, c in s.values()), "most": round((float(g.hit.sum()) + 10 * base) / (len(g) + 10), 3)}
+    return out
+
+
+def lower(rows, record):
+    """Adds `breakout_shown`: a weak type never shows more than its record. The frozen chance stays as it was, so it can still be graded."""
+    for r in rows:
+        if r.get("breakout_chance") is not None and r.get("pos"):
+            k = record.get(kind(r["market"], r["pos"]), {})
+            r["breakout_type"], r["breakout_shown"] = kind(r["market"], r["pos"]), round(min(r["breakout_chance"], k["most"]), 2) if k.get("weak") else r["breakout_chance"]
 
 
 def track(hist, root=Path(".")):

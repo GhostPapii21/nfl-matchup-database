@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-26T13:33:12+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-26T13:42:13+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -232,7 +232,7 @@ Left to test: 11.
 
 ## Coming games
 
-Player status read 2026-12-26T13:32:48+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
+Player status read 2026-12-26T13:41:50+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
 
 - 2026_16_ARI_NO: ARI: out: Kedon Slovis (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at New Orleans; sleeper: Out)
 - 2026_16_ARI_NO: ARI: Jeremiyah Love still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
@@ -318,19 +318,29 @@ Picks 2 points or more from the price are checked a second time for injury and q
 |---|---|---|---|---|
 | Sean Tucker (TB) | 60+ rushing yards | 52.0% | 61.8 | usual 5.9 carries, lately 8.6; snap share up 42 points last game; teammates who had 61% of the carries are out or new; team is favored by 3, expected to score 23 |
 | Brian Robinson (ATL) | 60+ rushing yards | 42.0% | 50.3 | usual 7.4 carries, lately 8.0; teammates who had 44% of the carries are out or new; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
-| Tyler Warren (IND) | 61+ receiving yards | 39.0% | 51.4 | usual 7.1 targets, lately 7.6; team is an underdog by 7.5, expected to score 23 |
 | Omarion Hampton (LAC) | 86+ rushing yards | 37.0% | 70.4 | usual 14.3 carries, lately 15.0; snap share up 24 points last game; team is favored by 4.5, expected to score 24 |
 | Rhamondre Stevenson (NE) | 81+ rushing yards | 35.0% | 66.3 | usual 13.0 carries, lately 16.2; snap share up 21 points last game; team is an underdog by 3, expected to score 19 |
 | Xavier Restrepo (TEN) | 60+ receiving yards | 34.0% | 45.8 | usual 4.7 targets, lately 6.0; snap share up 42 points last game; teammates who had 22% of the targets are out or new; team is an underdog by 3, expected to score 24 |
 | Elic Ayomanor (TEN) | 60+ receiving yards | 32.0% | 44.2 | usual 4.5 targets, lately 4.6; snap share up 27 points last game; teammates who had 22% of the targets are out or new; team is an underdog by 3, expected to score 24 |
 | Ladd McConkey (LAC) | 79+ receiving yards | 31.0% | 58.3 | usual 5.8 targets, lately 5.8; snap share up 14 points last game; team is favored by 4.5, expected to score 24 |
 | Ollie Gordon (MIA) | 69+ rushing yards | 30.0% | 48.6 | usual 11.0 carries, lately 13.1; snap share down 17 points last game; team is an underdog by 4.5, expected to score 19 |
-| George Kittle (SF) | 82+ receiving yards | 29.0% | 58.9 | usual 6.2 targets, lately 5.8; team is favored by 3, expected to score 25 |
 | Tyler Allgeier (ARI) | 72+ rushing yards | 29.0% | 49.4 | usual 11.7 carries, lately 16.4; snap share up 11 points last game; team is an underdog by 6.5, expected to score 19; different starting quarterback than last game |
-| Kyle Pitts (ATL) | 60+ receiving yards | 28.0% | 43.2 | usual 5.7 targets, lately 6.4; snap share down 12 points last game; teammates who had 33% of the targets are out or new; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
 | Jordan Addison (MIN) | 68+ receiving yards | 28.0% | 45.9 | usual 5.6 targets, lately 6.1; team is favored by 7, expected to score 25 |
-| Anthony Richardson (IND) | 60+ rushing yards | 28.0% | 40.7 | usual 6.7 carries, lately 7.3; snap share up 28 points last game; team is an underdog by 7.5, expected to score 23 |
 | Ashton Jeanty (LV) | 68+ rushing yards | 28.0% | 46.4 | usual 13.2 carries, lately 12.9; team is favored by 3, expected to score 27 |
+| Bhayshul Tuten (JAX) | 80+ rushing yards | 27.0% | 60 | usual 13.6 carries, lately 18.0; team is favored by 3.5, expected to score 29; different starting quarterback than last game |
+| Tony Pollard (TEN) | 121+ rushing yards | 26.0% | 92.4 | usual 18.7 carries, lately 23.0; snap share up 20 points last game; team is an underdog by 3, expected to score 24 |
+| Jahan Dotson (ATL) | 60+ receiving yards | 25.0% | 40.2 | usual 3.6 targets, lately 5.0; snap share up 24 points last game; teammates who had 33% of the targets are out or new; team is an underdog by 3, expected to score 20; different starting quarterback than last game |
+| Emeka Egbuka (TB) | 63+ receiving yards | 25.0% | 42.7 | usual 6.9 targets, lately 5.9; team is favored by 3, expected to score 23 |
+
+Which types of player we read well, every call of 20% or more since 2025. A weak type fell short of what we said in both seasons, so it is shown no higher than its own hit rate, and its middle projection is the number to use.
+
+| Type | Broke out | 2025, hit / said | 2026, hit / said | At 39% or more | Treated as |
+|---|---|---|---|---|---|
+| running back rushing | 124 of 401 | 29.0% / 29.7% | 32.8% / 29.9% | 36 of 59 | as said |
+| wide receiver | 158 of 656 | 22.2% / 24.6% | 26.4% / 24.3% | 0 of 2 | as said |
+| tight end | 54 of 277 | 21.0% / 24.1% | 17.4% / 23.7% | 0 of 1 | weak, 19.3% at most |
+| running back catching | 4 of 21 | 16.7% / 23.7% | 22.2% / 22.2% | 0 of 0 | as said |
+| quarterback runs | 1 of 18 | 0.0% / 24.0% | 16.7% / 23.4% | 0 of 0 | weak, 8.1% at most |
 
 ### The line jumped
 

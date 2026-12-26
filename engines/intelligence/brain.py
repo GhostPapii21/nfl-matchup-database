@@ -542,9 +542,13 @@ def report(state, rows):
     h = sorted((r for r in rows if r.get("alarm") is not None and r["player"]), key=lambda r: -r["gap"])
     o += ["### Big-gap alarm", "", f"Picks {BIG_GAP * 100:.0f} points or more from the price are checked a second time for injury and quarterback news. CHECK means a question is open, so it is not a pick. Passing the check does not make a pick good: past picks this far from the price hit 53% when we said 57%. Role changes are shown but have not marked the bad ones.", ""]
     o += L._table(["Result", "Player", "Pick", "Gap", "News", "Role"], [(r["read"] if r["alarm"] else f"{r['read']}, checked", f"{r['player']} ({r['team']})", f"{r['side'].lower()} {r['line']:g} {NAMES[r['market']].lower()}", f"{r['gap'] * 100:.1f} points", "; ".join(r["alarm"]) or "nothing open", "; ".join(r["role"]) or "no change") for r in h]) if h else ["Did not go off.", ""]
-    u = sorted((r for r in rows if r.get("breakout_chance") and r["player"]), key=lambda r: -r["breakout_chance"])[:15]
+    u = sorted((r for r in rows if r.get("breakout_chance") and r["player"]), key=lambda r: -r.get("breakout_shown", r["breakout_chance"]))[:15]
     o += ["### Most likely breakouts", ""]
-    o += L._table(["Player", "Breakout means", "Chance", "Projection", "Why"], [(f"{r['player']} ({r['team']})", f"{r['breakout_is']}+ {NAMES[r['market']].lower()}", _pct(r["breakout_chance"]), f"{r['projection']:g}", "; ".join(r["why"])) for r in u]) if u else ["None.", ""]
+    o += L._table(["Player", "Breakout means", "Chance", "Projection", "Why"], [(f"{r['player']} ({r['team']})", f"{r['breakout_is']}+ {NAMES[r['market']].lower()}", _pct(r.get("breakout_shown", r["breakout_chance"])), f"{r['projection']:g}", "; ".join(r["why"])) for r in u]) if u else ["None.", ""]
+    k = state.get("breakout_types") or {}
+    if k:
+        o += ["Which types of player we read well, every call of 20% or more since 2025. A weak type fell short of what we said in both seasons, so it is shown no higher than its own hit rate, and its middle projection is the number to use.", ""]
+        o += L._table(["Type", "Broke out", "2025, hit / said", "2026, hit / said", "At 39% or more", "Treated as"], [(n, f"{v['hit']} of {v['calls']}", *[f"{_pct(v['seasons'][y][1])} / {_pct(v['seasons'][y][2])}" if y in v["seasons"] else "" for y in ("2025", "2026")], f"{v['hit_39']} of {v['calls_39']}", f"weak, {_pct(v['most'])} at most" if v["weak"] else "as said") for n, v in sorted(k.items(), key=lambda q: -q[1]["hit"] / q[1]["calls"])])
     j = sorted((r for r in rows if r.get("line_jump") and r["player"]), key=lambda r: -r["breakout_chance"])
     o += ["### The line jumped", "", f"The book's line is at least {K.JUMP:g} times the player's usual. {K.JUMP_RECORD}", ""]
     o += L._table(["Player", "Usual", "Line", "Breakout means", "Our chance"], [(f"{r['player']} ({r['team']})", f"{r['usual']:g}", f"{r['line']:g} {NAMES[r['market']].lower()}", f"{r['breakout_is']}+", _pct(r["breakout_chance"])) for r in j]) if j else ["None.", ""]
@@ -600,6 +604,8 @@ def run(root=ROOT, write=False, ideas=1, kicks=None, now=None, jobs=None, live=T
         rows = alarm(rows, coming, avail, second)
     else:
         rows = alarm(rows, coming) if coming else rows
+    state["breakout_types"] = K.strength(best)
+    K.lower(rows, state["breakout_types"])
     state["reason"] = R.step(best, p, state["champion"]["settings"], graded, rows, root, _now(), write)
     state["situations"] = S.step(hist, coming)
     done = {(t["name"], t["against"]) for t in state["tests"]}
