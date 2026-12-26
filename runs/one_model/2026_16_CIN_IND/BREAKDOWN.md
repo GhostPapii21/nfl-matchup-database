@@ -1,6 +1,6 @@
 # CIN at IND
 
-Kickoff 2026-12-26 21:30Z. Run 2026-12-26 18:20Z. **INCOMPLETE.** Research only: nothing here places a bet.
+Kickoff 2026-12-26 21:30Z. Run 2026-12-26 18:30Z. **INCOMPLETE.** Research only: nothing here places a bet.
 
 ## 1. Who is playing
 

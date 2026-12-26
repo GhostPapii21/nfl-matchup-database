@@ -41,7 +41,7 @@ GROUPS = {
     "redzone": ["rz_e2", "rz_e8"],
     "alike": ["alike_lean"],                            # pass rate over expected in the 40 most alike earlier games (situations.py)
 }
-DEFAULT = {"groups": ["usage", "recent", "snaps", "teammates", "script", "team", "defense", "qb", "book"], "trees": 90, "leaves": 8, "ridge": 300, "near": 500, "blend": 0.5, "since": 2023, "lean": {}, "far": {}}
+DEFAULT = {"groups": ["usage", "recent", "snaps", "teammates", "script", "team", "defense", "qb", "book"], "trees": 90, "leaves": 8, "ridge": 300, "near": 500, "blend": 0.5, "since": 2023, "lean": {}, "far": {}, "apart": []}
 
 
 def logit(p):

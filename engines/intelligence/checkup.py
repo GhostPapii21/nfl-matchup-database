@@ -34,8 +34,8 @@ T = "engines/intelligence/tests/"
 SUITES = {                      # separate processes; each builds its own files in its own temporary folder
     "daily model": [T + "test_brain.py"],
     "full run": [T + "test_pipeline.py"],
-    "gates and board": [T + f"test_{n}.py" for n in ("board", "learn", "slip_gates", "contract")],
-    "prices, news, slips, math": [T + "test_availability.py", T + "test_line_results.py", T + "test_checkup.py", *(f"{d}/tests" for d in ("rico_slips", "betmath", "wf_backtest", "market_scanner", "model_v1", "postgame_review"))],
+    "gates and board": [T + f"test_{n}.py" for n in ("board", "learn", "slip_gates", "contract", "reason", "breakouts")],
+    "prices, news, slips, math": [T + "test_availability.py", T + "test_line_results.py", T + "test_checkup.py", *(f"{d}/tests" for d in ("rico_slips", "betmath", "wf_backtest", "market_scanner", "model_v1", "postgame_review", "one_model"))],
 }
 
 

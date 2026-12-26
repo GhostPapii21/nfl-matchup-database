@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-26T18:19:33+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-26T18:26:54+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -207,7 +207,6 @@ Points of pass rate against the team's own recent games, from the 40 most alike 
 
 | Idea | Question | 2025 | 2026 | Verdict |
 |---|---|---|---|---|
-| ridge_only | Are the trees needed at all? | -0.6% | -0.7% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | more_trees | Is the model too simple to find how things combine? | -0.0% | 0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | tighter_neighbors | Should the range be learned from fewer, more similar players? | -0.2% | -0.1% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | wider_neighbors | Is the range too noisy? | -0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
@@ -227,18 +226,19 @@ Points of pass rate against the team's own recent games, from the 40 most alike 
 | alike_games | Are forecasts closer when the model recalls how much teams threw in the 40 most alike earlier games? (Bills at Broncos) | 0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | far_line_half | Are receiving yards closer when moved halfway to a line that is 1.2 times ours or more? (Pat Bryant) | 0.1% | 0.1% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 | qb_runs_apart | Is a running quarterback's range closer when it is learned from quarterbacks' misses only? (we project QB rushing yards too high in the report) | 0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
+| qb_runs_apart | Is a running quarterback's range closer when it is learned from quarterbacks' misses only? (we project QB rushing yards too high in the report) | 0.0% | -0.0% | REJECTED: no clear gain in 2025; no clear gain in 2026 |
 
 Left to test: 13.
 
 ## Coming games
 
-Player status read 2026-12-26T18:16:56+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
+Player status read 2026-12-26T18:23:17+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
 
 - 2026_16_ARI_NO: ARI: out: Kedon Slovis (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at New Orleans; sleeper: Out)
 - 2026_16_ARI_NO: ARI: Jeremiyah Love still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
 - 2026_16_ARI_NO: ARI: no line yet for Bam Knight, Tyler Allgeier. This team's picks wait until that is settled
 - 2026_16_ARI_NO: ARI: the schedule feed lists Kedon Slovis. We use Carson Beck
-- 2026_16_CAR_PIT: PIT: out: Mason Rudolph (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 vs; sleeper: Out); Pat Freiermuth (espn_injuries: Out; sleeper: Out)
+- 2026_16_CAR_PIT: PIT: out: Mason Rudolph (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 vs; sleeper: Out); Pat Freiermuth (espn_injuries: Out; cbs: Out for Week 16 vs; sleeper: Out)
 - 2026_16_CAR_PIT: PIT: Pat Freiermuth still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
 - 2026_16_CAR_PIT: CAR: Jalen Coker is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Did Not Practice on Friday; sleeper: Questionable), players like this suit up 50% of the time
 - 2026_16_CIN_IND: CIN: Chase Brown is questionable (espn_injuries: Questionable; nfl_com: Questionable; cbs: Full Practice on Thursday; sleeper: Questionable), players like this suit up 87% of the time

@@ -1,6 +1,6 @@
 # WAS at MIN
 
-Kickoff 2026-12-27 01:00Z. Run 2026-12-26 18:20Z. **COMPLETE.** Research only: nothing here places a bet.
+Kickoff 2026-12-27 01:00Z. Run 2026-12-26 18:30Z. **COMPLETE.** Research only: nothing here places a bet.
 
 ## 1. Who is playing
 
