@@ -18,7 +18,7 @@ def track(hist, root=Path(".")):
     if not f.is_file():
         return {"calls": [], "graded": 0, "hit": 0, "expected": 0.0}
     d = pd.read_csv(f, dtype={"player_id": str})
-    late = d[pd.to_datetime(d.called_utc, utc=True) >= pd.to_datetime(d.kickoff_utc, utc=True)]
+    late = d[pd.to_datetime(d.called_utc, utc=True, format="ISO8601") >= pd.to_datetime(d.kickoff_utc, utc=True, format="ISO8601")]
     if len(late):
         raise ValueError(f"breakout calls made after kickoff: {late.player.tolist()}")
     truth, done, rows = hist.players.set_index(["game_id", "player_id"]), set(hist.teams.game_id), []

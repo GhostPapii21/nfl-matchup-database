@@ -1,6 +1,6 @@
 # Daily model report
 
-Built 2026-12-26T10:32:16+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
+Built 2026-12-26T10:34:27+00:00 by `python -m engines.intelligence.brain run`. Champion: **rush_line_lean**. Research only: it recommends nothing for real money and places no bets.
 
 ## Is it accurate?
 
@@ -70,7 +70,7 @@ Left to test: 11.
 
 ## Coming games
 
-Player status read 2026-12-26T10:31:30+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
+Player status read 2026-12-26T10:34:08+00:00 from ESPN, NFL.com, CBS and Sleeper for 24 teams.
 
 - 2026_16_ARI_NO: ARI: out: Kedon Slovis (espn_injuries: Out; nfl_com: Out; cbs: Out for Week 16 at New Orleans; sleeper: Out)
 - 2026_16_ARI_NO: ARI: Jeremiyah Love still has a betting line but is out, so the saved prices are older than the news. This team's picks wait for new prices
@@ -191,17 +191,59 @@ The book's line is at least 1.25 times the player's usual. Such players broke ou
 
 ### Breakouts we named before kickoff
 
-2 of 10 graded calls got there; the chances we froze for them add up to 1.6. Misses stay in.
+2 of 10 graded calls got there; the chances we froze for them add up to 1.6. Hits by who named them: hand 2 of 10; model 0 of 0. Misses stay in.
 
-| Game | Player | Needed | Got | Result |
-|---|---|---|---|---|
-| 2026_16_HOU_PHI | Nico Collins | 99 receiving yards | 8 | miss |
-| 2026_16_HOU_PHI | DeVonta Smith | 104 receiving yards | 44 | miss |
-| 2026_16_HOU_PHI | Tank Bigsby | 60 rushing yards | 69 | hit |
-| 2026_16_HOU_PHI | Makai Lemon | 60 receiving yards | 34 | miss |
-| 2026_16_GB_CHI | Savion Williams | 60 receiving yards | 105 | hit |
-| 2026_16_GB_CHI | Christian Watson | 109 receiving yards | 57 | miss |
-| 2026_16_GB_CHI | Luther Burden | 89 receiving yards | 22 | miss |
-| 2026_16_GB_CHI | Rome Odunze | 99 receiving yards | 16 | miss |
-| 2026_16_LA_SEA | Colby Parkinson | 60 receiving yards | 30 | miss |
-| 2026_16_LA_SEA | AJ Barner | 60 receiving yards | 12 | miss |
+| Game | Player | Named by | Needed | Got | Result |
+|---|---|---|---|---|---|
+| 2026_16_HOU_PHI | Nico Collins | hand | 99 receiving yards | 8 | miss |
+| 2026_16_HOU_PHI | DeVonta Smith | hand | 104 receiving yards | 44 | miss |
+| 2026_16_HOU_PHI | Tank Bigsby | hand | 60 rushing yards | 69 | hit |
+| 2026_16_HOU_PHI | Makai Lemon | hand | 60 receiving yards | 34 | miss |
+| 2026_16_GB_CHI | Savion Williams | hand | 60 receiving yards | 105 | hit |
+| 2026_16_GB_CHI | Christian Watson | hand | 109 receiving yards | 57 | miss |
+| 2026_16_GB_CHI | Luther Burden | hand | 89 receiving yards | 22 | miss |
+| 2026_16_GB_CHI | Rome Odunze | hand | 99 receiving yards | 16 | miss |
+| 2026_16_LA_SEA | Colby Parkinson | hand | 60 receiving yards | 30 | miss |
+| 2026_16_LA_SEA | AJ Barner | hand | 60 receiving yards | 12 | miss |
+| 2026_16_ARI_NO | Tyler Allgeier | model | 72 rushing yards |  | waiting |
+| 2026_16_ARI_NO | Jordyn Tyson | model | 60 receiving yards |  | waiting |
+| 2026_16_ARI_NO | Harrison Wallace | model | 81 receiving yards |  | waiting |
+| 2026_16_CAR_PIT | Jalen Coker | model | 78 receiving yards |  | waiting |
+| 2026_16_CAR_PIT | Rico Dowdle | model | 60 rushing yards |  | waiting |
+| 2026_16_CAR_PIT | DK Metcalf | model | 79 receiving yards |  | waiting |
+| 2026_16_CIN_IND | Tyler Warren | model | 61 receiving yards |  | waiting |
+| 2026_16_CIN_IND | Anthony Richardson | model | 60 rushing yards |  | waiting |
+| 2026_16_CIN_IND | Chase Brown | model | 80 rushing yards |  | waiting |
+| 2026_16_CIN_IND | Laquon Treadwell | model | 60 receiving yards |  | waiting |
+| 2026_16_CIN_IND | Anthony Gould | model | 60 receiving yards |  | waiting |
+| 2026_16_CLE_BAL | Denzel Boston | model | 60 receiving yards |  | waiting |
+| 2026_16_CLE_BAL | Zay Flowers | model | 112 receiving yards |  | waiting |
+| 2026_16_CLE_BAL | Ja'Kobi Lane | model | 60 receiving yards |  | waiting |
+| 2026_16_JAX_DAL | Bhayshul Tuten | model | 80 rushing yards |  | waiting |
+| 2026_16_JAX_DAL | Jakobi Meyers | model | 79 receiving yards |  | waiting |
+| 2026_16_JAX_DAL | Parker Washington | model | 101 receiving yards |  | waiting |
+| 2026_16_LAC_MIA | Omarion Hampton | model | 86 rushing yards |  | waiting |
+| 2026_16_LAC_MIA | Ladd McConkey | model | 79 receiving yards |  | waiting |
+| 2026_16_LAC_MIA | Ollie Gordon | model | 69 rushing yards |  | waiting |
+| 2026_16_LAC_MIA | Chris Bell | model | 60 receiving yards |  | waiting |
+| 2026_16_NE_NYJ | Rhamondre Stevenson | model | 81 rushing yards |  | waiting |
+| 2026_16_NE_NYJ | Mack Hollins | model | 61 receiving yards |  | waiting |
+| 2026_16_NE_NYJ | Braelon Allen | model | 83 rushing yards |  | waiting |
+| 2026_16_NYG_DET | Isaiah Likely | model | 69 receiving yards |  | waiting |
+| 2026_16_NYG_DET | Sam LaPorta | model | 63 receiving yards |  | waiting |
+| 2026_16_NYG_DET | Malachi Fields | model | 60 receiving yards |  | waiting |
+| 2026_16_SF_KC | George Kittle | model | 82 receiving yards |  | waiting |
+| 2026_16_SF_KC | Keenan Allen | model | 64 receiving yards |  | waiting |
+| 2026_16_SF_KC | Travis Kelce | model | 84 receiving yards |  | waiting |
+| 2026_16_SF_KC | Jordan Watkins | model | 60 receiving yards |  | waiting |
+| 2026_16_TB_ATL | Sean Tucker | model | 60 rushing yards |  | waiting |
+| 2026_16_TB_ATL | Brian Robinson | model | 60 rushing yards |  | waiting |
+| 2026_16_TB_ATL | Kyle Pitts | model | 60 receiving yards |  | waiting |
+| 2026_16_TB_ATL | Jahan Dotson | model | 60 receiving yards |  | waiting |
+| 2026_16_TB_ATL | Zachariah Branch | model | 60 receiving yards |  | waiting |
+| 2026_16_TEN_LV | Xavier Restrepo | model | 60 receiving yards |  | waiting |
+| 2026_16_TEN_LV | Elic Ayomanor | model | 60 receiving yards |  | waiting |
+| 2026_16_TEN_LV | Ashton Jeanty | model | 68 rushing yards |  | waiting |
+| 2026_16_WAS_MIN | Jordan Addison | model | 68 receiving yards |  | waiting |
+| 2026_16_WAS_MIN | T.J. Hockenson | model | 66 receiving yards |  | waiting |
+| 2026_16_WAS_MIN | Justin Jefferson | model | 113 receiving yards |  | waiting |
