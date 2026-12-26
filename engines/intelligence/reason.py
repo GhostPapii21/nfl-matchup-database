@@ -15,6 +15,8 @@ from statistics import NormalDist
 import numpy as np
 import pandas as pd
 
+from ghost6.intake import GSIS_TO_NFLVERSE
+
 LESSONS = Path(__file__).with_name("lessons.json")
 BOOKS = "data/gamebooks"
 TRIED = "research/learning_state/brain/hypotheses.json"
@@ -23,7 +25,6 @@ JUMP = 1.25                        # line against his usual
 VOLUME = {"receptions": "targets", "rec_yds": "targets", "rush_yds": "carries", "pass_yds": "pass_att"}
 WORD = {"targets": "targets", "carries": "carries", "pass_att": "passes"}
 NAME = {"targets": "targets", "receptions": "catches", "rec_yds": "receiving yards", "carries": "carries", "rush_yds": "rushing yards", "rush_rec_yds": "rushing plus receiving yards", "pass_att": "passes", "pass_yds": "passing yards"}
-CODES = {"HST": "HOU", "BLT": "BAL", "CLV": "CLE", "ARZ": "ARI", "LAR": "LA"}          # game book spelling to ours
 FEW = 30                           # new results needed before they can speak about a lesson
 
 # What was known before kickoff. Each is one yes or no question about a forecast.
@@ -72,7 +73,7 @@ def book(gid, root=Path(".")):
             a.update({v: float(r[k]) for k, v in c.items()})
     for a in out.values():
         a["rush_rec_yds"] = a["rush_yds"] + a["rec_yds"]
-    return {(CODES.get(k[0], k[0]), k[1]): v for k, v in out.items() if k not in twice}
+    return {(GSIS_TO_NFLVERSE.get(k[0], k[0]), k[1]): v for k, v in out.items() if k not in twice}
 
 
 def facts(r):
