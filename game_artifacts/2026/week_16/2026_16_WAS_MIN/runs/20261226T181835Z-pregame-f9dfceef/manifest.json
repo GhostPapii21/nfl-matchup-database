@@ -1,0 +1,424 @@
+{
+ "schema": "ghost6-game-bundle/1",
+ "run_id": "20261226T181835Z-pregame-f9dfceef",
+ "game_id": "2026_16_WAS_MIN",
+ "season": 2026,
+ "week": 16,
+ "away": "WAS",
+ "home": "MIN",
+ "stage": "pregame",
+ "created_at": "2026-12-26T18:18:35+00:00",
+ "evidence_cutoff": "2026-12-26T18:18:35+00:00",
+ "tested_commit": "ad618ed87a8f53adf0bb2af35d8bfec58311220f",
+ "board_data_class": "PREGAME_BOARD",
+ "matchup_data": {
+  "file": "matchup_data.json",
+  "sha256": "0123835c336dbfaa0d86b3d535756504d5c559c189e60bf3acc30ca3d7483d80",
+  "source_board_sha256": "0556f159720b1ef75615c0269688569fe20ddd4f4688360960e785d7a25768c2",
+  "board_built_utc": "2026-12-26T15:09:02+00:00"
+ },
+ "dashboards": {
+  "registry": "dashboards/registry.json",
+  "GHOST6_TACTICAL_V5": "tactical_v5/tactical_v5.html",
+  "GHOST6_RUSHING_V4": "rushing_v4/rushing_v4.html",
+  "source_sha256": {
+   "tools/ghost6_dual_board_render.py": "2177d270654f4f9e45842d02bf822f5b7ddd4d6a320d964b4de6edf4fe5aa14b",
+   "tools/dual_board_data.py": "36d3d8f937191ea43c96bbe19b6071091cfed203d3c338c26910f52eef600b80",
+   "tools/dual_board_gate.py": "e85b239833e37a07706be9a66b83f05925526bf43a395970c4131a0206e75776",
+   "tools/dual_board_attestation.py": "3c4de803cebdd11aee3012596d359ebf82674b1522187f3aee155d22e7ec21f2",
+   "tools/dual_board_pbp.py": "9d34c06c9aa70e9487f5f8684ed05b7e28519e4130a1efbf93c0e4d13d8fd28a",
+   "tools/spatial_v4_gate.py": "37b06aacf7f750021cc94b0a177e870b3439c6dc1a87f78827d6eb8e320f4b43",
+   "ghost6/dual_board_learning.py": "64e0dc19af9e16d38fdb54fccaf10d215ca4f1699f07ecab2db6cf00d0b2d4da"
+  },
+  "specifications": [
+   "dashboards/tactical_v5/spec.json",
+   "dashboards/rushing_v4/spec.json"
+  ],
+  "visual_certification": "OWNER_APPROVED: Rico approved both rendered designs on 2026-12-23; approval is visual only, not data or projection certification."
+ },
+ "components": {
+  "historical_lesson_recall": {
+   "status": "COMPLETE",
+   "evidence": "learning_recall/recall.json",
+   "missing": []
+  },
+  "team_matchup_injuries_coaching": {
+   "status": "PARTIAL",
+   "evidence": "pregame/packets/2026_16_WAS_MIN/packet.json",
+   "missing": [
+    "REQUIRED_DATA_MISSING:WAS:active_roster",
+    "REQUIRED_DATA_MISSING:WAS:quarterback_decision",
+    "REQUIRED_DATA_MISSING:MIN:active_roster",
+    "REQUIRED_DATA_MISSING:MIN:quarterback_decision",
+    "UNRESOLVED_QB:WAS",
+    "UNRESOLVED_QB:MIN"
+   ]
+  },
+  "tactical_intelligence_v5": {
+   "status": "PARTIAL",
+   "evidence": "tactical_v5/tactical_v5.html",
+   "missing": [
+    "REQUIRED_DATA_MISSING:WAS:defensive_zones",
+    "REQUIRED_DATA_MISSING:WAS:qb_zones",
+    "REQUIRED_DATA_MISSING:WAS:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:WAS:receiving_zones.00-0039912",
+    "REQUIRED_DATA_MISSING:MIN:defensive_zones",
+    "REQUIRED_DATA_MISSING:MIN:qb_zones",
+    "REQUIRED_DATA_MISSING:MIN:conditioned_opportunity",
+    "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+   ],
+   "note": "rendered and interactive; evidence or approval incomplete"
+  },
+  "rushing_intelligence_v4": {
+   "status": "PARTIAL",
+   "evidence": "rushing_v4/rushing_v4.html",
+   "missing": [
+    "REQUIRED_DATA_MISSING:WAS:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:WAS:rushing_lanes.00-0039910",
+    "REQUIRED_DATA_MISSING:WAS:rushing_lanes.00-0033955",
+    "REQUIRED_DATA_MISSING:MIN:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:MIN:rushing_lanes.00-0029604",
+    "REQUIRED_DATA_MISSING:MIN:rushing_lanes.00-0035228",
+    "REQUIRED_DATA_MISSING:MIN:rushing_lanes.00-0038994",
+    "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+   ],
+   "note": "rendered and interactive; evidence or approval incomplete"
+  },
+  "weather": {
+   "status": "COMPLETE",
+   "evidence": "evidence/board.json.gz#weather",
+   "missing": []
+  },
+  "situational_football": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#phase_ledger",
+   "missing": [
+    "packet phase 4: PARTIAL",
+    "packet phase 6: PARTIAL",
+    "packet phase 7: PARTIAL",
+    "packet phase 8: PARTIAL",
+    "packet phase 9: PARTIAL",
+    "packet phase 10: PARTIAL",
+    "packet phase 13: PARTIAL",
+    "packet phase 14: PARTIAL_RESEARCH_ONLY",
+    "packet phase 15: PENDING"
+   ]
+  },
+  "opportunity_intelligence": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#sides/*/opportunity",
+   "missing": [
+    "REQUIRED_DATA_MISSING:WAS:conditioned_opportunity",
+    "REQUIRED_DATA_MISSING:MIN:conditioned_opportunity"
+   ]
+  },
+  "breakout_intelligence": {
+   "status": "PARTIAL",
+   "evidence": "evidence/board.json.gz#sides/*/watch",
+   "missing": [
+    "validated breakout probabilities"
+   ]
+  },
+  "player_projections": {
+   "status": "PARTIAL",
+   "evidence": "projections/players.json",
+   "missing": [
+    "probability calibration for this engine version"
+   ]
+  },
+  "red_zone_touchdowns": {
+   "status": "PARTIAL",
+   "evidence": "projections/players.json",
+   "missing": [
+    "touchdown probability calibration"
+   ]
+  },
+  "three_simulation_methods": {
+   "status": "COMPLETE",
+   "evidence": "simulations/summary.json",
+   "missing": [],
+   "note": "mc, gr and sp each reached 100,000; outputs are uncalibrated"
+  },
+  "market_comparison": {
+   "status": "COMPLETE",
+   "evidence": "evidence/board.json.gz#books",
+   "missing": []
+  },
+  "postgame_learning": {
+   "status": "PENDING",
+   "evidence": null,
+   "missing": [],
+   "note": "game not played at this cutoff"
+  }
+ },
+ "breakdown_complete": false,
+ "blockers": [
+  "team_matchup_injuries_coaching: PARTIAL (REQUIRED_DATA_MISSING:WAS:active_roster; REQUIRED_DATA_MISSING:WAS:quarterback_decision; REQUIRED_DATA_MISSING:MIN:active_roster)",
+  "tactical_intelligence_v5: PARTIAL (REQUIRED_DATA_MISSING:WAS:defensive_zones; REQUIRED_DATA_MISSING:WAS:qb_zones; REQUIRED_DATA_MISSING:WAS:conditioned_opportunity)",
+  "rushing_intelligence_v4: PARTIAL (REQUIRED_DATA_MISSING:WAS:conditioned_opportunity; REQUIRED_DATA_MISSING:WAS:rushing_lanes.00-0039910; REQUIRED_DATA_MISSING:WAS:rushing_lanes.00-0033955)",
+  "situational_football: PARTIAL (packet phase 4: PARTIAL; packet phase 6: PARTIAL; packet phase 7: PARTIAL)",
+  "opportunity_intelligence: PARTIAL (REQUIRED_DATA_MISSING:WAS:conditioned_opportunity; REQUIRED_DATA_MISSING:MIN:conditioned_opportunity)",
+  "breakout_intelligence: PARTIAL (validated breakout probabilities)",
+  "player_projections: PARTIAL (probability calibration for this engine version)",
+  "red_zone_touchdowns: PARTIAL (touchdown probability calibration)",
+  "mandatory intelligence team_personnel: MIN quarterback expected, not officially confirmed; MIN official inactives not published at the cutoff",
+  "mandatory intelligence tactical_v5: WAS:defensive_zones; WAS:qb_zones",
+  "mandatory intelligence rushing_v4: WAS:rushing_lanes.00-0039910; WAS:rushing_lanes.00-0033955"
+ ],
+ "production_certified": false,
+ "projection_ready": false,
+ "intelligence": {
+  "schema": "ghost6-intelligence/1",
+  "run_id": "20261226T181835Z-c4532eb5ab3b",
+  "stages_recorded": 23,
+  "stages_required": 23,
+  "receipts": "intelligence/receipts.json",
+  "chain_head": "a6829f4d94b9c92d1c813cd5c4c7e74c9bbe49f33ff1da41177ff84df6ea3841",
+  "order": [
+   "historical_recall",
+   "team_personnel",
+   "environment",
+   "positional_defense",
+   "tactical_v5",
+   "rushing_v4",
+   "situational_football",
+   "breakout_environment",
+   "game_script",
+   "coaching_decisions",
+   "opportunity",
+   "game_randomness_intelligence",
+   "production_requirements",
+   "historical_counterevidence",
+   "independent_analyst_projections",
+   "three_independent_simulations",
+   "projection_reconciliation",
+   "scenario_resilience",
+   "probability_and_pricing",
+   "portfolio_exposure",
+   "weighted_decision",
+   "slip_eligibility",
+   "slip_generator"
+  ],
+  "protected_certification": "BLOCKED",
+  "blocked_by": {
+   "team_personnel": [
+    "MIN quarterback expected, not officially confirmed",
+    "MIN official inactives not published at the cutoff",
+    "WAS quarterback expected, not officially confirmed",
+    "WAS official inactives not published at the cutoff"
+   ],
+   "tactical_v5": [
+    "WAS:defensive_zones",
+    "WAS:qb_zones",
+    "WAS:receiving_zones.00-0039912",
+    "MIN:defensive_zones",
+    "MIN:qb_zones",
+    "NO_REVIEWED_SPATIAL_GAME_ARTIFACT"
+   ],
+   "rushing_v4": [
+    "WAS:rushing_lanes.00-0039910",
+    "WAS:rushing_lanes.00-0033955",
+    "MIN:rushing_lanes.00-0029604",
+    "MIN:rushing_lanes.00-0035228",
+    "MIN:rushing_lanes.00-0038994"
+   ]
+  },
+  "analyst_forecast": "intelligence/stages/15_independent_analyst_projections.json",
+  "board": "intelligence/decision_board.html",
+  "certification_counts": {
+   "BLOCKED": 0,
+   "CERTIFIED": 0,
+   "PROVISIONAL": 61,
+   "RESEARCH_ONLY": 39
+  },
+  "pick_status_counts": {
+   "BLOCKED": 361,
+   "ELIGIBLE": 0,
+   "REJECTED": 0,
+   "REVIEW_REQUIRED": 0
+  },
+  "reason_counts": {
+   "CONFLICTING_GAME_SCRIPT": 1,
+   "CONFLICTING_OPPORTUNITY": 1,
+   "CORRELATED_FAILURE_RISK": 3,
+   "ENGINE_DISAGREEMENT": 117,
+   "EXPOSURE_NOT_ASSESSED": 337,
+   "FRAGILE_GAME_SCRIPT": 236,
+   "HISTORICAL_CONTRADICTION": 18,
+   "INSUFFICIENT_OPPORTUNITY": 148,
+   "MISSING_SIMULATION": 41,
+   "PRICE_WORSE_THAN_ESTIMATE": 245,
+   "PROJECTION_NOT_CERTIFIED": 361,
+   "REPEATED_PLAYER_EXPOSURE": 1,
+   "SHARED_OPPORTUNITY_EXPOSURE": 8,
+   "UNREALISTIC_PRODUCTION_REQUIREMENT": 74,
+   "UNSUPPORTED_EFFICIENCY": 145,
+   "UNVALIDATED_PROBABILITY": 361
+  },
+  "slip_result": "ABSTAINED"
+ },
+ "files": {
+  "evidence/board.json.gz": {
+   "sha256": "2f1f8e5c0348ab6a654752cb2e18bbfc04cbb17686e12688d6e3c928c09f1bf2",
+   "bytes": 147359
+  },
+  "evidence/dual_board_receipt.json": {
+   "sha256": "915369986ca0e77163c867d4e53cffefa977ee693fed938451f3dcd959c726e4",
+   "bytes": 2366
+  },
+  "intelligence/decision_board.html": {
+   "sha256": "4db94e5007425022f2397b48fdc925bd7e480eab9a6620a3baafb3fb6af23072",
+   "bytes": 784447
+  },
+  "intelligence/inputs/lessons.json": {
+   "sha256": "2409ec3e2736bde66f5f30139aa9cdf563cf74f48bb14649d297592077c72980",
+   "bytes": 259443
+  },
+  "intelligence/inputs/prices.json": {
+   "sha256": "7bb6e283e1cc96e703998bb4f506a0593e11b1bf3ae6a8436dcfbefe1bf94e76",
+   "bytes": 217503
+  },
+  "intelligence/receipts.json": {
+   "sha256": "9c63fd459753999b770b593b2ebcb8aea49bf0e075456b90eb686a4f0ce036fc",
+   "bytes": 65612
+  },
+  "intelligence/stages/01_historical_recall.json": {
+   "sha256": "13a64418a22d832a6f3e537a6191b9646aec658acc335f1685f7498e0a6ab54b",
+   "bytes": 68429
+  },
+  "intelligence/stages/02_team_personnel.json": {
+   "sha256": "b84127dcced990c9a3aa3308ab698d9840be186e56926c32101c09aeab5877d3",
+   "bytes": 9776
+  },
+  "intelligence/stages/03_environment.json": {
+   "sha256": "0822d5873a11f4b9009012a6960135ecdac87660e14e2fcb518e73d2d63337b8",
+   "bytes": 3446
+  },
+  "intelligence/stages/04_positional_defense.json": {
+   "sha256": "afb2a13805500c63c7a66c6097d3d29d08037006c50c8d3ffba0797bc3740170",
+   "bytes": 16660
+  },
+  "intelligence/stages/05_tactical_v5.json": {
+   "sha256": "18f2d16921e134e68b4bf91034da3a93534efbcc7ffed958b8b0fe1b9c8aa59f",
+   "bytes": 7443
+  },
+  "intelligence/stages/06_rushing_v4.json": {
+   "sha256": "15bd5a46eff9e7fb8e1cd994da9a3148bfbb6d4614dabacfbe91b3e7b24786c6",
+   "bytes": 6916
+  },
+  "intelligence/stages/07_situational_football.json": {
+   "sha256": "51f1cd3a1698c00ccb520caa9d7668f931793a8973589f2154d815fe426e9da5",
+   "bytes": 20117
+  },
+  "intelligence/stages/08_breakout_environment.json": {
+   "sha256": "730adceb0a7682adac22537fb302f783e687e019a070a6e527f178fb96bad7c0",
+   "bytes": 13592
+  },
+  "intelligence/stages/09_game_script.json": {
+   "sha256": "676b0f5e294a2c34d837193359d628b2dd365a7488ab2580229d97863e4f5e7f",
+   "bytes": 4134
+  },
+  "intelligence/stages/10_coaching_decisions.json": {
+   "sha256": "0a9debcdf83c25ae7d2df5a351f6805c88a180b8cc46b2cc7244da7032545b11",
+   "bytes": 2716
+  },
+  "intelligence/stages/11_opportunity.json": {
+   "sha256": "755eaf70b6deee000651ffb627aa2edd52577daea7a16ba24a81fa67ab377fb7",
+   "bytes": 16664
+  },
+  "intelligence/stages/12_game_randomness_intelligence.json": {
+   "sha256": "17abccdb298d020b88fcbb5c66194e154146619c6bd3bad0aacc32d11e8885b8",
+   "bytes": 1946
+  },
+  "intelligence/stages/13_production_requirements.json": {
+   "sha256": "2f2453c73d1243c4a27220277966445e1acf4e18dc7bb0c108de02a6a7fca2b2",
+   "bytes": 78761
+  },
+  "intelligence/stages/14_historical_counterevidence.json": {
+   "sha256": "64ebebf235284124252e43c09e080315faf1505add1eed73d092f95fdb674997",
+   "bytes": 40429
+  },
+  "intelligence/stages/15_independent_analyst_projections.json": {
+   "sha256": "519f36541e00afb69eb299e3b849d6410b0e75efb9d37c15d9d742b885921baa",
+   "bytes": 33174
+  },
+  "intelligence/stages/16_three_independent_simulations.json": {
+   "sha256": "92d2912a82d32d37b9b5f5e3609445b303209dd956d501f973366d6dbc892775",
+   "bytes": 1768
+  },
+  "intelligence/stages/17_projection_reconciliation.json": {
+   "sha256": "d994a239a245c9f65d7c0794f700aeed2b7294f19f0dfde3754d453860cd7752",
+   "bytes": 87870
+  },
+  "intelligence/stages/18_scenario_resilience.json": {
+   "sha256": "10fa56cc10924aa9ba5b0c04eeb8b114662d57a6a2a84b352a37c34be483674f",
+   "bytes": 289750
+  },
+  "intelligence/stages/19_probability_and_pricing.json": {
+   "sha256": "f0dbd5a906ba0dcb1ea73d925c6bfc5b541fe853d425eca8c5217cc6a93bd2e7",
+   "bytes": 199535
+  },
+  "intelligence/stages/20_portfolio_exposure.json": {
+   "sha256": "9d8f0e42d6fef42fe711265f8a038b51185c9c8a8ac1e651ee9bc47b92964bc2",
+   "bytes": 56779
+  },
+  "intelligence/stages/21_weighted_decision.json": {
+   "sha256": "0cb3b3ba45b8b34398ef176b15575376da2ef8108afd5b13f589770a908d766b",
+   "bytes": 192682
+  },
+  "intelligence/stages/22_slip_eligibility.json": {
+   "sha256": "3b0d2961a66ea2de8c4b74233a8e42d7cd3cb6dde740b785aa416b952d422173",
+   "bytes": 702311
+  },
+  "intelligence/stages/23_slip_generator.json": {
+   "sha256": "e55f65367aec1429df6eb4651c35369e28820b80d46075c011ca2405347ef26b",
+   "bytes": 378
+  },
+  "learning_recall/lesson_application.json": {
+   "sha256": "5eb8bbb73ebf5fd712498ab8533856fcc0a59518c68e12e82b4c4054cb6ce9e4",
+   "bytes": 862
+  },
+  "learning_recall/recall.json": {
+   "sha256": "ce374bef71a9f6da474ebfdb05357b1b74b9cbf83047128fef2e5973778f1776",
+   "bytes": 23741
+  },
+  "matchup_data.json": {
+   "sha256": "0123835c336dbfaa0d86b3d535756504d5c559c189e60bf3acc30ca3d7483d80",
+   "bytes": 774116
+  },
+  "projections/players.json": {
+   "sha256": "bf37c48bd94c147a14928a7c144760c34ef887e8fd911501911f8ae3428f5021",
+   "bytes": 73406
+  },
+  "rushing_v4/rushing_v4.html": {
+   "sha256": "ec0d42ca1003a65d65aca356cc2f2294a382b11cb2e1a2c74c55948cee5ed6c5",
+   "bytes": 795882
+  },
+  "simulations/2026_16_WAS_MIN.sim_v7.json.gz": {
+   "sha256": "1f493acfabdf588175483aa1d8aac73f2cdcc6df4257373d715251b701c5495f",
+   "bytes": 218522
+  },
+  "simulations/2026_16_WAS_MIN.sim_v7.residual.json.gz": {
+   "sha256": "22f00c2e4650d1455a47bc3b9c69b6065508f0c0be4c7d2d26973695d226dc46",
+   "bytes": 145989
+  },
+  "simulations/2026_16_WAS_MIN.sp.json.gz": {
+   "sha256": "fc53f3e2a87ea7508d1e563b50a9ede1abb9be7f659dcfb03f859b20aa7cea4c",
+   "bytes": 42395
+  },
+  "simulations/2026_16_WAS_MIN.sp_receipt.json.gz": {
+   "sha256": "056928cb23eadc6b3fd168ead7c698e8431702afc31e0240b5eaa56c824d238f",
+   "bytes": 5006
+  },
+  "simulations/summary.json": {
+   "sha256": "683bdd9f796c3ec6cb817c5054005dac6ed573d33b228558c4260d236e4003cf",
+   "bytes": 1692
+  },
+  "tactical_v5/tactical_v5.html": {
+   "sha256": "529104caa8debe55f2a17ba8a7690d6c01afbdc15482e9a76139a31ee97e3eb5",
+   "bytes": 795885
+  }
+ },
+ "retrieve": "python -m tools.ghost6_game_bundle fetch --game-id 2026_16_WAS_MIN",
+ "guide": "docs/ghost6/05_dashboards/RETRIEVAL_GUIDE.md"
+}

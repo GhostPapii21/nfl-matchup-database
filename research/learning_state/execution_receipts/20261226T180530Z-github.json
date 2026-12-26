@@ -4,9 +4,11 @@
  "environment": "github_actions",
  "tested_commit": "ad618ed87a8f53adf0bb2af35d8bfec58311220f",
  "started_at": "2026-12-26T18:05:31Z",
- "finished_at": null,
- "certification": "NOT_FINISHED",
- "blockers": [],
+ "finished_at": "2026-12-26T18:20:23Z",
+ "certification": "BLOCKED",
+ "blockers": [
+  "game_bundles: FAILED (saved, but the breakdown is incomplete; each manifest lists what is missing)"
+ ],
  "projection_ready": false,
  "components": [
   {
@@ -308,6 +310,47 @@
    },
    "required_for_certification": false,
    "certification_eligible": true
+  },
+  {
+   "component": "game_bundles",
+   "status": "FAILED",
+   "failure_reason": "saved, but the breakdown is incomplete; each manifest lists what is missing",
+   "exit_code": 4,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": "game_artifacts",
+   "output_sha256": "db100b7633753a40d74bfeebd6bc316d988ed0785e309ec333e422164be8b3d8",
+   "recorded_at": "2026-12-26T18:20:22Z",
+   "seconds": 237.4,
+   "tested_commit": "ad618ed87a8f53adf0bb2af35d8bfec58311220f",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": true
+   },
+   "required_for_certification": true,
+   "certification_eligible": false
+  },
+  {
+   "component": "engine_audit",
+   "status": "COMPLETE",
+   "failure_reason": null,
+   "exit_code": 0,
+   "input_path": null,
+   "input_sha256": null,
+   "output_location": null,
+   "output_sha256": null,
+   "recorded_at": "2026-12-26T18:20:23Z",
+   "seconds": 0.6,
+   "tested_commit": "ad618ed87a8f53adf0bb2af35d8bfec58311220f",
+   "retry": {
+    "attempts": 1,
+    "max_attempts": 1,
+    "exhausted": false
+   },
+   "required_for_certification": true,
+   "certification_eligible": true
   }
- ]
+ ],
+ "exit_code": 0
 }
