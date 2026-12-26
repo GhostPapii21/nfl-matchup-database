@@ -1,0 +1,216 @@
+{
+ "schema": "research_intake_not_native_ledger",
+ "intake_version": 1,
+ "created_at": "2026-12-15T17:25:00Z",
+ "available_at": "2026-12-15T17:25:00Z",
+ "source": "research/receiver_seesaw_2026-12-15 (README.md, out/*.json). Evans/Samuel seesaw mission, Rico 2026-12-15.",
+ "status": "research_only",
+ "numeric_weight": 0,
+ "policy": "Every lesson here is recall-only with numeric weight 0. Held-out support is reported, but promotion to a production weight goes through the native ledger, not this file. The one supported mechanism (newly vacated target share) is already represented in sim_v7 by exclude/apply_workload redistribution, so no engine change is made.",
+ "lessons": [
+  {
+   "id": "RR-2026-12-15-01",
+   "version": 1,
+   "category": "receiver_matchup_redistribution",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "Within-team WR target split (deeper WR vs shallower WR) follows the opponent's pregame vulnerability by throw depth x side.",
+   "evidence": "League WR pairs, prior weeks only. Dev 2024-25 n=684 corr 0.023; held-out 2026 n=245 corr 0.011; MAE vs prior split 0.1238 -> 0.1240 (CI -0.0005..0.0008). Yards split: held-out corr 0.052, no MAE gain. SF: proxy preferred Samuel over Evans in all three shared games (wk11/12/14), so it could not explain wk11 (Evans 109 vs Samuel 20).",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/wr_pair_tests.json",
+    "research/receiver_seesaw_2026-12-15/out/matchup_matrix.csv"
+   ],
+   "applicability": "Any game; tested on WR pairs with prior share >= 0.12, both active.",
+   "supporting_cases": [
+    "2026_12_SEA_SF (SEA strong vs deep, Samuel out-produced Evans)",
+    "2026_14_LA_SF (LA weak vs screens 6.9 YPT vs 5.5 league; Samuel 4 screens, 8 targets)"
+   ],
+   "contradicting_cases": [
+    "2026_11_MIN_SF (MIN allowed 8.5 YPT on screens vs 5.4 league, yet Evans got 7 targets/109 and Samuel 4/20)",
+    "league held-out 2026 (no correlation)"
+   ],
+   "validation_status": "rejected_held_out",
+   "recall": "Do not move WR target shares on defensive depth/side vulnerability. It did not predict the split out of sample."
+  },
+  {
+   "id": "RR-2026-12-15-02",
+   "version": 1,
+   "category": "alignment_specific_defensive_vulnerability",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "Defenses that allow more to outside/slot/inline alignments feed receivers who line up there.",
+   "evidence": "Untestable for 2026: no free per-play alignment, route or coverage-assignment data (nflverse participation 2026 not published; sim_v7 meta.ngs_route_matchups: measured_alignment_by_receiver_available=false). The throw-location proxy (depth x side of the target, not alignment) added nothing held-out: target MAE 1.8036 -> 1.8038 (CI -0.0016..0.0021, n_eval=1905).",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/model_ladder.json"
+   ],
+   "applicability": "Needs charted alignment (PFF/FTN alignment or NGS) before it can be tested.",
+   "supporting_cases": [],
+   "contradicting_cases": [
+    "M1 proxy model, held-out 2026"
+   ],
+   "validation_status": "untestable_with_available_data",
+   "recall": "Alignment claims about SF or LAC are unverified. Treat any alignment-based read as narrative."
+  },
+  {
+   "id": "RR-2026-12-15-03",
+   "version": 1,
+   "category": "route_and_coverage_compatibility",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "Receiver efficiency (YPT) follows route/coverage fit against the defense.",
+   "evidence": "YPT gap between paired WRs vs compatibility: corr 0.007 all (n=747), -0.013 dev, 0.059 held-out. 2023-25 route/coverage history (sim_v7 receiver breakdown) gives coverage fit vs LAC of 0.03 yds/tgt (Evans) and 0.00 (Samuel): no separation. LAC is 74.9% zone / 13.2% man (Sharp, Dec 1 snapshot).",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/wr_pair_tests.json",
+    "runs/sf_lac_seesaw_20261215/S0_engine_default/sim_v7/2026_15_SF_LAC.receiver_breakdown.md"
+   ],
+   "applicability": "2026 has no per-play coverage, so this cannot be tested chronologically for 2026.",
+   "supporting_cases": [],
+   "contradicting_cases": [
+    "league pairs 2024-26"
+   ],
+   "validation_status": "not_supported",
+   "recall": "Coverage fit does not separate Evans from Samuel vs LAC."
+  },
+  {
+   "id": "RR-2026-12-15-04",
+   "version": 1,
+   "category": "personnel_dependent_opportunity",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "When a receiver who played last week is inactive, his prior share is vacated; tracked teammates absorb about a third of it and team targets fall.",
+   "evidence": "Newly vacated share (absent now, active last game; long-term absences excluded to avoid double counting). Held-out 2026 target MAE 1.8036 -> 1.7959 (CI -0.0136..-0.0017, n_eval=1905): small but real. 174 team-games with >= 0.15 vacated: tracked receivers absorbed 0.084 of 0.256 (33%), WR_other +2.7 pts, WR_top_remaining +1.8, TE +1.4, RB +0.3; team targets -2.6 vs that team's mean. SF: Allen 7 targets (25%) in wk10 without Evans and 7 (21%) in wk13 without Samuel vs 4/3/3 (15%/9%/11%) with both.",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/model_ladder.json",
+    "research/receiver_seesaw_2026-12-15/out/personnel_tests.json",
+    "research/receiver_seesaw_2026-12-15/out/ledger_sf_receivers_wk6_10_14.csv"
+   ],
+   "applicability": "Inactive (not limited) receivers. Already applied by sim_v7 --personnel exclude_add / apply_workload (team opportunity conserved).",
+   "supporting_cases": [
+    "2026_10_SF_DAL (Evans out: Allen 7 tgts, 4 first reads)",
+    "2026_13_SF_NYG (Samuel out: Allen 7 tgts, 99 yds)"
+   ],
+   "contradicting_cases": [
+    "absorption is only ~33% by tracked receivers; most vacated share goes to fringe receivers or disappears with lower team volume"
+   ],
+   "validation_status": "held_out_supported_small_effect",
+   "recall": "If Evans or Samuel is inactive, Allen is the main tracked beneficiary; do not hand all vacated targets to one player."
+  },
+  {
+   "id": "RR-2026-12-15-05",
+   "version": 1,
+   "category": "injury_and_recovery_window",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "Questionable or returning receivers produce less than their prior baseline.",
+   "evidence": "League 2025-26 (injury reports only exist for these seasons here): returning after >= 2 missed games: share ratio 0.905, yards -8.4 vs prior expectation (CI -15.3..-1.4, n=89). Questionable and played: -5.5 (CI -11.9..0.9, n=130). Questionable on a <= 5-day week: n=5, nothing can be concluded. Injury terms did not improve held-out target MAE (1.8036 -> 1.8057). SF: Evans wk11 (first game back, 34 days) 109 yds on 43% snaps contradicts; Samuel wk14 (14 days) 45% snaps but 8 targets. SF@LAC is a 4-day turnaround with Evans (Achilles tendinitis since wk5, est. DNP Mon) and Samuel (shoulder, est. limited Mon).",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/injury_tests.json"
+   ],
+   "applicability": "Yards, not targets. Short-week effect unmeasured.",
+   "supporting_cases": [
+    "league returning-player sample"
+   ],
+   "contradicting_cases": [
+    "2026_11_MIN_SF Evans return game",
+    "2026_14_LA_SF Samuel return game"
+   ],
+   "validation_status": "descriptive_only_not_predictive",
+   "recall": "Snap limits on return have not cut Evans' or Samuel's target share. Watch Thursday inactives; do not assume a yards discount beyond the league -8 yd average."
+  },
+  {
+   "id": "RR-2026-12-15-06",
+   "version": 1,
+   "category": "explosive_play_dependency",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "Week-to-week leader flips between two similar receivers are mostly variance.",
+   "evidence": "League WR pairs: the yardage leader flips in 42.7% of consecutive meetings (n=714), 43.8% when prior shares are within 10 points (n=436). 2026 SF: longest catch per game = 42% of Evans' yards, 49% of Samuel's, 50% of Kittle's. Samuel wk14: 52 of 80 yds on one catch. Allocation vs conversion: wk12 Evans 8 targets (all first reads, Mac Jones) -> 39 yds (-53 vs expectation, 4/8 catchable); wk11 Evans +34; wk14 Samuel +20 from the 52-yarder.",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/wr_pair_tests.json",
+    "research/receiver_seesaw_2026-12-15/out/explosive_dependency.csv",
+    "research/receiver_seesaw_2026-12-15/out/sf_allocation_vs_conversion.csv"
+   ],
+   "applicability": "Any pair of receivers with similar prior shares.",
+   "supporting_cases": [
+    "2026_12_SEA_SF (equal 8/8 targets, gap from conversion)",
+    "2026_14_LA_SF (52-yd catch)"
+   ],
+   "contradicting_cases": [
+    "2026_14_LA_SF target gap 8 vs 3 is allocation, not just variance"
+   ],
+   "validation_status": "supported_base_rate",
+   "recall": "A flip between Evans and Samuel is the expected base rate (~44%), not a signal."
+  },
+  {
+   "id": "RR-2026-12-15-07",
+   "version": 1,
+   "category": "receiver_matchup_redistribution",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "SF-specific: Samuel's volume is play-called (designed screens/touches), Evans' is read-based.",
+   "evidence": "2026 FTN read_thrown: Samuel 18 of 43 targets designed (DES), 13 first read; Evans 53 of 63 first read, 0 designed. Samuel also has designed runs (1-5 per game). Designed volume is chosen before the snap, so it is the most plausible channel for Shanahan featuring Samuel vs screen-weak defenses (LA wk14), but n=3 shared games cannot validate it.",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/ledger_sf_receivers_wk6_10_14.csv",
+    "research/receiver_seesaw_2026-12-15/out/qb_targeting.json"
+   ],
+   "applicability": "SF games with Samuel active.",
+   "supporting_cases": [
+    "2026_14_LA_SF"
+   ],
+   "contradicting_cases": [
+    "2026_11_MIN_SF (MIN screen-weak, Samuel 3 designed targets for 20 yds)"
+   ],
+   "validation_status": "unvalidated_hypothesis",
+   "recall": "Read Samuel's volume from designed touches (screens + jet/designed runs), Evans' from first reads. LAC allows 5.9 YPT on screens vs 5.5 league (near average)."
+  },
+  {
+   "id": "RR-2026-12-15-08",
+   "version": 1,
+   "category": "route_and_coverage_compatibility",
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "mechanism": "Post-hoc from wk11: against blitz-heavy defenses the deeper WR of a pair gains target share (MIN blitzed on 73% of SF targets; Evans 5 of 7 targets vs blitz, 109 yds).",
+   "evidence": "League WR pairs, defense blitz rate on targets from prior weeks (FTN). Dev 2024-25 n=684: corr 0.049, top-quartile-blitz gain +0.0003 vs rest +0.0032 (nothing). 2026 n=245: corr 0.118, +0.012 vs -0.017. Dev does not support it; 2026 leans positive but includes the games that suggested it. LAC blitz rate on targets 22.9% vs league 30.9% (light), so even if real it points away from Evans this week.",
+   "evidence_sources": [
+    "research/receiver_seesaw_2026-12-15/out/blitz_test.json"
+   ],
+   "applicability": "WR pairs with a clear aDOT gap; FTN blitz charting required.",
+   "supporting_cases": [
+    "2026_11_MIN_SF",
+    "2026 held-out pairs (weak)"
+   ],
+   "contradicting_cases": [
+    "2024-25 dev pairs (no effect)"
+   ],
+   "validation_status": "unvalidated_hypothesis",
+   "recall": "Re-test after 2026 wk18 on a fresh held-out window before using it."
+  }
+ ],
+ "notes": [
+  {
+   "teams": [
+    "SF",
+    "LAC"
+   ],
+   "game_id": "2026_15_SF_LAC",
+   "mandatory": true,
+   "text": "Evans/Samuel seesaw (research only, weight 0): matchup proxies did not predict the split held-out; flips are ~44% base-rate variance; newly vacated share is the only supported mechanism (small). Evans = first-read volume, Samuel = designed volume. LAC season: weak vs deep (15.4 YPT vs 12.5) and TE (9.4 vs 7.1), strong vs RB receiving; last 5: deep tightened (8.7 YPT, 15 tgts), TE still weak (10.0). See research/receiver_seesaw_2026-12-15/README.md."
+  }
+ ]
+}
